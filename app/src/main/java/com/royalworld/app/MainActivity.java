@@ -10,9 +10,13 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -51,6 +55,9 @@ import org.json.JSONObject;
 
 public class MainActivity extends AppCompatActivity {
     private WebView webView;
+    private View customView;
+    private WebChromeClient.CustomViewCallback customViewCallback;
+    private int originalSystemUiVisibility;
     private static final byte XOR_KEY = (byte) 0x5A;
     private static final String SECRET_SALT = "RW_KING_2026_SECURE_KEY_9981";
     private static final String PUSH_CHANNEL_ID = "royalworld_push";
@@ -122,7 +129,41 @@ public class MainActivity extends AppCompatActivity {
         settings.setMediaPlaybackRequiresUserGesture(false);
 
         webView.addJavascriptInterface(new RoyalBridge(), "AndroidBridge");
-        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onShowCustomView(View view, CustomViewCallback callback) {
+                if (customView != null) {
+                    exitFullscreenVideo();
+                    return;
+                }
+                customView = view;
+                customViewCallback = callback;
+                originalSystemUiVisibility = getWindow().getDecorView().getSystemUiVisibility();
+
+                FrameLayout decor = (FrameLayout) getWindow().getDecorView();
+                customView.setBackgroundColor(Color.BLACK);
+                decor.addView(customView, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                ));
+
+                webView.setVisibility(View.GONE);
+                getWindow().getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                );
+                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+            }
+
+            @Override
+            public void onHideCustomView() {
+                exitFullscreenVideo();
+            }
+        });
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -140,21 +181,11 @@ public class MainActivity extends AppCompatActivity {
                     return true;
                 }
                 if (url.startsWith("http://") || url.startsWith("https://")) {
-                    // Sirf Key Generation, Ad-Shortlinks aur Social links bahar Chrome mein khulenge
-                    if (url.contains("key-generator") ||
-                        url.contains("shrinkme") ||
-                        url.contains("gplinks") ||
-                        url.contains("t.me/") ||
-                        url.contains("wa.me/") ||
-                        url.contains("whatsapp.com") ||
-                        url.contains("instagram.com") ||
-                        url.contains("youtube.com") ||
-                        url.contains("youtu.be")) {
-                        openInChromeBrowser(url);
-                        return true;
+                    if (url.contains("127.0.0.1") || url.contains("localhost") || url.contains("mediadelivery.net") || url.contains("drive.google.com")) {
+                        return false;
                     }
-                    // Baaki SAB (Live Tests, Courses, Website) app ke andar hi khulega
-                    return false;
+                    openInChromeBrowser(url);
+                    return true;
                 }
                 return false;
             }
@@ -354,8 +385,28 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void exitFullscreenVideo() {
+        if (customView == null) return;
+        FrameLayout decor = (FrameLayout) getWindow().getDecorView();
+        decor.removeView(customView);
+        customView = null;
+
+        webView.setVisibility(View.VISIBLE);
+        getWindow().getDecorView().setSystemUiVisibility(originalSystemUiVisibility);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+
+        if (customViewCallback != null) {
+            customViewCallback.onCustomViewHidden();
+            customViewCallback = null;
+        }
+    }
+
     @Override
     public void onBackPressed() {
+        if (customView != null) {
+            exitFullscreenVideo();
+            return;
+        }
         if (webView.canGoBack()) webView.goBack();
         else super.onBackPressed();
     }
@@ -606,7 +657,7 @@ public class MainActivity extends AppCompatActivity {
                 }
                 hlsDir.delete();
             }
-            runOnUiThread(() -> Toast.makeText(MainActivity.this, "🗑️ Deleted from Offline Vault", Toast.LENGTH_SHORT).show());
+            runOnUiThread(() -> Toast.makeText(MainActivity.this, "🗑️ Deleted from Offline Save", Toast.LENGTH_SHORT).show());
         }
     }
 }

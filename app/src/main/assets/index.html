@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<html lang="hi">
 <html lang="hi"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -45,7 +44,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .main-tabs{display:flex; gap:10px; margin-bottom:15px; overflow-x:auto; padding-bottom:5px;}
 
 .app-nav{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; background:rgba(17, 23, 34, 0.8); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); padding:13px 18px; border-radius:16px; border:1px solid var(--line); flex-wrap:wrap;}
-.nav-left{display:flex; align-items:center; gap:12px;}
+.nav-left{display:flex; flex-direction:column; align-items:flex-start; gap:8px; width:100%;}
 .back-btn{background:#263244; color:#fff; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:600; display:none;}
 .back-btn:hover{background:#3b485c;}
 .nav-title{font-size:17px; font-weight:700; margin:0; color:var(--gold2);}
@@ -341,7 +340,7 @@ footer { display: none; } /* Cleaner native app feel without web footer */
 <!-- MAIN TABS FOR COURSES & TESTS -->
 <div class="main-tabs">
     <button class="pill active" id="tabCourses" onclick="showCourses()">📚 Courses</button>
-    <button class="pill" id="tabTests" onclick="showTestSubjects()">📝 Live Tests</button>
+    <button class="pill" id="tabTests" onclick="showTestSubjects()">📝 Tests</button>
 </div>
 
 <!-- ADMIN TOOLBAR -->
@@ -364,8 +363,8 @@ footer { display: none; } /* Cleaner native app feel without web footer */
 <!-- NAVIGATION HEADER -->
 <div class="app-nav">
     <div class="nav-left">
-        <button class="back-btn" id="btnBack" onclick="goBack()" style="display: none;">← Back</button>
         <h2 class="nav-title" id="navTitle">All Courses</h2>
+        <button class="back-btn" id="btnBack" onclick="goBack()" style="display: none;">← Back</button>
     </div>
     <input type="search" id="classSearchInput" class="search-box" placeholder="🔍 Search any lecture..." oninput="filterClasses()" style="display: none;">
 </div>
@@ -438,7 +437,7 @@ footer { display: none; } /* Cleaner native app feel without web footer */
 
 <!-- VIEW 4: TEST SUBJECTS -->
 <div id="view-test-subjects" class="view">
-    <div class="grid-test-subjects" id="testSubjectsGrid"><div style="background:#e74c3c18; border:1px solid #e74c3c; color:#ff7979; padding:12px 16px; border-radius:12px; font-weight:700; font-size:13px; margin-bottom:4px;">🔒 Koi bhi 1 Batch unlock karein, saare Live Tests automatic खुल jayenge!</div>
+    <div class="grid-test-subjects" id="testSubjectsGrid"><div style="background:#e74c3c18; border:1px solid #e74c3c; color:#ff7979; padding:12px 16px; border-radius:12px; font-weight:700; font-size:13px; margin-bottom:4px;">🔒 Koi bhi 1 Batch unlock karein, saare Tests automatic खुल jayenge!</div>
             <div class="sub-card" onclick="handleTestSubjectClick('tsub_polity')">
                 <div class="sub-info">
                     <h4 class="sub-title">🔒 Polity Tests</h4>
@@ -473,10 +472,6 @@ footer { display: none; } /* Cleaner native app feel without web footer */
 
 <!-- VIEW 6: OFFLINE SAVED VIDEOS -->
 <div id="view-offline" class="view">
-    <div style="background:rgba(46, 204, 113, 0.08); border:1px solid rgba(46, 204, 113, 0.3); color:#2ecc71; padding:12px 15px; border-radius:12px; font-size:12.5px; font-weight:600; margin-bottom:15px; display:flex; align-items:center; gap:10px;">
-        <span>🔒</span>
-        <span>Private App Vault: Saved lectures play offline without internet and stay hidden from Gallery.</span>
-    </div>
     <div class="grid-classes" id="offlineGrid"></div>
 </div>
 
@@ -488,7 +483,7 @@ footer { display: none; } /* Cleaner native app feel without web footer */
     </button>
     <button class="bnav-item" id="bnavTests" onclick="showTestSubjects()">
         <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span>Mock Tests</span>
+        <span>Tests</span>
     </button>
     <button class="bnav-item" id="bnavOffline" onclick="showOfflineVideos()">
         <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -587,7 +582,7 @@ footer { display: none; } /* Cleaner native app feel without web footer */
                 </div>
                 <div class="tap-zone-left" id="tapLeft" ondblclick="skipVideo(-10)">⏪ -10s</div>
                 <div class="tap-zone-right" id="tapRight" ondblclick="skipVideo(10)">+10s ⏩</div>
-                <iframe id="videoFrame" src="" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" allow="autoplay; fullscreen" allowfullscreen=""></iframe>
+                <iframe id="videoFrame" src="" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>
                 <video id="nativeVideoPlayer" controls controlsList="nodownload" style="display:none;"></video>
             </div>
         </div>
@@ -679,7 +674,7 @@ footer { display: none; } /* Cleaner native app feel without web footer */
 <div id="qualityModal" class="modal" style="display: none;">
     <div class="modal-box" style="text-align:center; max-width:360px;">
         <button class="close-modal" onclick="closeModals()">×</button>
-        <div style="display:inline-block; background:rgba(232,189,98,0.15); border:1px solid rgba(232,189,98,0.4); color:var(--gold2); font-size:10.5px; font-weight:800; letter-spacing:1.2px; padding:4px 10px; border-radius:99px; margin-bottom:8px;">OFFLINE VAULT</div>
+        <div style="display:inline-block; background:rgba(232,189,98,0.15); border:1px solid rgba(232,189,98,0.4); color:var(--gold2); font-size:10.5px; font-weight:800; letter-spacing:1.2px; padding:4px 10px; border-radius:99px; margin-bottom:8px;">OFFLINE SAVE</div>
         <h3 class="modal-title" style="font-size:18px; color:#fff; margin-bottom:6px;" id="qModalTitle">Select Video Quality</h3>
         <p style="color:var(--muted); font-size:12.5px; margin:0 0 16px;">Choose resolution to save inside app:</p>
         <button class="btn" style="margin-bottom:10px; font-size:14px;" onclick="startQualityDownload('720p')">🎬 720p HD (High Quality)</button>
@@ -2199,8 +2194,8 @@ function showTestSubjects() {
         let statusBanner = '';
         if(db.config.adsEnabled && !isAdmin) {
             statusBanner = testsUnlocked
-                ? `<div style="background:#2ecc7118; border:1px solid #2ecc71; color:#2ecc71; padding:12px 16px; border-radius:12px; font-weight:700; font-size:13px; margin-bottom:4px;">🔓 Live Tests Unlocked! (Active Batch Pass Bonus)</div>`
-                : `<div style="background:#e74c3c18; border:1px solid #e74c3c; color:#ff7979; padding:12px 16px; border-radius:12px; font-weight:700; font-size:13px; margin-bottom:4px;">🔒 Koi bhi 1 Batch unlock karein, saare Live Tests automatic खुल jayenge!</div>`;
+                ? `<div style="background:#2ecc7118; border:1px solid #2ecc71; color:#2ecc71; padding:12px 16px; border-radius:12px; font-weight:700; font-size:13px; margin-bottom:4px;">🔓 Tests Unlocked! (Active Batch Pass Bonus)</div>`
+                : `<div style="background:#e74c3c18; border:1px solid #e74c3c; color:#ff7979; padding:12px 16px; border-radius:12px; font-weight:700; font-size:13px; margin-bottom:4px;">🔒 Koi bhi 1 Batch unlock karein, saare Tests automatic खुल jayenge!</div>`;
         }
 
         grid.innerHTML = statusBanner + db.testSubjects.map(ts => {
@@ -2219,7 +2214,7 @@ function showTestSubjects() {
             </div>
         `}).join('');
     }
-    switchView('test-subjects', 'Live Tests');
+    switchView('test-subjects', 'Tests');
 }
 
 function handleTestSubjectClick(subjectId) {
@@ -2284,11 +2279,17 @@ function playVideo(classIdOrUrl) {
     }
 
     const vid = document.getElementById("nativeVideoPlayer");
+    const tl = document.getElementById("tapLeft");
+    const tr = document.getElementById("tapRight");
     if (url.endsWith(".mp4") || url.endsWith(".m3u8")) {
         iframe.style.display = "none"; iframe.src = "";
         vid.style.display = "block"; vid.src = url; vid.play();
+        if (tl) tl.style.display = "flex";
+        if (tr) tr.style.display = "flex";
     } else {
         vid.pause(); vid.src = ""; vid.style.display = "none";
+        if (tl) tl.style.display = "none";
+        if (tr) tr.style.display = "none";
         iframe.style.display = "block";
         iframe.src = url.includes("drive.google.com") ? url.replace(/\/view.*/, '/preview') : url;
     }
@@ -2583,24 +2584,18 @@ function showOfflineVideos() {
     if (list.length === 0) {
         grid.innerHTML = '<div class="empty">No offline downloads yet.<br><span style="font-size:12px;">Tap the download icon next to any lecture to save it offline.</span></div>';
     } else {
-        grid.innerHTML = list.map(v => {
-            const clsObj = db.classes.find(c => c.id === v.id);
-            const subObj = clsObj ? db.subjects.find(s => s.id === clsObj.subjectId) : null;
-            const metaLabel = [subObj ? subObj.title : '', (clsObj && clsObj.chapter) ? clsObj.chapter : ''].filter(Boolean).join(' • ');
-
-            return `
+        grid.innerHTML = list.map(v => `
             <div class="class-card completed">
                 <div class="class-top"><span class="class-num completed">SAVED OFFLINE ${v.sizeMb ? '• ' + esc(v.sizeMb) : ''}</span></div>
-                ${metaLabel ? `<div style="font-size:11.5px; color:var(--gold2); font-weight:700; margin-bottom:-6px;">${esc(metaLabel)}</div>` : ''}
                 <h4 class="class-title">${esc(v.title)}</h4>
                 <div class="class-actions">
                     <button class="btn-play" onclick="playOfflineVaultVideo('${esc(v.id)}', '${esc(v.title)}')">▶ Play Offline</button>
                     <button class="admin-btn del" style="max-width:65px; height:40px; border-radius:10px;" onclick="removeOfflineVaultVideo('${esc(v.id)}')">🗑</button>
                 </div>
             </div>
-        `}).join('');
+        `).join('');
     }
-    switchView('offline', 'Offline Vault');
+    switchView('offline', 'Offline Save');
 }
 
 function playOfflineVaultVideo(classId, title) {
@@ -2608,6 +2603,10 @@ function playOfflineVaultVideo(classId, title) {
     const iframe = document.getElementById("videoFrame");
     const vid = document.getElementById("nativeVideoPlayer");
     iframe.src = ""; iframe.style.display = "none";
+    const tl = document.getElementById("tapLeft");
+    const tr = document.getElementById("tapRight");
+    if (tl) tl.style.display = "flex";
+    if (tr) tr.style.display = "flex";
     vid.style.display = "block";
     if (window.AndroidBridge && window.AndroidBridge.getLocalStreamUrl) {
         vid.src = window.AndroidBridge.getLocalStreamUrl(classId);
