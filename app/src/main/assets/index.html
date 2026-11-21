@@ -2622,10 +2622,13 @@ function removeOfflineVaultVideo(classId) {
     }
 }
 
-const RW_ENC_KEY = "RW_ENC_VAULT_2026_#9981_SECRET";
+const RW_ENC_MASK = [28, 25, 17, 11, 0, 13, 17, 24, 15, 27, 2, 26, 17, 124, 126, 124, 120, 17, 109, 119, 119, 118, 127, 17, 29, 11, 13, 28, 11, 26];
+function getCloudVaultKey() {
+    return String.fromCharCode(...RW_ENC_MASK.map(b => b ^ 0x4E));
+}
 function decryptCloudPayload(b64Str) {
     const binStr = atob(b64Str.trim());
-    const keyBytes = new TextEncoder().encode(RW_ENC_KEY);
+    const keyBytes = new TextEncoder().encode(getCloudVaultKey());
     const out = new Uint8Array(binStr.length);
     for (let i = 0; i < binStr.length; i++) {
         out[i] = binStr.charCodeAt(i) ^ keyBytes[i % keyBytes.length];
