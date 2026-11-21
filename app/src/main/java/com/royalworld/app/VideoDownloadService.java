@@ -51,6 +51,7 @@ public class VideoDownloadService extends Service {
 
     private NotificationManager notifManager;
     private final ConcurrentHashMap<String, AtomicBoolean> cancelFlags = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, ExecutorService> segmentPools = new ConcurrentHashMap<>();
     private final ExecutorService jobQueue = Executors.newSingleThreadExecutor();
     private final AtomicInteger activeJobs = new AtomicInteger(0);
 
@@ -82,7 +83,13 @@ public class VideoDownloadService extends Service {
         if (ACTION_CANCEL.equals(action) && classId != null) {
             AtomicBoolean flag = cancelFlags.get(classId);
             if (flag != null) flag.set(true);
+            ExecutorService pool = segmentPools.remove(classId);
+            if (pool != null) pool.shutdownNow();
             sendProgressBroadcast(classId, 0, "Download Cancelled", "cancelled");
+            dismissDownloadNotification();
+            if (activeJobs.get() <= 0) {
+                stopSelf();
+            }
             return START_NOT_STICKY;
         }
 
@@ -102,8 +109,10 @@ public class VideoDownloadService extends Service {
                 runDownloadJob(classId, title != null ? title : "Lecture", url.trim(), "720p".equals(quality) ? "720p" : "480p", cancelFlag);
             } finally {
                 cancelFlags.remove(classId);
+                ExecutorService pool = segmentPools.remove(classId);
+                if (pool != null) pool.shutdownNow();
                 if (activeJobs.decrementAndGet() <= 0) {
-                    stopForeground(STOP_FOREGROUND_DETACH);
+                    dismissDownloadNotification();
                     stopSelf();
                 }
             }
@@ -223,6 +232,7 @@ public class VideoDownloadService extends Service {
 
             // Multi-threaded 6x parallel segment download!
             ExecutorService pool = Executors.newFixedThreadPool(6);
+            segmentPools.put(classId, pool);
             AtomicInteger completed = new AtomicInteger(0);
             AtomicLong totalBytes = new AtomicLong(0);
             AtomicBoolean failed = new AtomicBoolean(false);
@@ -242,11 +252,13 @@ public class VideoDownloadService extends Service {
                     totalBytes.addAndGet(bytes);
                     int done = completed.incrementAndGet();
                     int pct = Math.min(99, (int) ((done * 100L) / totalSegments));
-                    if (done == 1 || done % 3 == 0 || done == totalSegments) {
+                    if (!cancelled.get() && !failed.get() && (done == 1 || done % 3 == 0 || done == totalSegments)) {
                         String mb = String.format(Locale.US, "%.1f MB", totalBytes.get() / (1024.0 * 1024.0));
                         String status = pct + "% • " + mb + " (" + activeQuality + ")";
-                        notifManager.notify(NOTIF_ID, buildProgressNotif(title, status, pct, classId).build());
-                        sendProgressBroadcast(classId, pct, status, "downloading");
+                        if (!cancelled.get()) {
+                            notifManager.notify(NOTIF_ID, buildProgressNotif(title, status, pct, classId).build());
+                            sendProgressBroadcast(classId, pct, status, "downloading");
+                        }
                     }
                 }));
             }
@@ -356,32 +368,40 @@ public class VideoDownloadService extends Service {
         String master = fetchTextUrl(baseRoot + "playlist.m3u8");
         if (master != null && master.contains("#EXTM3U")) {
             String[] lines = master.split("\\r?\\n");
-            List<String> variants = new ArrayList<>();
+            List<String[]> variants = new ArrayList<>(); // [label, uri]
+            String pendingResLabel = null;
             for (String l : lines) {
                 String t = l.trim();
-                if (!t.isEmpty() && !t.startsWith("#") && t.contains(".m3u8")) {
-                    variants.add(t);
+                if (t.isEmpty()) continue;
+                if (t.startsWith("#EXT-X-STREAM-INF")) {
+                    Matcher rm = Pattern.compile("RESOLUTION=\\d+x(\\d+)").matcher(t);
+                    pendingResLabel = rm.find() ? (rm.group(1) + "p") : null;
+                } else if (!t.startsWith("#") && t.contains(".m3u8")) {
+                    String label = (pendingResLabel != null) ? pendingResLabel : t;
+                    variants.add(new String[]{label, t});
+                    pendingResLabel = null;
                 }
             }
             String[] prefs = "720p".equals(requestedQuality)
-                ? new String[]{"720p", "480p", "360p", "1080p", "240p"}
-                : new String[]{"480p", "360p", "720p", "240p", "1080p"};
+                ? new String[]{"720p", "1080p", "480p", "360p", "240p"}
+                : new String[]{"480p", "360p", "240p", "720p", "1080p"};
 
             for (String p : prefs) {
-                for (String v : variants) {
-                    if (v.contains(p)) {
-                        String subUrl = v.startsWith("http") ? v : (baseRoot + v);
+                for (String[] v : variants) {
+                    if (v[0].contains(p) || v[1].contains(p)) {
+                        String subUrl = v[1].startsWith("http") ? v[1] : (baseRoot + v[1]);
                         String subText = fetchTextUrl(subUrl);
                         if (subText != null && subText.contains("#EXTM3U")) {
                             String subBase = subUrl.substring(0, subUrl.lastIndexOf('/') + 1);
-                            return new String[]{p, subText, subBase};
+                            String resolvedLabel = v[0].endsWith("p") ? v[0] : p;
+                            return new String[]{resolvedLabel, subText, subBase};
                         }
                     }
                 }
             }
             // If no named resolution matched, pick first valid variant
-            for (String v : variants) {
-                String subUrl = v.startsWith("http") ? v : (baseRoot + v);
+            for (String[] v : variants) {
+                String subUrl = v[1].startsWith("http") ? v[1] : (baseRoot + v[1]);
                 String subText = fetchTextUrl(subUrl);
                 if (subText != null && subText.contains("#EXTM3U")) {
                     String subBase = subUrl.substring(0, subUrl.lastIndexOf('/') + 1);
@@ -469,6 +489,39 @@ public class VideoDownloadService extends Service {
             }
         }
         f.delete();
+    }
+
+    private void dismissDownloadNotification() {
+        try {
+            if (notifManager != null) {
+                notifManager.cancel(NOTIF_ID);
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                stopForeground(STOP_FOREGROUND_REMOVE);
+            } else {
+                stopForeground(true);
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        for (AtomicBoolean flag : cancelFlags.values()) {
+            flag.set(true);
+        }
+        for (ExecutorService pool : segmentPools.values()) {
+            pool.shutdownNow();
+        }
+        dismissDownloadNotification();
+        stopSelf();
+        super.onTaskRemoved(rootIntent);
+    }
+
+    @Override
+    public void onDestroy() {
+        dismissDownloadNotification();
+        jobQueue.shutdownNow();
+        super.onDestroy();
     }
 
     @Override
