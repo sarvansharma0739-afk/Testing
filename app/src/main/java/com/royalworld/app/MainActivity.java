@@ -114,6 +114,9 @@ public class MainActivity extends AppCompatActivity {
 
         // 2. ENVIRONMENT & SIGNATURE SECURITY CHECKS
         String securityIssue = checkSecurityEnvironment();
+        if (securityIssue == null && !"com.royalworld.app".equals(getPackageName())) {
+            securityIssue = "App package integrity mismatch detected! Please use the official RoyalWorld app.";
+        }
         if (securityIssue == null && !isSignatureValid()) {
             securityIssue = "App signature mismatch detected! Please use the official RoyalWorld app.";
         }
