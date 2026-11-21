@@ -60,10 +60,29 @@ public class MainActivity extends AppCompatActivity {
     private View customView;
     private WebChromeClient.CustomViewCallback customViewCallback;
     private int originalSystemUiVisibility;
-    private static final byte XOR_KEY = (byte) 0x5A;
-    private static final String SECRET_SALT = "RW_KING_2026_SECURE_KEY_9981";
+    private static final int[] SALT_DATA = {110, 107, 99, 119, 117, 114, 123, 99, 14, 12, 14, 10, 99, 111, 121, 127, 105, 110, 121, 99, 119, 121, 101, 99, 5, 5, 4, 13};
+    private static final int[] SIGN_DATA = {70, 67, 75, 50, 71, 75, 67, 48, 75, 69, 73, 75, 55, 67, 75, 64, 69, 75, 48, 70, 75, 64, 69, 75, 53, 71, 75, 52, 70, 75, 67, 70, 75, 68, 68, 75, 52, 67, 75, 52, 64, 75, 48, 55, 75, 69, 48, 75, 69, 72, 75, 52, 50, 75, 69, 51, 75, 51, 70, 75, 73, 64, 75, 50, 70, 75, 68, 66, 75, 66, 55, 75, 51, 52, 75, 70, 65, 75, 53, 50, 75, 73, 67, 75, 67, 48, 75, 48, 55, 75, 69, 52, 75, 53, 64};
     private static final String PUSH_CHANNEL_ID = "royalworld_push";
-    private static final String EXPECTED_SIGN_SHA256 = "72:C6:2A:48:F2:14:A7:14:D6:E7:27:55:E2:E1:AF:4A:49:EC:4B:B7:81:C7:53:3F:BE:70:DC:82:2A:AF:4E:D1";
+
+    private static byte getVaultXorByte() {
+        return (byte) (0x33 ^ 0x69);
+    }
+
+    private static String decodeMaskedBytes(int[] data, int mask) {
+        byte[] out = new byte[data.length];
+        for (int i = 0; i < data.length; i++) {
+            out[i] = (byte) (data[i] ^ mask);
+        }
+        return new String(out, StandardCharsets.UTF_8);
+    }
+
+    private static String getAuthSalt() {
+        return decodeMaskedBytes(SALT_DATA, 0x3C);
+    }
+
+    private static String getExpectedSignSha256() {
+        return decodeMaskedBytes(SIGN_DATA, 0x71);
+    }
     private int localStreamPort = 0;
 
     private final BroadcastReceiver downloadProgressReceiver = new BroadcastReceiver() {
@@ -239,7 +258,7 @@ public class MainActivity extends AppCompatActivity {
                 if (i > 0) sb.append(":");
                 sb.append(String.format(Locale.ROOT, "%02X", digest[i]));
             }
-            return EXPECTED_SIGN_SHA256.equalsIgnoreCase(sb.toString());
+            return getExpectedSignSha256().equalsIgnoreCase(sb.toString());
         } catch (Exception e) {
             return false;
         }
@@ -395,7 +414,7 @@ public class MainActivity extends AppCompatActivity {
                 int read;
                 while ((read = fis.read(buf)) != -1) {
                     if (!isPlaylist) {
-                        for (int i = 0; i < read; i++) buf[i] = (byte) (buf[i] ^ XOR_KEY);
+                        for (int i = 0; i < read; i++) buf[i] = (byte) (buf[i] ^ getVaultXorByte());
                     }
                     out.write(buf, 0, read);
                 }
@@ -445,7 +464,7 @@ public class MainActivity extends AppCompatActivity {
             long remaining = contentLen;
             int read;
             while (remaining > 0 && (read = fis.read(buf, 0, (int) Math.min(buf.length, remaining))) != -1) {
-                for (int i = 0; i < read; i++) buf[i] = (byte) (buf[i] ^ XOR_KEY);
+                for (int i = 0; i < read; i++) buf[i] = (byte) (buf[i] ^ getVaultXorByte());
                 out.write(buf, 0, read);
                 remaining -= read;
             }
@@ -636,7 +655,7 @@ public class MainActivity extends AppCompatActivity {
 
         private String computeKeySignature(String devId, String tsHex, String nonce) throws Exception {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
-            String payload = SECRET_SALT + ":" + devId + ":" + tsHex + ":" + nonce;
+            String payload = getAuthSalt() + ":" + devId + ":" + tsHex + ":" + nonce;
             byte[] hash = md.digest(payload.getBytes(StandardCharsets.UTF_8));
             StringBuilder hex = new StringBuilder();
             for (int i = 0; i < 4; i++) hex.append(String.format("%02X", hash[i]));
