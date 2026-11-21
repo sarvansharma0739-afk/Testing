@@ -209,7 +209,7 @@ public class MainActivity extends AppCompatActivity {
                     return true;
                 }
                 if (url.startsWith("http://") || url.startsWith("https://")) {
-                    if (url.contains("127.0.0.1") || url.contains("localhost") || url.contains("mediadelivery.net") || url.contains("drive.google.com")) {
+                    if (url.contains("127.0.0.1") || url.contains("localhost") || url.contains("mediadelivery.net") || url.contains("drive.google.com") || url.contains("royalworldofficial.vercel.app")) {
                         return false;
                     }
                     openInChromeBrowser(url);
