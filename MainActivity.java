@@ -19,6 +19,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Debug;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.Settings;
@@ -270,7 +271,42 @@ public class MainActivity extends AppCompatActivity {
         if (proxyHost != null && !proxyHost.isEmpty() && proxyPort != null && !proxyPort.isEmpty()) {
             return "Network Proxy / Packet Sniffer detected! Please disable VPN/Proxy settings and restart the app.";
         }
+        if (Debug.isDebuggerConnected() || Debug.waitingForDebugger()) {
+            return "Debugger detected! Please close debugging tools to use RoyalWorld.";
+        }
+        if (isHookingFrameworkDetected()) {
+            return "Hooking / tampering framework detected! RoyalWorld cannot run in a modified runtime.";
+        }
         return null;
+    }
+
+    private boolean isHookingFrameworkDetected() {
+        try {
+            StackTraceElement[] stack = Thread.currentThread().getStackTrace();
+            for (StackTraceElement el : stack) {
+                String cls = el.getClassName().toLowerCase(Locale.ROOT);
+                if (cls.contains("xposed") || cls.contains("frida") || cls.contains("substrate") || cls.contains("lsposed")) {
+                    return true;
+                }
+            }
+        } catch (Throwable ignored) {}
+
+        try {
+            File mapsFile = new File("/proc/self/maps");
+            if (mapsFile.exists() && mapsFile.canRead()) {
+                try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(mapsFile)))) {
+                    String mapLine;
+                    while ((mapLine = br.readLine()) != null) {
+                        String lower = mapLine.toLowerCase(Locale.ROOT);
+                        if (lower.contains("frida-agent") || lower.contains("frida-gadget") || lower.contains("xposedbridge")) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+
+        return false;
     }
 
     private void openInChromeBrowser(String url) {
