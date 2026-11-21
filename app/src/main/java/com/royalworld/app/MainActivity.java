@@ -48,6 +48,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import android.content.pm.Signature;
 import java.security.MessageDigest;
 import java.util.Locale;
 import org.json.JSONArray;
@@ -61,6 +62,7 @@ public class MainActivity extends AppCompatActivity {
     private static final byte XOR_KEY = (byte) 0x5A;
     private static final String SECRET_SALT = "RW_KING_2026_SECURE_KEY_9981";
     private static final String PUSH_CHANNEL_ID = "royalworld_push";
+    private static final String EXPECTED_SIGN_SHA256 = "72:C6:2A:48:F2:14:A7:14:D6:E7:27:55:E2:E1:AF:4A:49:EC:4B:B7:81:C7:53:3F:BE:70:DC:82:2A:AF:4E:D1";
     private int localStreamPort = 0;
 
     private final BroadcastReceiver downloadProgressReceiver = new BroadcastReceiver() {
@@ -90,8 +92,11 @@ public class MainActivity extends AppCompatActivity {
         getWindow().setStatusBarColor(Color.parseColor("#080b12"));
         getWindow().setNavigationBarColor(Color.parseColor("#080b12"));
 
-        // 2. ENVIRONMENT SECURITY CHECKS
+        // 2. ENVIRONMENT & SIGNATURE SECURITY CHECKS
         String securityIssue = checkSecurityEnvironment();
+        if (securityIssue == null && !isSignatureValid()) {
+            securityIssue = "App signature mismatch detected! Please use the official RoyalWorld app.";
+        }
         if (securityIssue != null) {
             new AlertDialog.Builder(this)
                 .setTitle("🛡️ Security Alert")
@@ -206,6 +211,37 @@ public class MainActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         try { unregisterReceiver(downloadProgressReceiver); } catch (Exception ignored) {}
+    }
+
+    private boolean isSignatureValid() {
+        try {
+            PackageInfo pkgInfo;
+            Signature[] sigs;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                pkgInfo = getPackageManager().getPackageInfo(
+                    getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
+                if (pkgInfo.signingInfo == null) return false;
+                sigs = pkgInfo.signingInfo.hasMultipleSigners()
+                    ? pkgInfo.signingInfo.getApkContentsSigners()
+                    : pkgInfo.signingInfo.getSigningCertificateHistory();
+            } else {
+                pkgInfo = getPackageManager().getPackageInfo(
+                    getPackageName(), PackageManager.GET_SIGNATURES);
+                sigs = pkgInfo.signatures;
+            }
+            if (sigs == null || sigs.length == 0) return false;
+
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] digest = md.digest(sigs[0].toByteArray());
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < digest.length; i++) {
+                if (i > 0) sb.append(":");
+                sb.append(String.format(Locale.ROOT, "%02X", digest[i]));
+            }
+            return EXPECTED_SIGN_SHA256.equalsIgnoreCase(sb.toString());
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private String checkSecurityEnvironment() {
