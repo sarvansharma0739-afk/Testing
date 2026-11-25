@@ -645,12 +645,15 @@ input:checked + .slider:before{transform:translateX(20px);}
 
 @media(max-width:640px){
   .wrap{padding:10px 10px 60px;}
-  header{padding:10px 11px; border-radius:14px;}
-  .logo{width:38px; height:38px; font-size:16px; border-radius:11px;}
-  .brand h1{font-size:16px;}
-  .brand p{font-size:9.5px; letter-spacing:1.2px;}
-  .pill{padding:6px 9px; font-size:10.5px;}
-  .notif-btn{width:33px; height:33px;}
+  header{padding:9px 10px; border-radius:14px; gap:6px;}
+  .brand{gap:8px;}
+  .logo{width:34px; height:34px; font-size:15px; border-radius:10px;}
+  .brand h1{font-size:15px;}
+  .brand p{display:none;}
+  .header-right{gap:5px;}
+  .streak-pill{padding:5px 7px; font-size:10.5px;}
+  .icon-pill-btn, .notif-btn{width:31px; height:31px; font-size:13px;}
+  .pill{padding:5px 8px; font-size:10px;}
   .seg-tab{font-size:13px; padding:10px 6px; gap:5px;}
   .grid-courses{grid-template-columns:1fr;}
   .grid-tests{grid-template-columns:1fr;}
@@ -751,7 +754,8 @@ html.light .sheet-item-title{ color:#0f172a; }
       <div id="offlineIndicator" class="offline-badge">⚡ OFFLINE</div>
       <div class="streak-pill" id="streakPill" onclick="openLeaderboardModal()" title="Daily Study Streak &amp; Leaderboard">🔥 <span id="streakCount">1</span>d</div>
       <button type="button" class="icon-pill-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Dark / Light Mode" aria-label="Toggle Theme">🌙</button>
-      <button type="button" class="icon-pill-btn" onclick="openBookmarksModal()" title="Saved Lectures" aria-label="Bookmarks">🔖</button>
+      <button type="button" class="icon-pill-btn" id="apkOfflineBtn" style="display:none;" onclick="openOfflineVaultModal()" title="Offline Saved Videos" aria-label="Offline Videos">📥</button>
+      <button type="button" class="icon-pill-btn" id="apkBookmarkBtn" style="display:none;" onclick="openBookmarksModal()" title="Saved Lectures" aria-label="Bookmarks">🔖</button>
       <button type="button" class="notif-btn" onclick="openNotificationsModal()" title="Notifications" aria-label="Notifications">
         <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <span class="notif-badge" id="notifBadge">0</span>
@@ -1178,6 +1182,16 @@ html.light .sheet-item-title{ color:#0f172a; }
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title" id="testLbTitle">📊 Test Rank Leaderboard</h3>
     <div id="testLeaderboardList" style="display:flex; flex-direction:column; gap:8px; max-height:55vh; overflow-y:auto;"></div>
+  </div>
+</div>
+
+
+<!-- Offline Saved Videos Vault Modal (APK Only) -->
+<div id="offlineVaultModal" class="modal">
+  <div class="modal-box" style="max-width:500px;">
+    <button class="close-modal" onclick="closeModals()">×</button>
+    <h3 class="modal-title">📥 Offline Saved Videos</h3>
+    <div id="offlineVaultList" style="display:flex; flex-direction:column; gap:10px; max-height:60vh; overflow-y:auto;"></div>
   </div>
 </div>
 
@@ -3114,19 +3128,62 @@ window.onDownloadProgress = function(cid, pct, status, stateName) {
   downloadProgressMap[cid] = { pct, status, stateName };
   if (stateName === 'COMPLETED') {
     refreshOfflineDownloads();
+if (window.AndroidBridge) {
+  const ob = document.getElementById('apkOfflineBtn'); if (ob) ob.style.display = 'grid';
+  const bb = document.getElementById('apkBookmarkBtn'); if (bb) bb.style.display = 'grid';
+}
     showToast('✅ Video saved for Offline Play!');
   }
   if (currentView === 'classes') renderClassCards(getFilteredClasses(), false);
 };
 
-function startOfflineVideoDownload(classId, title, url, e) {
+function startOfflineVideoDownload(classId, title, url, chapterName, lecLabel, e) {
   if (e) e.stopPropagation();
-  if (!window.AndroidBridge || !window.AndroidBridge.saveOfflineVideo) {
+  if (!window.AndroidBridge) {
     return showToast('📱 Offline video download sirf RoyalWorld Android App mein available hai.');
   }
   if (!url) return showToast('⚠️ Video link missing');
-  window.AndroidBridge.saveOfflineVideo(classId, title, url);
+  const crs = db.courses.find(x => x.id === activeCourseId);
+  const courseName = crs ? crs.title : 'RoyalWorld Batch';
+  if (window.AndroidBridge.saveOfflineVideoWithMeta) {
+    window.AndroidBridge.saveOfflineVideoWithMeta(classId, title, url, courseName, chapterName || 'General', lecLabel || 'Lec');
+  } else if (window.AndroidBridge.saveOfflineVideo) {
+    window.AndroidBridge.saveOfflineVideo(classId, title, url);
+  }
   showToast('⬇️ Downloading video for offline play...');
+}
+
+function openOfflineVaultModal() {
+  refreshOfflineDownloads();
+  const listEl = document.getElementById('offlineVaultList');
+  const items = Object.values(offlineDownloads);
+  if (items.length === 0) {
+    listEl.innerHTML = '<div class="empty" style="padding:24px;">Abhi koi offline video download nahi kiya hai.</div>';
+  } else {
+    listEl.innerHTML = items.map(v => `
+      <div class="lb-row" style="flex-direction:column; align-items:stretch; gap:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div>
+            <div style="font-size:11px; color:var(--gold2); font-weight:800;">${esc(v.courseTitle || 'Course')} • ${esc(v.chapter || 'Chapter')} • ${esc(v.lecNum || '')}</div>
+            <div style="font-size:14px; font-weight:800; color:#fff; margin-top:2px;">${esc(v.title || 'Lecture')}</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:2px;">Size: ${esc(v.sizeMb || 'Saved')}</div>
+          </div>
+          <button class="admin-btn del" style="flex:none; padding:5px 9px;" onclick="deleteOfflineVideoItem('${esc(v.classId || v.id)}')">🗑</button>
+        </div>
+        <button class="btn-play" style="width:100%;" onclick="closeModals(); playVideo('${esc(v.classId || v.id)}')">▶ Play Offline Video</button>
+      </div>
+    `).join('');
+  }
+  document.getElementById('offlineVaultModal').style.display = 'flex';
+}
+
+function deleteOfflineVideoItem(cid) {
+  if (window.AndroidBridge && window.AndroidBridge.deleteOfflineVideo) {
+    window.AndroidBridge.deleteOfflineVideo(cid);
+    delete offlineDownloads[cid];
+    openOfflineVaultModal();
+    if (currentView === 'classes') renderClassCards(getFilteredClasses(), false);
+  }
 }
 
 // --- TOAST & IN-PAGE CONFIRM ---
@@ -3940,7 +3997,7 @@ function renderClassCards(clsList, append = false) {
           <div class="class-top">
             <span class="class-num ${isDone ? 'completed' : ''}">Lec ${String(i + 1).padStart(2, '0')}</span>
             <div style="display:flex; align-items:center; gap:6px;">
-              <button class="bookmark-btn ${bookmarkedClasses[c.id] ? 'saved' : ''}" onclick="toggleBookmarkClass('${esc(c.id)}', event)" title="Bookmark Lecture">🔖</button>
+              ${window.AndroidBridge ? `<button class="bookmark-btn ${bookmarkedClasses[c.id] ? 'saved' : ''}" onclick="toggleBookmarkClass('${esc(c.id)}', event)" title="Bookmark Lecture">🔖</button>` : ''}
               <button class="mark-done-circle ${isDone ? 'done' : ''}" onclick="toggleClassCompletion('${esc(c.id)}', event)" title="Mark as Completed">
                 ${isDone ? SVG_ICO.check : ''}
               </button>
@@ -3951,7 +4008,7 @@ function renderClassCards(clsList, append = false) {
             <button class="btn-play" onclick="playVideo('${esc(c.id)}')">${SVG_ICO.play} ${offlineDownloads[c.id] ? 'Play Offline' : 'Play Lecture'}</button>
             ${window.AndroidBridge ? (offlineDownloads[c.id]
               ? `<button class="btn-dl done" onclick="playVideo('${esc(c.id)}')">✓ Offline</button>`
-              : `<button class="btn-dl" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', event)">⬇ ${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'RUNNING' ? downloadProgressMap[c.id].pct + '%' : 'Save'}</button>`) : ''}
+              : `<button class="btn-dl" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', '${esc(chapter)}', 'Lec ${String(i + 1).padStart(2, '0')}', event)">⬇ ${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'RUNNING' ? downloadProgressMap[c.id].pct + '%' : 'Save'}</button>`) : ''}
             ${safeNotes ? `<a href="${esc(safeNotes)}" target="_blank" rel="noopener noreferrer" class="btn-notes">${SVG_ICO.pdfRed} Notes</a>` : ''}
           </div>
           ${isAdmin ? `
@@ -4107,7 +4164,7 @@ function openSafeTestUrl(testId, url) {
   const frame = document.getElementById('testFrame');
   const isLight = document.documentElement.classList.contains('light');
   frame.style.background = isLight ? '#ffffff' : '#070a12';
-  frame.onload = () => syncTestFrameTheme();
+  frame.onload = () => { syncTestFrameTheme(); setTimeout(syncTestFrameTheme, 250); };
   let resolvedUrl = url;
   if (window.location.protocol === 'file:' && url.includes('royalworldofficial.vercel.app/test/')) {
     resolvedUrl = url.split('royalworldofficial.vercel.app/')[1];
@@ -4395,6 +4452,7 @@ async function verifyAdmin() {
   if (!inputVal) return;
 
   let serverVerified = false;
+  let serverAnswered = false;
   if (window.location.protocol.startsWith('http')) {
     try {
       const r = await fetch('/api/admin-login', {
@@ -4403,20 +4461,23 @@ async function verifyAdmin() {
         credentials: 'same-origin',
         body: JSON.stringify({ password: inputVal })
       });
-      if (r.ok) serverVerified = true;
-      else if (r.status === 401) {
-        // Explicit server rejection
-        serverVerified = false;
+      if (r.status === 200 || r.status === 401 || r.status === 403) {
+        serverAnswered = true;
+        serverVerified = (r.status === 200);
       }
     } catch (e) {}
   }
 
-  const salt = db.config.adminSalt || 'RW_SEC_V2_9f8a7b6c';
-  const saltedHash = await sha256Hex(`${salt}:${inputVal}`);
-  const plainHash = await sha256Hex(inputVal);
-  const storedHash = db.config.adminPassHash || '';
+  let localVerified = false;
+  if (!serverAnswered) {
+    const salt = db.config.adminSalt || 'RW_SEC_V2_9f8a7b6c';
+    const saltedHash = await sha256Hex(`${salt}:${inputVal}`);
+    const plainHash = await sha256Hex(inputVal);
+    const storedHash = db.config.adminPassHash || '';
+    localVerified = !!(storedHash && (saltedHash === storedHash || plainHash === storedHash));
+  }
 
-  if (serverVerified || (storedHash && (saltedHash === storedHash || plainHash === storedHash))) {
+  if (serverVerified || localVerified) {
     safeStorageRemove(localStorage, 'rw_admin_attempts');
     safeStorageRemove(localStorage, 'rw_admin_lock_until');
     isAdmin = true;
@@ -4845,6 +4906,8 @@ function downloadUpdatedJSON() {
   const exportObj = JSON.parse(JSON.stringify(db));
   if (exportObj.config) {
     delete exportObj.config.adminPass;
+    delete exportObj.config.adminPassHash;
+    delete exportObj.config.adminSalt;
   }
   const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
   const link = document.createElement('a');
