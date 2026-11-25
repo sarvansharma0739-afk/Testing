@@ -653,7 +653,8 @@ input:checked + .slider:before{transform:translateX(20px);}
   .header-right{gap:5px;}
   .streak-pill{padding:5px 7px; font-size:10.5px;}
   .icon-pill-btn, .notif-btn{width:31px; height:31px; font-size:13px;}
-  .pill{padding:5px 8px; font-size:10px;}
+  .pill{padding:6px 8px; font-size:10.5px;}
+  .pill-txt{display:none;}
   .seg-tab{font-size:13px; padding:10px 6px; gap:5px;}
   .grid-courses{grid-template-columns:1fr;}
   .grid-tests{grid-template-columns:1fr;}
@@ -736,6 +737,18 @@ html.light .sheet-item-title{ color:#0f172a; }
 }
 .lb-row.me{border-color:var(--gold); background:rgba(240,196,92,0.10);}
 
+
+.test-card.sample2{padding:0; overflow:hidden;}
+.test-s2-top{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:10px 16px;
+  background:rgba(240,196,92,0.08);
+  border-bottom:1px solid rgba(240,196,92,0.20);
+  font-size:12px; font-weight:800;
+}
+.test-s2-top.unattempted{background:rgba(255,255,255,0.03); border-bottom-color:var(--line); color:var(--muted); font-weight:600;}
+.test-s2-body{padding:16px; display:flex; flex-direction:column; gap:10px; flex:1;}
+
 </style>
 </head>
 <body oncontextmenu="return handleContextMenu(event);" onkeydown="return disableShortcuts(event);">
@@ -752,17 +765,22 @@ html.light .sheet-item-title{ color:#0f172a; }
     </div>
     <div class="header-right">
       <div id="offlineIndicator" class="offline-badge">⚡ OFFLINE</div>
-      <div class="streak-pill" id="streakPill" onclick="openLeaderboardModal()" title="Daily Study Streak &amp; Leaderboard">🔥 <span id="streakCount">1</span>d</div>
       <button type="button" class="icon-pill-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Dark / Light Mode" aria-label="Toggle Theme">🌙</button>
       <button type="button" class="icon-pill-btn" id="apkOfflineBtn" style="display:none;" onclick="openOfflineVaultModal()" title="Offline Saved Videos" aria-label="Offline Videos">📥</button>
-      <button type="button" class="icon-pill-btn" id="apkBookmarkBtn" style="display:none;" onclick="openBookmarksModal()" title="Saved Lectures" aria-label="Bookmarks">🔖</button>
       <button type="button" class="notif-btn" onclick="openNotificationsModal()" title="Notifications" aria-label="Notifications">
         <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <span class="notif-badge" id="notifBadge">0</span>
       </button>
-      <div class="pill" id="accessPill" onclick="handleAccessPillClick()">🔒 LOADING</div>
+      <div class="pill" id="accessPill" onclick="handleAccessPillClick()" title="Access Status">🔒</div>
     </div>
   </header>
+
+  <!-- Sample 2: Clean Streak & Leaderboard Strip Below Header -->
+  <div class="no-scrollbar" style="display:flex; align-items:center; gap:8px; overflow-x:auto; margin-bottom:12px; padding:2px 0;">
+    <div class="streak-pill" id="streakPill" onclick="openLeaderboardModal()" title="Daily Study Streak">🔥 <span id="streakCount">1</span>d Streak</div>
+    <button type="button" onclick="openLeaderboardModal()" style="display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border-radius:99px; font-size:11.5px; font-weight:700; border:1px solid rgba(240,196,92,0.38); background:rgba(240,196,92,0.08); color:var(--gold2); cursor:pointer; white-space:nowrap;">🏆 Top Learners</button>
+    <button type="button" id="apkBookmarkBtn" onclick="openBookmarksModal()" style="display:none; align-items:center; gap:5px; padding:6px 12px; border-radius:99px; font-size:11.5px; font-weight:700; border:1px solid var(--line); background:rgba(255,255,255,0.04); color:var(--text); cursor:pointer; white-space:nowrap;">🔖 Saved</button>
+  </div>
 
   <!-- CONTINUE LEARNING BANNER -->
   <div id="continueLearningBanner">
@@ -2866,6 +2884,13 @@ function safeJsonParse(str, fallback) {
 let completedClasses = safeJsonParse(safeStorageGet(localStorage, 'rw_completed_classes'), {});
 let lastWatched = safeJsonParse(safeStorageGet(localStorage, 'rw_last_watched'), null);
 let testScores = safeJsonParse(safeStorageGet(localStorage, 'rw_test_scores'), {});
+for (const tid in testScores) {
+  const item = testScores[tid];
+  if (!item || item.score === '' || item.score === null || isNaN(Number(item.score)) || !item.total) {
+    delete testScores[tid];
+  }
+}
+safeStorageSet(localStorage, 'rw_test_scores', JSON.stringify(testScores));
 
 let db = window.ROYAL_DATA;
 if (!db.tests) db.tests = [];
@@ -3130,7 +3155,7 @@ window.onDownloadProgress = function(cid, pct, status, stateName) {
     refreshOfflineDownloads();
 if (window.AndroidBridge) {
   const ob = document.getElementById('apkOfflineBtn'); if (ob) ob.style.display = 'grid';
-  const bb = document.getElementById('apkBookmarkBtn'); if (bb) bb.style.display = 'grid';
+  const bb = document.getElementById('apkBookmarkBtn'); if (bb) bb.style.display = 'inline-flex';
 }
     showToast('✅ Video saved for Offline Play!');
   }
@@ -3559,17 +3584,17 @@ function updateAccessStatus() {
   clearInterval(globalTimerInterval);
 
   if (!db.config.adsEnabled) {
-    pill.innerHTML = `${SVG_ICO.unlock} DIRECT ACCESS`;
+    pill.innerHTML = `${SVG_ICO.unlock} <span class="pill-txt">OPEN</span>`;
     pill.style.color = '#55e895';
   } else if (isAdmin) {
-    pill.innerHTML = `${SVG_ICO.shield} ADMIN MODE`;
+    pill.innerHTML = `${SVG_ICO.shield} <span class="pill-txt">ADMIN</span>`;
     pill.style.color = '#6ea8ff';
   } else if (isAnyCourseUnlocked()) {
-    pill.innerHTML = `${SVG_ICO.unlock} UNLOCKED`;
+    pill.innerHTML = `${SVG_ICO.unlock} <span class="pill-txt">UNLOCKED</span>`;
     pill.style.color = '#55e895';
     startGlobalCountdownTimer();
   } else {
-    pill.innerHTML = `${SVG_ICO.lock} LOCKED`;
+    pill.innerHTML = `${SVG_ICO.lock} <span class="pill-txt">LOCKED</span>`;
     pill.style.color = '#ff8a8e';
   }
 }
@@ -4079,16 +4104,20 @@ let testScoreCapturedForRun = false;
 
 function extractScoreFromText(txt) {
   if (!txt) return null;
+  // Only parse if page shows a submitted result indicator
+  if (!/(?:your score|final score|score\s*:|marks obtained|result|submitted|correct answers)/i.test(txt)) {
+    return null;
+  }
   const patterns = [
-    /(?:score|marks|result|obtained)\s*[:\-]?\s*(\d+(?:\.\d+)?)\s*(?:\/|out of)\s*(\d+(?:\.\d+)?)/i,
+    /(?:your score|final score|score|marks obtained|marks)\s*[:\-]?\s*(\d+(?:\.\d+)?)\s*(?:\/|out of)\s*(\d+(?:\.\d+)?)/i,
     /(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*(?:marks|score|pts|points)/i
   ];
   for (const re of patterns) {
     const m = txt.match(re);
-    if (m) {
+    if (m && m[1] !== '' && m[2] !== '') {
       const sc = parseFloat(m[1]);
       const tot = parseFloat(m[2]);
-      if (!isNaN(sc) && !isNaN(tot) && tot > 0 && sc <= tot) {
+      if (!isNaN(sc) && !isNaN(tot) && tot > 0 && sc >= 0 && sc <= tot) {
         return { score: sc, total: tot };
       }
     }
@@ -4225,29 +4254,30 @@ function showTests(subjectId) {
   } else {
     grid.innerHTML = testsList.map(t => {
       const sc = testScores[t.id];
-      const attemptsCount = sc ? (sc.attempts || 1) : 0;
-      const badgeHtml = sc
-        ? `<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-             <span class="score-badge ${sc.pct >= 50 ? 'passed' : 'needs-work'}" onclick="openScoreModal('${esc(t.id)}')" style="cursor:pointer;" title="Click to update marks">🏆 Marks: ${esc(sc.score)} / ${esc(sc.total)} (${sc.pct}%)</span>
-             <span class="attempt-badge">Attempts: ${attemptsCount}</span>
-           </div>`
-        : `<span class="score-badge unattempted" onclick="openScoreModal('${esc(t.id)}')" style="cursor:pointer;" title="Click to enter marks">Not Attempted</span>`;
+      const validSc = sc && sc.score !== '' && sc.score !== null && !isNaN(Number(sc.score)) && Number(sc.total) > 0;
+      const attemptsCount = validSc ? (sc.attempts || 1) : 0;
       return `
-        <div class="test-card ${sc ? 'has-score' : ''}">
-          <div class="test-score-top">
-            ${badgeHtml}
+        <div class="test-card sample2 ${validSc ? 'has-score' : ''}">
+          <div class="test-s2-top ${validSc ? '' : 'unattempted'}" onclick="openScoreModal('${esc(t.id)}')" style="cursor:pointer;" title="Click to update marks">
+            ${validSc
+              ? `<span style="color:${sc.pct >= 50 ? '#55e895' : 'var(--gold2)'};">Score: ${esc(sc.score)}/${esc(sc.total)} • ${sc.pct}%</span>
+                 <span style="color:#8ab8ff;">Attempt #${attemptsCount}</span>`
+              : `<span>Not Attempted</span>
+                 <span style="font-size:11px;">Tap to enter marks</span>`}
+          </div>
+          <div class="test-s2-body">
+            <h3 class="test-title">${esc(t.title)}</h3>
             <span class="test-date">${SVG_ICO.calendar} ${esc(t.date || 'Available')}</span>
+            <div class="test-btn-row">
+              <button onclick="openSafeTestUrl('${esc(t.id)}', '${esc(t.link)}')" class="btn-test">${SVG_ICO.tests} ${validSc ? 'Retake Test' : 'Start Test'}</button>
+              <button onclick="openTestLeaderboard('${esc(t.id)}')" class="btn-score-log" title="Test Rank Leaderboard">🏆 Ranks</button>
+            </div>
+            ${isAdmin ? `
+              <div class="admin-controls">
+                <button class="admin-btn" onclick="editTest('${esc(t.id)}')">✏ Edit</button>
+                <button class="admin-btn del" onclick="delData('tests','${esc(t.id)}')">🗑 Del</button>
+              </div>` : ''}
           </div>
-          <h3 class="test-title">${esc(t.title)}</h3>
-          <div class="test-btn-row">
-            <button onclick="openSafeTestUrl('${esc(t.id)}', '${esc(t.link)}')" class="btn-test">${SVG_ICO.tests} ${sc ? 'Retake Test' : 'Start Test'}</button>
-            <button onclick="openTestLeaderboard('${esc(t.id)}')" class="btn-score-log" title="Test Rank Leaderboard">🏆 Ranks</button>
-          </div>
-          ${isAdmin ? `
-            <div class="admin-controls">
-              <button class="admin-btn" onclick="editTest('${esc(t.id)}')">✏ Edit</button>
-              <button class="admin-btn del" onclick="delData('tests','${esc(t.id)}')">🗑 Del</button>
-            </div>` : ''}
         </div>
       `;
     }).join('');
