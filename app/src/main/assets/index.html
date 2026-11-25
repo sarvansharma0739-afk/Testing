@@ -659,6 +659,80 @@ input:checked + .slider:before{transform:translateX(20px);}
   #playerModal{padding:0;}
   #playerModal .modal-box{border-radius:0; border:none; height:100vh; max-height:100vh;}
 }
+
+/* Light Mode Theme Overrides */
+html.light body{
+  background:radial-gradient(ellipse 85% 42% at 50% -8%, rgba(240,196,92,0.18), transparent), #f4f6fb;
+  color:#0f172a;
+}
+html.light header, html.light .app-nav, html.light .course-card, html.light .sub-card,
+html.light .class-card, html.light .test-card, html.light .other-card, html.light .modal-box,
+html.light #continueLearningBanner{
+  background:#ffffff !important;
+  color:#0f172a;
+  border-color:#e2e8f0 !important;
+  box-shadow:0 8px 24px rgba(15,23,42,0.06);
+}
+html.light .c-title, html.light .sub-title, html.light .class-title, html.light .test-title,
+html.light .brand h1, html.light #clClassTitle{ color:#0f172a !important; }
+html.light .c-meta, html.light .nav-title{ color:#b45309 !important; }
+html.light .global-search, html.light .admin-input, html.light .admin-select{
+  background:#f8fafc; color:#0f172a; border-color:#cbd5e1;
+}
+html.light .main-tabs{ background:#e2e8f0; border-color:#cbd5e1; }
+html.light .seg-tab{ color:#475569; }
+html.light .seg-tab.active{ color:#0a0d14; }
+html.light .c-thumb::after{ background:linear-gradient(180deg, transparent 55%, #ffffff 100%); }
+html.light .btn-notes, html.light .btn-ghost{ background:#f1f5f9; color:#0f172a; border-color:#cbd5e1; }
+html.light .sheet-item-card{ background:#f8fafc; border-color:#e2e8f0; }
+html.light .sheet-item-title{ color:#0f172a; }
+
+/* Streak, Theme, Bookmark & Offline Download UI */
+.icon-pill-btn{
+  width:36px; height:36px; border-radius:99px;
+  border:1px solid rgba(240,196,92,0.35); background:rgba(240,196,92,0.08);
+  color:var(--gold2); display:grid; place-items:center; cursor:pointer; transition:0.2s; font-size:15px;
+}
+.icon-pill-btn:hover{background:rgba(240,196,92,0.18);}
+.streak-pill{
+  display:inline-flex; align-items:center; gap:4px;
+  padding:6px 10px; border-radius:99px; font-size:11.5px; font-weight:800;
+  background:rgba(249,115,22,0.14); color:#fb923c; border:1px solid rgba(249,115,22,0.4);
+  cursor:pointer; white-space:nowrap;
+}
+.bookmark-btn{
+  background:transparent; border:1px solid var(--line); color:var(--muted);
+  width:28px; height:28px; border-radius:8px; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; font-size:13px; transition:0.2s;
+}
+.bookmark-btn.saved{background:rgba(240,196,92,0.16); border-color:var(--gold); color:var(--gold2);}
+.btn-dl{
+  background:rgba(110,168,255,0.12); color:var(--blue); border:1px solid rgba(110,168,255,0.38);
+  border-radius:10px; padding:0 12px; min-height:38px; font-size:12px; font-weight:700;
+  cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:5px; font-family:inherit;
+}
+.btn-dl.done{background:rgba(46,204,113,0.15); color:#4de08a; border-color:rgba(46,204,113,0.45);}
+.audio-mode-overlay{
+  display:none; position:absolute; inset:0; z-index:10;
+  background:radial-gradient(circle at center, #1a233a 0%, #070a12 75%);
+  flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px;
+}
+.audio-bars{display:flex; align-items:flex-end; gap:5px; height:38px; margin-bottom:14px;}
+.audio-bars span{
+  width:5px; background:linear-gradient(180deg, var(--gold2), var(--gold));
+  border-radius:99px; animation:eqBounce 0.9s ease-in-out infinite alternate;
+}
+.audio-bars span:nth-child(2){animation-delay:0.2s; height:28px;}
+.audio-bars span:nth-child(3){animation-delay:0.4s; height:38px;}
+.audio-bars span:nth-child(4){animation-delay:0.15s; height:22px;}
+.audio-bars span:nth-child(5){animation-delay:0.35s; height:32px;}
+@keyframes eqBounce{from{height:10px} to{height:38px}}
+.lb-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,0.03);
+}
+.lb-row.me{border-color:var(--gold); background:rgba(240,196,92,0.10);}
+
 </style>
 </head>
 <body oncontextmenu="return handleContextMenu(event);" onkeydown="return disableShortcuts(event);">
@@ -675,6 +749,9 @@ input:checked + .slider:before{transform:translateX(20px);}
     </div>
     <div class="header-right">
       <div id="offlineIndicator" class="offline-badge">⚡ OFFLINE</div>
+      <div class="streak-pill" id="streakPill" onclick="openLeaderboardModal()" title="Daily Study Streak &amp; Leaderboard">🔥 <span id="streakCount">1</span>d</div>
+      <button type="button" class="icon-pill-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Dark / Light Mode" aria-label="Toggle Theme">🌙</button>
+      <button type="button" class="icon-pill-btn" onclick="openBookmarksModal()" title="Saved Lectures" aria-label="Bookmarks">🔖</button>
       <button type="button" class="notif-btn" onclick="openNotificationsModal()" title="Notifications" aria-label="Notifications">
         <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <span class="notif-badge" id="notifBadge">0</span>
@@ -810,6 +887,8 @@ input:checked + .slider:before{transform:translateX(20px);}
       </div>
     </div>
     <div style="background:#080c15; padding:14px; border-radius:10px; border:1px solid var(--line); margin-bottom:15px;">
+      <label style="color:var(--gold2); font-size:12px; font-weight:700; display:block; margin-bottom:6px;">Firebase Realtime DB URL (For Live Leaderboard) [Optional]</label>
+      <input type="url" id="setFirebaseUrl" class="admin-input" style="margin-bottom:10px;" placeholder="https://your-project-default-rtdb.firebaseio.com">
       <label style="color:var(--gold2); font-size:12px; font-weight:700; display:block; margin-bottom:6px;">Default Ad Shortlink (HTTPS)</label>
       <input type="url" id="setAdLink" class="admin-input" style="margin-bottom:6px;" placeholder="https://arolinks.com/...">
       <div style="font-size:11px; color:var(--muted); line-height:1.45;">
@@ -840,16 +919,32 @@ input:checked + .slider:before{transform:translateX(20px);}
   </div>
 </div>
 
-<!-- 4. Video Player Modal -->
+<!-- 4. Video Player Modal (Online Iframe + Offline HTML5 Video + Audio Mode + Speed) -->
 <div id="playerModal" class="modal">
   <div class="modal-box" style="padding:0; background:#000; display:flex; flex-direction:column; max-width:960px; width:100%;">
-    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:rgba(15,21,36,0.95); border-bottom:1px solid var(--line);">
-      <h3 style="margin:0; font-size:15px; color:#fff;" id="playerTitle">Lecture</h3>
-      <button onclick="closePlayer()" style="background:none; border:none; color:#fff; font-size:26px; cursor:pointer; line-height:1;">×</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 14px; background:rgba(15,21,36,0.96); border-bottom:1px solid var(--line); flex-wrap:wrap;">
+      <h3 style="margin:0; font-size:14.5px; color:#fff; flex:1; min-width:140px;" id="playerTitle">Lecture</h3>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button type="button" id="audioModeBtn" onclick="toggleAudioMode()" style="background:rgba(240,196,92,0.12); border:1px solid rgba(240,196,92,0.4); color:var(--gold2); font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:8px; cursor:pointer;">🎧 Audio Mode</button>
+        <select id="speedSelect" onchange="changePlaybackSpeed(this.value)" style="display:none; background:#151f33; color:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 6px; font-size:11.5px; font-weight:700;">
+          <option value="1">1x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2x</option>
+        </select>
+        <button onclick="closePlayer()" style="background:none; border:none; color:#fff; font-size:26px; cursor:pointer; line-height:1; padding:0 4px;">×</button>
+      </div>
     </div>
-    <div style="flex:1; display:flex; align-items:center; justify-content:center; background:#000; width:100%;">
-      <div class="iframe-container">
+    <div style="flex:1; display:flex; align-items:center; justify-content:center; background:#000; width:100%; position:relative;">
+      <div class="iframe-container" style="position:relative;">
         <iframe id="videoFrame" src="" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" allow="autoplay; fullscreen"></iframe>
+        <video id="nativeVideoPlayer" controls playsinline style="display:none; position:absolute; inset:0; width:100%; height:100%; background:#000;"></video>
+        <div id="audioModeOverlay" class="audio-mode-overlay">
+          <div class="audio-bars"><span></span><span></span><span></span><span></span><span></span></div>
+          <h4 style="margin:0 0 6px; color:var(--gold2); font-size:16px;">🎧 Audio Revision Mode</h4>
+          <p id="audioOverlayTitle" style="margin:0 0 14px; color:#cbd5e1; font-size:13px; max-width:320px;">Lecture voice chalu hai — screen distraction ke bina revise karein.</p>
+          <button type="button" onclick="toggleAudioMode()" class="btn" style="width:auto; padding:8px 18px;">Switch Back to Video</button>
+        </div>
       </div>
     </div>
     <div style="background:#0a0f1a; padding:10px 16px; color:#8899ac; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
@@ -1053,6 +1148,45 @@ input:checked + .slider:before{transform:translateX(20px);}
   </div>
 </div>
 
+
+<!-- Student Name Profile Modal -->
+<div id="studentProfileModal" class="modal">
+  <div class="modal-box" style="max-width:380px; text-align:center;">
+    <h3 class="modal-title">👋 Welcome to RoyalWorld</h3>
+    <p style="color:var(--muted); font-size:13px; margin:0 0 14px;">Leaderboard aur Daily Streak ke liye apna naam likhein:</p>
+    <input type="text" id="studentNameInput" class="admin-input" placeholder="Apna Poora Naam (e.g. Rahul Verma)">
+    <button class="btn" onclick="saveStudentProfile()">Start Studying →</button>
+  </div>
+</div>
+
+<!-- Global Study Leaderboard Modal -->
+<div id="leaderboardModal" class="modal">
+  <div class="modal-box" style="max-width:480px;">
+    <button class="close-modal" onclick="closeModals()">×</button>
+    <h3 class="modal-title">🏆 Top Learners Leaderboard</h3>
+    <div id="myStatsCard" style="background:rgba(240,196,92,0.10); border:1px solid rgba(240,196,92,0.35); border-radius:12px; padding:12px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;"></div>
+    <div id="globalLeaderboardList" style="display:flex; flex-direction:column; gap:8px; max-height:52vh; overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- Per-Test Rank Leaderboard Modal -->
+<div id="testLeaderboardModal" class="modal">
+  <div class="modal-box" style="max-width:460px;">
+    <button class="close-modal" onclick="closeModals()">×</button>
+    <h3 class="modal-title" id="testLbTitle">📊 Test Rank Leaderboard</h3>
+    <div id="testLeaderboardList" style="display:flex; flex-direction:column; gap:8px; max-height:55vh; overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- Bookmarked Lectures Modal -->
+<div id="bookmarksModal" class="modal">
+  <div class="modal-box" style="max-width:480px;">
+    <button class="close-modal" onclick="closeModals()">×</button>
+    <h3 class="modal-title">🔖 Saved / Bookmarked Lectures</h3>
+    <div id="bookmarksList" style="display:flex; flex-direction:column; gap:10px; max-height:55vh; overflow-y:auto;"></div>
+  </div>
+</div>
+
 <!-- 13. Community Popup -->
 <div id="communityPopup" class="modal" style="z-index:9999;">
   <div class="modal-box" style="padding:16px; text-align:center; max-width:390px;">
@@ -1073,7 +1207,8 @@ window.ROYAL_DATA = {
     "adLink": "https://arolinks.com/Ay7J",
     "adMobEnabled": false,
     "adminSalt": "RW_SEC_V2_9f8a7b6c",
-    "adminPassHash": "5eb69a6608382e1ad4734988a884ebb8ebdaf5e9fee7051c00442d06c792e909"
+    "adminPassHash": "5eb69a6608382e1ad4734988a884ebb8ebdaf5e9fee7051c00442d06c792e909",
+    "firebaseDbUrl": ""
   },
   "testSubjects": [
     {
@@ -2740,6 +2875,256 @@ const SVG_ICO = {
   tests: '<svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>'
 };
 
+
+// --- THEME, PROFILE, STREAK, BOOKMARKS & OFFLINE VIDEOS ---
+let bookmarkedClasses = safeJsonParse(safeStorageGet(localStorage, 'rw_bookmarks'), {});
+let videoPositions = safeJsonParse(safeStorageGet(localStorage, 'rw_video_positions'), {});
+let offlineDownloads = {};
+let downloadProgressMap = {};
+let audioModeActive = false;
+
+function initThemeMode() {
+  const mode = safeStorageGet(localStorage, 'rw_theme', 'dark');
+  document.documentElement.classList.toggle('light', mode === 'light');
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) btn.textContent = mode === 'light' ? '☀️' : '🌙';
+}
+function toggleThemeMode() {
+  const isLight = document.documentElement.classList.toggle('light');
+  safeStorageSet(localStorage, 'rw_theme', isLight ? 'light' : 'dark');
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) btn.textContent = isLight ? '☀️' : '🌙';
+}
+
+function getStudentProfile() {
+  return safeJsonParse(safeStorageGet(localStorage, 'rw_student_profile'), { id: 'stu_' + generateId(), name: '' });
+}
+function ensureStudentName() {
+  const p = getStudentProfile();
+  if (!p.name) {
+    document.getElementById('studentProfileModal').style.display = 'flex';
+  }
+}
+function saveStudentProfile() {
+  const name = document.getElementById('studentNameInput').value.trim();
+  if (!name) return showToast('⚠️ Apna naam likhein');
+  const p = getStudentProfile();
+  p.name = name;
+  safeStorageSet(localStorage, 'rw_student_profile', JSON.stringify(p));
+  closeModals();
+  syncLeaderboardToFirebase();
+  showToast('👋 Welcome, ' + name + '!');
+}
+
+function recordDailyStudyActivity() {
+  const today = new Date().toISOString().slice(0, 10);
+  const st = safeJsonParse(safeStorageGet(localStorage, 'rw_streak_data'), { count: 1, lastDate: today });
+  if (st.lastDate !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    st.count = (st.lastDate === yesterday) ? (st.count + 1) : 1;
+    st.lastDate = today;
+    safeStorageSet(localStorage, 'rw_streak_data', JSON.stringify(st));
+  }
+  const elCount = document.getElementById('streakCount');
+  if (elCount) elCount.textContent = String(st.count);
+  syncLeaderboardToFirebase();
+}
+function updateStreakUI() {
+  const st = safeJsonParse(safeStorageGet(localStorage, 'rw_streak_data'), { count: 1, lastDate: new Date().toISOString().slice(0, 10) });
+  const elCount = document.getElementById('streakCount');
+  if (elCount) elCount.textContent = String(st.count || 1);
+}
+
+function toggleBookmarkClass(classId, e) {
+  if (e) e.stopPropagation();
+  if (bookmarkedClasses[classId]) {
+    delete bookmarkedClasses[classId];
+    showToast('Removed from Bookmarks');
+  } else {
+    bookmarkedClasses[classId] = true;
+    showToast('🔖 Lecture Bookmarked!');
+  }
+  safeStorageSet(localStorage, 'rw_bookmarks', JSON.stringify(bookmarkedClasses));
+  if (currentView === 'classes') renderClassCards(getFilteredClasses(), false);
+}
+
+function openBookmarksModal() {
+  const listEl = document.getElementById('bookmarksList');
+  const ids = Object.keys(bookmarkedClasses);
+  const items = ids.map(id => db.classes.find(c => c.id === id)).filter(Boolean);
+  if (items.length === 0) {
+    listEl.innerHTML = '<div class="empty" style="padding:24px;">Abhi koi lecture bookmark nahi kiya hai.</div>';
+  } else {
+    listEl.innerHTML = items.map(c => `
+      <div class="lb-row">
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:13.5px; font-weight:700; color:#fff;">${esc(c.title)}</div>
+          <div style="font-size:11.5px; color:var(--muted);">${esc(c.chapter || 'Lecture')}</div>
+        </div>
+        <button class="btn-play" style="flex:none; padding:7px 12px; font-size:12px;" onclick="closeModals(); playVideo('${esc(c.id)}')">▶ Play</button>
+      </div>
+    `).join('');
+  }
+  document.getElementById('bookmarksModal').style.display = 'flex';
+}
+
+// --- FIREBASE SYNC & LEADERBOARDS ---
+async function syncLeaderboardToFirebase() {
+  const baseUrl = (db.config && db.config.firebaseDbUrl || '').trim().replace(/\/$/, '');
+  const p = getStudentProfile();
+  if (!baseUrl || !p.name || !navigator.onLine) return;
+  const st = safeJsonParse(safeStorageGet(localStorage, 'rw_streak_data'), { count: 1 });
+  const lecturesWatched = Object.keys(completedClasses).length;
+  try {
+    await fetch(`${baseUrl}/leaderboard/${encodeURIComponent(p.id)}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: p.name, lectures: lecturesWatched, streak: st.count || 1, updatedAt: Date.now() })
+    });
+  } catch (e) {}
+}
+
+async function syncTestScoreToFirebase(testId, score, total, pct) {
+  const baseUrl = (db.config && db.config.firebaseDbUrl || '').trim().replace(/\/$/, '');
+  const p = getStudentProfile();
+  if (!baseUrl || !p.name || !navigator.onLine) return;
+  try {
+    await fetch(`${baseUrl}/test_ranks/${encodeURIComponent(testId)}/${encodeURIComponent(p.id)}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: p.name, score, total, pct, updatedAt: Date.now() })
+    });
+  } catch (e) {}
+}
+
+async function openLeaderboardModal() {
+  const p = getStudentProfile();
+  const st = safeJsonParse(safeStorageGet(localStorage, 'rw_streak_data'), { count: 1 });
+  const myLectures = Object.keys(completedClasses).length;
+  document.getElementById('myStatsCard').innerHTML = `
+    <div>
+      <div style="font-size:11px; color:var(--gold2); font-weight:800;">MY PROGRESS</div>
+      <div style="font-size:15px; font-weight:800;">${esc(p.name || 'Student')}</div>
+    </div>
+    <div style="display:flex; gap:12px; font-size:12.5px; font-weight:800;">
+      <span>🔥 ${st.count || 1}d Streak</span>
+      <span style="color:var(--gold2);">🎬 ${myLectures} Lectures</span>
+    </div>
+  `;
+  const listEl = document.getElementById('globalLeaderboardList');
+  listEl.innerHTML = '<div style="text-align:center; padding:16px; color:var(--muted);">Loading ranks...</div>';
+  document.getElementById('leaderboardModal').style.display = 'flex';
+
+  let rows = [];
+  const baseUrl = (db.config && db.config.firebaseDbUrl || '').trim().replace(/\/$/, '');
+  if (baseUrl && navigator.onLine) {
+    try {
+      const r = await fetch(`${baseUrl}/leaderboard.json`);
+      if (r.ok) {
+        const obj = await r.json();
+        if (obj) rows = Object.entries(obj).map(([id, v]) => ({ id, ...v }));
+      }
+    } catch (e) {}
+  }
+  if (!rows.some(r => r.id === p.id)) {
+    rows.push({ id: p.id, name: p.name || 'You', lectures: myLectures, streak: st.count || 1 });
+  }
+  rows.sort((a, b) => (b.lectures - a.lectures) || (b.streak - a.streak));
+  listEl.innerHTML = rows.slice(0, 30).map((r, i) => `
+    <div class="lb-row ${r.id === p.id ? 'me' : ''}">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:${i < 3 ? 'var(--gold2)' : 'var(--muted)'}; min-width:26px;">#${i + 1}</span>
+        <span style="font-weight:700; font-size:13.5px;">${esc(r.name)}</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 ${r.streak || 1}d</span>
+        <span style="color:var(--gold2);">🎬 ${r.lectures || 0}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function openTestLeaderboard(testId) {
+  const t = db.tests.find(x => x.id === testId);
+  document.getElementById('testLbTitle').textContent = `📊 ${t ? t.title : 'Test'} — Ranks`;
+  const listEl = document.getElementById('testLeaderboardList');
+  listEl.innerHTML = '<div style="text-align:center; padding:16px; color:var(--muted);">Loading test ranks...</div>';
+  document.getElementById('testLeaderboardModal').style.display = 'flex';
+
+  const p = getStudentProfile();
+  const myScore = testScores[testId];
+  let rows = [];
+  const baseUrl = (db.config && db.config.firebaseDbUrl || '').trim().replace(/\/$/, '');
+  if (baseUrl && navigator.onLine) {
+    try {
+      const r = await fetch(`${baseUrl}/test_ranks/${encodeURIComponent(testId)}.json`);
+      if (r.ok) {
+        const obj = await r.json();
+        if (obj) rows = Object.entries(obj).map(([id, v]) => ({ id, ...v }));
+      }
+    } catch (e) {}
+  }
+  if (myScore && !rows.some(r => r.id === p.id)) {
+    rows.push({ id: p.id, name: p.name || 'You', score: myScore.score, total: myScore.total, pct: myScore.pct });
+  }
+  rows.sort((a, b) => (b.pct - a.pct) || (b.score - a.score));
+  if (rows.length === 0) {
+    listEl.innerHTML = '<div class="empty" style="padding:24px;">Is test mein abhi kisi ka score record nahi hua hai.</div>';
+    return;
+  }
+  listEl.innerHTML = rows.slice(0, 50).map((r, i) => `
+    <div class="lb-row ${r.id === p.id ? 'me' : ''}">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:${i < 3 ? 'var(--gold2)' : 'var(--muted)'}; min-width:28px;">Rank #${i + 1}</span>
+        <span style="font-weight:700; font-size:13.5px;">${esc(r.name)}</span>
+      </div>
+      <span style="font-size:12.5px; font-weight:800; color:#55e895;">${r.score}/${r.total} (${r.pct}%)</span>
+    </div>
+  `).join('');
+}
+
+// --- AUDIO MODE, SPEED & OFFLINE VIDEO VAULT ---
+function toggleAudioMode() {
+  audioModeActive = !audioModeActive;
+  document.getElementById('audioModeOverlay').style.display = audioModeActive ? 'flex' : 'none';
+  document.getElementById('audioOverlayTitle').textContent = document.getElementById('playerTitle').textContent + ' — Voice Revision';
+  document.getElementById('audioModeBtn').textContent = audioModeActive ? '📺 Video Mode' : '🎧 Audio Mode';
+}
+
+function changePlaybackSpeed(val) {
+  const vid = document.getElementById('nativeVideoPlayer');
+  if (vid) vid.playbackRate = parseFloat(val) || 1;
+}
+
+function refreshOfflineDownloads() {
+  if (window.AndroidBridge && window.AndroidBridge.getOfflineVideos) {
+    try {
+      const arr = JSON.parse(window.AndroidBridge.getOfflineVideos() || '[]');
+      offlineDownloads = {};
+      arr.forEach(item => { if (item && item.classId) offlineDownloads[item.classId] = item; });
+    } catch (e) {}
+  }
+}
+
+window.onDownloadProgress = function(cid, pct, status, stateName) {
+  downloadProgressMap[cid] = { pct, status, stateName };
+  if (stateName === 'COMPLETED') {
+    refreshOfflineDownloads();
+    showToast('✅ Video saved for Offline Play!');
+  }
+  if (currentView === 'classes') renderClassCards(getFilteredClasses(), false);
+};
+
+function startOfflineVideoDownload(classId, title, url, e) {
+  if (e) e.stopPropagation();
+  if (!window.AndroidBridge || !window.AndroidBridge.saveOfflineVideo) {
+    return showToast('📱 Offline video download sirf RoyalWorld Android App mein available hai.');
+  }
+  if (!url) return showToast('⚠️ Video link missing');
+  window.AndroidBridge.saveOfflineVideo(classId, title, url);
+  showToast('⬇️ Downloading video for offline play...');
+}
+
 // --- TOAST & IN-PAGE CONFIRM ---
 let toastTimer = null;
 function showToast(msg) {
@@ -2979,6 +3364,8 @@ function saveTestScoreRecord(testId, score, total) {
   const attempts = (prev && typeof prev.attempts === 'number') ? prev.attempts + 1 : 1;
   testScores[testId] = { score: s, total: t, pct, attempts, updatedAt: Date.now() };
   safeStorageSet(localStorage, 'rw_test_scores', JSON.stringify(testScores));
+  recordDailyStudyActivity();
+  syncTestScoreToFirebase(testId, s, t, pct);
 }
 
 function checkIncomingTestScores() {
@@ -3296,6 +3683,7 @@ function toggleClassCompletion(classId, e) {
   if (completedClasses[classId]) delete completedClasses[classId];
   else {
     completedClasses[classId] = true;
+    recordDailyStudyActivity();
     if (window.confetti) confetti({ particleCount: 80, spread: 65, origin: { y: 0.6 }, colors: ['#f0c45c', '#2ecc71', '#6ea8ff'] });
   }
   safeStorageSet(localStorage, 'rw_completed_classes', JSON.stringify(completedClasses));
@@ -3547,13 +3935,19 @@ function renderClassCards(clsList, append = false) {
         <div class="class-card ${isDone ? 'completed' : ''}">
           <div class="class-top">
             <span class="class-num ${isDone ? 'completed' : ''}">Lec ${String(i + 1).padStart(2, '0')}</span>
-            <button class="mark-done-circle ${isDone ? 'done' : ''}" onclick="toggleClassCompletion('${esc(c.id)}', event)" title="Mark as Completed">
-              ${isDone ? SVG_ICO.check : ''}
-            </button>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button class="bookmark-btn ${bookmarkedClasses[c.id] ? 'saved' : ''}" onclick="toggleBookmarkClass('${esc(c.id)}', event)" title="Bookmark Lecture">🔖</button>
+              <button class="mark-done-circle ${isDone ? 'done' : ''}" onclick="toggleClassCompletion('${esc(c.id)}', event)" title="Mark as Completed">
+                ${isDone ? SVG_ICO.check : ''}
+              </button>
+            </div>
           </div>
           <h4 class="class-title">${esc(c.title)}</h4>
           <div class="class-actions">
-            <button class="btn-play" onclick="playVideo('${esc(c.id)}')">${SVG_ICO.play} Play Lecture</button>
+            <button class="btn-play" onclick="playVideo('${esc(c.id)}')">${SVG_ICO.play} ${offlineDownloads[c.id] ? 'Play Offline' : 'Play Lecture'}</button>
+            ${window.AndroidBridge ? (offlineDownloads[c.id]
+              ? `<button class="btn-dl done" onclick="playVideo('${esc(c.id)}')">✓ Offline</button>`
+              : `<button class="btn-dl" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', event)">⬇ ${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'RUNNING' ? downloadProgressMap[c.id].pct + '%' : 'Save'}</button>`) : ''}
             ${safeNotes ? `<a href="${esc(safeNotes)}" target="_blank" rel="noopener noreferrer" class="btn-notes">${SVG_ICO.pdfRed} Notes</a>` : ''}
           </div>
           ${isAdmin ? `
@@ -3665,6 +4059,7 @@ function scanTestFrameForScore(testId) {
 }
 
 function openSafeTestUrl(testId, url) {
+  if (!navigator.onLine) return showToast('🌐 Live Tests & Leaderboard ke liye Internet ON karein.');
   if (!isSafeUrl(url, true)) {
     showToast('⚠️ Invalid or unsafe test URL.');
     return;
@@ -3752,6 +4147,7 @@ function showTests(subjectId) {
           <h3 class="test-title">${esc(t.title)}</h3>
           <div class="test-btn-row">
             <button onclick="openSafeTestUrl('${esc(t.id)}', '${esc(t.link)}')" class="btn-test">${SVG_ICO.tests} ${sc ? 'Retake Test' : 'Start Test'}</button>
+            <button onclick="openTestLeaderboard('${esc(t.id)}')" class="btn-score-log" title="Test Rank Leaderboard">🏆 Ranks</button>
           </div>
           ${isAdmin ? `
             <div class="admin-controls">
@@ -3829,6 +4225,33 @@ async function playVideo(classIdOrUrl) {
     safeStorageRemove(sessionStorage, 'rw_banner_dismissed');
   }
 
+  const nativeVid = document.getElementById('nativeVideoPlayer');
+  const speedSel = document.getElementById('speedSelect');
+  audioModeActive = false;
+  document.getElementById('audioModeOverlay').style.display = 'none';
+  document.getElementById('audioModeBtn').textContent = '🎧 Audio Mode';
+
+  if (cls && offlineDownloads[cls.id] && window.AndroidBridge && window.AndroidBridge.getLocalStreamUrl) {
+    iframe.style.display = 'none';
+    iframe.src = '';
+    nativeVid.style.display = 'block';
+    speedSel.style.display = 'inline-block';
+    nativeVid.src = window.AndroidBridge.getLocalStreamUrl(cls.id);
+    const savedPos = videoPositions[cls.id] || 0;
+    nativeVid.onloadedmetadata = () => { if (savedPos > 5 && savedPos < nativeVid.duration - 5) nativeVid.currentTime = savedPos; };
+    nativeVid.ontimeupdate = () => { videoPositions[cls.id] = Math.floor(nativeVid.currentTime); safeStorageSet(localStorage, 'rw_video_positions', JSON.stringify(videoPositions)); };
+    nativeVid.onended = () => markActiveClassCompleted();
+    document.getElementById('playerStatusText').textContent = 'Offline Vault (No Internet Needed)';
+    document.getElementById('playerModal').dataset.activeClassId = cls.id;
+    document.getElementById('playerModal').style.display = 'flex';
+    return;
+  }
+  nativeVid.style.display = 'none';
+  nativeVid.pause();
+  nativeVid.src = '';
+  speedSel.style.display = 'none';
+  iframe.style.display = 'block';
+
   const bunnyMatch = url.match(/mediadelivery\.net\/(?:play|embed)\/\d+\/([a-zA-Z0-9-]+)/);
   if (bunnyMatch && window.AndroidBridge && window.AndroidBridge.signBunnyVideo) {
     try {
@@ -3869,6 +4292,7 @@ function markActiveClassCompleted() {
   const cid = document.getElementById('playerModal').dataset.activeClassId;
   if (!cid || completedClasses[cid]) return;
   completedClasses[cid] = true;
+  recordDailyStudyActivity();
   safeStorageSet(localStorage, 'rw_completed_classes', JSON.stringify(completedClasses));
   document.getElementById('playerStatusText').textContent = '✓ Lecture Completed!';
   if (window.confetti) confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 }, colors: ['#f0c45c', '#2ecc71'] });
@@ -3894,6 +4318,8 @@ window.addEventListener('message', (event) => {
 
 function closePlayer() {
   document.getElementById('videoFrame').src = '';
+  const nv = document.getElementById('nativeVideoPlayer');
+  if (nv) { nv.pause(); nv.src = ''; }
   document.getElementById('playerModal').dataset.activeClassId = '';
   document.getElementById('playerModal').style.display = 'none';
 }
@@ -4020,6 +4446,7 @@ function openSettings() {
   document.getElementById('setAdminPass').value = '';
   document.getElementById('setAdsToggle').checked = !!db.config.adsEnabled;
   document.getElementById('setAdLink').value = db.config.adLink || '';
+  document.getElementById('setFirebaseUrl').value = db.config.firebaseDbUrl || '';
   document.getElementById('settingsModal').style.display = 'flex';
 }
 async function saveSettings() {
@@ -4032,6 +4459,7 @@ async function saveSettings() {
   }
   db.config.adsEnabled = document.getElementById('setAdsToggle').checked;
   db.config.adLink = document.getElementById('setAdLink').value.trim();
+  db.config.firebaseDbUrl = document.getElementById('setFirebaseUrl').value.trim();
   closeModals();
   refreshCurrentView();
   showToast('✅ Settings updated');
@@ -4447,8 +4875,12 @@ window.handleAndroidBack = function() {
 };
 
 // Initialize
+initThemeMode();
+updateStreakUI();
+refreshOfflineDownloads();
 updateOnlineStatus();
 updateNotifBadge();
+ensureStudentName();
 initAdCheck().then(() => {
   showCourses();
 });
