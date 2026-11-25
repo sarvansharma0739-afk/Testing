@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LECTURE-19 LOCAL GOVERNMENT — Quiz</title>
+<style>
+  * { box-sizing: border-box; overflow-wrap: break-word; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f4f5f7; color: #1c1e21;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
+  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+
+  /* Sticky Top Bar */
+  #top-bar {
+    position: sticky; top: 10px; z-index: 30;
+    background: #0f172a; color: #fff; border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  }
+  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  #reset-btn {
+    background: #ef4444; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    transition: background .15s, transform .1s; white-space: nowrap;
+  }
+  #reset-btn:hover { background: #dc2626; }
+  #reset-btn:active { transform: scale(0.97); }
+
+  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
+  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
+  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
+    cursor: pointer; transition: all .2s ease; background: #fff;
+  }
+  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
+  .opt-body p { margin: 0; }
+
+  /* Post-Submit / Locked State Styles */
+  .q.locked .opt { cursor: default; }
+  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
+  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+
+  /* Solutions initially hidden */
+  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
+  .sol.show { display: block; animation: fadeIn 0.4s ease; }
+  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
+
+  /* Branding */
+  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
+  .credit-foot { text-align: center; margin-top: 30px; }
+  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* UI Elements */
+  #submit-btn {
+    display: block; width: 100%; max-width: 400px; margin: 30px auto;
+    background: #1a73e8; color: white; border: none; border-radius: 12px;
+    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  }
+  #submit-btn:hover { background: #1557b0; }
+  #submit-btn:active { transform: scale(0.98); }
+
+  #result-box {
+    display: none; background: #fff; border-radius: 12px; padding: 24px;
+    text-align: center; margin: 30px auto; max-width: 500px;
+    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
+  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+
+  /* Custom Confirmation Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
+    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
+  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; }
+  .modal-btn {
+    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    border: none; cursor: pointer; transition: opacity .15s;
+  }
+  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
+  .modal-btn.confirm { background: #1a73e8; color: #fff; }
+  .modal-btn.danger { background: #ef4444; color: #fff; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>LECTURE-19 LOCAL GOVERNMENT — Quiz</h1>
+  <div class="meta">Total Questions: 51</div>
+  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
+
+  <div id="top-bar">
+    <span id="top-status">Questions: 51</span>
+    <button id="reset-btn" type="button">Reset Quiz</button>
+  </div>
+
+  <div id="quiz-container">
+    
+        <section class="q" id="q_0" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Panchayati    Raj system was constitutionalised by which Amendment Act?</b></p>    <p style="orphans:0;widows:0"><a name="_GoBack"></a><span style="font-family:'Nirmala UI'"><span>पंचायती    राज प्रणाली को किस संशोधन    अधिनियम द्वारा संवैधानिक    दर्जा दिया गया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    61st</p>    <p style="orphans:0;widows:0">  61<span style="font-family:'Nirmala UI'"><span>वां</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    73rd</p>    <p style="orphans:0;widows:0">  73<span style="font-family:'Nirmala UI'"><span>वां</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    74th</p>    <p style="orphans:0;widows:0">  74<span style="font-family:'Nirmala UI'"><span>वां</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    86th</p>    <p style="orphans:0;widows:0">  86<span style="font-family:'Nirmala UI'"><span>वां</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_1" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    Constitutional Amendment Act conferred constitutional status on    Municipalities In India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किस संविधान संशोधन    अधिनियम ने भारत में नगरपालिकाओं    को संवैधानिक दर्जा प्रदान    किया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    74th Constitutional Amendment Act, 1992</p>    <p style="orphans:0;widows:0">  74<span style="font-family:'Nirmala UI'"><span>वां    संविधान संशोधन अधिनियम</span></span>,    1992</p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    61st Constitutional Amendment Act, 1989</p>    <p style="orphans:0;widows:0">  61<span style="font-family:'Nirmala UI'"><span>वां    संविधान संशोधन अधिनियम</span></span>,    1989</p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    73rd Constitutional Amendment Act, 1992</p>    <p style="orphans:0;widows:0">  73<span style="font-family:'Nirmala UI'"><span>वां    संविधान संशोधन अधिनियम</span></span>,    1992</p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    86th Constitutional Amendment Act, 2002</p>    <p style="orphans:0;widows:0">  86<span style="font-family:'Nirmala UI'"><span>वां    संविधान संशोधन अधिनियम</span></span>,    2002</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_2" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    one among the following pairs of Article and Provision with    reference to the Constitution of India is not correctly matched?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान के संदर्भ में    अनुच्छेद और प्रावधान का    निम्नलिखित में से कौन सा    युग्म सही सुमेलित नहीं है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 243A : Gram Sabha</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>243A : <span style="font-family:'Nirmala UI'"><span>ग्राम    सभा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 243B : Constitution of Panchayats</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>243B : <span style="font-family:'Nirmala UI'"><span>पंचायतों    का गठन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 243C : Composition of Panchayats</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>243C : <span style="font-family:'Nirmala UI'"><span>पंचायतों    की संरचना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 243D : Election to the Panchayats</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>243D : <span style="font-family:'Nirmala UI'"><span>पंचायतों    के लिए निर्वाचन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_3" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of the following statements about the Panchayats in India, as per    the Constitution of India is</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>are    correct?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>1.    There is a provision for reservation of seats for the Scheduled    Castes and Scheduled Tribes.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>2.    Panchayats are not authorised to collect taxes.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>Select    the correct answer using the code given below:</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान के अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भारत    में पंचायतों के बारे में    निम्नलिखित में से कौन </span></span><b>-    </b><span style="font-family:'Nirmala UI'"><span>सा</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>कौन    </span></span><b>-    </b><span style="font-family:'Nirmala UI'"><span>से    कथन सही है</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>हैं    </span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>1.    </b><span style="font-family:'Nirmala UI'"><span>अनुसूचित    जातियों और अनुसूचित जनजातियों    के लिए स्थानों के आरक्षण    के लिए प्रावधान किया गया    है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>2.    </b><span style="font-family:'Nirmala UI'"><span>करों    के संग्रहण के लिए पंचायत    प्राधिकृत नहीं हैं।</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नीचे    दिए गए कूट का प्रयोग कर सही    उत्तर चुनिए </span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1</p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>2</p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both 1 and 2</p>    <p style="orphans:0;widows:0">  1 <span style="font-family:'Nirmala UI'"><span>और    </span></span>2 <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Neither 1 nor 2</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>1, <span style="font-family:'Nirmala UI'"><span>न    ही </span></span>2</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_4" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of the following statements is</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>are    correct?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>1.    The elections to the Panchyat are conducted by the State Election    Commission.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>2.    The State Election Commissioner is appointed by the Chief Election    Commissioner of India.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>3.    The State Legislatures have the power to make laws on all matters    relating to Panchayat elections.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>Select    the correct answer using the code given below:</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा कथन सही है</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>हैं</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>1.    </b><span style="font-family:'Nirmala UI'"><span>पंचायत    के चुनाव राज्य चुनाव आयोग    द्वारा करवाए जाते हैं।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>2.    </b><span style="font-family:'Nirmala UI'"><span>राज्य    चुनाव आयुक्त की नियुक्ति    भारत के मुख्य चुनाव आयुक्त    द्वारा की जाती है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>3.    </b><span style="font-family:'Nirmala UI'"><span>राज्य    विधानसभाओं में पंचायत चुनाव    से संबंधित सभी मामलों पर    कानून बनाने की शक्ति है।</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नीचे    दिए गए कोड का उपयोग करके सही    उत्तर चुनिए</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>2</p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 and 2 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1 <span style="font-family:'Nirmala UI'"><span>और    </span></span>2</p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 2 and 3</p>    <p style="orphans:0;widows:0">  1, 2 <span style="font-family:'Nirmala UI'"><span>और    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 and 3 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1 <span style="font-family:'Nirmala UI'"><span>और    </span></span>3</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_5" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of the following statements about the Panchayati Raj System are    correct?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>1.    All seats in a Panchayat are filled by persons chosen by direct    election.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>2.    The ‘Gram Sabha’ consists of persons registered in the village    electoral rolls.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>3.    The Chairperson of a Panchayat is elected in accordance with a law    passed by each state.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>4.    All states in India have a three-tier system of Panchayats.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>Select    the correct answer using the code given below:</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>पंचायती    राज व्यवस्था के बारे में    निम्नलिखित में से कौन सा    कथन सही है</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>1.    </b><span style="font-family:'Nirmala UI'"><span>पंचायत    की सभी सीटें प्रत्यक्ष चुनाव    द्वारा चुने गए व्यक्तियों    द्वारा भरी जाती हैं।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>2.    '</b><span style="font-family:'Nirmala UI'"><span>ग्राम    सभा</span></span><b>'    ​​</b><span style="font-family:'Nirmala UI'"><span>में    गाँव की मतदाता सूची में    पंजीकृत व्यक्ति होते हैं।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>3.    </b><span style="font-family:'Nirmala UI'"><span>पंचायत    का अध्यक्ष प्रत्येक राज्य    द्वारा पारित एक कानून के    अनुसार चुना जाता है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>4.    </b><span style="font-family:'Nirmala UI'"><span>भारत    के सभी राज्यों में पंचायतों    की त्रिस्तरीय व्यवस्था है।</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नीचे    दिए गए कूट का उपयोग करके सही    उत्तर चुनिए</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 and 4 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1 <span style="font-family:'Nirmala UI'"><span>और    </span></span>4</p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 2 and 3 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1, 2 <span style="font-family:'Nirmala UI'"><span>और    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 and 3 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>2 <span style="font-family:'Nirmala UI'"><span>और    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2, 3 and 4 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>2, 3 <span style="font-family:'Nirmala UI'"><span>और    </span></span>4</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_6" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    one of the following statements with regard to the functioning of    the Panchayats is </b><i><b>not    </b></i><b>correct?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पंचायतों    के कामकाज के संबंध में    निम्नलिखित में से कौन सा    कथन सही <i><b>नहीं</b></i>    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Panchayats may levy, collect and appropriate    taxes, duties, tolls, etc.</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>पंचायतें    कर</span></span>, <span style="font-family:'Nirmala UI'"><span>शुल्क</span></span>,    <span style="font-family:'Nirmala UI'"><span>टोल इत्यादि    लगा सकती हैं</span></span>, <span style="font-family:'Nirmala UI'"><span>एकत्र    कर सकती हैं और उचित कर सकती    हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A person who has attained the age of 25    years will be eligible to be a member of a panchayat.</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>एक    व्यक्ति जिसने </span></span>25 <span style="font-family:'Nirmala UI'"><span>वर्ष    की आयु प्राप्त कर ली है</span></span>,    <span style="font-family:'Nirmala UI'"><span>वह पंचायत    का सदस्य बनने का पात्र होगा।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Every Panchayat shall ordinarily continue    for five years from the date of its first meeting.</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>प्रत्येक    पंचायत अपनी पहली बैठक की    तिथि से सामान्यत</span></span>: <span style="font-family:'Nirmala UI'"><span>पांच    वर्ष तक बनी रहेगी।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A Panchayat reconstituted after premature    dissolution shall continue only for the remainder of the full    period.</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>समयपूर्व    विघटन के बाद पुनर्गठित    पंचायत केवल शेष पूर्ण अवधि    के लिए जारी रहेगी।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_7" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The    provisions of the Constitution of India pertaining to the    institution of panchayat </b><i><b>do    not </b></i><b>apply    to which one of the following States?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पंचायत    संस्था से संबंधित भारत के    संविधान के प्रावधान इनमें    से किस राज्य पर लागू नहीं    होते हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Meghalaya</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>मेघालय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Tripura</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>त्रिपुरा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Assam</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>असम</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Goa</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>गोवा</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_8" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The    11th Schedule of the Constitution of India distributes powers    between</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान की ग्यारहवीं    अनुसूची किसके बीच शक्तियों    का वितरण करती है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    the Union and the State Legislatures</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>संघ    और राज्य विधानसभाएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    the State Legislatures and the Panchayat</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>राज्य    विधानसभाएं और पंचायत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    the Municipal Corporation and the Panchayat</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>नगर    निगम और पंचायत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    the Gram Sabha and the Panchayat</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>ग्राम    सभा और पंचायत</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_9" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    one of the following is </b><b>not</b><b>    correct about the Panchayats as laid down in Part IX of the    Constitution of India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान के भाग </span></span><b>IX    </b><span style="font-family:'Nirmala UI'"><span>में    किए गए निर्धारण के अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>पंचायतों    के बारे में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    सही नहीं है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The State Legislature has the right to    decide whether or not offices of the Chairpersons in the    Panchayats are reserved for SCs, STs or women.</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>पंचायतों    की बैठकों में मताधिकार का    प्रयोग करने के लिए किसी    पंचायत के अध्यक्ष को जनता    द्वारा प्रत्यक्ष निर्वाचित    किए जाने की आवश्यकता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Chairperson of a Panchayat needs to be    directly elected by people in order to exercise the right to vote    in the Panchayat meetings.</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>राज्य    विधानमंडल को यह निर्णय लेने    का अधिकार है कि पंचायतों    में अध्यक्षों के पदों को    अनुसूचित जातियों</span></span>,    <span style="font-family:'Nirmala UI'"><span>अनुसूचित    जनजातियों अथवा महिलाओं के    लिए आरक्षित किया जाए अथवा    नहीं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Unless dissolved earlier, every Panchayat    continues for a period of five years.</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>प्रत्येक    पंचायत पाँच वर्षों की अवधि    तक बनी रहेगी</span></span>, <span style="font-family:'Nirmala UI'"><span>अगर    पहले भंग न हुई हो।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The State Legislature may by law make    provisions for audit of accounts of the Panchayats.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">     <span style="font-family:'Nirmala UI'"><span>राज्य    विधानमंडल विधि द्वारा    पंचायतों के लेखाओं के अंकेक्षण</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>लेखापरीक्षण    के लिए उपबंध बना सकता है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_10" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    one of the following regarding the tenure of the elected members    of the Autonomous District Council is correct?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्वायत्त    जिला परिषद के निर्वाचित    सदस्यों के कार्यकाल के बारे    में निम्नलिखित में से क्या    सही है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Five years from the date of election</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>चुनाव    की तारीख से पांच वर्ष तक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Five years from the date appointed for the    first meeting of the Council after the election</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>चुनाव    के बाद परिषद की पहली बैठक    के लिए नियुक्त की गई तारीख    से पांच वर्ष तक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Six years from the date of administration of    Oath</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>शपथ    के प्रशासन की तारीख से छह    वर्ष तक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Six years from the date of election</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>चुनाव    की तारीख से छह वर्ष तक</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_11" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In    which two Indian States of the four mentioned below, it is    necessary to hold certain minimum educational qualifications to be    eligible to contest Panchayat Elections?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>1.    Punjab</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>2.    Haryana</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>3.    Karnataka</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>4.    Rajasthan</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Select the correct    answer using the code given below.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    चार में से दो ऐसे कौन से    भारतीय राज्य है जहाँ पंचायत    चुनावों की पात्रता के लिए    कुछ न्यूनतम शैक्षणिक योग्यताएं    अनिवार्य हैं</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>1.    </b><span style="font-family:'Nirmala UI'"><span>पंजाब</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>2.    </b><span style="font-family:'Nirmala UI'"><span>हरियाणा</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>3.    </b><span style="font-family:'Nirmala UI'"><span>कर्नाटक</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>4.    </b><span style="font-family:'Nirmala UI'"><span>राजस्थान</span></span></p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नीचे    दिए गए कोड का उपयोग कर सही    उत्तर का चयन करें।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 and 2</p>    <p style="orphans:0;widows:0">  1 <span style="font-family:'Nirmala UI'"><span>और    </span></span>2</p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 and 4</p>    <p style="orphans:0;widows:0">  2 <span style="font-family:'Nirmala UI'"><span>और    </span></span>4</p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 and 3</p>    <p style="orphans:0;widows:0">  2 <span style="font-family:'Nirmala UI'"><span>और    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 and 4</p>    <p style="orphans:0;widows:0">  1 <span style="font-family:'Nirmala UI'"><span>और    </span></span>4</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_12" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of the following statements with regard to Panchayats in India is    correct?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>1.    Seats in a Panchayat are filled by direct election from the    territorial constituencies in the Panchayat area.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>2.    The Gram Sabha is the body of persons registered in the electoral    rolls relating to a village within the Panchayat area.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>3.    The Panchayats work on the principle of constitutional autonomy.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>4.    The State Legislature may by law endow the Panchayats with the    power and authority to enable them to function.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Select the correct    answer using the code given below:</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>भारत    में पंचायत के संबंध में    इनमें से कौन सा कथन सही है</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>1.    </b><span style="font-family:'Nirmala UI'"><span>पंचायत    में सीटें पंचायत क्षेत्र    के क्षेत्रीय निर्वाचन    क्षेत्रों से सीधे चुनाव    करके भरी जाती हैं।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>2.    </b><span style="font-family:'Nirmala UI'"><span>ग्राम    सभा पंचायत क्षेत्र के भीतर    एक गांव से संबंधित निर्वाचन    संबंधी सूची में पंजीकृत    व्यक्तियों का निकाय है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>3.    </b><span style="font-family:'Nirmala UI'"><span>पंचायत    संवैधानिक स्वायत्तता के    सिद्धांत पर काम करती है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>4.    </b><span style="font-family:'Nirmala UI'"><span>कानून    विधायिका कानून द्वारा    पंचायतों को सत्ता और अधिकार    के साथ पंचायतों को काम करने    में सक्षम बना सकती है।</span></span></p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नीचे    दिए गए कूट का उपयोग कर के    सही उत्तर का चयन कीजिए</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 2, and 3</p>    <p style="orphans:0;widows:0">  1, 2 <span style="font-family:'Nirmala UI'"><span>और    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2, 3 and 4</p>    <p style="orphans:0;widows:0">  2, 3 <span style="font-family:'Nirmala UI'"><span>और    </span></span>4</p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 2, and 4</p>    <p style="orphans:0;widows:0">  1, 2 <span style="font-family:'Nirmala UI'"><span>और    </span></span>4</p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 and 4 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1 <span style="font-family:'Nirmala UI'"><span>और    </span></span>4</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_13" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>To    be eligible to contest the election under the Haryana Panchayati    Raj (Amendment) Act, 2015, a candidate should:</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>1.    Have a functional toilet at home</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>2.    Have payment slips of power bills</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>3.    Not be a cooperative loan defaulter</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>4.    Have studied minimum matriculation irrespective of category</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Select the correct    answer using the code given below:</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>हरियाणा    पंचायती राज </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>संशोधन</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>अधिनियम</span></span><b>,    2015 </b><span style="font-family:'Nirmala UI'"><span>के    तहत चुनाव लड़ने के योग्य    होने के लिए उम्मीदवार के    पास होना चाहिए</span></span><b>:</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>1.    </b><span style="font-family:'Nirmala UI'"><span>घर    में एक कार्यात्मक शौचालय</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>2.    </b><span style="font-family:'Nirmala UI'"><span>बिजली    बिलों के भुगतान की पर्ची</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>3.    </b><span style="font-family:'Nirmala UI'"><span>वह    सहकारी ऋण चूककर्ता न हो</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>4.    </b><span style="font-family:'Nirmala UI'"><span>श्रेणी    के बावजूद न्यूनतम मैट्रिक    कक्षा तक पढ़ाई की हो</span></span></p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नीचे    दिए गए कूट का उपयोग कर के    सही उत्तर का चयन करें</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 2 and 3 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1, 2 <span style="font-family:'Nirmala UI'"><span>और    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 2 and 4 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1, 2 <span style="font-family:'Nirmala UI'"><span>और    </span></span>4</p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 2, 3 and 4</p>    <p style="orphans:0;widows:0">  1, 2, 3    <span style="font-family:'Nirmala UI'"><span>और </span></span>4</p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    3 and 4 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>3 <span style="font-family:'Nirmala UI'"><span>और    </span></span>4</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_14" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>73rd    Amendment Act 1992 makes provisions for a 3-tier system of    Panchayati Raj for all the states having population of above:</b></p>    <p style="orphans:0;widows:0"><b>73</b><span style="font-family:'Nirmala UI'"><span>वां    संशोधन अधिनियम </span></span><b>1992    </b><span style="font-family:'Nirmala UI'"><span>उन    सभी राज्यों के लिए पंचायती    राज की त्रिस्तरीय प्रणाली    का प्रावधान करता है जिनकी    जनसंख्या </span></span><b>_______    </b><span style="font-family:'Nirmala UI'"><span>से    अधिक है</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    20 lakh</p>    <p style="orphans:0;widows:0">  20 <span style="font-family:'Nirmala UI'"><span>लाख</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    10 lakh</p>    <p style="orphans:0;widows:0">  10 <span style="font-family:'Nirmala UI'"><span>लाख</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    15 lakh</p>    <p style="orphans:0;widows:0">  15 <span style="font-family:'Nirmala UI'"><span>लाख</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    5 lakh</p>    <p style="orphans:0;widows:0">  5 <span style="font-family:'Nirmala UI'"><span>लाख</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_15" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>As    of July 2025, there are how many States in India who have made    provision for 50% reservation for women in the Panchayati Raj    Institutions?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>जुलाई    </span></span><b>2025    </b><span style="font-family:'Nirmala UI'"><span>तक</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भारत    में ऐसे कितने राज्य हैं    जिन्होंने पंचायती राज    संस्थाओं में महिलाओं के    लिए </span></span><b>50%    </b><span style="font-family:'Nirmala UI'"><span>आरक्षण    का प्रावधान किया है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    21</p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    11</p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    14</p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    25</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_16" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Elections    to Panchayats and Municipalities are managed by which body    according to the Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    के अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>पंचायतों    और नगर पालिकाओं के चुनावों    का प्रबंधन किस निकाय द्वारा    किया जाता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Lok Sabha Secretariat</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>लोकसभा    सचिवालय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    District Magistrates</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>जिला    मजिस्ट्रेट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    State Election Commissions</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>राज्य    निर्वाचन आयोग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Central Election Commission</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केंद्रीय    निर्वाचन आयोग</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_17" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The    People’s Plan Campaign, introduced nationwide in 2018, aimed to    strengthen rural governance through which of the following    approaches?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किस उपागम के माध्यम    से </span></span><b>2018    </b><span style="font-family:'Nirmala UI'"><span>में    राष्ट्रव्यापी रूप से आरंभ    किए गए जन योजना अभियान    </span></span><b>(People’s    Plan Campaign) </b><span style="font-family:'Nirmala UI'"><span>का    उद्देश्य ग्रामीण शासन को    सुदृढ़ करना था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Participatory Gram Sabha-based planning</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>सहभागी    ग्राम सभा</span></span>-<span style="font-family:'Nirmala UI'"><span>आधारित    आयोजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Corporate-led rural investments</p>    <p style="orphans:0;widows:0">     <span style="font-family:'Nirmala UI'"><span>कॉर्पोरेट</span></span>-<span style="font-family:'Nirmala UI'"><span>नेतृत्व    वाले ग्रामीण निवेश</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Uniform national budgeting templates</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>एकसमान    राष्ट्रीय बजटन प्रारूप</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Centralized expenditure control</p>    <p style="orphans:0;widows:0">     <span style="font-family:'Nirmala UI'"><span>केंद्रीकृत    व्यय नियंत्रण</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_18" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>When    did the Balwant Rai Mehta Committee submit its report related to    the Panchayati Raj System?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>बलवंत    राय मेहता समिति ने पंचायती    राज व्यवस्था से संबंधित    अपनी रिपोर्ट कब प्रस्तुत    की थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1958</p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1956</p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1957</p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1962</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_19" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The    11th Schedule of the Constitution of India lists:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान की </span></span><b>11</b><span style="font-family:'Nirmala UI'"><span>वीं    अनुसूची में </span></span><b>________    </b><span style="font-family:'Nirmala UI'"><span>सूचीबद्ध    हैं।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    29 subjects for Panchayats</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>पंचायतों    के लिए </span></span>29 <span style="font-family:'Nirmala UI'"><span>विषय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fundamental Duties</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    18 subjects for Municipalities</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>नगर    पालिकाओं के लिए </span></span>18 <span style="font-family:'Nirmala UI'"><span>विषय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Concurrent List subjects</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>समवर्ती    सूची विषय</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_20" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of the following is not a feature of the 73rd Constitutional    Amendment Act, 1992?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    </span></span><b>73</b><span style="font-family:'Nirmala UI'"><span>वें    संवैधानिक संशोधन अधिनियम</span></span><b>,    1992 </b><span style="font-family:'Nirmala UI'"><span>की    विशेषता नहीं है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Provision for reservation of seats for    Scheduled Castes, Scheduled Tribes, and women</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>अनुसूचित    जातियों</span></span>, <span style="font-family:'Nirmala UI'"><span>अनुसूचित    जनजातियों और महिलाओं के    लिए सीटों के आरक्षण का    प्रावधान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Establishment of Lokpal at the village level</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>ग्राम    स्तर पर लोकपाल की स्थापना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Establishment of Panchayats as institutions    of self-government</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>स्वशासन    की संस्थाओं के रूप में    पंचायतों की स्थापना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Mandatory elections to Panchayats every five    years</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>प्रत्येक    पांच वर्ष में पंचायतों के    लिए अनिवार्य चुनाव</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_21" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    amendment made it constitutionally mandatory for municipalities to    prepare “District Planning Committees” and “Metropolitan    Planning Committees”?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    संशोधन ने नगर पालिकाओं के    लिए </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>जिला    योजना समितियों</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>और    </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>महानगर    योजना समितियों</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>को    तैयार करना संवैधानिक रूप    से अनिवार्य बना दिया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    97th Amendment</p>    <p style="orphans:0;widows:0">  97<span style="font-family:'Nirmala UI'"><span>वां    संशोधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    102nd Amendment</p>    <p style="orphans:0;widows:0">  102<span style="font-family:'Nirmala UI'"><span>वां    संशोधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    73rd Amendment</p>    <p style="orphans:0;widows:0">  73<span style="font-family:'Nirmala UI'"><span>वां    संशोधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    74th Amendment</p>    <p style="orphans:0;widows:0">  74<span style="font-family:'Nirmala UI'"><span>वां    संशोधन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_22" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>As    per Article 243Y of the Indian Constitution, to whom does the    Finance Commission submit its recommendations regarding    Municipalities?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के अनुच्छेद </span></span><b>243Y    </b><span style="font-family:'Nirmala UI'"><span>के    अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>वित्त    आयोग नगरपालिकाओं के संबंध    में अपनी सिफारिशें किसे    प्रस्तुत करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Chief Secretary of the State</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>राज्य    के मुख्य सचिव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Governor of the State</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>राज्य    के राज्यपाल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    State Finance Minister</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>राज्य    वित्त मंत्री</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    President of India</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>भारत    के राष्ट्रपति</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_23" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Consider    the following statements regarding the 74th Amendment Act of    1992.<br>  1. It has added a new Part IX-A to the Constitution of    India.<br>  2. The Act has also added a new 10th Schedule to the    Constitution.<br>  3. The Act provides for the constitution of    three types of municipalities in every state.<br>  4. It consists    of provisions from Articles 243-P to 243-ZG.<br>  Which of the    above statements are correct?</b></p>    <p style="orphans:0;widows:0"><b>1992    </b><span style="font-family:'Nirmala UI'"><span>के    </span></span><b>74</b><span style="font-family:'Nirmala UI'"><span>वें    संशोधन अधिनियम के संबंध    में निम्नलिखित कथनों पर    विचार करें।</span></span><b><br>     1. </b><span style="font-family:'Nirmala UI'"><span>इसने    भारत के संविधान में एक नया    भाग </span></span><b>IX-A    </b><span style="font-family:'Nirmala UI'"><span>जोड़ा    है।</span></span><b><br>     2. </b><span style="font-family:'Nirmala UI'"><span>अधिनियम    ने संविधान में एक नई </span></span><b>10</b><span style="font-family:'Nirmala UI'"><span>वीं    अनुसूची भी जोड़ी है।</span></span><b><br>     3. </b><span style="font-family:'Nirmala UI'"><span>अधिनियम    हर राज्य में तीन प्रकार की    नगर पालिकाओं के गठन का    प्रावधान करता है।</span></span><b><br>     4. </b><span style="font-family:'Nirmala UI'"><span>इसमें    अनुच्छेद </span></span><b>243-P    </b><span style="font-family:'Nirmala UI'"><span>से    </span></span><b>243-ZG    </b><span style="font-family:'Nirmala UI'"><span>तक    के प्रावधान शामिल हैं।</span></span><b><br>     </b><span style="font-family:'Nirmala UI'"><span>उपर्युक्त    में से कौन से कथन सही हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 3, and 4 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1, 3 <span style="font-family:'Nirmala UI'"><span>और    </span></span>4</p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 2, and 3 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1, 2 <span style="font-family:'Nirmala UI'"><span>और    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 and 3 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>2 <span style="font-family:'Nirmala UI'"><span>और    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 and 4 only</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>2 <span style="font-family:'Nirmala UI'"><span>और    </span></span>4</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_24" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The    Twelfth Schedule of the Indian Constitution defines how many new    tasks in the functional domain of the Urban Local Bodies as of    March 2025?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मार्च    </span></span><b>2025    </b><span style="font-family:'Nirmala UI'"><span>तक    भारतीय संविधान की बारहवीं    अनुसूची शहरी स्थानीय निकायों    के कार्यात्मक दायरे में    कितने नए कार्यों को परिभाषित    करती है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    19</p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    18</p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    20</p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    21</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_25" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Under    the 74th Amendment of the Indian Constitution, who is eligible for    representation in a municipality without voting rights?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के </span></span><b>74</b><span style="font-family:'Nirmala UI'"><span>वें    संशोधन के तहत</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>बिना    मतदान अधिकार के नगरपालिका    में प्रतिनिधित्व के लिए    कौन पात्र है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Members of the Gram Sabha</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>ग्राम    सभा के सदस्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Governors of States</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>राज्यों    के राज्यपाल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Chief Minister</p>    <p style="orphans:0;widows:0">     <span style="font-family:'Nirmala UI'"><span>मुख्यमंत्री</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Persons with special knowledge in municipal    administration</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>नगरपालिका    प्रशासन में विशेष ज्ञान    रखने वाले व्यक्ति</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_26" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q27.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of the following features introduced by the 73rd Constitutional    Amendment ensures the continuous functioning of Panchayati Raj    Institutions (PRIs)?</b></p>    <p style="orphans:0;widows:0"><b>73</b><span style="font-family:'Nirmala UI'"><span>वें    संविधान संशोधन द्वारा शुरू    की गई निम्नलिखित में से कौन    सी विशेषता पंचायती राज     इंस्टीटूशन्स </span></span><b>(PRIs)    </b><span style="font-family:'Nirmala UI'"><span>के    निरंतर कामकाज को सुनिश्चित    करती है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_26" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Creation of Lok Adalats at Panchayat level</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>पंचायत    स्तर पर लोक अदालतों का    निर्माण।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Elections within six months of dissolution    of a Panchayat</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>पंचायत    के विघटन के छह महीने के भीतर    चुनाव।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Inclusion of Panchayati Raj in the Union    List</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>संघ    सूची में पंचायती राज को    शामिल करना।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Provision for direct funding from the Union    government</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केंद्र    सरकार से प्रत्यक्ष धन के    लिए प्रावधान।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_27" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q28.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A    minimum of _____ seats have been ensured for women in Panchayats.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पंचायतों    में महिलाओं की न्यूनतम </span></span><b>_____    </b><span style="font-family:'Nirmala UI'"><span>सीटें    सुनिश्चित की गई हैं।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_27" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    40%</p></span></label><label class="opt"><input type="radio" name="opt_27" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    33%</p></span></label><label class="opt"><input type="radio" name="opt_27" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    50%</p></span></label><label class="opt"><input type="radio" name="opt_27" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    25%</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_28" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q29.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What    is the correct order of the three-tier Panchayati Raj structure    from bottom to top in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में नीचे से ऊपर की ओर त्रि</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>स्तरीय    पंचायती राज संरचना का सही    क्रम क्या है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_28" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Panchayat Samiti – Gram Panchayat – Zila    Parishad</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>पंचायत    समिति </span></span>- <span style="font-family:'Nirmala UI'"><span>ग्राम    पंचायत </span></span>- <span style="font-family:'Nirmala UI'"><span>जिला    परिषद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Gram Sabha – Gram Panchayat – Zila    Parishad</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>ग्राम    सभा </span></span>- <span style="font-family:'Nirmala UI'"><span>ग्राम    पंचायत </span></span>- <span style="font-family:'Nirmala UI'"><span>जिला    परिषद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Gram Panchayat – Panchayat Samiti – Zila    Parishad</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>ग्राम    पंचायत </span></span>- <span style="font-family:'Nirmala UI'"><span>पंचायत    समिति </span></span>- <span style="font-family:'Nirmala UI'"><span>जिला    परिषद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     Zila Parishad – Panchayat Samiti – Gram    Panchayat</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>जिला    परिषद </span></span>- <span style="font-family:'Nirmala UI'"><span>पंचायत    समिति </span></span>- <span style="font-family:'Nirmala UI'"><span>ग्राम    पंचायत</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_29" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q30.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of the following is NOT a function under the Twelfth Schedule of    the Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा संविधान की    बारहवीं अनुसूची के तहत एक    कार्य नहीं है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_29" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Public health</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    स्वास्थ्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Foreign trade promotion</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>विदेशी    व्यापार संवर्धन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Urban poverty alleviation</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>शहरी    गरीबी उन्मूलन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Urban planning</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>शहरी    नियोजन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_30" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q31.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of the following statements about the Gram Sabha is correct?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>ग्राम    सभा के बारे में निम्नलिखित    में से कौन सा कथन सही है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_30" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It consists only of elected members of the    Gram Panchayat.</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>इसमें    केवल ग्राम पंचायत के निर्वाचित    सदस्य होते हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It has authority to override the decisions    of the Panchayat.</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>इसके    पास पंचायत के निर्णयों को    रद्द करने का अधिकार है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It meets only once every five years</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>यह    हर पांच साल में केवल एक बार    मिलती है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It comprises all adult voters in the    Panchayat area; its role is defined by state law.</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>इसमें    पंचायत क्षेत्र के सभी वयस्क    मतदाता शामिल होते हैं</span></span>;    <span style="font-family:'Nirmala UI'"><span>इसकी भूमिका    राज्य कानून द्वारा परिभाषित    है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_31" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q32.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>How    are the one-third reserved seats for women distributed across    different categories in local bodies?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्थानीय    निकायों में महिलाओं के लिए    आरक्षित एक</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>तिहाई    सीटें विभिन्न श्रेणियों    में कैसे वितरित की जाती हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_31" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only one-third of the general (unreserved)    seats are reserved for women, excluding reserved-category seats.</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केवल    एक</span></span>-<span style="font-family:'Nirmala UI'"><span>तिहाई    सामान्य </span></span>(<span style="font-family:'Nirmala UI'"><span>गैर</span></span>-<span style="font-family:'Nirmala UI'"><span>आरक्षित</span></span>)    <span style="font-family:'Nirmala UI'"><span>सीटें महिलाओं    के लिए आरक्षित हैं</span></span>,    <span style="font-family:'Nirmala UI'"><span>जिसमें    आरक्षित</span></span>-<span style="font-family:'Nirmala UI'"><span>श्रेणी    की सीटें शामिल नहीं हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    One-third of all seats, including those    reserved for SC</p>    <p style="orphans:0;widows:0;margin-bottom:0in">ST</p>    <p style="orphans:0;widows:0;margin-bottom:0in">OBC    categories, are reserved for women, allowing a seat to be reserved    simultaneously for a woman and for an SC</p>    <p style="orphans:0;widows:0;margin-bottom:0in">ST</p>    <p style="orphans:0;widows:0;margin-bottom:0in">OBC    candidate.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">     SC</p>    <p style="orphans:0;widows:0;margin-bottom:0in">ST</p>    <p style="orphans:0;widows:0;margin-bottom:0in">OBC     <span style="font-family:'Nirmala UI'"><span>श्रेणियों    के लिए आरक्षित सीटों सहित    सभी सीटों में से एक</span></span>-<span style="font-family:'Nirmala UI'"><span>तिहाई    सीटें महिलाओं के लिए आरक्षित    हैं</span></span>, <span style="font-family:'Nirmala UI'"><span>जिससे    एक सीट को एक साथ एक महिला और    एक </span></span>SC</p>    <p style="orphans:0;widows:0;margin-bottom:0in">ST</p>    <p style="orphans:0;widows:0">OBC    <span style="font-family:'Nirmala UI'"><span>उम्मीदवार    के लिए आरक्षित किया जा सकता    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    One-third reservation applies only to    leadership positions such as Sarpanch or Chairperson.</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>एक</span></span>-<span style="font-family:'Nirmala UI'"><span>तिहाई    आरक्षण केवल सरपंच या अध्यक्ष    जैसे नेतृत्व पदों पर लागू    होता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    One-third reservation applies only to rural    Panchayats and not to urban municipal bodies.</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>एक</span></span>-<span style="font-family:'Nirmala UI'"><span>तिहाई    आरक्षण केवल ग्रामीण पंचायतों    पर लागू होता है और शहरी नगर    निकायों पर नहीं।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_32" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q33.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What    is the minimum age to contest in Panchayat elections as per    Article 243F?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span><b>243F    </b><span style="font-family:'Nirmala UI'"><span>के    अनुसार पंचायत चुनावों में    लड़ने के लिए न्यूनतम आयु    क्या है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_32" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    25 years</p>    <p style="orphans:0;widows:0">  25 <span style="font-family:'Nirmala UI'"><span>वर्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    18 years</p>    <p style="orphans:0;widows:0">  18 <span style="font-family:'Nirmala UI'"><span>वर्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    30 years</p>    <p style="orphans:0;widows:0">  30 <span style="font-family:'Nirmala UI'"><span>वर्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    21 years</p>    <p style="orphans:0;widows:0">  21 <span style="font-family:'Nirmala UI'"><span>वर्ष</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_33" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q34.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>According    to the Indian Constitution, every Panchayat, unless sooner    dissolved under any law for the time being in force, shall    continue for _________ years from the date appointed for its first    meeting and no longer.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>प्रत्येक    पंचायत</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जब    तक कि तत्समय प्रवृत किसी    विधि के अधीन पहले ही विघटित    नहीं कर दी जाती है तो</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>अपने    प्रथम अधिवेशन के लिए नियत    तिथि से </span></span><b>_________    </b><span style="font-family:'Nirmala UI'"><span>वर्ष    तक बनी रहेगी</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>और    उससे अधिक नहीं।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_33" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    4</p></span></label><label class="opt"><input type="radio" name="opt_33" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    6</p></span></label><label class="opt"><input type="radio" name="opt_33" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    7</p></span></label><label class="opt"><input type="radio" name="opt_33" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    5</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_34" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q35.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of the following is NOT an elected position under the Panchayati    Raj system in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा भारत में पंचायती    राज व्यवस्था के तहत निर्वाचित    पद नहीं है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_34" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Panchayat Secreatary</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>पंचायत    सचिव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Zila Pramukh</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>जिला    प्रमुख</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sarpanch</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>सरपंच</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Pradhan</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>प्रधान</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_35" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q36.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Prior    to 1992, what was the status of Local Governments in India?</b></p>    <p style="orphans:0;widows:0"><b>1992    </b><span style="font-family:'Nirmala UI'"><span>से    पहले भारत में स्थानीय सरकारों    की स्थिति क्या थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_35" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Autonomous self-governance</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>स्वायत्त    स्वशासन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Constitutional status</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>संवैधानिक    स्थिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Statutory status under State Law</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>राज्य    कानून के तहत वैधानिक स्थिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Directly controlled by the Central    Government</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केंद्र    सरकार द्वारा प्रत्यक्ष रूप    से नियंत्रित</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_36" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q37.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who    among the following is responsible for implementing decisions made    by a Municipal Corporation’s council and standing committees in    India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>नगर    निगम की परिषद और स्थायी    समितियों द्वारा लिएगए    निर्णयों को लागू करने के    लिए निम्नलिखित में से कौन    उत्तरदायी है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_36" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Chairman</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>अध्यक्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Municipal Commissioner</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>नगर    आयुक्त</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Standing Committee Head</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>स्थायी    समिति प्रमुख</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Deputy Mayor</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>उप    महापौर</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_37" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q38.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Following    the provisions of the 73rd Constitutional Amendment 1992, how    frequently are the members of the Gram Sabha expected to meet in a    year?</b></p>    <p style="orphans:0;widows:0"><b>73</b><span style="font-family:'Nirmala UI'"><span>वें    संविधान संशोधन </span></span><b>1992    </b><span style="font-family:'Nirmala UI'"><span>के    प्रावधानों के अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>ग्राम    सभा के सदस्यों से एक वर्ष    में कितनी बार मिलने की अपेक्षा    की जाती है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_37" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Every week</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>प्रत्येक    सप्ताह</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    At least twice in a year</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>वर्ष    में कम से कम दो बार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Once every five years</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>पाँच    वर्षों में एक बार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     Once a month</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>प्रति    माह एक बार</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_38" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q39.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who    among the following is the political head of the municipality in    India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन भारत में नगरपालिका    का राजनीतिक प्रमुख है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_38" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Chief Municipal Officer</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>मुख्य    नगरपालिका अधिकारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Chairman</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>अध्यक्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Mayor</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>महापौर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Municipal Commissioner</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>नगर    आयुक्त</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_39" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q40.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Besides    resolving disputes, what power do the Nyaya Panchayats have in    India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>विवादों    को सुलझाने के अलावा भारत    में न्याय पंचायतों के पास    क्या शक्तियाँ हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_39" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Managing village agriculture</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>गाँव    की कृषि का प्रबंधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Imposing fines on offenders</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>अपराधियों    पर जुर्माना लगाना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Issuing binding contracts</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>बाध्यकारी    अनुबंध जारी करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Levying taxes for village development</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>ग्राम    विकास के लिए कर लगाना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_40" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q41.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>When    were the Municipal Corporations of Calcutta and Bombay    established?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कलकत्ता    और बम्बई नगर निगमों की स्थापना    कब हुई थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_40" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1919</p></span></label><label class="opt"><input type="radio" name="opt_40" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1850</p></span></label><label class="opt"><input type="radio" name="opt_40" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1882</p></span></label><label class="opt"><input type="radio" name="opt_40" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1726</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_41" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q42.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    body primarily exercises the powers delegated through Article 243W    of the Indian Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के अनुच्छेद </span></span><b>243W    </b><span style="font-family:'Nirmala UI'"><span>के    माध्यम से प्रत्यायोजित    शक्तियों का प्रयोग मुख्य    रूप से कौन सा निकाय करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_41" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Municipal Corporations</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>नगर    निगम</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Parliament of India</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>भारत    की संसद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Panchayati Raj Institutions</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>पंचायती    राज संस्थान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     State Legislature</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>राज्य    विधानमंडल</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_42" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q43.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    tier of the Panchayati Raj system in India is involved in    governing the entire district?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में पंचायती राज व्यवस्था    के किस स्तर का संबंध पूरे    जिले के शासन से है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_42" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Village Panchayat</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>ग्राम    पंचायत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Gram Sabha</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>ग्राम    सभा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Block Samiti</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>ब्लॉक    समिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Zila Parishad</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>जिला    परिषद</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_43" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q44.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>How    are Municipal Corporations established in the Union Territories of    India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के केंद्र शासित प्रदेशों    में नगर निगमों की स्थापना    कैसे की जाती है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_43" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     By the Municipal Commissioner</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>नगर    आयुक्त द्वारा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    By an Act of Parliament</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>संसद    के अधिनियम द्वारा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     By State Legislature</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>राज्य    विधानमंडल द्वारा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     By public vote</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>जनमत    द्वारा</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_44" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q45.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What    is the primary function of a Notified Area Committee in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में एक अधिसूचित क्षेत्र    समिति का प्राथमिक कार्य    क्या है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_44" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Oversee military areas to help address    military and civilian issues</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>सैन्य    क्षेत्रों का निरीक्षण करना    ताकि सैन्य और नागरिक मुद्दों    को हल करने में सहायता मिल    सके</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Manage developing towns due to get a    municipality status</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>नगरपालिका    का दर्जा प्राप्त करने वाले    विकासशील कस्बों का प्रबंधन    करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Handle port activities and ensure their    smooth functioning</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>बंदरगाह    की गतिविधियों को संभालना    और उनका सुचारू संचालन    सुनिश्चित करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     Regulate local elections for better local    self-governance</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>बेहतर    स्थानीय स्वशासन के लिए    स्थानीय चुनावों को विनियमित    करना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_45" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q46.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    Indian state was the first to establish the institution of    Panchayat raj?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के किस राज्य में सर्वप्रथम    पंचायत राज संस्था की स्थापना    की गई</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_45" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Punjab</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>पंजाब</span></span></p></span></label><label class="opt"><input type="radio" name="opt_45" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Andhra Pradesh</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>आंध्र    प्रदेश</span></span></p></span></label><label class="opt"><input type="radio" name="opt_45" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rajasthan</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>राजस्थान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_45" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Uttar Pradesh</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>उत्तर    प्रदेश</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_46" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q47.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Name    the committee appointed by Rajiv Gandhi in 1986 on "Revitalization    of Panchayati Raj Institutions for Democracy and Development".</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>A)    Ashok Mehta Committee.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>B)    L.M. Singhvi Committee.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>C)    G.V.K. Rao Committee.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>D)    Balwant Rai Mehta Committee.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>1986    </b><span style="font-family:'Nirmala UI'"><span>में    राजीव गांधी द्वारा </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>लोकतंत्र    और विकास के लिए पंचायती राज    संस्थान के पुनरोद्धार</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>पर    नियुक्त समिति का नाम बताइए।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>A)    </b><span style="font-family:'Nirmala UI'"><span>अशोक    मेहता समिति</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>B)    </b><span style="font-family:'Nirmala UI'"><span>एल</span></span><b>.</b><span style="font-family:'Nirmala UI'"><span>एम</span></span><b>.    </b><span style="font-family:'Nirmala UI'"><span>सिंघवी    समिति</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>C)    </b><span style="font-family:'Nirmala UI'"><span>जी</span></span><b>.</b><span style="font-family:'Nirmala UI'"><span>वी</span></span><b>.</b><span style="font-family:'Nirmala UI'"><span>के</span></span><b>.    </b><span style="font-family:'Nirmala UI'"><span>राव    समिति</span></span></p>    <p style="orphans:0;widows:0"><b>D)    </b><span style="font-family:'Nirmala UI'"><span>बलवंत    राय मेहता समिति</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_46" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    A</p></span></label><label class="opt"><input type="radio" name="opt_46" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    C</p></span></label><label class="opt"><input type="radio" name="opt_46" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    B</p></span></label><label class="opt"><input type="radio" name="opt_46" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    D</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_47" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q48.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>25-30%    of the money earned by a municipal corporation comes from which of    the following taxes?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किसी    नगर निगम द्वारा अर्जित धन    का </span></span><b>25-30%    </b><span style="font-family:'Nirmala UI'"><span>भाग    निम्नलिखित में से किस कर    से प्राप्त होता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_47" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Service tax</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>सेवा    कर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Gift tax</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>उपहार    कर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Property tax</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>संपत्ति    कर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Corporate tax</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>कॉर्पोरेट    कर</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_48" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q49.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of these state governments has implemented PESA act in November    2022?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>इनमें    से किस राज्य सरकार ने नवंबर    </span></span><b>2022    </b><span style="font-family:'Nirmala UI'"><span>में    पंचायत </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>अनुसूचित    क्षेत्रों का विस्तार</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>अधिनियम    </span></span><b>(PESA)    </b><span style="font-family:'Nirmala UI'"><span>लागू    किया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_48" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Uttar Pradesh</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>उत्तर    प्रदेश</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Punjab</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>पंजाब</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Madhya Pradesh</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>मध्य    प्रदेश</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rajasthan</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>राजस्थान</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_49" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q50.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of the following states</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>UTs    has the first 100% fully digital literate Panchayat in India?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किस राज्य</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>केंद्र    शासित प्रदेश में भारत की    पहली </span></span><b>100%    </b><span style="font-family:'Nirmala UI'"><span>पूर्णतः    डिजिटल साक्षर पंचायत है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_49" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Puducherry</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>पुदुचेरी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_49" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Kerala</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>केरल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_49" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Delhi</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>दिल्ली</span></span></p></span></label><label class="opt"><input type="radio" name="opt_49" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Maharashtra</p>    <p style="orphans:0;widows:0">     <span style="font-family:'Nirmala UI'"><span>महाराष्ट्र</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_50" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q51.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    committee recommended Constitutional recognition for the local    government bodies in 1989?</b></p>    <p style="orphans:0;widows:0"><b>1989    </b><span style="font-family:'Nirmala UI'"><span>में    स्थानीय शासन निकायों को    संवैधानिक मान्यता देने की    सिफारिश किस समिति ने की थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_50" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ashok Mehta Committee</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>अशोक    मेहता समिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    PK Thungon Committee</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>पीके    थुंगोन समिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Balwant Rai Committee</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>बलवंत    राय समिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Verma Committee</p>    <p style="orphans:0;widows:0">  <span style="font-family:'Nirmala UI'"><span>वर्मा    समिति</span></span></p></span></label></div>
+          
+        </section>
+  </div>
+
+  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+
+  <div id="result-box">
+    <div class="res-title" id="res-title">Quiz Completed!</div>
+    <div class="res-score" id="res-score">0 / 51</div>
+    <div class="res-msg" id="res-msg"></div>
+  </div>
+
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
+</div>
+
+<!-- Custom Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
+    <p class="modal-text" id="modal-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
+      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const TOTAL = 51;
+  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+
+  const topStatus = document.getElementById('top-status');
+  const resetBtn = document.getElementById('reset-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const resultBox = document.getElementById('result-box');
+  const resTitle = document.getElementById('res-title');
+  const resScore = document.getElementById('res-score');
+  const resMsg = document.getElementById('res-msg');
+
+  const confirmModal = document.getElementById('confirm-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalText = document.getElementById('modal-text');
+  const modalCancel = document.getElementById('modal-cancel');
+  const modalOk = document.getElementById('modal-ok');
+
+  let pendingAction = null;
+
+  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalOk.textContent = okLabel;
+    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
+    pendingAction = onConfirm;
+    confirmModal.classList.add('open');
+  }
+
+  function closeConfirm() {
+    confirmModal.classList.remove('open');
+    pendingAction = null;
+  }
+
+  modalCancel.addEventListener('click', closeConfirm);
+  confirmModal.addEventListener('click', function(e) {
+    if (e.target === confirmModal) closeConfirm();
+  });
+  modalOk.addEventListener('click', function() {
+    const fn = pendingAction;
+    closeConfirm();
+    if (typeof fn === 'function') fn();
+  });
+
+  function clearAllInputs() {
+    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
+      input.checked = false;
+      input.disabled = false;
+    });
+  }
+
+  function resetQuiz() {
+    try {
+      localStorage.removeItem(quizId);
+    } catch (e) {
+      console.error("Could not clear localStorage:", e);
+    }
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.remove('locked');
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.checked = false;
+        input.disabled = false;
+      });
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
+    });
+
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function lockQuiz(scoreData) {
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.add('locked');
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.disabled = true;
+      });
+
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        const inputEl = opt.querySelector('input[type="radio"]');
+        const inputVal = inputEl.value;
+        const isCorrectOption = correctVals.includes(inputVal);
+
+        if (isCorrectOption) {
+          opt.classList.add('correct');
+        } else if (scoreData.choices && scoreData.choices[q.id] === inputVal && !isCorrectOption) {
+          opt.classList.add('wrong');
+        }
+
+        if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
+          inputEl.checked = true;
+        }
+      });
+
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.add('show');
+    });
+
+    if (submitBtn) submitBtn.style.display = 'none';
+    if (resultBox) resultBox.style.display = 'block';
+    if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+
+    if (scoreData.isPrevious) {
+      if (resTitle) {
+        resTitle.textContent = 'Previous Attempt Loaded';
+        resTitle.style.color = '#1a73e8';
+      }
+      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+    } else {
+      if (resTitle) {
+        resTitle.textContent = 'Quiz Submitted Successfully!';
+        resTitle.style.color = '#10b981';
+      }
+      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  }
+
+  function performSubmit() {
+    let finalScore = 0;
+    let userChoices = {};
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const selectedInput = q.querySelector('input[type="radio"]:checked');
+
+      if (selectedInput) {
+        const selectedVal = selectedInput.value;
+        userChoices[q.id] = selectedVal;
+        if (correctVals.includes(selectedVal)) {
+          finalScore++;
+        }
+      }
+    });
+
+    const scoreData = {
+      score: finalScore,
+      total: TOTAL,
+      choices: userChoices,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      localStorage.setItem(quizId, JSON.stringify(scoreData));
+    } catch (e) {
+      console.error("Could not save to localStorage:", e);
+    }
+
+    scoreData.isPrevious = false;
+    lockQuiz(scoreData);
+  }
+
+  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
+  let hasSavedAttempt = false;
+  try {
+    const savedData = localStorage.getItem(quizId);
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      if (parsed && typeof parsed.score === 'number') {
+        parsed.isPrevious = true;
+        lockQuiz(parsed);
+        hasSavedAttempt = true;
+      }
+    }
+  } catch (e) {
+    console.error("Local storage error:", e);
+  }
+
+  if (!hasSavedAttempt) {
+    clearAllInputs();
+  }
+
+  // 2. Handle Reset Button Click
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      openConfirm(
+        'Reset Quiz?',
+        'This will clear all your answers and score so you can attempt the quiz again.',
+        'Yes, Reset',
+        true,
+        resetQuiz
+      );
+    });
+  }
+
+  // 3. Handle Submit Button Click (supports partial attempts)
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      let attempted = 0;
+      document.querySelectorAll('.q').forEach(function(q) {
+        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      });
+
+      const msg = attempted < TOTAL
+        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
+        : 'Are you sure you want to submit your answers?';
+
+      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+    });
+  }
+})();
+</script>
+</body>
+</html>

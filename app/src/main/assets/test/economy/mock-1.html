@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LECTURE-1 BASICS OF ECONOMY — Quiz</title>
+<style>
+  * { box-sizing: border-box; overflow-wrap: break-word; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f4f5f7; color: #1c1e21;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
+  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+
+  /* Sticky Top Bar */
+  #top-bar {
+    position: sticky; top: 10px; z-index: 30;
+    background: #0f172a; color: #fff; border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  }
+  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  #reset-btn {
+    background: #ef4444; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    transition: background .15s, transform .1s; white-space: nowrap;
+  }
+  #reset-btn:hover { background: #dc2626; }
+  #reset-btn:active { transform: scale(0.97); }
+
+  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
+  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
+  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
+    cursor: pointer; transition: all .2s ease; background: #fff;
+  }
+  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
+  .opt-body p { margin: 0; }
+
+  /* Post-Submit / Locked State Styles */
+  .q.locked .opt { cursor: default; }
+  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
+  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+
+  /* Solutions initially hidden */
+  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
+  .sol.show { display: block; animation: fadeIn 0.4s ease; }
+  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
+
+  /* Branding */
+  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
+  .credit-foot { text-align: center; margin-top: 30px; }
+  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* UI Elements */
+  #submit-btn {
+    display: block; width: 100%; max-width: 400px; margin: 30px auto;
+    background: #1a73e8; color: white; border: none; border-radius: 12px;
+    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  }
+  #submit-btn:hover { background: #1557b0; }
+  #submit-btn:active { transform: scale(0.98); }
+
+  #result-box {
+    display: none; background: #fff; border-radius: 12px; padding: 24px;
+    text-align: center; margin: 30px auto; max-width: 500px;
+    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
+  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+
+  /* Custom Confirmation Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
+    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
+  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; }
+  .modal-btn {
+    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    border: none; cursor: pointer; transition: opacity .15s;
+  }
+  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
+  .modal-btn.confirm { background: #1a73e8; color: #fff; }
+  .modal-btn.danger { background: #ef4444; color: #fff; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>LECTURE-1 BASICS OF ECONOMY — Quiz</h1>
+  <div class="meta">Total Questions: 63</div>
+  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
+
+  <div id="top-bar">
+    <span id="top-status">Questions: 63</span>
+    <button id="reset-btn" type="button">Reset Quiz</button>
+  </div>
+
+  <div id="quiz-container">
+    
+        <section class="q" id="q_0" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is considered a part of India's manufacturing sector?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किसे भारत के विनिर्माण    क्षेत्रक का भाग माना जाता    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Fishing activities  /  <span style="font-family:'Nirmala UI'"><span>मत्स्य    पालन गतिविधियाँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Textile production  /  <span style="font-family:'Nirmala UI'"><span>वस्त्र    उत्पादन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Agriculture farming  /  <span style="font-family:'Nirmala UI'"><span>कृषि    खेती</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Mining operations  /  <span style="font-family:'Nirmala UI'"><span>खनन    कार्य</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_1" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is an example of a tertiary activity in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    विकल्प भारत में तृतीयक    क्रियाकलाप का एक उदाहरण    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Textile manufacturing  /  <span style="font-family:'Nirmala UI'"><span>वस्त्र    विनिर्माण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Banking services  /  <span style="font-family:'Nirmala UI'"><span>बैंकिंग    सेवाएं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Mining coal  /  <span style="font-family:'Nirmala UI'"><span>कोयला    खनन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Agricultural production  /  <span style="font-family:'Nirmala UI'"><span>कृषि    उत्पादन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_2" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What occupational    pattern predominantly characterised India's workforce at the time    of independence in 1947?</b></p>    <p style="orphans:0;widows:0"><b>1947    </b><span style="font-family:'Nirmala UI'"><span>में    स्वतंत्रता के समय भारत के    कार्यबल का मुख्य व्यावसायिक    पैटर्न </span></span><b>(occupational    pattern) </b><span style="font-family:'Nirmala UI'"><span>किस    विशेषता से युक्त था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Dominance of industrial employment across India     /  <span style="font-family:'Nirmala UI'"><span>संपूर्ण    भारत में औद्योगिक रोजगार    की प्रमुखता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Balanced distribution across major sectors     /    <span style="font-family:'Nirmala UI'"><span>प्रमुख    क्षेत्रों में संतुलित वितरण    </span></span><br> <br>     </p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Dominance of agricultural employment across India     /  <span style="font-family:'Nirmala UI'"><span>संपूर्ण    भारत में कृषि रोजगार की    प्रमुखता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Dominance of service employment across India     /  <span style="font-family:'Nirmala UI'"><span>संपूर्ण    भारत में सेवा रोजगार की    प्रमुखता</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_3" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In macroeconomic    sectoral accounting, how is the tertiary sector functionally    demarcated from primary and secondary production?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>समष्टि    आर्थिक क्षेत्रीय लेखांकन    में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>तृतीयक    क्षेत्र को प्राथमिक और    द्वितीयक उत्पादन से कार्यात्मक    रूप से कैसे पृथक किया जाता    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    By generating immaterial utility and infrastructural support    rather than tangible physical commodities  /     <span style="font-family:'Nirmala UI'"><span>मूर्त    भौतिक वस्तुओं के स्थान पर    अमूर्त उपयोगिता और अवसंरचना    सहायता का सृजन करके</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    By operating completely outside formal monetary exchange systems    through non-economic civic labor  /     <span style="font-family:'Nirmala UI'"><span>गैर</span></span>-<span style="font-family:'Nirmala UI'"><span>आर्थिक    नागरिक श्रम के माध्यम से    औपचारिक मौद्रिक विनिमय    प्रणालियों के पूरी तरह से    बाहर परिचालन से</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    By relying solely upon the direct appropriation of biophysical    yields from natural ecosystems  /  <span style="font-family:'Nirmala UI'"><span>प्राकृतिक    पारिस्थितिकी तंत्र से    प्राप्त होने वाली जैवभौतिकीय    उपज के प्रत्यक्ष विनियोजन    पर पूरी तरह निर्भर रहकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    By engaging exclusively in the direct physical transformation and    chemical synthesis of organic matter  /     <span style="font-family:'Nirmala UI'"><span>कार्बनिक    पदार्थों के प्रत्यक्ष भौतिक    रूपांतरण और रासायनिक संश्लेषण    में विशेष रूप से संलग्न होकर</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_4" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Why is livelihood    diversification promoted as an important strategy for rural    development in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में ग्रामीण विकास के लिए    जीविका विविधीकरण को एक    महत्वपूर्ण रणनीति के रूप    में क्यों बढ़ावा दिया जाता    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Reduce the number of rural income sources  /     <span style="font-family:'Nirmala UI'"><span>ग्रामीण    आय स्रोतों की संख्या को कम    करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Eliminate agricultural employment entirely     /  <span style="font-family:'Nirmala UI'"><span>कृषि    रोजगार को पूरी तरह से समाप्त    करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Reduce sole dependence on agriculture  /     <span style="font-family:'Nirmala UI'"><span>कृषि पर    एकमात्र निर्भरता को कम करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Encourage greater migration to cities  /     <span style="font-family:'Nirmala UI'"><span>शहरों    की ओर अपेक्षाकृत अधिक प्रवास    को प्रोत्साहित करना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_5" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What was the main    feature of the Indian economy before Independence?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्वतंत्रता    से पहले भारतीय अर्थव्यवस्था    की मुख्य विशेषता क्या थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    High level of urbanisation  /  <span style="font-family:'Nirmala UI'"><span>उच्च    स्तर का शहरीकरण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Predominance of agriculture  /  <span style="font-family:'Nirmala UI'"><span>कृषि    की प्रधानता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Large-scale modern manufacturing  /  <span style="font-family:'Nirmala UI'"><span>बड़े    पैमाने पर आधुनिक विनिर्माण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Rapid industrialisation  /  <span style="font-family:'Nirmala UI'"><span>तीव्र    औद्योगीकरण</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_6" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is an example of a business activity where a company contracts    specific services to an external firm, often located in another    country?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    व्यावसायिक गतिविधि का एक    उदाहरण है जहाँ एक कंपनी किसी    बाहरी फर्म</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जो    प्रायः दूसरे देश में स्थित    है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>को    विशिष्ट सेवाएँ अनुबंधित    करती है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Nationalisation of banks  /  <span style="font-family:'Nirmala UI'"><span>बैंकों    का राष्ट्रीयकरण </span></span>(Nationalisation    of banks)</p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Public distribution system  /  <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    वितरण प्रणाली </span></span>(Public    distribution system)</p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Import of agricultural products  /  <span style="font-family:'Nirmala UI'"><span>कृषि    उत्पादों का आयात </span></span>(Import    of agricultural products)</p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Business Process Outsourcing  /  <span style="font-family:'Nirmala UI'"><span>व्यवसाय    प्रक्रिया आउटसोर्सिंग    </span></span>(Business Process Outsourcing)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_7" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>With respect to the    classification of economic activities in India, imparting    education belongs to which sector of the economy, and what is the    primary basis for this classification?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में आर्थिक गतिविधियों के    वर्गीकरण के संदर्भ में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>शिक्षा    प्रदान करना अर्थव्यवस्था    के किस क्षेत्र से संबंधित    है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>और    इस वर्गीकरण का प्राथमिक    आधार क्या है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Secondary sector, because it involves the conversion of inputs    into finished goods.  /  <span style="font-family:'Nirmala UI'"><span>द्वितीयक    क्षेत्र</span></span>, <span style="font-family:'Nirmala UI'"><span>क्योंकि    इसमें निवेशों </span></span>(<span style="font-family:'Nirmala UI'"><span>इनपुट</span></span>)    <span style="font-family:'Nirmala UI'"><span>का तैयार    वस्तुओं में रूपांतरण शामिल    होता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Primary sector, because it is directly linked with the use of    natural resources.  /  <span style="font-family:'Nirmala UI'"><span>प्राथमिक    क्षेत्र</span></span>, <span style="font-family:'Nirmala UI'"><span>क्योंकि    यह प्राकृतिक संसाधनों के    उपयोग से प्रत्यक्ष रूप से    जुड़ा है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Primary sector, because it mainly supports agricultural production    activities.  /  <span style="font-family:'Nirmala UI'"><span>प्राथमिक    क्षेत्र</span></span>, <span style="font-family:'Nirmala UI'"><span>क्योंकि    यह मुख्यतः कृषि उत्पादन    गतिविधियों को सहायता प्रदान    करता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Tertiary sector, because it provides knowledge and skill-based    services.  /  <span style="font-family:'Nirmala UI'"><span>तृतीयक    क्षेत्र</span></span>, <span style="font-family:'Nirmala UI'"><span>क्योंकि    यह ज्ञान और कौशल आधारित    सेवाएँ प्रदान करता है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_8" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which type of industry    is owned and operated by producers or suppliers of raw materials,    workers, or both?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    प्रकार के उद्योगों का    स्वामित्व और संचालन कच्चे    माल के उत्पादकों या    आपूर्तिकर्ताओं</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>कामगारों    अथवा दोनों द्वारा होता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Cooperative sector industry  /  <span style="font-family:'Nirmala UI'"><span>सहकारी    क्षेत्र के उद्योग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Joint sector industry  /  <span style="font-family:'Nirmala UI'"><span>संयुक्त    क्षेत्र के उद्योग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Public sector industry  /  <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    क्षेत्र के उद्योग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Private sector industry  /  <span style="font-family:'Nirmala UI'"><span>निजी    क्षेत्र के उद्योग</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_9" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which sector provides    services that support production and trade activities?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    क्षेत्रक उत्पादन और व्यापार    गतिविधियों को सहायता प्रदान    करने वाली सेवाएं प्रदान    करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Quaternary sector  /  <span style="font-family:'Nirmala UI'"><span>चतुर्थक    क्षेत्रक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Secondary sector  /  <span style="font-family:'Nirmala UI'"><span>द्वितीयक    क्षेत्रक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Primary sector  /  <span style="font-family:'Nirmala UI'"><span>प्राथमिक    क्षेत्रक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Tertiary sector  /  <span style="font-family:'Nirmala UI'"><span>तृतीयक    क्षेत्रक</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_10" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In the context of the    Indian economy, which factor enhances the effectiveness of human    development policies by ensuring equitable access to education,    healthcare, employment, and other opportunities?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    अर्थव्यवस्था के संदर्भ    में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>शिक्षा</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>स्वास्थ्य    सेवा</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>रोज़गार    और अन्य अवसरों तक समान पहुँच    सुनिश्चित करके मानव विकास    नीतियों की प्रभावशीलता को    कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    कारक बढ़ाता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Social inclusion  /  <span style="font-family:'Nirmala UI'"><span>सामाजिक    समावेशन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Population growth  /  <span style="font-family:'Nirmala UI'"><span>जनसंख्या    वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Fiscal discipline  /    <span style="font-family:'Nirmala UI'"><span>राजकोषीय    अनुशासन </span></span><br> <br>     </p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Economic growth  /  <span style="font-family:'Nirmala UI'"><span>आर्थिक    वृद्धि</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_11" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which sector accounted    for the largest share of India’s workforce in the occupational    structure on the eve of Independence?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्वतंत्रता    की पूर्व संध्या पर व्यावसायिक    संरचना में भारत के कार्यबल    की सबसे बड़ी हिस्सेदारी    किस क्षेत्र की थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Agriculture sector  /  <span style="font-family:'Nirmala UI'"><span>कृषि    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Services sector  /  <span style="font-family:'Nirmala UI'"><span>सेवा    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Manufacturing sector  /  <span style="font-family:'Nirmala UI'"><span>विनिर्माण    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Mining sector  /  <span style="font-family:'Nirmala UI'"><span>खनन    क्षेत्र</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_12" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The internationally    recognised Mumbai Dabbawala service is an example of which type of    economic activity?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अंतर्राष्ट्रीय    स्तर पर मान्यता प्राप्त</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>मुंबई    डब्बावाला सेवा</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>किस    प्रकार की आर्थिक गतिविधि    का एक उदाहरण है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Quinary activity  /  <span style="font-family:'Nirmala UI'"><span>पंचमक    गतिविधि </span></span>(Quinary activity)</p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Tertiary activity  /  <span style="font-family:'Nirmala UI'"><span>तृतीयक    गतिविधि </span></span>(Tertiary activity)</p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Secondary activity  /  <span style="font-family:'Nirmala UI'"><span>द्वितीयक    गतिविधि </span></span>(Secondary activity)</p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Primary activity  /  <span style="font-family:'Nirmala UI'"><span>प्राथमिक    गतिविधि </span></span>(Primary activity)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_13" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    activity is classified as a tertiary activity in the Indian    economy?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सी    गतिविधि भारतीय अर्थव्यवस्था    में एक तृतीयक गतिविधि के    रूप में वर्गीकृत है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Wheat farming  /  <span style="font-family:'Nirmala UI'"><span>गेहूं    की खेती </span></span>(Wheat farming)</p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Manufacturing units  /  <span style="font-family:'Nirmala UI'"><span>विनिर्माण    इकाइयां </span></span>(Manufacturing units)</p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Transport services  /  <span style="font-family:'Nirmala UI'"><span>परिवहन    सेवाएं </span></span>(Transport services)</p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Iron ore mining  /  <span style="font-family:'Nirmala UI'"><span>लौह    अयस्क खनन </span></span>(Iron ore mining)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_14" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>With respect to the    classification of economic activities in India, which of the    following groups comprises only tertiary-sector occupations?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में आर्थिक गतिविधियों के    वर्गीकरण के संबंध में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किस समूह में केवल    तृतीयक क्षेत्र के व्यवसाय    शामिल हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Banking, insurance and warehousing  /     <span style="font-family:'Nirmala UI'"><span>बैंकिंग</span></span>,    <span style="font-family:'Nirmala UI'"><span>बीमा और    मालभंडारण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Steel production, livestock rearing and transportation     /  <span style="font-family:'Nirmala UI'"><span>इस्पात    उत्पादन</span></span>, <span style="font-family:'Nirmala UI'"><span>पशुधन    पालन और परिवहन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Farming, banking and textile manufacturing     /  <span style="font-family:'Nirmala UI'"><span>कृषि</span></span>,    <span style="font-family:'Nirmala UI'"><span>बैंकिंग    और वस्त्र विनिर्माण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Forestry, mining and fishing  /  <span style="font-family:'Nirmala UI'"><span>वानिकी</span></span>,    <span style="font-family:'Nirmala UI'"><span>खनन और    मत्स्यन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_15" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    best describes the Indian economy on the eve of Independence in    1947?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    विकल्प</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>वर्ष    </span></span><b>1947    </b><span style="font-family:'Nirmala UI'"><span>में    स्वतंत्रता के समय भारतीय    अर्थव्यवस्था का सर्वोत्तम    वर्णन करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Highly industrialised and economically developed     /  <span style="font-family:'Nirmala UI'"><span>अत्यधिक    औद्योगिकृत और आर्थिक रूप    से विकसित</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Mainly service-based and economically developed     /  <span style="font-family:'Nirmala UI'"><span>मुख्यतः    सेवा</span></span>-<span style="font-family:'Nirmala UI'"><span>आधारित    और आर्थिक रूप से विकसित</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Predominantly agrarian and economically underdeveloped     /  <span style="font-family:'Nirmala UI'"><span>मुख्यतः    कृषि प्रधान और आर्थिक रूप    से अल्पविकसित</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Rapidly modernised and economically prosperous     /  <span style="font-family:'Nirmala UI'"><span>तीव्रता    से आधुनिकीकृत और आर्थिक    रूप से समृद्ध</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_16" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Between 1950 and 1990,    which Indian sector's GDP share declined despite remaining the    largest employment provider?</b></p>    <p style="orphans:0;widows:0"><b>1950    </b><span style="font-family:'Nirmala UI'"><span>और    </span></span><b>1990    </b><span style="font-family:'Nirmala UI'"><span>के    बीच</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>सबसे    बड़ा रोजगार प्रदाता बने    रहते हुए भी किस भारतीय    क्षेत्रक की </span></span><b>GDP    </b><span style="font-family:'Nirmala UI'"><span>हिस्सेदारी    में गिरावट आई</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    The agricultural sector  /  <span style="font-family:'Nirmala UI'"><span>कृषि    क्षेत्रक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    The industrial sector  /  <span style="font-family:'Nirmala UI'"><span>औद्योगिक    क्षेत्रक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    The banking sector  /  <span style="font-family:'Nirmala UI'"><span>बैंकिंग    क्षेत्रक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    The service sector  /  <span style="font-family:'Nirmala UI'"><span>सेवा    क्षेत्रक</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_17" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which one of the    following is a characteristic feature of tertiary activities?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सी</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>तृतीयक    गतिविधियों की एक अभिलाक्षणिक    विशेषता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    They convert physical raw materials into finished goods.     /    <span style="font-family:'Nirmala UI'"><span>वे    भौतिक कच्चे माल को तैयार    माल में परिवर्तित करती हैं।    </span></span><br> <br>     </p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    They are mainly involved in extracting natural resources.     /  <span style="font-family:'Nirmala UI'"><span>वे मुख्य    रूप से प्राकृतिक संसाधनों    के दोहन में शामिल होती हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    They are mainly involved in agricultural production.     /    <span style="font-family:'Nirmala UI'"><span>वे    मुख्य रूप से कृषि उत्पादन    में शामिल होती हैं। </span></span><br> <br>     </p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    They provide services rather than produce tangible goods.     /  <span style="font-family:'Nirmala UI'"><span>वे मूर्त    वस्‍तु का उत्पादन करने के    स्थान पर सेवाएँ प्रदान करती    हैं।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_18" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>At the time of India’s    independence in 1947, approximately what percentage of the total    working population was directly dependent on the agricultural    sector for their livelihood?</b></p>    <p style="orphans:0;widows:0"><b>1947    </b><span style="font-family:'Nirmala UI'"><span>में    भारत की स्वतंत्रता के समय</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>कुल    कार्यशील जनसंख्या का लगभग    कितना प्रतिशत भाग अपनी    आजीविका के लिए प्रत्यक्ष    रूप से कृषि पर निर्भर था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    15 to 20 percent  /  15 <span style="font-family:'Nirmala UI'"><span>से    </span></span>20 <span style="font-family:'Nirmala UI'"><span>प्रतिशत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    50 to 55 percent  /  50 <span style="font-family:'Nirmala UI'"><span>से    </span></span>55 <span style="font-family:'Nirmala UI'"><span>प्रतिशत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    70 to 75 percent  /  70 <span style="font-family:'Nirmala UI'"><span>से    </span></span>75 <span style="font-family:'Nirmala UI'"><span>प्रतिशत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    35 to 40 percent  /  35 <span style="font-family:'Nirmala UI'"><span>से    </span></span>40 <span style="font-family:'Nirmala UI'"><span>प्रतिशत</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_19" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In the context of the    Indian economy, the abbreviation "PSUs" refers to which    of the following?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    अर्थव्यवस्था के संदर्भ    में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>संक्षिप्त    नाम </span></span><b>"PSUs"    </b><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किसे संदर्भित करता    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Public Supply Unions  /  <span style="font-family:'Nirmala UI'"><span>पब्लिक    सप्लाई यूनियन्स</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Public Sector Undertakings  /  <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    क्षेत्र के उपक्रम</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Public Service Units  /  <span style="font-family:'Nirmala UI'"><span>पब्लिक    सर्विस यूनिट्स</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Public Security Utilities  /  <span style="font-family:'Nirmala UI'"><span>पब्लिक    सिक्योरिटी यूटिलिटीज़</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_20" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>How does improved Indian    rural infrastructure directly support rural economic development?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>उन्नत    भारतीय ग्रामीण अवसंरचना</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>ग्रामीण    आर्थिक विकास में प्रत्यक्ष    रूप से कैसे सहायता करती है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It transfers agricultural land ownership  /     <span style="font-family:'Nirmala UI'"><span>कृषि    भूमि स्वामित्व को हस्‍तांतरित    करती है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It reduces rural population growth  /     <span style="font-family:'Nirmala UI'"><span>ग्रामीण    जनसंख्या वृद्धि को कम करती    है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It improves access to markets and essential services     /  <span style="font-family:'Nirmala UI'"><span>बाजारों    और आवश्यक सेवाओं तक पहुंच    में सुधार करती है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It eliminates regional income inequalities     /  <span style="font-family:'Nirmala UI'"><span>क्षेत्रीय    आय असमानताओं को समाप्त करती    है</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_21" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is an example of employment in India's informal sector?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भारत    के अनौपचारिक क्षेत्र में    रोज़गार का एक उदाहरण है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Engineers working in government projects  /     <span style="font-family:'Nirmala UI'"><span>सरकारी    परियोजनाओं में कार्यरत    इंजीनियर्स</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Managers in multinational companies  /     <span style="font-family:'Nirmala UI'"><span>बहुराष्ट्रीय    </span></span>(multinational) <span style="font-family:'Nirmala UI'"><span>कंपनियों    में प्रबंधक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Street vendors operating without registration     /  <span style="font-family:'Nirmala UI'"><span>बिना    पंजीकरण के संचालित स्ट्रीट    वेंडर्स </span></span>(Street vendors)</p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Employees in large public enterprises  /     <span style="font-family:'Nirmala UI'"><span>बड़े    सार्वजनिक उद्यमों में    कर्मचारी</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_22" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Between 1947 and 1991, a    large proportion of India's workforce was employed in which type    of economic activity?</b></p>    <p style="orphans:0;widows:0"><b>1947    </b><span style="font-family:'Nirmala UI'"><span>और    </span></span><b>1991    </b><span style="font-family:'Nirmala UI'"><span>के    बीच</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भारत    के कार्यबल का एक बड़ा हिस्सा    किस प्रकार की आर्थिक गतिविधि    में कार्यरत था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Organized sector  /  <span style="font-family:'Nirmala UI'"><span>संगठित    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Informal (unorganized) sector  /  <span style="font-family:'Nirmala UI'"><span>अनौपचारिक    </span></span>(<span style="font-family:'Nirmala UI'"><span>असंगठित</span></span>)    <span style="font-family:'Nirmala UI'"><span>क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Cooperative sector  /  <span style="font-family:'Nirmala UI'"><span>सहकारी    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Public sector  /  <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    क्षेत्र</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_23" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In the classification of    economic activities, which sector directly encompasses the    manufacturing, construction, and industrial processing of raw    materials?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>आर्थिक    क्रियाकलापों के वर्गीकरण    में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    क्षेत्रक कच्चे माल के    विनिर्माण</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>निर्माण    और औद्योगिक प्रसंस्करण को    प्रत्यक्ष रूप से सम्मिलित    करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Primary sector  /  <span style="font-family:'Nirmala UI'"><span>प्राथमिक    क्षेत्रक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Secondary sector  /  <span style="font-family:'Nirmala UI'"><span>द्वितीयक    क्षेत्रक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Quaternary sector  /  <span style="font-family:'Nirmala UI'"><span>चतुर्थक    क्षेत्रक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Tertiary sector  /  <span style="font-family:'Nirmala UI'"><span>तृतीयक    क्षेत्रक</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_24" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which structural feature    of the Indian economy before independence contributed most to    rural social inequality?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्वतंत्रता    से पहले भारतीय अर्थव्यवस्था    की किस संरचनात्मक विशेषता    ने ग्रामीण सामाजिक असमानता    में सबसे अधिक योगदान दिया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Predominance of small farmer-owned agricultural holdings     /  <span style="font-family:'Nirmala UI'"><span>किसान</span></span>-<span style="font-family:'Nirmala UI'"><span>स्वामित्व    वाली छोटी कृषि भूमि की अधिकता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">      Equal distribution of agricultural land <br>      /    <span style="font-family:'Nirmala UI'"><span>कृषि    भूमि का समान वितरण </span></span><br> <br>     </p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Concentration of land in the hands of a few zamindars     /  <span style="font-family:'Nirmala UI'"><span>कुछ ही    जमींदारों के पास भूमि की    अधिकता हो जाना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">      Universal access to formal education <br>      /    <span style="font-family:'Nirmala UI'"><span>औपचारिक    शिक्षा तक सार्वभौमिक पहुंच    </span></span><br> <br>     </p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_25" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which type of    economic system do the government and the market together answer    the questions of what to produce, how to produce, and how to    distribute?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    प्रकार की आर्थिक प्रणाली    में सरकार और बाज़ार मिलकर    यह तय करते हैं कि क्या उत्पादन    करना है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>कैसे    उत्पादन करना है और उसका    वितरण कैसे करना है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Capitalist economy  /  <span style="font-family:'Nirmala UI'"><span>पूंजीवादी    अर्थव्यवस्था</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Socialist economy  /  <span style="font-family:'Nirmala UI'"><span>समाजवादी    अर्थव्यवस्था</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Mixed economy  /  <span style="font-family:'Nirmala UI'"><span>मिश्रित    अर्थव्यवस्था</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Traditional economy  /  <span style="font-family:'Nirmala UI'"><span>पारंपरिक    अर्थव्यवस्था</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_26" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q27.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What is meant by the    opportunity cost?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अवसर    लागत से क्या तात्पर्य है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_26" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Fixed cost  /  <span style="font-family:'Nirmala UI'"><span>निश्चित    लागत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Monetary cost  /  <span style="font-family:'Nirmala UI'"><span>मौद्रिक    लागत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Cost of production  /  <span style="font-family:'Nirmala UI'"><span>उत्पादन    की लागत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Next best alternative foregone  /  <span style="font-family:'Nirmala UI'"><span>अगला    सबसे अच्छा विकल्प जिसे छोड़    दिया गया हो</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_27" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q28.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    best distinguishes economics from many other social sciences?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा विकल्प अर्थशास्त्र    को कई अन्य सामाजिक विज्ञानों    से सबसे अच्छी तरह अलग करता    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_27" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It studies only the creation and accumulation of wealth.     /  <span style="font-family:'Nirmala UI'"><span>यह केवल    धन के सृजन और संचय का अध्ययन    करता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It focuses on how scarce resources are allocated among competing    uses.  /  <span style="font-family:'Nirmala UI'"><span>यह    इस बात पर ध्यान केंद्रित    करता है कि प्रतिस्पर्धी    उपयोगों के बीच दुर्लभ संसाधनों    को कैसे आवंटित किया जाता    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It excludes psychological and social influences on human    behaviour.  /  <span style="font-family:'Nirmala UI'"><span>यह    मानव व्यवहार पर मनोवैज्ञानिक    और सामाजिक प्रभावों को बाहर    रखता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It is concerned exclusively with production and exchange.     /  <span style="font-family:'Nirmala UI'"><span>यह    विशिष्ट रूप से केवल उत्पादन    और विनिमय से संबंधित है।</span></span></p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">    <b>Correct Answer:</b> B</p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>Explanation:</b>    Economics primarily studies how scarce resources are allocated    among competing uses.</p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>Important    SSC Facts:</b>Scarcity is a fundamental concept in economics.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">Resources are    limited, but human wants are unlimited.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">Allocation    involves choices and trade-offs.</p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>SSC Exam    Tip:</b> Understanding resource allocation is crucial for    economics questions.</p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span><b>सही    उत्तर</b></span></span><b>:</b> B</p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span><b>व्याख्या</b></span></span><b>:</b>    <span style="font-family:'Nirmala UI'"><span>अर्थशास्त्र    मुख्य रूप से इस बात का अध्ययन    करता है कि प्रतिस्पर्धी    उपयोगों के बीच दुर्लभ संसाधनों    को कैसे आवंटित किया जाता    है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span><b>महत्वपूर्ण    </b></span></span><b>SSC </b><span style="font-family:'Nirmala UI'"><span><b>तथ्य</b></span></span><b>:</b><span style="font-family:'Nirmala UI'"><span>दुर्लभता    अर्थशास्त्र में एक मूलभूत    अवधारणा है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>संसाधन    सीमित हैं</span></span>, <span style="font-family:'Nirmala UI'"><span>लेकिन    मानवीय इच्छाएं असीमित हैं।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>आवंटन    में चुनाव और व्यापार</span></span>-<span style="font-family:'Nirmala UI'"><span>बंदी    शामिल हैं।</span></span></p>    <p style="orphans:0;widows:0"><b>SSC </b><span style="font-family:'Nirmala UI'"><span><b>परीक्षा    टिप</b></span></span><b>:</b> <span style="font-family:'Nirmala UI'"><span>संसाधन    आवंटन को समझना अर्थशास्त्र    के प्रश्नों के लिए महत्वपूर्ण    है।</span></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_28" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q29.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What was the main model    adopted for Indian economic planning after Independence?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्वतंत्रता    के बाद भारतीय आर्थिक नियोजन    के लिए अपनाया गया मुख्य मॉडल    क्या था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_28" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Pure capitalism  /  <span style="font-family:'Nirmala UI'"><span>शुद्ध    पूंजीवाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Mixed economy  /  <span style="font-family:'Nirmala UI'"><span>मिश्रित    अर्थव्यवस्था</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Pure socialism  /  <span style="font-family:'Nirmala UI'"><span>शुद्ध    समाजवाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Laissez-faire  /  <span style="font-family:'Nirmala UI'"><span>अहस्तक्षेप</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_29" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q30.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Toothbrush, cycle, bread    are examples of which types of goods?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>टूथब्रश</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>साइकिल</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>ब्रेड    किस प्रकार की वस्तुओं के    उदाहरण हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_29" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Inferior goods  /  <span style="font-family:'Nirmala UI'"><span>अवर    वस्तुएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Consumer goods  /  <span style="font-family:'Nirmala UI'"><span>उपभोक्ता    वस्तुएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Capital goods  /  <span style="font-family:'Nirmala UI'"><span>पूँजीगत    वस्तुएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Intermediate goods  /  <span style="font-family:'Nirmala UI'"><span>मध्यवर्ती    वस्तुएँ</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_30" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q31.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who is regarded as the    founding father of modern economics, which was earlier known as    political economy? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>आधुनिक    अर्थशास्त्र जिसे पहले    राजनीतिक अर्थव्यवस्था के    रूप में जाना जाता था</span></span><b>,     </b><span style="font-family:'Nirmala UI'"><span>संस्थापक    पिता किसे माना जाता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_30" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    David Ricardo  /  <span style="font-family:'Nirmala UI'"><span>डेविड    रिकार्डो</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    John Maynard Keynes  /  <span style="font-family:'Nirmala UI'"><span>जॉन    मेनार्ड कीन्स</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Adam Smith  /  <span style="font-family:'Nirmala UI'"><span>एडम    स्मिथ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Alfred Marshall  /  <span style="font-family:'Nirmala UI'"><span>अल्फ्रेड    मार्शल</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_31" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q32.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is the defining characteristic of an economic agent?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सी एक आर्थिक एजेंट    की परिभाषित विशेषता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_31" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Their role as a producer of goods and services.     /  <span style="font-family:'Nirmala UI'"><span>वस्तुओं    और सेवाओं के उत्पादक के रूप    में उनकी भूमिका।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Their function as a consumer of final products.     /  <span style="font-family:'Nirmala UI'"><span>अंतिम    उत्पादों के उपभोक्ता के    रूप में उनका कार्य।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Their ability to make economic decisions.  /     <span style="font-family:'Nirmala UI'"><span>आर्थिक    निर्णय लेने की उनकी क्षमता।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Their involvement in setting interest rates.     /  <span style="font-family:'Nirmala UI'"><span>ब्याज    दरें निर्धारित करने में    उनकी भागीदारी।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_32" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q33.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>India's    post-independence economic model is often described as a 'mixed    economy'. What does this imply?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के स्वतंत्रता</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>प्राप्ति    के बाद के आर्थिक मॉडल को    अक्सर </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>मिश्रित    अर्थव्यवस्था</span></span><b>'    (Mixed Economy) </b><span style="font-family:'Nirmala UI'"><span>कहा    जाता है। इसका क्या अर्थ है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_32" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Economic activities are solely controlled by the government    (public sector).   /  <span style="font-family:'Nirmala UI'"><span>आर्थिक    गतिविधियाँ केवल सरकार    </span></span>(<span style="font-family:'Nirmala UI'"><span>सार्वजनिक    क्षेत्र</span></span>) <span style="font-family:'Nirmala UI'"><span>द्वारा    नियंत्रित होती हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Economic activities are completely free from government    intervention.   /  <span style="font-family:'Nirmala UI'"><span>आर्थिक    गतिविधियाँ पूरी तरह से    सरकारी हस्तक्षेप से मुक्त    होती हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Co-existence of both public and private sectors in economic    activities.   /  <span style="font-family:'Nirmala UI'"><span>आर्थिक    गतिविधियों में सार्वजनिक    और निजी क्षेत्रों का सह</span></span>-<span style="font-family:'Nirmala UI'"><span>अस्तित्व    होता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Dominance of foreign companies in all major economic sectors.      /  <span style="font-family:'Nirmala UI'"><span>सभी    प्रमुख आर्थिक क्षेत्रों    में विदेशी कंपनियों का    प्रभुत्व होता है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_33" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q34.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is not a function of government in a mixed economy?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    मिश्रित अर्थव्यवस्था में    सरकार का कार्य नहीं है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_33" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Setting prices of all goods  /  <span style="font-family:'Nirmala UI'"><span>सभी    वस्तुओं के मूल्य निर्धारित    करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Regulation of markets  /  <span style="font-family:'Nirmala UI'"><span>बाजारों    का विनियमन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Provision of public goods  /  <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    वस्तुओं का प्रावधान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Redistribution of income  /  <span style="font-family:'Nirmala UI'"><span>आय    का पुनर्वितरण</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_34" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q35.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What is another name for    a market economy?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>बाज़ार    अर्थव्यवस्था का दूसरा नाम    क्या है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_34" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Communism  /  <span style="font-family:'Nirmala UI'"><span>साम्यवाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Feudalism  /  <span style="font-family:'Nirmala UI'"><span>सामंतवाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Capitalism  /  <span style="font-family:'Nirmala UI'"><span>पूंजीवाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Socialism  /  <span style="font-family:'Nirmala UI'"><span>समाजवाद</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_35" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q36.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which segment of the    Indian economy constitutes the second-largest source of employment    after agriculture?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    अर्थव्यवस्था का कौन सा    क्षेत्र कृषि के बाद रोजगार    का दूसरा सबसे बड़ा स्रोत    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_35" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Large-scale capital-intensive industrial enterprises     /  <span style="font-family:'Nirmala UI'"><span>बड़े    पैमाने के पूंजी</span></span>-<span style="font-family:'Nirmala UI'"><span>गहन    औद्योगिक उद्यम</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Micro, Small, and Medium Enterprises (MSMEs)     /  <span style="font-family:'Nirmala UI'"><span>सूक्ष्म</span></span>,    <span style="font-family:'Nirmala UI'"><span>लघु और मध्यम    उद्यम </span></span>(MSMEs)</p></span></label><label class="opt"><input type="radio" name="opt_35" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Information Technology and software services     /  <span style="font-family:'Nirmala UI'"><span>सूचना    प्रौद्योगिकी और सॉफ्टवेयर    सेवाएं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Transport and logistics infrastructure  /     <span style="font-family:'Nirmala UI'"><span>परिवहन    और लॉजिस्टिक्स बुनियादी    ढांचा</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_36" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q37.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    sectors includes activities like trade, transport, and    communication in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में निम्नलिखित में से किस    क्षेत्रक में व्यापार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>परिवहन    और संचार जैसी गतिविधियां    शामिल हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_36" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Tertiary  /  <span style="font-family:'Nirmala UI'"><span>तृतीयक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Primary  /  <span style="font-family:'Nirmala UI'"><span>प्राथमिक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Secondary  /  <span style="font-family:'Nirmala UI'"><span>द्वितीयक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Quinary  /  <span style="font-family:'Nirmala UI'"><span>पंचभागी</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_37" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q38.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>After gaining    Independence, what type of economic system did India implement as    its development strategy?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्वतंत्रता    प्राप्त करने के बाद</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भारत    ने अपनी विकास रणनीति के रूप    में किस तरह की आर्थिक व्यवस्था    को लागू किया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_37" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Free market capitalism with minimal state intervention     /  <span style="font-family:'Nirmala UI'"><span>न्यूनतम    राज्य हस्तक्षेप के साथ मुक्त    बाजार पूंजीवाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Traditional agrarian structure without structural reforms     /  <span style="font-family:'Nirmala UI'"><span>संरचनात्मक    सुधारों के बिना पारंपरिक    कृषीय संरचना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Mixed economy combining public and private sectors     /  <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    और निजी क्षेत्रों को मिलाकर    बनी मिश्रित अर्थव्यवस्था</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Socialist system eliminating private ownership     /  <span style="font-family:'Nirmala UI'"><span>निजी    स्वामित्व को समाप्त करने    वाली समाजवादी व्यवस्था</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_38" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q39.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which sector in India    includes activities such as cotton textile production and iron and    steel manufacturing?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>सूती    वस्त्र उत्पादन और लोहा एवं    इस्पात निर्माण जैसी गतिविधियां    किस क्षेत्र के अंतर्गत शामिल    हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_38" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Primary sector  /  <span style="font-family:'Nirmala UI'"><span>प्राथमिक    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Tertiary sector  /  <span style="font-family:'Nirmala UI'"><span>तृतीयक    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Quaternary sector  /  <span style="font-family:'Nirmala UI'"><span>चतुर्थक    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Secondary sector  /  <span style="font-family:'Nirmala UI'"><span>द्वितीयक    क्षेत्र</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_39" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q40.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is </b><b>NOT </b><b>a    characteristic of tertiary services?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सी    तृतीयक सेवाओं की एक विशेषता    <b>नहीं</b>    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_39" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Directly processes natural resources  /  <span style="font-family:'Nirmala UI'"><span>यह    प्रत्यक्ष रूप से प्राकृतिक    संसाधनों का प्रसंस्करण    करता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Often located in urban areas  /  <span style="font-family:'Nirmala UI'"><span>यह    प्रायः शहरी क्षेत्रों में    स्थित होता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Includes tourism, banking, and trade  /     <span style="font-family:'Nirmala UI'"><span>इसमें    पर्यटन</span></span>, <span style="font-family:'Nirmala UI'"><span>बैंकिंग    और व्यापार शामिल हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Involves face-to-face or remote interaction     /  <span style="font-family:'Nirmala UI'"><span>इसमें    आमने</span></span>-<span style="font-family:'Nirmala UI'"><span>सामने    या दूरस्थ अन्योन्यक्रिया    शामिल है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_40" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q41.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of the following statement is correct regarding Handloom    sector?</b><b><br> </b><b>I.    Handloom sector is capital-intensive.</b><b><br> </b><b>II.    It requires fully skilled workers.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>हस्तकरघा    क्षेत्र के संदर्भ में    निम्नलिखित में से कौन सा    कथन सही है</span></span><b>?</b><b><br> </b><b>I.    </b><span style="font-family:'Nirmala UI'"><span>हस्तकरघा    क्षेत्र पूंजी</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>प्रधान    है।</span></span><b><br> </b><b>II.    </b><span style="font-family:'Nirmala UI'"><span>इसके    लिए पूर्णतः कुशल श्रमिकों    की आवश्यकता होती है।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_40" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only I  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>I</p></span></label><label class="opt"><input type="radio" name="opt_40" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only II  /     <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_40" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Both I and II     /  I <span style="font-family:'Nirmala UI'"><span>तथा    </span></span>II <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_40" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Neither I nor II     /  <span style="font-family:'Nirmala UI'"><span>ना    तो </span></span>I <span style="font-family:'Nirmala UI'"><span>तथा    ना ही </span></span>II</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_41" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q42.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of the following economic activity is included in the primary    sector?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सी आर्थिक गतिविधि    प्राथमिक क्षेत्र में शामिल    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_41" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Trade and logistics     /  <span style="font-family:'Nirmala UI'"><span>व्यापार    और उपयोगी सामग्री</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Healthcare  /     <span style="font-family:'Nirmala UI'"><span>स्वास्थ्य    देखभाल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Manufacturing     /  <span style="font-family:'Nirmala UI'"><span>विनिर्माण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Fishing  /     <span style="font-family:'Nirmala UI'"><span>मत्स्य    पालन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_42" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q43.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What economic phenomenon    did the term 'Hindu Rate of Growth' originally describe?</b></p>    <p style="orphans:0;widows:0"><b>'</b><span style="font-family:'Nirmala UI'"><span>हिंदू    वृद्धि दर</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>शब्द    मूल रूप से किस आर्थिक घटना    का वर्णन करता था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_42" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    India's high population growth  /  <span style="font-family:'Nirmala UI'"><span>भारत    की उच्च जनसंख्या वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    India's high spiritual growth  /  <span style="font-family:'Nirmala UI'"><span>भारत    की उच्च आध्यात्मिक वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    India's slow economic growth (around 3-4%)     /  <span style="font-family:'Nirmala UI'"><span>भारत    की धीमी आर्थिक वृद्धि </span></span>(<span style="font-family:'Nirmala UI'"><span>लगभग    </span></span>3-4%)</p></span></label><label class="opt"><input type="radio" name="opt_42" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    India's high import taxes  /  <span style="font-family:'Nirmala UI'"><span>भारत    के उच्च आयात कर</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_43" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q44.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of these is a    'Public Sector' company?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>इनमें    से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सी    एक </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>सार्वजनिक    क्षेत्र</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>की    कंपनी है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_43" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Reliance Industries  /  <span style="font-family:'Nirmala UI'"><span>रिलायंस    इंडस्ट्रीज</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Tata Motors  /  <span style="font-family:'Nirmala UI'"><span>टाटा    मोटर्स</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Indian Oil Corporation  /  <span style="font-family:'Nirmala UI'"><span>इंडियन    ऑयल कॉर्पोरेशन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Infosys  /  <span style="font-family:'Nirmala UI'"><span>इन्फोसिस</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_44" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q45.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of these is an    example of the 'Primary Sector' of the economy?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अर्थव्यवस्था    के </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>प्राथमिक    क्षेत्र</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>का    एक उदाहरण इनमें से कौन सा    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_44" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    A car factory  /  <span style="font-family:'Nirmala UI'"><span>एक    कार फैक्ट्री</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    A bank  /  <span style="font-family:'Nirmala UI'"><span>एक    बैंक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Farming  /  <span style="font-family:'Nirmala UI'"><span>कृषि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    A software company  /  <span style="font-family:'Nirmala UI'"><span>एक    सॉफ्टवेयर कंपनी</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_45" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q46.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Software development and    scientific research are  activities associated with which sector    of the economy? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सॉफ्टवेयर    विकास और वैज्ञानिक अनुसंधान    अर्थव्यवस्था के किस क्षेत्र    से संबंधित क्रियाकलाप हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_45" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Primary  /  <span style="font-family:'Nirmala UI'"><span>प्राथमिक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_45" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Secondary  /  <span style="font-family:'Nirmala UI'"><span>द्वितीयक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_45" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Tertiary  /  <span style="font-family:'Nirmala UI'"><span>तृतीयक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_45" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Quaternary  /  <span style="font-family:'Nirmala UI'"><span>चतुर्थक</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_46" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q47.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is an example of a "public good"?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>सार्वजनिक    वस्तु</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>का    उदाहरण है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_46" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Public transport  /  <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    परिवहन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_46" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Private parks  /  <span style="font-family:'Nirmala UI'"><span>निजी    पार्क</span></span></p></span></label><label class="opt"><input type="radio" name="opt_46" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Police services  /  <span style="font-family:'Nirmala UI'"><span>पुलिस    सेवाएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_46" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Electricity  /  <span style="font-family:'Nirmala UI'"><span>बिजली</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_47" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q48.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Identify the tertiary    activity from among the following.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से तृतीयक गतिविधि की    पहचान करें।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_47" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Biotechnology  /  <span style="font-family:'Nirmala UI'"><span>जैव    प्रौद्योगिकी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Real estate  /  <span style="font-family:'Nirmala UI'"><span>रियल    एस्टेट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Drink industry  /  <span style="font-family:'Nirmala UI'"><span>पेय    उद्योग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Construction industry  /  <span style="font-family:'Nirmala UI'"><span>निर्माण    उद्योग</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_48" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q49.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What is the primary    sector of the Indian economy mainly concerned with?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    अर्थव्यवस्था में प्राथमिक    क्षेत्र मुख्यतः किस गतिविधि    से संबंधित होता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_48" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Manufacturing  /  <span style="font-family:'Nirmala UI'"><span>विनिर्माण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Mining  /  <span style="font-family:'Nirmala UI'"><span>खनन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Agriculture  /  <span style="font-family:'Nirmala UI'"><span>कृषि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Banking  /  <span style="font-family:'Nirmala UI'"><span>बैंकिंग</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_49" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q50.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Why is infrastructure    referred to as the 'wheels' of economic growth? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>बुनियादी    ढांचे को आर्थिक विकास के    </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>पहिए</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>के    रूप में क्यों जाना जाता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_49" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It is part of international trade.  /  <span style="font-family:'Nirmala UI'"><span>यह    अंतर्राष्ट्रीय व्यापार    का हिस्सा है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_49" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It supports currency circulation.   /  <span style="font-family:'Nirmala UI'"><span>यह    मुद्रा परिसंचरण का समर्थन    करता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_49" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It enables delivery of goods, services and access.     /  <span style="font-family:'Nirmala UI'"><span>यह    वस्तुओं</span></span>, <span style="font-family:'Nirmala UI'"><span>सेवाओं    और पहुंच को सक्षम बनाता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_49" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It helps in stabilising inflation.  /  <span style="font-family:'Nirmala UI'"><span>यह    मुद्रास्फीति को स्थिर करने    में मदद करता है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_50" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q51.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Tourism is classified as    a tertiary activity because it involves: </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पर्यटन    को तृतीयक गतिविधि के रूप    में वर्गीकृत किया गया है    क्योंकि इसमें निम्नलिखित    शामिल हैं</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_50" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    extracting natural resources  /  <span style="font-family:'Nirmala UI'"><span>प्राकृतिक    संसाधनों का दोहन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    production of goods  /  <span style="font-family:'Nirmala UI'"><span>वस्तुओं    का उत्पादन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    selling of machinery  /  <span style="font-family:'Nirmala UI'"><span>मशीनरी    की बिक्री</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    providing services to people  /  <span style="font-family:'Nirmala UI'"><span>लोगों    को सेवाएं प्रदान करना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_51" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q52.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A mixed economy involves    both private and public ownership. What was a distinctive feature    of India's mixed economy model?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक    मिश्रित अर्थव्यवस्था में    निजी और सार्वजनिक दोनों    स्वामित्व शामिल होते हैं।    भारत के मिश्रित अर्थव्यवस्था    मॉडल की एक विशिष्ट विशेषता    क्या थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_51" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Public sector dominance in core industries      /  <span style="font-family:'Nirmala UI'"><span>प्रमुख    उद्योगों में सार्वजनिक    क्षेत्र का प्रभुत्व</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Absence of licensing  /  <span style="font-family:'Nirmala UI'"><span>लाइसेंसिंग    का अभाव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Full privatisation  /  <span style="font-family:'Nirmala UI'"><span>पूर्ण    निजीकरण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Focus on consumerism   /  <span style="font-family:'Nirmala UI'"><span>उपभोक्तावाद    पर ध्यान</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_52" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q53.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which sector(s) employed    the largest share of the working population in India on the eve of    independence? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्वतंत्रता    की पूर्व संध्या पर भारत में    कार्यशील जनसंख्या का सबसे    बड़ा हिस्सा किस क्षेत्र    </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>क्षेत्रों</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>में    कार्यरत था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_52" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Secondary sector  /  <span style="font-family:'Nirmala UI'"><span>द्वितीयक    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Primary sector  /  <span style="font-family:'Nirmala UI'"><span>प्राथमिक    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Both tertiary and secondary sectors  /     <span style="font-family:'Nirmala UI'"><span>तृतीयक    और द्वितीयक दोनों क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Tertiary sector  /  <span style="font-family:'Nirmala UI'"><span>तृतीयक    क्षेत्र</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_53" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q54.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which public sector    organisation is the largest provider of surface transport services    in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में कौन सा सार्वजनिक क्षेत्र    का संगठन सतह परिवहन सेवाओं    का सबसे बड़ा प्रदाता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_53" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Shipping Corporation of India  /  <span style="font-family:'Nirmala UI'"><span>भारतीय    शिपिंग निगम</span></span></p></span></label><label class="opt"><input type="radio" name="opt_53" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    National Highways Authority of India (NHAI)     /  <span style="font-family:'Nirmala UI'"><span>भारतीय    राष्ट्रीय राजमार्ग प्राधिकरण    </span></span>(NHAI)</p></span></label><label class="opt"><input type="radio" name="opt_53" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Indian Railways  /  <span style="font-family:'Nirmala UI'"><span>भारतीय    रेलवे</span></span></p></span></label><label class="opt"><input type="radio" name="opt_53" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    State Transport Corporation  /  <span style="font-family:'Nirmala UI'"><span>राज्य    परिवहन निगम</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_54" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q55.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    economic activities falls under the primary sector?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सी    आर्थिक गतिविधि प्राथमिक    क्षेत्र के अंतर्गत आती है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_54" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Mining  /  <span style="font-family:'Nirmala UI'"><span>खनन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Education  /  <span style="font-family:'Nirmala UI'"><span>शिक्षा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Banking  /  <span style="font-family:'Nirmala UI'"><span>बैंकिंग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Manufacturing  /  <span style="font-family:'Nirmala UI'"><span>विनिर्माण</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_55" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q56.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is a part of the secondary sector in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन भारत में द्वितीयक    क्षेत्र का भाग है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_55" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Teaching  /  <span style="font-family:'Nirmala UI'"><span>शिक्षण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_55" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Weaving cotton fabric  /  <span style="font-family:'Nirmala UI'"><span>सूती    कपड़े की बुनाई</span></span></p></span></label><label class="opt"><input type="radio" name="opt_55" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Farming  /  <span style="font-family:'Nirmala UI'"><span>कृषि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_55" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Fishing  /  <span style="font-family:'Nirmala UI'"><span>मछली    पकड़ना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_56" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q57.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    best reflects the change in sector importance in India over time?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>समय    के साथ भारत में क्षेत्रीय    महत्व में हुए परिवर्तन को    निम्नलिखित में से कौन सबसे    अच्छी प्रकार से दर्शाता    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_56" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Tertiary → Primary → Secondary  /     <span style="font-family:'Nirmala UI'"><span>तृतीयक    → प्राथमिक → द्वितीयक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_56" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Primary → Secondary → Tertiary  /     <span style="font-family:'Nirmala UI'"><span>प्राथमिक    → द्वितीयक → तृतीयक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_56" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Secondary → Primary → Tertiary  /     <span style="font-family:'Nirmala UI'"><span>द्वितीयक    → प्राथमिक → तृतीयक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_56" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Tertiary → Secondary → Primary  /     <span style="font-family:'Nirmala UI'"><span>तृतीयक    → द्वितीयक → प्राथमिक</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_57" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q58.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Indian economy is a/an:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    अर्थव्यवस्था एक</span></span><b>/</b><span style="font-family:'Nirmala UI'"><span>एक    है</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_57" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    traditional economy  /  <span style="font-family:'Nirmala UI'"><span>पारंपरिक    अर्थव्यवस्था</span></span></p></span></label><label class="opt"><input type="radio" name="opt_57" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    command economy  /  <span style="font-family:'Nirmala UI'"><span>निर्देशित    अर्थव्यवस्था</span></span></p></span></label><label class="opt"><input type="radio" name="opt_57" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    market economy  /  <span style="font-family:'Nirmala UI'"><span>बाजार    अर्थव्यवस्था</span></span></p></span></label><label class="opt"><input type="radio" name="opt_57" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    mixed economy  /  <span style="font-family:'Nirmala UI'"><span>मिश्रित    अर्थव्यवस्था</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_58" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q59.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>"This sector of    economic activities involves processing of new materials derived    from primary sector into products for sale or consumption."    Which sector of the economy is being talked about in the    information given above?</b></p>    <p style="orphans:0;widows:0"><b>"</b><span style="font-family:'Nirmala UI'"><span>आर्थिक    गतिविधियों के इस क्षेत्र    में प्राथमिक क्षेत्र से    प्राप्त कच्चे माल की बिक्री    या उपभोग के लिए उत्पादों    में संसाधित करना शामिल है।</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>ऊपर    दी गई जानकारी में अर्थव्यवस्था    के किस क्षेत्र की बात की जा    रही है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_58" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Secondary  /  <span style="font-family:'Nirmala UI'"><span>द्वितीयक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Tertiary  /  <span style="font-family:'Nirmala UI'"><span>तृतीयक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Quaternary  /  <span style="font-family:'Nirmala UI'"><span>चतुर्थक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Quinary  /  <span style="font-family:'Nirmala UI'"><span>पंचम</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_59" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q60.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The ______ sector of an    economy involves groups of activities related with extraction of    raw materials directly from nature.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अर्थव्यवस्था    के </span></span><b>______    </b><span style="font-family:'Nirmala UI'"><span>क्षेत्र    में प्रकृति से सीधे कच्चे    माल के निष्कर्षण से संबंधित    गतिविधियों का समूह शामिल    होता है।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_59" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Primary  /  <span style="font-family:'Nirmala UI'"><span>प्राथमिक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Secondary  /  <span style="font-family:'Nirmala UI'"><span>द्वितीयक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Tertiary  /  <span style="font-family:'Nirmala UI'"><span>तृतीयक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Quinary  /  <span style="font-family:'Nirmala UI'"><span>पंचधारी</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_60" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q61.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who gave the scarcity    definition of economics?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अर्थशास्त्र    में अभाव की परिभाषा किसने    दी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_60" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Adam Smith  /  <span style="font-family:'Nirmala UI'"><span>एडम    स्मिथ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_60" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    P.A. Samuelson  /  <span style="font-family:'Nirmala UI'"><span>पी</span></span>.<span style="font-family:'Nirmala UI'"><span>ए</span></span>.    <span style="font-family:'Nirmala UI'"><span>सैमुएलसन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_60" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Alfred Marshall  /  <span style="font-family:'Nirmala UI'"><span>अल्फ्रेड    मार्शल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_60" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Lionel Robbins  /  <span style="font-family:'Nirmala UI'"><span>लियोनेल    रॉबिन्स</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_61" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q62.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which economic systems    generally give preference to planning to make economic policies?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कौन    सी आर्थिक प्रणालियाँ आर्थिक    नीतियाँ बनाने के लिए आम तौर    पर नियोजन को प्राथमिकता    देती हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_61" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Both socialist and mixed economies  /     <span style="font-family:'Nirmala UI'"><span>समाजवादी    और मिश्रित दोनों अर्थव्यवस्थाएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_61" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Mixed and capitalist economies  /  <span style="font-family:'Nirmala UI'"><span>मिश्रित    और पूँजीवादी अर्थव्यवस्थाएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_61" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Capitalist economies only  /  <span style="font-family:'Nirmala UI'"><span>केवल    पूँजीवादी अर्थव्यवस्थाएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_61" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">     Both capitalist and socialist economies  /     <span style="font-family:'Nirmala UI'"><span>पूँजीवादी    और समाजवादी दोनों अर्थव्यवस्थाएँ</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_62" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q63.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Goods and services that    are provided by the government to all the people and whose    consumption is not rivalrous are known as: </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सरकार    द्वारा सभी लोगों को प्रदान    की जाने वाली वस्तुएँ और    सेवाएँ जिनका उपभोग प्रतिस्पर्धी    नहीं है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>उन्हें    क्या कहा जाता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_62" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    public goods  /  <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    वस्तुएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_62" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    final goods   /  <span style="font-family:'Nirmala UI'"><span>अंतिम    वस्तुएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_62" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    private goods  /  <span style="font-family:'Nirmala UI'"><span>निजी    वस्तुएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_62" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    intermediate goods  /  <span style="font-family:'Nirmala UI'"><span>मध्यवर्ती    वस्तुएँ</span></span></p></span></label></div>
+          
+        </section>
+  </div>
+
+  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+
+  <div id="result-box">
+    <div class="res-title" id="res-title">Quiz Completed!</div>
+    <div class="res-score" id="res-score">0 / 63</div>
+    <div class="res-msg" id="res-msg"></div>
+  </div>
+
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
+</div>
+
+<!-- Custom Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
+    <p class="modal-text" id="modal-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
+      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const TOTAL = 63;
+  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+
+  const topStatus = document.getElementById('top-status');
+  const resetBtn = document.getElementById('reset-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const resultBox = document.getElementById('result-box');
+  const resTitle = document.getElementById('res-title');
+  const resScore = document.getElementById('res-score');
+  const resMsg = document.getElementById('res-msg');
+
+  const confirmModal = document.getElementById('confirm-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalText = document.getElementById('modal-text');
+  const modalCancel = document.getElementById('modal-cancel');
+  const modalOk = document.getElementById('modal-ok');
+
+  let pendingAction = null;
+
+  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalOk.textContent = okLabel;
+    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
+    pendingAction = onConfirm;
+    confirmModal.classList.add('open');
+  }
+
+  function closeConfirm() {
+    confirmModal.classList.remove('open');
+    pendingAction = null;
+  }
+
+  modalCancel.addEventListener('click', closeConfirm);
+  confirmModal.addEventListener('click', function(e) {
+    if (e.target === confirmModal) closeConfirm();
+  });
+  modalOk.addEventListener('click', function() {
+    const fn = pendingAction;
+    closeConfirm();
+    if (typeof fn === 'function') fn();
+  });
+
+  function clearAllInputs() {
+    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
+      input.checked = false;
+      input.disabled = false;
+    });
+  }
+
+  function resetQuiz() {
+    try {
+      localStorage.removeItem(quizId);
+    } catch (e) {
+      console.error("Could not clear localStorage:", e);
+    }
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.remove('locked');
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.checked = false;
+        input.disabled = false;
+      });
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
+    });
+
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function lockQuiz(scoreData) {
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.add('locked');
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.disabled = true;
+      });
+
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        const inputEl = opt.querySelector('input[type="radio"]');
+        const inputVal = inputEl.value;
+        const isCorrectOption = correctVals.includes(inputVal);
+
+        if (isCorrectOption) {
+          opt.classList.add('correct');
+        } else if (scoreData.choices && scoreData.choices[q.id] === inputVal && !isCorrectOption) {
+          opt.classList.add('wrong');
+        }
+
+        if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
+          inputEl.checked = true;
+        }
+      });
+
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.add('show');
+    });
+
+    if (submitBtn) submitBtn.style.display = 'none';
+    if (resultBox) resultBox.style.display = 'block';
+    if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+
+    if (scoreData.isPrevious) {
+      if (resTitle) {
+        resTitle.textContent = 'Previous Attempt Loaded';
+        resTitle.style.color = '#1a73e8';
+      }
+      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+    } else {
+      if (resTitle) {
+        resTitle.textContent = 'Quiz Submitted Successfully!';
+        resTitle.style.color = '#10b981';
+      }
+      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  }
+
+  function performSubmit() {
+    let finalScore = 0;
+    let userChoices = {};
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const selectedInput = q.querySelector('input[type="radio"]:checked');
+
+      if (selectedInput) {
+        const selectedVal = selectedInput.value;
+        userChoices[q.id] = selectedVal;
+        if (correctVals.includes(selectedVal)) {
+          finalScore++;
+        }
+      }
+    });
+
+    const scoreData = {
+      score: finalScore,
+      total: TOTAL,
+      choices: userChoices,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      localStorage.setItem(quizId, JSON.stringify(scoreData));
+    } catch (e) {
+      console.error("Could not save to localStorage:", e);
+    }
+
+    scoreData.isPrevious = false;
+    lockQuiz(scoreData);
+  }
+
+  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
+  let hasSavedAttempt = false;
+  try {
+    const savedData = localStorage.getItem(quizId);
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      if (parsed && typeof parsed.score === 'number') {
+        parsed.isPrevious = true;
+        lockQuiz(parsed);
+        hasSavedAttempt = true;
+      }
+    }
+  } catch (e) {
+    console.error("Local storage error:", e);
+  }
+
+  if (!hasSavedAttempt) {
+    clearAllInputs();
+  }
+
+  // 2. Handle Reset Button Click
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      openConfirm(
+        'Reset Quiz?',
+        'This will clear all your answers and score so you can attempt the quiz again.',
+        'Yes, Reset',
+        true,
+        resetQuiz
+      );
+    });
+  }
+
+  // 3. Handle Submit Button Click (supports partial attempts)
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      let attempted = 0;
+      document.querySelectorAll('.q').forEach(function(q) {
+        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      });
+
+      const msg = attempted < TOTAL
+        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
+        : 'Are you sure you want to submit your answers?';
+
+      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+    });
+  }
+})();
+</script>
+</body>
+</html>

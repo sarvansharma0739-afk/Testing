@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH SSC Ratio-3</title>
+<style>
+  * { box-sizing: border-box; overflow-wrap: break-word; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f4f5f7; color: #1c1e21;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
+  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+
+  /* Sticky Top Bar */
+  #top-bar {
+    position: sticky; top: 10px; z-index: 30;
+    background: #0f172a; color: #fff; border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  }
+  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  #reset-btn {
+    background: #ef4444; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    transition: background .15s, transform .1s; white-space: nowrap;
+  }
+  #reset-btn:hover { background: #dc2626; }
+  #reset-btn:active { transform: scale(0.97); }
+
+  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
+  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
+  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
+    cursor: pointer; transition: all .2s ease; background: #fff;
+  }
+  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
+  .opt-body p { margin: 0; }
+
+  /* Post-Submit / Locked State Styles */
+  .q.locked .opt { cursor: default; }
+  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
+  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+
+  /* Solutions initially hidden */
+  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
+  .sol.show { display: block; animation: fadeIn 0.4s ease; }
+  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
+
+  /* Branding */
+  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
+  .credit-foot { text-align: center; margin-top: 30px; }
+  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* UI Elements */
+  #submit-btn {
+    display: block; width: 100%; max-width: 400px; margin: 30px auto;
+    background: #1a73e8; color: white; border: none; border-radius: 12px;
+    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  }
+  #submit-btn:hover { background: #1557b0; }
+  #submit-btn:active { transform: scale(0.98); }
+
+  #result-box {
+    display: none; background: #fff; border-radius: 12px; padding: 24px;
+    text-align: center; margin: 30px auto; max-width: 500px;
+    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
+  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+
+  /* Custom Confirmation Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
+    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
+  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; }
+  .modal-btn {
+    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    border: none; cursor: pointer; transition: opacity .15s;
+  }
+  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
+  .modal-btn.confirm { background: #1a73e8; color: #fff; }
+  .modal-btn.danger { background: #ef4444; color: #fff; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>MATH SSC Ratio-3</h1>
+  <div class="meta">Total Questions: 20</div>
+  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
+
+  <div id="top-bar">
+    <span id="top-status">Questions: 20</span>
+    <button id="reset-btn" type="button">Reset Quiz</button>
+  </div>
+
+  <div id="quiz-container">
+    
+        <section class="q" id="q_0" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>If a/(b+c) = 2/3 and b/(c+a) = 1/2 then what is the value of c/(a+b)?<br>(b+c) = 2<br>(c+a) = 1</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि a<br>3 तथा b<br>2 है, तो c<br>(a+b) का मान क्या है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 4/11</p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 11/4</p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 7/15</p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 15/4</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 4/11</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 4/11</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_1" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Rupees 11,250 are divided among A, B and C so that A may receive one-half as much as B and C together receive and B receives one-fourth of what A and C together receive. The share of A is more than that of B by:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>11,250 रूपए A, B और C में इस तरह बांटे गए है कि A का भाग B और C के कुल भाग का आधा है और B का भाग A और C के कुल भाग का एक-चौथाई है<br>तो A का भाग B के भाग से कितना ज्यादा है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 2500</p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 1500</p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 1800</p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 650</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 1500</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 1500</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_2" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>A sum of Rs 3200 was to be divided among A, B, C and D in the ratio 4:6:7:3. But by Mistake, it was divided in the ratio 3:5:6:2. As a result, who got 16 2/3 % less than her due?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>3200 रुपये की राशि को A, B, C और D के बीच 4:6:7:3 के अनुपात में विभाजित किया जाना था। लेकिन गलती से यह 3:5:6:2 के अनुपात में विभाजित हो गया, परिणामस्वरूप किसे अपने हिस्से से 16 2<br>3 % कम हिस्सा प्राप्त हुआ?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) C</p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) A</p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) B</p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) D</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) D</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) D</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_3" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>By mistake, instead of dividing Rs.117 among A, B and C in the ratio 12:13:14 it was divided in the ratio 2:3:4. Who gains the most and by how much?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक 117 रूपये के राशि को A,B और C मे 12:13:14 विभाजित करने की जगह 2:3:4 अनुपात में विभाजित कर दिया। तब किसके हिस्से में सबसे ज्यादा राशि आयी और कितनी?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) A, Rs.28</p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) B, Rs.3</p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) C, Rs.20</p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) C, Rs.10</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) C, Rs.10</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) C, Rs.10</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_4" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>A sum (in Rs) is distributed between A, B and C in the ratio of 9:6:11. If A gives Rs 500 from his share to C then the ratio of A, B and C becomes 4:3:6. What is the total share of B and C in the beginning?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किसी धनराशि (रूपयों में) को A, B और C के बीच में 9 : 6 : 11 के अनुपात में बाँटा जाता है। यदि A अपने हिस्से से 500 रूपए C को दे देता है, तब A, B और C के हिस्सों का अनुपात 4:3:6 हो जाता है। B और C के आरंभिक हिस्सों का योग (रूपयों में) कितना होगा?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) Rs. 8,500</p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) Rs. 9,100</p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) Rs. 7,800</p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) Rs. 7,500</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) Rs. 8,500</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) Rs. 8,500</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_5" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The price of a rubber is Rs 3. The price of 20 rubbers is equal to that of three pens. The price of a pen equal to that of two pencils and the price of six pencils is equal to that of five markers. What is the price of one marker?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक रबड़ की कीमत 3 रुपये है। 20 रबड़ की कीमत तीन पेन की कीमत के बराबर है। एक पेन की कीमत दो पेंसिल की कीमत के बराबर है और छह पेंसिल की कीमत पांच मार्करों की कीमत के बराबर है। एक मार्कर की कीमत क्या है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) Rs 9</p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) Rs 12</p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) Rs 13.50</p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) Rs 15</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) Rs 12</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) Rs 12</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_6" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The ratio of the number of boys in section A and B of a class is 2:3 and the ratio between the total number of students (boys and girls) in section A and that in section B is 3:4. If the number of girls in B is 50% of the number of boys in B, then what will be the ratio between the number of girls in A and B?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक कक्षा के अनुभाग A और B में लड़कों की संख्या का अनुपात 2:3 है तथा अनुभाग A और अनुभाग B में कुल विद्यार्थियों (लड़कों और लड़कियों) की संख्या का अनुपात 3:4 है। यदि B में लड़कियों की संख्या, B में लड़कों की संख्या की 50% है, तो A और B में लड़कियों की संख्या का अनुपात कितना होगा?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 2:3</p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 11:12</p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 3:5</p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 5:6</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 11:12</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 11:12</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_7" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The ratio of the quantities imported of steel and iron in 2018 was 3:2 and in 2020 it was 1:1. The ratio of the quantities imported of steel in 2018 and 2020 was 4:3. What was ratio of the quantities imported of iron in 2018 and 2020?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>2018 में आयात किए गए स्टील और लोहे की मात्राओं का अनुपात 3:2 था और 2020 में आयात किए गए स्टील और लोहे की मात्राओं का अनुपात 1:1 था| 2018 और 2020 में स्टील की आयात की गई मात्राओं का अनुपात 4:3 था| 2018 और 2020 में लोहे की आयात की गई मात्राओं का अनुपात ज्ञात कीजिए|</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 11:12</p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 7:5</p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 8:9</p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 7:9</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 8:9</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 8:9</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_8" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The ratio of the incomes of A and B is 1:2 and that of their expenditure is 2:3. If 80% of B's expenditure is equal to the income of A, then what is the ratio of the savings of B to the savings of A?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>A और B की आय का अनुपात 1:2 और उनके व्यय का अनुपात 2:3 है<br>यदि B के व्यय का 80% A की आय के बराबर है, तो B और A की बचतों का अनुपात क्या होगा?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 2:9</p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 9:2</p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 7:3</p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 3:7</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 9:2</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 9:2</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_9" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The income of A is 80% of B's income and the expenditure of A is 60% of B's expenditure. If the income of A is equal to 90% of B's expenditure, then by what percentage are the savings of A more than B's savings?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>A की आय, B की आय का 80% है और A का व्यय, B के व्यय का 60% है। यदि A की आय, B के व्यय के 90% के बराबर है, तो A की बचत, B की बचत से कितने प्रतिशत अधिक है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 150%</p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 140%</p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 125%</p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 40%</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 140%</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 140%</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_10" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The monthly income of A and B are in ratio 3:5 and the ratio of their savings is 2:3. If the income of B is equal to three times the saving of A, then what is the ratio of the expenditure of A and B?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>A और B की मासिक आय 3:5 के अनुपात में है और उनकी बचत का अनुपात 2:3 है। यदि B की आय, A की बचत के तीन गुना के बराबर है, तो A और B के व्यय का अनुपात क्या है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 5:8</p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 8:15</p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 7:11</p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 3:7</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 8:15</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 8:15</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_11" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The incomes of P, Q and R are in the ratio 10:12:9 and their expenditures are in the ratio 12:15:8. If Q saves 25% of his income, then what is the ratio of the savings of P, Q and R?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>P, Q और R की आय का अनुपात 10:12:9 है और उनके व्यय का अनुपात 12:15:8 है। यदि Q अपनी आय का 25% भाग बचाता है, तो P, Q और R की बचत का अनुपात क्या है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 15:14:21</p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 14:15:21</p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 21:15:14</p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 21:14:15</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 14:15:21</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 14:15:21</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_12" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The ratio of the incomes of A and B in 2020 was 5:4. The ratios of their individual incomes in 2020 and 2021 were 4:5 and 2:3 respectively. If the total income of A and B in 2021 was ₹7,05,600 then what was the income (in ₹) of B in 2021?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>वर्ष 2020 में, A और B की आय का अनुपात 5:4 था। वर्ष 2020 और 2021 में, उनकी व्यक्तिगत आय के अनुपात क्रमशः 4:5 और 2:3 थे। यदि 2021 में A और B की कुल आय ₹7,05,600 थी, तो 2021 में B की आय (₹ में) कितनी थी?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 3,45,600</p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 2,79,700</p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 3,60,000</p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 4,25,900</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 3,45,600</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 3,45,600</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_13" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Last year, the ratio of the incomes of A and B was 4:3. The ratios of their individual incomes of last year and present year are 3:4 and 5:6 respectively. If their total income for the present year is ₹16.08 lakhs, then the income of A (in ₹ lakhs) for the present year is:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पिछले वर्ष, A और B की आय का अनुपात 4:3 था<br>पिछले वर्ष और वर्तमान वर्ष के दौरान उनकी व्यक्तिगत आय के अनुपात क्रमश: 3:4 और 5:6 है<br>यदि वर्तमान वर्ष में उनकी कुल आय ₹16.08 लाख है, तो वर्तमान वर्ष में A की आय ₹ \_\_\_\_\_\_\_ लाख है।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 9.6</p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 8.4</p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 7.2</p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 6.6</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 9.6</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 9.6</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_14" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The ratio of the incomes of A and B in the last year was 4:3. The ratios of their individual incomes in the last year and the present year are 3:4 and 5:6 respectively. If their total income in the present year is ₹24.12 lakhs, then the sum of the income (in ₹ lakh) of A in the last year and that of B in the present year is:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पिछले वर्ष में A और B की आय का अनुपात 4:3 था। पिछले वर्ष और वर्तमान वर्ष में उनकी व्यक्तिगत आय का अनुपात क्रमशः 3:4 और 5:6 है। यदि वर्तमान वर्ष में उनकी कुल आय ₹24.12 लाख है, तो पिछले वर्ष में A की आय और वर्तमान वर्ष में B की आय (₹ लाख में) का योग ज्ञात करें।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 21.28</p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 22.17</p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 20.52</p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 10.98</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 20.52</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 20.52</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_15" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The selling price of an article is four times of its cost price. If the selling price is reduced by ₹300, then the profit becomes 250%. What is the cost price of the article?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक वस्तु का विक्रय मूल्य उसके क्रय मूल्य का चार गुना है| यदि विक्रय मूल्य में ₹300 की कमी की जाती है, तो लाभ 250% हो जाता है| उस वस्तु का क्रय मूल्य कितना है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹400</p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹450</p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹800</p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹600</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) ₹600</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) ₹600</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_16" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Sum of A and B is 100 percent more than the sum of C and D. C is 20 percent more than D. If A is 200 percent more than B and D = 500, then what is the value of A?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>A और B का योग C और D के योग से 100 प्रतिशत अधिक है। C, D से 20 प्रतिशत अधिक है। यदि A, B से 200 प्रतिशत अधिक है और D = 500, तो A का मान क्या है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 1200</p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 1650</p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 1700</p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 1450</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 1650</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 1650</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_17" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Sum of A and B is 150 percent more than the sum of C and D. C is 25 percent more than D. If A is 100 percent more than B and D = 400, then what is the value of A?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>A और B का योग, C और D के योग से 150 प्रतिशत अधिक है। C, D से 25 प्रतिशत अधिक है। यदि A, B से 100 प्रतिशत अधिक है और D = 400 है, तो A का मान क्या है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 1500</p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 1200</p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 1400</p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 1800</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 1500</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 1500</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_18" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>A sum of ₹1250 has to be distributed among A, B, C and D. Total share of B and D is equal to 14/11 of total share of A and C. Share of D is half of share of A. Share of C is 1.2 of share of A. What are the shares of A, B, C and D respectively?<br>A, B, C</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>₹1250 को A, B, C तथा D में विभाजित किया जाना है<br>B और D का कुल हिस्सा, A और C के कुल हिस्से का 14<br>11 है, D का हिस्सा A के हिस्से का आधा है<br>C का हिस्सा A के हिस्से का 1.2 गुना है<br>तथा D के हिस्से क्रमशः कितने कितने है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹250, ₹575, ₹300, ₹125</p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹350, ₹525, ₹300, ₹125</p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹250, ₹525, ₹300, ₹125</p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹250, ₹575, ₹300, ₹175</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) ₹250, ₹575, ₹300, ₹125</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) ₹250, ₹575, ₹300, ₹125</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_19" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>'P', 'Q', 'R' and 'S' have different amounts. 'Q' has 2.5 times the amount 'P' has. 'S' has 40% less than 'Q'. The amount 'R' has equals the average of all four persons. If the sum of amounts 'P' and 'R' is Rs. 4800, find the amount 'R' has.<br>'P', 'Q', 'R'</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>और 'S' के पास अलग-अलग राशियाँ हैं। 'Q' के पास जो राशि है, वह 'P' की राशि की 2.5 गुना है। 'S' के पास 'Q' से 40% कम राशि है। 'R' के पास जो राशि है, वह चारों व्यक्तियों की औसत राशि के बराबर है। यदि 'P' और 'R' की राशियों का योगफल 4800 रुपये है, तो 'R' के पास कितनी राशि है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) Rs. 5200</p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) Rs. 1800</p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) Rs. 4200</p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) Rs. 3000</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) Rs. 3000</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) Rs. 3000</code></span></p></div>
+          </div>
+        
+        </section>
+  </div>
+
+  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+
+  <div id="result-box">
+    <div class="res-title" id="res-title">Quiz Completed!</div>
+    <div class="res-score" id="res-score">0 / 20</div>
+    <div class="res-msg" id="res-msg"></div>
+  </div>
+
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
+</div>
+
+<!-- Custom Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
+    <p class="modal-text" id="modal-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
+      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const TOTAL = 20;
+  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+
+  const topStatus = document.getElementById('top-status');
+  const resetBtn = document.getElementById('reset-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const resultBox = document.getElementById('result-box');
+  const resTitle = document.getElementById('res-title');
+  const resScore = document.getElementById('res-score');
+  const resMsg = document.getElementById('res-msg');
+
+  const confirmModal = document.getElementById('confirm-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalText = document.getElementById('modal-text');
+  const modalCancel = document.getElementById('modal-cancel');
+  const modalOk = document.getElementById('modal-ok');
+
+  let pendingAction = null;
+
+  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalOk.textContent = okLabel;
+    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
+    pendingAction = onConfirm;
+    confirmModal.classList.add('open');
+  }
+
+  function closeConfirm() {
+    confirmModal.classList.remove('open');
+    pendingAction = null;
+  }
+
+  modalCancel.addEventListener('click', closeConfirm);
+  confirmModal.addEventListener('click', function(e) {
+    if (e.target === confirmModal) closeConfirm();
+  });
+  modalOk.addEventListener('click', function() {
+    const fn = pendingAction;
+    closeConfirm();
+    if (typeof fn === 'function') fn();
+  });
+
+  function clearAllInputs() {
+    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
+      input.checked = false;
+      input.disabled = false;
+    });
+  }
+
+  function resetQuiz() {
+    try {
+      localStorage.removeItem(quizId);
+    } catch (e) {
+      console.error("Could not clear localStorage:", e);
+    }
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.remove('locked');
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.checked = false;
+        input.disabled = false;
+      });
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
+    });
+
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function lockQuiz(scoreData) {
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.add('locked');
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.disabled = true;
+      });
+
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        const inputEl = opt.querySelector('input[type="radio"]');
+        const inputVal = inputEl.value;
+        const isCorrectOption = correctVals.includes(inputVal);
+
+        if (isCorrectOption) {
+          opt.classList.add('correct');
+        } else if (scoreData.choices && scoreData.choices[q.id] === inputVal && !isCorrectOption) {
+          opt.classList.add('wrong');
+        }
+
+        if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
+          inputEl.checked = true;
+        }
+      });
+
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.add('show');
+    });
+
+    if (submitBtn) submitBtn.style.display = 'none';
+    if (resultBox) resultBox.style.display = 'block';
+    if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+
+    if (scoreData.isPrevious) {
+      if (resTitle) {
+        resTitle.textContent = 'Previous Attempt Loaded';
+        resTitle.style.color = '#1a73e8';
+      }
+      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+    } else {
+      if (resTitle) {
+        resTitle.textContent = 'Quiz Submitted Successfully!';
+        resTitle.style.color = '#10b981';
+      }
+      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  }
+
+  function performSubmit() {
+    let finalScore = 0;
+    let userChoices = {};
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const selectedInput = q.querySelector('input[type="radio"]:checked');
+
+      if (selectedInput) {
+        const selectedVal = selectedInput.value;
+        userChoices[q.id] = selectedVal;
+        if (correctVals.includes(selectedVal)) {
+          finalScore++;
+        }
+      }
+    });
+
+    const scoreData = {
+      score: finalScore,
+      total: TOTAL,
+      choices: userChoices,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      localStorage.setItem(quizId, JSON.stringify(scoreData));
+    } catch (e) {
+      console.error("Could not save to localStorage:", e);
+    }
+
+    scoreData.isPrevious = false;
+    lockQuiz(scoreData);
+  }
+
+  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
+  let hasSavedAttempt = false;
+  try {
+    const savedData = localStorage.getItem(quizId);
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      if (parsed && typeof parsed.score === 'number') {
+        parsed.isPrevious = true;
+        lockQuiz(parsed);
+        hasSavedAttempt = true;
+      }
+    }
+  } catch (e) {
+    console.error("Local storage error:", e);
+  }
+
+  if (!hasSavedAttempt) {
+    clearAllInputs();
+  }
+
+  // 2. Handle Reset Button Click
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      openConfirm(
+        'Reset Quiz?',
+        'This will clear all your answers and score so you can attempt the quiz again.',
+        'Yes, Reset',
+        true,
+        resetQuiz
+      );
+    });
+  }
+
+  // 3. Handle Submit Button Click (supports partial attempts)
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      let attempted = 0;
+      document.querySelectorAll('.q').forEach(function(q) {
+        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      });
+
+      const msg = attempted < TOTAL
+        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
+        : 'Are you sure you want to submit your answers?';
+
+      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+    });
+  }
+})();
+</script>
+</body>
+</html>

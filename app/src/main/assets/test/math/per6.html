@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH SSC Percentage-6</title>
+<style>
+  * { box-sizing: border-box; overflow-wrap: break-word; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f4f5f7; color: #1c1e21;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
+  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+
+  /* Sticky Top Bar */
+  #top-bar {
+    position: sticky; top: 10px; z-index: 30;
+    background: #0f172a; color: #fff; border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  }
+  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  #reset-btn {
+    background: #ef4444; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    transition: background .15s, transform .1s; white-space: nowrap;
+  }
+  #reset-btn:hover { background: #dc2626; }
+  #reset-btn:active { transform: scale(0.97); }
+
+  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
+  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
+  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
+    cursor: pointer; transition: all .2s ease; background: #fff;
+  }
+  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
+  .opt-body p { margin: 0; }
+
+  /* Post-Submit / Locked State Styles */
+  .q.locked .opt { cursor: default; }
+  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
+  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+
+  /* Solutions initially hidden */
+  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
+  .sol.show { display: block; animation: fadeIn 0.4s ease; }
+  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
+
+  /* Branding */
+  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
+  .credit-foot { text-align: center; margin-top: 30px; }
+  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* UI Elements */
+  #submit-btn {
+    display: block; width: 100%; max-width: 400px; margin: 30px auto;
+    background: #1a73e8; color: white; border: none; border-radius: 12px;
+    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  }
+  #submit-btn:hover { background: #1557b0; }
+  #submit-btn:active { transform: scale(0.98); }
+
+  #result-box {
+    display: none; background: #fff; border-radius: 12px; padding: 24px;
+    text-align: center; margin: 30px auto; max-width: 500px;
+    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
+  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+
+  /* Custom Confirmation Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
+    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
+  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; }
+  .modal-btn {
+    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    border: none; cursor: pointer; transition: opacity .15s;
+  }
+  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
+  .modal-btn.confirm { background: #1a73e8; color: #fff; }
+  .modal-btn.danger { background: #ef4444; color: #fff; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>MATH SSC Percentage-6</h1>
+  <div class="meta">Total Questions: 13</div>
+  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
+
+  <div id="top-bar">
+    <span id="top-status">Questions: 13</span>
+    <button id="reset-btn" type="button">Reset Quiz</button>
+  </div>
+
+  <div id="quiz-container">
+    
+        <section class="q" id="q_0" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Two years ago, the population of a town was 94,87,500. Due to migration to big cities, it decreases every year at the rate of 8%. The present population of the town is:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दो वर्ष पूर्व, एक कस्बे की जनसंख्या 94,87,500 थी। बड़े शहरों में प्रवास के कारण यह प्रतिवर्ष 8% की दर से घटती जाती है। कस्बे की वर्तमान जनसंख्या क्या हैं?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">80,70,120</p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">80,30,220</p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">70,60,320</p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">80,30,120</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) 80,30,220</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) 80,30,220</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_1" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The population of a city was 50,00,000 in 2020. The population grows 7.5% annually. The population in 2022 is</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>2020 में एक शहर की जनसंख्या 50,00,000 थी। जनसंख्या में 7.5% की वार्षिक वृद्धि होती है। 2022 में शहर की जनसंख्या है।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">57,78,125</p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">58,75,215</p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">55,58,875</p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">58,87,125</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) 57,78,125</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) 57,78,125</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_2" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The population of a town is 15,000. If the population increases by 15% in the first year, by 25% in the second year and due to pollution it decreases by 6% in the third year, what will be its population after 3 years? (Round off number in answer)</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किसी शहर की जनसंख्या 15,000 है। यदि जनसंख्या पहले वर्ष में 15%, दूसरे वर्ष में 25% बढ़ती हैं और तीसरे वर्ष में प्रदूषण के कारण जनसंख्या 6% घट जाती हैं, तो 3 वर्षों के बाद इसकी जनसंख्या कितनी होगी? (पूर्णांकित संख्या में उत्तर दीजिए)</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">20,269</p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">15,269</p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">25,269</p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">28,269</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) 20,269</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) 20,269</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_3" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>If the price of a book is first increased by 25% and then increased by 20%, the net % change in the price of the book will be</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि किसी पुस्तक की कीमत पहले 25% बढ़ जाती है और फिर 20% बढ़ जाती है, तो पुस्तक की कीमत में कुल % परिवर्तन क्या होगा?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">45% increase</p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">22.5% increase</p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">50% increase</p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">55% increase</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) 50% increase</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) 50% increase</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_4" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>If the price of a fan is first decreased by 25% and then increased by 20%, the net change in the price of the fan will be:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि किसी पंखे की कीमत पहले 25% कम हो जाती है और फिर 20% बढ़ जाती है, तो पंखे की कीमत में शुद्ध % परिवर्तन क्या होगा?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">10% decrease</p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">5% decrease</p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">no change</p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">5% increase</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) 10% decrease</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) 10% decrease</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_5" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Due to heavy eating the weight of Shilpa increased by 10% during first month and by 20% in the next month, the net change in the weight of Shilpa will be</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>ज्यादा मात्रा में खाने की वजह से शिल्पा का वजन पहले महीने में 10% बढ़ा तथा अगले महीने में 20% बढ़ा तो शिल्पा के वजन में कुल प्रतिशत परिवर्तन क्या होगा?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">30% increase</p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">15% increase</p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">10% increase</p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">32% increase</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) 32% increase</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) 32% increase</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_6" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>A number is first decreased by 10%, then increased by 30% and then further it is decreased by 20%. What is the net decrease percentage in the number?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक संख्या पहले 10% घटाई जाती है, फिर 30% बढ़ाई जाती है और फिर 20% घटाई जाती है। संख्या में शुद्ध कमी प्रतिशत कितना है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">4 1/5 %</p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">6 2/5 %</p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">5 3/5 %</p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">3 4/5 %</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) 6 2/5 %</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) 6 2/5 %</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_7" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>If the price of an article rose by 25% every odd year and fell by 20% every even year, then what would be the percentage change after 1900 years?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अगर किसी वस्तु का मूल्य हर विषम वर्ष में 25% बढ़ता है और हर सम वर्ष में 20% कम होता है तो 1900 वर्षों में कितना बदलाव आ जायेगा?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">10% increase</p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">25% increase</p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">No change</p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">20% decrease</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) No change</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) No change</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_8" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Mr. x and Mr. y each bought the same motorcycle using a 10% off coupon. Mr. x's cashier took 10% off the price and then added 8.5% sales tax whereas Mr. y's cashier first added the sales tax and then took 10% off the total price. The amount of Mr. x paid is:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>x और y एक ही तरह की मोटरसाइकिल 10% छूट के साथ खरीदते हैं। x को पहले 10% छूट मिलती है और फिर 8.5% सेल्स टैक्स लगाया जाता है। y को पहले 8.5% सेल्स टैक्स लगाया जाता है और फिर 10% छूट दी जाती है। x ने कितनी राशि चुकायी?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">less by Rs. 550 as the amount Mr. y paid</p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">same as the amount Mr. y paid</p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">greater by Rs. 85 as the amount Mr. y paid</p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">greater by Rs. 850 as the amount Mr. y paid</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) same as the amount Mr. y paid</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) same as the amount Mr. y paid</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_9" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The strength of a school increases and decreases every alternate year by 15%. If it started with an increase in 2012, then the strength of the school in the beginning of 2015, as compared to that in 2012, had (correct to two decimal places):</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक स्कूल की छात्र संख्या प्रत्येक एकांतर वर्ष में 15% बढ़ती और घटती है। यदि वृद्धि की शुरुआत 2012 में हुई, तो 2012 की तुलना में, 2015 की शुरुआत में स्कूल की छात्र संख्या में (दो दशमलव स्थान तक सही) हुई।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Decreased by 12.41%</p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Increased by 12.41%</p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Decreased by 13.85%</p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Increased by 13.85%</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) Increased by 12.41%</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) Increased by 12.41%</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_10" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>An investor, invested Rs. 2,00,000 in shares. The shares rose by 18% on the first day, fell by 15% on the second day, and then fell by 3% on the third day. What is the net percentage increase or decrease in the value of the investor's shares? (Rounded up to one decimal place)</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक निवेशक ने शेयरों में ₹2,00,000 का निवेश किया। पहले दिन शेयर 18% बढ़े, दूसरे दिन 15% गिरे और फिर तीसरे दिन 3% गिरे। निवेशक के शेयरों के मूल्य में निवल प्रतिशत वृद्धि या कमी क्या है? (एक दशमलव स्थान तक पूर्णांकित)</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">increase by 2.2%</p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">increase by 2.7%</p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">decrease by 2.7%</p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">decrease by 2.2%</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) decrease by 2.7%</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) decrease by 2.7%</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_11" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>A number is first increased by 12% and then increased by 23%. The number, so obtained, is now decreased by 34%. What is the net increase or decrease percent in the original number (nearest to an integer)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक संख्या में पहले 12% की वृद्धि की जाती है और फिर 23% की वृद्धि की जाती है। इस प्रकार प्राप्त संख्या में, अब 34% की कमी की जाती है। मूल संख्या में कुल वृद्धि या कमी प्रतिशत (निकटतम पूर्णांक में) ज्ञात कीजिए।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">10% increase</p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">9% decrease</p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">10% decrease</p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">9% increase</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) 9% decrease</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) 9% decrease</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_12" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The strength of SSC Aspirants increases and decreases every alternate year. It starts with increase by 20% and thereafter the percentage of increase/decrease is the same. Which of the following is definitely true about the strength of SSC Aspirants in 2000 as compared to that in 1996?<br>SSC</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>परीक्षार्थियों की तादाद एक वर्ष बढ़ती तथा अगले वर्ष घटती है और ये सिलसिला जारी रहता है। यह 20% की वृद्धि के साथ शुरू होती है और उसके बाद वृद्धि या कमी का प्रतिशत समान होता है। 1996 की तुलना में 2000 में SSC परीक्षार्थियों की तादाद के बारे में निम्नलिखित में से कौन सा निश्चित रूप से सत्य है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Increase by 6.4%</p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Decrease by 6.4%</p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Increase by 7.84%</p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Decrease by 7.84%</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) Decrease by 7.84%</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) Decrease by 7.84%</code></span></p></div>
+          </div>
+        
+        </section>
+  </div>
+
+  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+
+  <div id="result-box">
+    <div class="res-title" id="res-title">Quiz Completed!</div>
+    <div class="res-score" id="res-score">0 / 13</div>
+    <div class="res-msg" id="res-msg"></div>
+  </div>
+
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
+</div>
+
+<!-- Custom Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
+    <p class="modal-text" id="modal-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
+      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const TOTAL = 13;
+  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+
+  const topStatus = document.getElementById('top-status');
+  const resetBtn = document.getElementById('reset-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const resultBox = document.getElementById('result-box');
+  const resTitle = document.getElementById('res-title');
+  const resScore = document.getElementById('res-score');
+  const resMsg = document.getElementById('res-msg');
+
+  const confirmModal = document.getElementById('confirm-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalText = document.getElementById('modal-text');
+  const modalCancel = document.getElementById('modal-cancel');
+  const modalOk = document.getElementById('modal-ok');
+
+  let pendingAction = null;
+
+  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalOk.textContent = okLabel;
+    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
+    pendingAction = onConfirm;
+    confirmModal.classList.add('open');
+  }
+
+  function closeConfirm() {
+    confirmModal.classList.remove('open');
+    pendingAction = null;
+  }
+
+  modalCancel.addEventListener('click', closeConfirm);
+  confirmModal.addEventListener('click', function(e) {
+    if (e.target === confirmModal) closeConfirm();
+  });
+  modalOk.addEventListener('click', function() {
+    const fn = pendingAction;
+    closeConfirm();
+    if (typeof fn === 'function') fn();
+  });
+
+  function clearAllInputs() {
+    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
+      input.checked = false;
+      input.disabled = false;
+    });
+  }
+
+  function resetQuiz() {
+    try {
+      localStorage.removeItem(quizId);
+    } catch (e) {
+      console.error("Could not clear localStorage:", e);
+    }
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.remove('locked');
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.checked = false;
+        input.disabled = false;
+      });
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
+    });
+
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function lockQuiz(scoreData) {
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.add('locked');
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.disabled = true;
+      });
+
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        const inputEl = opt.querySelector('input[type="radio"]');
+        const inputVal = inputEl.value;
+        const isCorrectOption = correctVals.includes(inputVal);
+
+        if (isCorrectOption) {
+          opt.classList.add('correct');
+        } else if (scoreData.choices && scoreData.choices[q.id] === inputVal && !isCorrectOption) {
+          opt.classList.add('wrong');
+        }
+
+        if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
+          inputEl.checked = true;
+        }
+      });
+
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.add('show');
+    });
+
+    if (submitBtn) submitBtn.style.display = 'none';
+    if (resultBox) resultBox.style.display = 'block';
+    if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+
+    if (scoreData.isPrevious) {
+      if (resTitle) {
+        resTitle.textContent = 'Previous Attempt Loaded';
+        resTitle.style.color = '#1a73e8';
+      }
+      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+    } else {
+      if (resTitle) {
+        resTitle.textContent = 'Quiz Submitted Successfully!';
+        resTitle.style.color = '#10b981';
+      }
+      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  }
+
+  function performSubmit() {
+    let finalScore = 0;
+    let userChoices = {};
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const selectedInput = q.querySelector('input[type="radio"]:checked');
+
+      if (selectedInput) {
+        const selectedVal = selectedInput.value;
+        userChoices[q.id] = selectedVal;
+        if (correctVals.includes(selectedVal)) {
+          finalScore++;
+        }
+      }
+    });
+
+    const scoreData = {
+      score: finalScore,
+      total: TOTAL,
+      choices: userChoices,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      localStorage.setItem(quizId, JSON.stringify(scoreData));
+    } catch (e) {
+      console.error("Could not save to localStorage:", e);
+    }
+
+    scoreData.isPrevious = false;
+    lockQuiz(scoreData);
+  }
+
+  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
+  let hasSavedAttempt = false;
+  try {
+    const savedData = localStorage.getItem(quizId);
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      if (parsed && typeof parsed.score === 'number') {
+        parsed.isPrevious = true;
+        lockQuiz(parsed);
+        hasSavedAttempt = true;
+      }
+    }
+  } catch (e) {
+    console.error("Local storage error:", e);
+  }
+
+  if (!hasSavedAttempt) {
+    clearAllInputs();
+  }
+
+  // 2. Handle Reset Button Click
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      openConfirm(
+        'Reset Quiz?',
+        'This will clear all your answers and score so you can attempt the quiz again.',
+        'Yes, Reset',
+        true,
+        resetQuiz
+      );
+    });
+  }
+
+  // 3. Handle Submit Button Click (supports partial attempts)
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      let attempted = 0;
+      document.querySelectorAll('.q').forEach(function(q) {
+        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      });
+
+      const msg = attempted < TOTAL
+        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
+        : 'Are you sure you want to submit your answers?';
+
+      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+    });
+  }
+})();
+</script>
+</body>
+</html>

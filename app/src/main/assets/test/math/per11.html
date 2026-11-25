@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH SSC Percentage-11</title>
+<style>
+  * { box-sizing: border-box; overflow-wrap: break-word; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f4f5f7; color: #1c1e21;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
+  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+
+  /* Sticky Top Bar */
+  #top-bar {
+    position: sticky; top: 10px; z-index: 30;
+    background: #0f172a; color: #fff; border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  }
+  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  #reset-btn {
+    background: #ef4444; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    transition: background .15s, transform .1s; white-space: nowrap;
+  }
+  #reset-btn:hover { background: #dc2626; }
+  #reset-btn:active { transform: scale(0.97); }
+
+  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
+  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
+  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
+    cursor: pointer; transition: all .2s ease; background: #fff;
+  }
+  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
+  .opt-body p { margin: 0; }
+
+  /* Post-Submit / Locked State Styles */
+  .q.locked .opt { cursor: default; }
+  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
+  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+
+  /* Solutions initially hidden */
+  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
+  .sol.show { display: block; animation: fadeIn 0.4s ease; }
+  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
+
+  /* Branding */
+  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
+  .credit-foot { text-align: center; margin-top: 30px; }
+  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* UI Elements */
+  #submit-btn {
+    display: block; width: 100%; max-width: 400px; margin: 30px auto;
+    background: #1a73e8; color: white; border: none; border-radius: 12px;
+    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  }
+  #submit-btn:hover { background: #1557b0; }
+  #submit-btn:active { transform: scale(0.98); }
+
+  #result-box {
+    display: none; background: #fff; border-radius: 12px; padding: 24px;
+    text-align: center; margin: 30px auto; max-width: 500px;
+    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
+  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+
+  /* Custom Confirmation Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
+    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
+  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; }
+  .modal-btn {
+    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    border: none; cursor: pointer; transition: opacity .15s;
+  }
+  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
+  .modal-btn.confirm { background: #1a73e8; color: #fff; }
+  .modal-btn.danger { background: #ef4444; color: #fff; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>MATH SSC Percentage-11</h1>
+  <div class="meta">Total Questions: 26</div>
+  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
+
+  <div id="top-bar">
+    <span id="top-status">Questions: 26</span>
+    <button id="reset-btn" type="button">Reset Quiz</button>
+  </div>
+
+  <div id="quiz-container">
+    
+        <section class="q" id="q_0" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In a constituency, the total number of people on the electoral roll was 2,75,000. Out of them, 90% cast their votes in an election and 15% of the votes cast were declared invalid. What was the number of valid votes cast?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक निर्वाचन क्षेत्र में मतदाता सूची में कुल लोगों की संख्या 2,75,000 थी। उनमें से 90% ने एक चुनाव में अपने मत डाले और डाले गए मतों में से 15% को अमान्य घोषित कर दिया गया। डाले गए वैध मतों की संख्या कितनी थी?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 2,10,375</p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 2,10,275</p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 2,10,425</p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 2,10,325</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 2,10,375</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 2,10,375</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_1" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election between two candidates, A gets 63% of the total valid votes. If the total votes polled were 8,750, what is the number of valid votes that the other candidate B gets, if 20% of the total votes were declared invalid?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दो उम्मीदवारों के बीच एक चुनाव में, A को कुल वैध मतों का 63% प्राप्त होता है। यदि डाले गए कुल मत 8,750 थे, यदि कुल मतों का 20% अवैध घोषित किया गया था तो अन्य उम्मीदवार B को मिले वैध मतों की संख्या क्या है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 2,590</p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 3,560</p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 4,410</p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 6,450</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 2,590</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 2,590</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_2" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election between two candidates, one got 65% of the total valid votes. 20% of the votes were invalid. If the total number of votes was 7,500, the number of valid votes that the other candidate got was:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दो उम्मीदवारों के बीच एक चुनाव में एक उम्मीदवार को कुल वैध मतों के 65% मत प्राप्त हुए। 20% मत अवैध थे। यदि मतों की कुल संख्या 7,500 थी, तो अन्य उम्मीदवार द्वारा प्राप्त वैध मतों की संख्या थी:</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 1,700</p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 2,100</p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 4,300</p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 1,900</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 2,100</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 2,100</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_3" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election between two candidates P and Q, P got 78% of the total valid votes. If the total votes of the electorate were 75,60,000, then what was the number of valid votes that Q got if 10% of the voters did not cast their vote and 15% of the votes polled were declared invalid?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दो उम्मीदवारों P और Q के बीच हुए एक चुनाव में, P को कुल वैध मतों के 78% मत प्राप्त हुए। यदि निर्वाचन क्षेत्र में कुल मतों की संख्या 75,60,000 थी और 10% मतदाताओं ने अपने मत नहीं डाले और डाले गए 15% मत अवैध घोषित कर दिए गए, तो Q को प्राप्त वैध मतों की संख्या क्या थी?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 1,41,372</p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 1,41,732</p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 12,72,348</p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 1,47,312</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 12,72,348</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 12,72,348</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_4" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election between two candidates, 75% of the voters cast their votes, out of which 4% of the votes were declared invalid. A candidate got 9504 votes, which were 80% of the valid votes. Find the total number of votes enrolled in that election.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दो उम्मीदवारों के बीच हुए एक चुनाव में, 75% मतदाताओं ने अपने मत डाले, जिनमें से 4% मत अवैध घोषित कर दिए गए। एक उम्मीदवार को 9504 मत प्राप्त हुए, जो वैध मतों के 80% थे। उस चुनाव में नामांकित मतों की कुल संख्या ज्ञात कीजिए।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 12,375</p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 12,672</p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 13,200</p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 16,500</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 16,500</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 16,500</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_5" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election between two candidates, 10% of the voters did not cast their votes and 5% of the votes polled were found invalid. The successful candidate got 52.5% of the valid votes and won by a majority of 1710 votes. The number of voters enrolled on the voters list was:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दो उम्मीदवारों के बीच एक चुनाव में, 10% मतदाताओं ने अपना वोट नहीं डाला और 5% वोट अवैध पाए गए। सफल उम्मीदवार को वैध मतों का 52.5% प्राप्त हुआ और वह 1710 मतों के बहुमत से जीता। मतदाता सूची में नामांकित मतदाताओं की संख्या ज्ञात करें।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 36000</p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 40000</p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 42000</p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 48000</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 40000</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 40000</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_6" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election between two candidates, 30% of the electorate did not cast their votes. 20% of the votes polled were found invalid. The winning candidate got 64% of the valid votes and won by a majority of 3136 votes. Find the number of voters enrolled in the voter list.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दो उम्मीदवारों के बीच हुए एक चुनाव में, 30% मतदाताओं ने मतदान नहीं किया। डाले गए मतों में से 20% मत अमान्य पाए गए। जीतने वाले उम्मीदवार को वैध मतों के 64% मत प्राप्त हुए, और वह 3136 मतों के साथ बहुमत से विजयी हुआ। मतदाता सूची में नामांकित मतदाताओं की संख्या ज्ञात करें।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 24000</p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 20000</p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 30000</p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 25000</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 20000</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 20000</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_7" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The number of voters enrolled in the voter list are 17,000. In an election between two candidates, 30% of the electorate did not cast their votes. x% of the votes polled were found invalid. The winning candidate got 58% of the valid votes and won by a majority of 1666 votes. Find the value of x.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मतदाता सूची में नामांकित मतदाताओं की संख्या 17,000 है। दो उम्मीदवारों के बीच हुए एक चुनाव में, 30% मतदाताओं ने अपने मत नहीं डाले। डाले गए मतों में से x% अवैध पाए गए। जीतने वाले उम्मीदवार को वैध मतों का 58% प्राप्त हुआ और उसने 1666 मतों के बहुमत से जीत हासिल की। x का मान ज्ञात करें।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 10%</p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 37.5%</p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 15%</p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 12.5%</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 12.5%</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 12.5%</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_8" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election between two candidates, y% of the voters did not vote. 10% of the votes cast were declared invalid, while all the valid votes were cast in favour of either of the two candidates. The candidate who got 59.375% of the valid votes cast was declared elected by 2484 votes. If the number of people eligible to vote in that election was 16,000, what is the value of y?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दो उम्मीदवारों के बीच हुए एक चुनाव में, y% मतदाताओं ने मत नहीं डाला। डाले गए मतों में से 10% मत अवैध घोषित कर दिए गए, जबकि सभी वैध मत दोनों उम्मीदवारों में से किसी एक के पक्ष में पड़े। जिस उम्मीदवार को कुल वैध मतों में से 59.375% मत मिले, उसे 2484 मतों से निर्वाचित घोषित किया गया। यदि उस चुनाव में मतदान करने के पात्र लोगों की संख्या 16,000 थी, तो y का मान ज्ञात करें।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 7.2</p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 8.4</p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 8</p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 7.5</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 8</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 8</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_9" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election between Sunita and Mamata, 85% of voters cast their votes but 2% of votes were invalid. If Sunita got 64,974 votes which is 78% of valid votes, then the total number of voters enrolled in the election was:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सुनीता और ममता के बीच एक चुनाव में, 85% मतदाताओं ने अपना मत डाले लेकिन 2% मत अवैध थे। यदि सुनीता को 64,974 मत मिले जो वैध मतों का 78% है, तो चुनाव में नामांकित मतदाताओं की कुल संख्या थी:</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 1,25,000</p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 1,00,000</p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 1,65,000</p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 1,80,000</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 1,00,000</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 1,00,000</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_10" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election between two candidates, P received 42% of the valid votes and Q won by 45,360 votes. 20% people did not cast their vote. If 10% of the votes cast were found invalid, what is the total number of votes registered in the poll booth?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दो उम्मीदवारों के बीच हुए एक चुनाव में, P को कुल पड़े वैध मतों के 42% मत मिले और Q ने 45,360 मतों से जीत हासिल की। 20% लोगों ने मत नहीं डाला। यदि डाले गए 10% मत अवैध पाए गए, तो मतदान केंद्र में पंजीकृत मतों की कुल संख्या ज्ञात करें।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 3,93,750</p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 3,59,000</p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 3,93,600</p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 3,53,790</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 3,93,750</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 3,93,750</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_11" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In a village election between three candidates, 80% of the voters cast their votes, out of which 3% votes were declared invalid. The winning candidate got 42,680 votes which were 55% of the total valid votes. Find the number of valid votes received by the candidate who stood third, given that he received only 10% of the total valid votes.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>तीन उम्मीदवारों के बीच एक गांव के चुनाव में, 80% मतदाताओं ने अपने मत डाले, जिनमें से 3% मत अवैध घोषित कर दिए गए। जीतने वाले उम्मीदवार को 42,680 मत मिले जो कुल वैध मतों का 55% थे। तीसरे स्थान पर रहने वाले उम्मीदवार द्वारा प्राप्त किए गए वैध मतों की संख्या ज्ञात कीजिए, यदि उसे कुल वैध मतों का केवल 10% प्राप्त हुआ।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 7700</p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 7680</p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 7760</p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 7670</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 7760</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 7760</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_12" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election, 12% of the voters in the voter list did not cast their votes, whereas 84 voters cast their ballot papers blank. There were only two candidates: Ramagya and Shravan. The winner, Ramagya, was supported by 54% of all the voters in the list. He got 1456 more votes than his rival, Shravan. Find the total number of voters in the list.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक चुनाव में, मतदाता सूची में शामिल 12% मतदाताओं ने अपना वोट नहीं डाला, जबकि 84 मतदाताओं ने अपने मतपत्र खाली डाले। केवल दो उम्मीदवार, रामाज्ञा और श्रवण थे। विजेता रामाज्ञा को सूची के सभी मतदाताओं में से 54% का समर्थन प्राप्त हुआ। उसे अपने प्रतिद्वंदी श्रवण से 1456 वोट अधिक मिले। सूची में मतदाताओं की कुल संख्या ज्ञात कीजिए।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 5690</p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 6670</p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 7860</p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 6860</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 6860</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 6860</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_13" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election, 2% persons enrolled in the voter list did not participate and 500 votes were invalid. Two candidates A and B fought the election, and A defeated B by 200 votes, if 43% of the persons enrolled in the voter list casted their votes in favour of A, then what is the number of the total casted votes?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक चुनाव में मतदाता सूची में नामांकित 2% व्यक्तियों ने वोटिंग में भाग नहीं लिया और 500 वोट अवैध थे। दो उम्मीदवार A और B चुनाव लड़े और A ने B को 200 वोट से हरा दिया। यदि मतदाता सूची में नामांकित व्यक्तियों में से 43% ने A के पक्ष में अपना वोट डाला, तो डाले गए कुल वोटों की संख्या कितनी है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 2450</p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 2500</p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 3000</p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 3250</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 2450</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 2450</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_14" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election, the winner was supported by 46% of all the voters in the list, and he got 410 votes more than his only rival. 10% of the voters on the voters' list did not cast their votes, and 60 voters cast their ballot papers blank. How many voters were on the list?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक चुनाव में सूची में सभी मतदाताओं के 46% द्वारा विजेता का समर्थन किया गया था और उसे अपने एकमात्र प्रतिद्वंद्वी से 410 वोट अधिक मिले। मतदाता सूची के 10% मतदाताओं ने वोट नहीं डाले और 60 मतदाताओं ने अपने मतपत्र खाली डाल दिए। सूची में कितने मतदाता थे?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 17445</p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 16550</p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 17500</p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 15750</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 17500</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 17500</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_15" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election, Ajay and Mohan are contesting for the Secretary post in a trade union of 9000 workers. 80% of the workers cast their votes, out of which 20% votes were found invalid. Ajay defeated Mohan by 1152 votes. How many votes did Ajay get?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक चुनाव में, अजय और मोहन 9000 श्रमिकों के एक व्यापार संघ में सचिव पद के लिए चुनाव लड़ रहे हैं। 80% श्रमिकों ने अपना मत दिया, जिसमें से 20% मत अमान्य पाए गए। अजय ने मोहन को 1152 मतों से हराया। अजय को कितने मत मिले?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 3456</p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 2304</p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 4480</p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 3546</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 3456</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 3456</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_16" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election between two candidates, 30% voters did not cast their votes and 200 votes were declared invalid. The winner got 65% of the valid votes. If he won by 1200 votes, then find the total votes.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक चुनाव में दो उम्मीदवारों के बीच, 30% मतदाताओं ने अपना मत नहीं डाला और 200 मतों को अवैध घोषित कर दिया गया। विजेता को वैध मतों का 65% मत प्राप्त हुए। यदि वह 1200 मतों से जीता, तो कुल मत ज्ञात कीजिए।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 9000</p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 6000</p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 7000</p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 8000</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 6000</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 6000</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_17" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>An election was held between two candidates. The winning candidate scored 54% of the valid votes and won by 88 votes. If 58 votes were declared invalid, then find the total number of votes polled in the election.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दो उम्मीदवारों के बीच एक चुनाव होता है। जीतने वाला उम्मीदवार वैध मतों के 54% मत प्राप्त करता है और 88 मतों से विजयी होता है। यदि 58 मत अवैध घोषित किए जाते है, तो चुनाव में डाले गए मतों की कुल संख्या ज्ञात कीजिए।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 1100</p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 1158</p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 1156</p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 2000</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 1158</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 1158</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_18" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Vinod and Sanjay were fighting against each other for the post of a village Pradhan. Sanjay got 47.5% votes and lost the election by 270 votes. How many votes did Vinod get (assuming that all the villagers participated in the voting)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>विनोद और संजय ग्राम प्रधान पद के लिए एक दूसरे के विरुद्ध चुनाव लड़ रहे थे। संजय को 47.5% मत मिले और 270 मतों से चुनाव हार गया। विनोद को कितने मत मिले (यह मानते हुए कि सभी ग्रामवासियों ने मतदान में भाग लिया)?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 2385</p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 2835</p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 2565</p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 2655</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 2835</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 2835</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_19" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In a Panchayat election, three contestants - A, B, and C - are contesting. 75% of the total population of 8000 cast their votes. There were no invalid or NOTA votes in the election. A got the least votes, with only 300 votes. B got 66% of the total votes and won the election. How many votes did C get?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक पंचायत चुनाव में, तीन प्रतियोगी - A, B, और C चुनाव लड़ रहे हैं। 8000 की कुल जनसंख्या में से 75% ने मतदान किया। चुनाव में कोई अमान्य या नोटा (NOTA) मत नहीं थे। A को सबसे कम केवल 300 मत मिले। B को कुल मतों का 66% प्राप्त हुआ और वह चुनाव जीत गया। C को कितने मत मिले?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 1640</p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 1740</p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 2040</p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 3960</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 1740</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 1740</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_20" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Hari, Kamal and Lalit contested an election in which 6050 votes were polled and none of the votes were invalid. Kamal got 42% more votes than the total votes obtained by Hari and Lalit together. If Lalit obtained only 8% of the total polled votes, find the number of votes obtained by Hari.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>हरि, कमल और ललित ने एक चुनाव लड़ा जिसमें 6050 वोट पड़े और कोई भी वोट अवैध नहीं था। कमल को हरि और ललित द्वारा प्राप्त कुल वोटों से 42% अधिक वोट प्राप्त हुए। यदि ललित को डाले गए कुल वोटों से केवल 8% वोट प्राप्त हुए, तो हरि को प्राप्त वोटों की संख्या ज्ञात कीजिए।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 1556</p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 2016</p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 1668</p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 1912</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 2016</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 2016</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_21" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election between A and B, every fifth vote polled was marked as invalid by the machine. In the remaining votes, A wins the election with a margin of 2500 votes or 10% of the total votes polled, over B. If 90% of the invalid votes would have been in favour of B, then which of the following would have been the result of the election?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>A और B के बीच एक चुनाव में, डाले गए प्रत्येक पांचवें मत को मशीन द्वारा अमान्य के रूप में चिह्नित किया गया। शेष मतों में, A, 2500 मतों के अंतर से या डाले गए कुल मतों के 10% के अंतर से B से चुनाव जीत जाता है। यदि अमान्य मतों में से 90%, B के पक्ष में होते, तो निम्नलिखित में से कौन सा विकल्प चुनाव का नतीजा होता?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) B would have won by 8%</p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) B would have won by 3%</p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) A would have won by 3%</p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) A would have won by 8%</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) B would have won by 8%</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) B would have won by 8%</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_22" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election between P, R and S, 1/10 of the total votes polled are invalid. Votes polled in favour of R and S are half of the total votes polled, and they get equal votes. Due to a fault in the machine, half of the votes of S and half of the invalid votes are counted additionally in favour of R. What is the overall percentage of votes secured by R due to the fault?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>P, R और S के बीच एक चुनाव में डाले गए कुल मतों में से 1<br>10 मत अमान्य हैं। R और S के पक्ष में डाले गए मत कुल डाले गए मतों के आधे हैं, और उन्हें बराबर मत मिलते हैं। मशीन में खराबी के कारण, S के आधे मत और अमान्य मतों के आधे अतिरिक्त रूप से R के पक्ष में गिने जाते हैं। गलती के कारण R द्वारा प्राप्त मतों का कुल प्रतिशत कितना है?</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 37.55%</p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 41.55%</p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 38.5%</p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 42.5%</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 42.5%</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 42.5%</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_23" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election, 95% of the total voters cast their votes. In this election, there were only two candidates A and B. The winner A, by obtaining 75% of the total votes, defeated his contestant B by 5500 votes. Find the total number of voters in the election.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक चुनाव में कुल मतदाताओं में से 95% ने मतदान किया। इस चुनाव में केवल दो उम्मीदवार A और B थे। विजेता A ने कुल मतों का 75% मत प्राप्त करके अपने प्रतियोगी B को 5500 मतों से हरा दिया। चुनाव में मतदाताओं की कुल संख्या ज्ञात करें।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 11,000</p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 10,000</p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 13,000</p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 12,000</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 10,000</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 10,000</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_24" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election, A received 27% of the votes and B received 125,982 votes. 19% did not cast their votes. Find the number of votes received by A.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक चुनाव में, A को 27% मत मिले और B को 125,982 मत मिले। 19% ने मतदान नहीं किया। A द्वारा प्राप्त मतों की संख्या ज्ञात कीजिए।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 44,327</p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 1,88,973</p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 57,827</p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 62,991</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 62,991</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 62,991</code></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_25" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In an election, a voter has choices to vote for one candidate out of three candidates. There is also an option 'None Of The Above' (NOTA) to reject all candidates. The three candidates get votes that are 6 times NOTA. The winner gets votes that are twice the second runner-up's votes. The first runner-up gets 900 votes more than NOTA and defeats the second runner-up by 150 votes. What is the total number of votes polled?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक चुनाव में, मतदाताओं के पास तीन उम्मीदवारों में से एक उम्मीदवार को वोट देने का विकल्प है। उनके पास सभी उम्मीदवारों को अस्वीकार करने के लिए 'उपरोक्त में से कोई नहीं' (None Of The Above - NOTA) के चयन का भी विकल्प है। तीनों उम्मीदवारों को नोटा (NOTA) के 6 गुना वोट मिलते हैं। विजेता को दूसरे उपविजेता के वोटों के दोगुने वोट मिलते हैं। पहले उपविजेता को नोटा (NOTA) से 900 वोट अधिक मिलते हैं और वह दूसरे उपविजेता को 150 वोट से हरा देता है। डाले गए मतों की कुल संख्या ज्ञात करें।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 17715</p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 15177</p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 11025</p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 11577</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 11025</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 11025</code></span></p></div>
+          </div>
+        
+        </section>
+  </div>
+
+  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+
+  <div id="result-box">
+    <div class="res-title" id="res-title">Quiz Completed!</div>
+    <div class="res-score" id="res-score">0 / 26</div>
+    <div class="res-msg" id="res-msg"></div>
+  </div>
+
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
+</div>
+
+<!-- Custom Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
+    <p class="modal-text" id="modal-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
+      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const TOTAL = 26;
+  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+
+  const topStatus = document.getElementById('top-status');
+  const resetBtn = document.getElementById('reset-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const resultBox = document.getElementById('result-box');
+  const resTitle = document.getElementById('res-title');
+  const resScore = document.getElementById('res-score');
+  const resMsg = document.getElementById('res-msg');
+
+  const confirmModal = document.getElementById('confirm-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalText = document.getElementById('modal-text');
+  const modalCancel = document.getElementById('modal-cancel');
+  const modalOk = document.getElementById('modal-ok');
+
+  let pendingAction = null;
+
+  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalOk.textContent = okLabel;
+    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
+    pendingAction = onConfirm;
+    confirmModal.classList.add('open');
+  }
+
+  function closeConfirm() {
+    confirmModal.classList.remove('open');
+    pendingAction = null;
+  }
+
+  modalCancel.addEventListener('click', closeConfirm);
+  confirmModal.addEventListener('click', function(e) {
+    if (e.target === confirmModal) closeConfirm();
+  });
+  modalOk.addEventListener('click', function() {
+    const fn = pendingAction;
+    closeConfirm();
+    if (typeof fn === 'function') fn();
+  });
+
+  function clearAllInputs() {
+    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
+      input.checked = false;
+      input.disabled = false;
+    });
+  }
+
+  function resetQuiz() {
+    try {
+      localStorage.removeItem(quizId);
+    } catch (e) {
+      console.error("Could not clear localStorage:", e);
+    }
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.remove('locked');
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.checked = false;
+        input.disabled = false;
+      });
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
+    });
+
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function lockQuiz(scoreData) {
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.add('locked');
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.disabled = true;
+      });
+
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        const inputEl = opt.querySelector('input[type="radio"]');
+        const inputVal = inputEl.value;
+        const isCorrectOption = correctVals.includes(inputVal);
+
+        if (isCorrectOption) {
+          opt.classList.add('correct');
+        } else if (scoreData.choices && scoreData.choices[q.id] === inputVal && !isCorrectOption) {
+          opt.classList.add('wrong');
+        }
+
+        if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
+          inputEl.checked = true;
+        }
+      });
+
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.add('show');
+    });
+
+    if (submitBtn) submitBtn.style.display = 'none';
+    if (resultBox) resultBox.style.display = 'block';
+    if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+
+    if (scoreData.isPrevious) {
+      if (resTitle) {
+        resTitle.textContent = 'Previous Attempt Loaded';
+        resTitle.style.color = '#1a73e8';
+      }
+      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+    } else {
+      if (resTitle) {
+        resTitle.textContent = 'Quiz Submitted Successfully!';
+        resTitle.style.color = '#10b981';
+      }
+      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  }
+
+  function performSubmit() {
+    let finalScore = 0;
+    let userChoices = {};
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const selectedInput = q.querySelector('input[type="radio"]:checked');
+
+      if (selectedInput) {
+        const selectedVal = selectedInput.value;
+        userChoices[q.id] = selectedVal;
+        if (correctVals.includes(selectedVal)) {
+          finalScore++;
+        }
+      }
+    });
+
+    const scoreData = {
+      score: finalScore,
+      total: TOTAL,
+      choices: userChoices,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      localStorage.setItem(quizId, JSON.stringify(scoreData));
+    } catch (e) {
+      console.error("Could not save to localStorage:", e);
+    }
+
+    scoreData.isPrevious = false;
+    lockQuiz(scoreData);
+  }
+
+  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
+  let hasSavedAttempt = false;
+  try {
+    const savedData = localStorage.getItem(quizId);
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      if (parsed && typeof parsed.score === 'number') {
+        parsed.isPrevious = true;
+        lockQuiz(parsed);
+        hasSavedAttempt = true;
+      }
+    }
+  } catch (e) {
+    console.error("Local storage error:", e);
+  }
+
+  if (!hasSavedAttempt) {
+    clearAllInputs();
+  }
+
+  // 2. Handle Reset Button Click
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      openConfirm(
+        'Reset Quiz?',
+        'This will clear all your answers and score so you can attempt the quiz again.',
+        'Yes, Reset',
+        true,
+        resetQuiz
+      );
+    });
+  }
+
+  // 3. Handle Submit Button Click (supports partial attempts)
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      let attempted = 0;
+      document.querySelectorAll('.q').forEach(function(q) {
+        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      });
+
+      const msg = attempted < TOTAL
+        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
+        : 'Are you sure you want to submit your answers?';
+
+      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+    });
+  }
+})();
+</script>
+</body>
+</html>

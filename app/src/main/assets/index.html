@@ -812,7 +812,10 @@ html.light .sheet-item-title{ color:#0f172a; }
     <button class="btn btn-blue" style="flex:1; min-width:120px; padding:9px;" onclick="openNotificationsModal()">+ Notification</button>
     <button class="btn btn-ghost" style="flex:1; min-width:95px; padding:9px;" onclick="openSettings()">⚙️ Settings</button>
     <button class="btn btn-red" style="flex:1; min-width:95px; padding:9px;" onclick="adminLogout()">🚪 Logout</button>
-    <button class="btn btn-green" style="width:100%; padding:11px;" onclick="downloadUpdatedHTML()">💾 SAVE LIVE WEBSITE (Download index.html)</button>
+    <div style="width:100%; display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-green" style="flex:1; min-width:200px; padding:11px;" onclick="downloadUpdatedJSON()">📤 SYNC WEBSITE &amp; APK (Export royal_data.json)</button>
+      <button class="btn btn-ghost" style="flex:1; min-width:200px; padding:11px;" onclick="downloadUpdatedHTML()">💾 Download Full index.html</button>
+    </div>
   </div>
 
   <!-- SECTION NAVIGATION BAR -->
@@ -2894,6 +2897,7 @@ function toggleThemeMode() {
   safeStorageSet(localStorage, 'rw_theme', isLight ? 'light' : 'dark');
   const btn = document.getElementById('themeToggleBtn');
   if (btn) btn.textContent = isLight ? '☀️' : '🌙';
+  syncTestFrameTheme();
 }
 
 function getStudentProfile() {
@@ -4058,6 +4062,32 @@ function scanTestFrameForScore(testId) {
   }
 }
 
+
+function syncTestFrameTheme() {
+  const frame = document.getElementById('testFrame');
+  if (!frame) return;
+  const isLight = document.documentElement.classList.contains('light');
+  frame.style.background = isLight ? '#ffffff' : '#070a12';
+  try {
+    const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+    if (!doc || !doc.head) return;
+    let styleEl = doc.getElementById('rw-theme-sync');
+    if (isLight) {
+      if (styleEl) styleEl.remove();
+    } else {
+      if (!styleEl) {
+        styleEl = doc.createElement('style');
+        styleEl.id = 'rw-theme-sync';
+        doc.head.appendChild(styleEl);
+      }
+      styleEl.textContent = `
+        html { filter: invert(0.92) hue-rotate(180deg); background: #070a12 !important; }
+        img, svg, video, canvas { filter: invert(1) hue-rotate(180deg); }
+      `;
+    }
+  } catch (e) {}
+}
+
 function openSafeTestUrl(testId, url) {
   if (!navigator.onLine) return showToast('🌐 Live Tests & Leaderboard ke liye Internet ON karein.');
   if (!isSafeUrl(url, true)) {
@@ -4075,7 +4105,14 @@ function openSafeTestUrl(testId, url) {
   clearInterval(testScoreWatchTimer);
 
   const frame = document.getElementById('testFrame');
-  frame.src = url;
+  const isLight = document.documentElement.classList.contains('light');
+  frame.style.background = isLight ? '#ffffff' : '#070a12';
+  frame.onload = () => syncTestFrameTheme();
+  let resolvedUrl = url;
+  if (window.location.protocol === 'file:' && url.includes('royalworldofficial.vercel.app/test/')) {
+    resolvedUrl = url.split('royalworldofficial.vercel.app/')[1];
+  }
+  frame.src = resolvedUrl;
   document.getElementById('testRunnerModal').style.display = 'flex';
 
   testScoreWatchTimer = setInterval(() => scanTestFrameForScore(testId), 1200);
@@ -4755,6 +4792,70 @@ function saveOtherItem() {
   closeModals(); refreshCurrentView(); showToast('✅ Other item saved');
 }
 
+
+// --- HYBRID LIVE SYNC (Syncs Website & APK via royal_data.json + Offline Cache) ---
+const REMOTE_DATA_URL = 'https://royalworldofficial.vercel.app/royal_data.json';
+
+function applySyncedData(remote) {
+  if (!remote || typeof remote !== 'object') return;
+  if (Array.isArray(remote.courses)) db.courses = remote.courses;
+  if (Array.isArray(remote.subjects)) db.subjects = remote.subjects;
+  if (Array.isArray(remote.classes)) db.classes = remote.classes;
+  if (Array.isArray(remote.testSubjects)) db.testSubjects = remote.testSubjects;
+  if (Array.isArray(remote.tests)) db.tests = remote.tests;
+  if (remote.chapterSheets && typeof remote.chapterSheets === 'object') db.chapterSheets = remote.chapterSheets;
+  if (Array.isArray(remote.others)) db.others = remote.others;
+  if (Array.isArray(remote.notifications)) db.notifications = remote.notifications;
+  if (remote.config && typeof remote.config === 'object') {
+    db.config = { ...db.config, ...remote.config };
+  }
+  // Trigger native Android notification for newest notice if running inside APK
+  if (window.AndroidBridge && window.AndroidBridge.showLocalNotification && Array.isArray(db.notifications) && db.notifications.length > 0) {
+    const latest = db.notifications[0];
+    if (latest && latest.id && latest.title) {
+      try { window.AndroidBridge.showLocalNotification(latest.id, latest.title, latest.message || ''); } catch (e) {}
+    }
+  }
+}
+
+async function syncRemoteRoyalData() {
+  // First load any previously cached remote data so offline APK always has latest updates
+  const cached = safeJsonParse(safeStorageGet(localStorage, 'rw_remote_data_cache'), null);
+  if (cached) applySyncedData(cached);
+
+  if (!navigator.onLine) return;
+  const fetchUrl = window.location.protocol.startsWith('http') ? '/royal_data.json?t=' + Date.now() : REMOTE_DATA_URL + '?t=' + Date.now();
+  try {
+    const r = await fetch(fetchUrl, { cache: 'no-store' });
+    if (r.ok) {
+      const remote = await r.json();
+      if (remote && Array.isArray(remote.courses)) {
+        safeStorageSet(localStorage, 'rw_remote_data_cache', JSON.stringify(remote));
+        applySyncedData(remote);
+        updateNotifBadge();
+        refreshCurrentView();
+      }
+    }
+  } catch (e) {
+    // Website offline or unreachable — stays smoothly on cached/bundled data!
+  }
+}
+
+function downloadUpdatedJSON() {
+  const exportObj = JSON.parse(JSON.stringify(db));
+  if (exportObj.config) {
+    delete exportObj.config.adminPass;
+  }
+  const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'royal_data.json';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  showToast('📤 royal_data.json downloaded! GitHub ke main folder mein upload karein.');
+}
+
 function downloadUpdatedHTML() {
   const clone = document.documentElement.cloneNode(true);
   const cloneAdminBar = clone.querySelector('#adminBar');
@@ -4883,6 +4984,7 @@ updateNotifBadge();
 ensureStudentName();
 initAdCheck().then(() => {
   showCourses();
+  syncRemoteRoyalData();
 });
 </script>
 </body>

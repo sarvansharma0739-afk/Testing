@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LECTURE-10 FUNDAMENTAL DUTIES &amp; AMENDMENTS — Quiz</title>
+<style>
+  * { box-sizing: border-box; overflow-wrap: break-word; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f4f5f7; color: #1c1e21;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
+  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+
+  /* Sticky Top Bar */
+  #top-bar {
+    position: sticky; top: 10px; z-index: 30;
+    background: #0f172a; color: #fff; border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  }
+  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  #reset-btn {
+    background: #ef4444; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    transition: background .15s, transform .1s; white-space: nowrap;
+  }
+  #reset-btn:hover { background: #dc2626; }
+  #reset-btn:active { transform: scale(0.97); }
+
+  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
+  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
+  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
+    cursor: pointer; transition: all .2s ease; background: #fff;
+  }
+  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
+  .opt-body p { margin: 0; }
+
+  /* Post-Submit / Locked State Styles */
+  .q.locked .opt { cursor: default; }
+  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
+  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+
+  /* Solutions initially hidden */
+  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
+  .sol.show { display: block; animation: fadeIn 0.4s ease; }
+  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
+
+  /* Branding */
+  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
+  .credit-foot { text-align: center; margin-top: 30px; }
+  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* UI Elements */
+  #submit-btn {
+    display: block; width: 100%; max-width: 400px; margin: 30px auto;
+    background: #1a73e8; color: white; border: none; border-radius: 12px;
+    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  }
+  #submit-btn:hover { background: #1557b0; }
+  #submit-btn:active { transform: scale(0.98); }
+
+  #result-box {
+    display: none; background: #fff; border-radius: 12px; padding: 24px;
+    text-align: center; margin: 30px auto; max-width: 500px;
+    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
+  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+
+  /* Custom Confirmation Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
+    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
+  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; }
+  .modal-btn {
+    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    border: none; cursor: pointer; transition: opacity .15s;
+  }
+  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
+  .modal-btn.confirm { background: #1a73e8; color: #fff; }
+  .modal-btn.danger { background: #ef4444; color: #fff; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>LECTURE-10 FUNDAMENTAL DUTIES &amp; AMENDMENTS — Quiz</h1>
+  <div class="meta">Total Questions: 34</div>
+  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
+
+  <div id="top-bar">
+    <span id="top-status">Questions: 34</span>
+    <button id="reset-btn" type="button">Reset Quiz</button>
+  </div>
+
+  <div id="quiz-container">
+    
+        <section class="q" id="q_0" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is NOT a Fundamental Duty as per the Constitution of India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा भारत के संविधान    के अनुसार मौलिक कर्तव्य    नहीं है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Duty to respect the National Anthem of India        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>भारत के    राष्ट्रगान का सम्मान करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Duty to pay taxes     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>कर का    भुगतान करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Duty to respect the National Flag of India     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>भारत के    राष्ट्रीय ध्वज का सम्मान    करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Duty to protect the sovereignty and integrity of the country        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>देश की    संप्रभुता और अखंडता की रक्षा    करना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_1" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Fundamental Duties    are encapsulated under which Article of the Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्यों को संविधान के    किस अनुच्छेद के अंतर्गत    समाहित किया गया है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51 A     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51 A</p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51 C     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51 C</p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51</p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51 B     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51 B</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_2" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following is a Fundamental Duty of a citizen?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span>-<span style="font-family:'Nirmala UI'"><span>सा    एक नागरिक का मौलिक कर्तव्य    है</span></span>?</p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To preserve rich heritage     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>समृद्ध    विरासत को संरक्षित करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To indulge in a profitable trade     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लाभदायक    व्यापार में संलग्न होना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To propagate religion      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>धर्म    का प्रचार करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To set up educational institutions     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>शैक्षणिक    संस्थान स्थापित करना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_3" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Amendment of the    Indian Constitution introduced ‘Fundamental Duties’ in the    Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के किस संशोधन ने    संविधान में </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्यों</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>को    शामिल किया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    20th     </p>    <p style="orphans:0;widows:0">    20<span style="font-family:'Nirmala UI'"><span>वाँ </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    22ⁿd     </p>    <p style="orphans:0;widows:0">    22<span style="font-family:'Nirmala UI'"><span>वाँ </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    42ⁿd     </p>    <p style="orphans:0;widows:0">    42<span style="font-family:'Nirmala UI'"><span>वाँ    </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    40th     </p>    <p style="orphans:0;widows:0">    40<span style="font-family:'Nirmala UI'"><span>वाँ </span></span>    </p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_4" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Protecting the natural    environment is which kind of the following Constitutional    Provisions?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>प्राकृतिक    पर्यावरण की रक्षा निम्नलिखित    संवैधानिक प्रावधानों में    से कौन सा है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Directive Principles of State Policy     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>राज्य    के नीति निर्देशक सिद्धांत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Natural Duty     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>प्राकृतिक    कर्तव्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fundamental Right     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मौलिक    अधिकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fundamental Duty     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्य</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_5" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is </b><b>NOT    </b><b>correct about    Fundamental Duties?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्यों के बारे में    निम्नलिखित में से कौन सा    सही नहीं है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The 42ⁿd amendment to the Constitution inserted a list of    Fundamental Duties of Citizens.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संविधान    के </span></span>42<span style="font-family:'Nirmala UI'"><span>वें    संशोधन में नागरिकों के मौलिक    कर्तव्यों की एक सूची शामिल    की गई।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The enjoyment of rights is dependent or conditional upon the    fulfilment of duties.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अधिकारों    का आनंद कर्तव्यों की पूर्ति    पर निर्भर या सशर्त है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Constitution does not say anything about enforcing these    duties.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संविधान    इन कर्तव्यों को लागू करने    के बारे में कुछ नहीं कहता    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A total of 11 Fundamental Duties are mentioned in the    Constitution.     </p>    <p style="orphans:0;widows:0">    ​<span style="font-family:'Nirmala UI'"><span>संविधान    में कुल </span></span>11 <span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्यों का उल्लेख है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_6" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    duties is mentioned as the 11th Fundamental Duty in the Indian    Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    कर्तव्य भारतीय संविधान में    </span></span><b>11</b><span style="font-family:'Nirmala UI'"><span>वें    मौलिक कर्तव्य के रूप में    उल्लिखित है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To develop a scientific temper     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>वैज्ञानिक    दृष्टिकोण विकसित करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To cherish and preserve the rich national heritage of our culture        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>हमारी    संस्कृति की समृद्ध राष्ट्रीय    विरासत को संजोकर रखना और    संरक्षित करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To provide opportunities for education to children between 6-14    years of age     </p>    <p style="orphans:0;widows:0">    6-14 <span style="font-family:'Nirmala UI'"><span>वर्ष    की आयु के बच्चों को शिक्षा    के अवसर प्रदान करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To protect the integrity and unity of India     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>भारत की    अखंडता और एकता की रक्षा करना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_7" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The 11th Fundamental    Duty was added by which Amendment?</b></p>    <p style="orphans:0;widows:0"><b>11</b><span style="font-family:'Nirmala UI'"><span>वें    मौलिक कर्तव्य को किस संशोधन    द्वारा जोड़ा गया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    42nd Amendment 1976     </p>    <p style="orphans:0;widows:0">    42<span style="font-family:'Nirmala UI'"><span>वां    संशोधन </span></span>1976</p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    86th Amendment 2002     </p>    <p style="orphans:0;widows:0">    86<span style="font-family:'Nirmala UI'"><span>वां    संशोधन </span></span>2002</p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    84th Amendment 2000     </p>    <p style="orphans:0;widows:0">    84<span style="font-family:'Nirmala UI'"><span>वां    संशोधन </span></span>2000</p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    44th Amendment 1978     </p>    <p style="orphans:0;widows:0">    44<span style="font-family:'Nirmala UI'"><span>वां    संशोधन </span></span>1978</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_8" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Committee    recommended Fundamental Duties?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    समिति ने मौलिक कर्तव्यों    की सिफारिश की थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Swaran Singh Committee     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>स्वर्ण    सिंह समिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rajamannar Committee     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>राजमन्नार    समिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sarkaria Committee     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>सरकारिया    समिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Balwant Rai Mehta Committee     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>बलवंत    राय मेहता समिति</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_9" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>How many Fundamental    Duties were finally included in the Constitution in 1976 (based on    committee recommendations)?</b></p>    <p style="orphans:0;widows:0"><b>1976    </b><span style="font-family:'Nirmala UI'"><span>में    </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>समिति    की अनुशंसा के आधार पर</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>संविधान    में अंततः कितने मौलिक    कर्तव्यों को शामिल किया    गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Six     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>छह</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ten     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>दस</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Nine     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>नौ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seven     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>सात</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_10" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>When was the Verma    Committee Report on Fundamental Duties submitted to the Union    Government?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्यों परवर्मा समिति    की रिपोर्टकेंद्र सरकार को    कब सौंपी गई थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1999</p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1998</p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2001</p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2000</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_11" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    Amendments to the Constitution of India introduced Fundamental    Duties in the form of Article 51A?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान में निम्नलिखित    में से किस संशोधन द्वारा    अनुच्छेद </span></span><b>51A    </b><span style="font-family:'Nirmala UI'"><span>के    रूप में मौलिक कर्तव्यों को    शामिल किया गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    24th Amendment, 1971     </p>    <p style="orphans:0;widows:0">    24<span style="font-family:'Nirmala UI'"><span>वां    संशोधन</span></span>, 1971</p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    52ⁿd Amendment, 1985     </p>    <p style="orphans:0;widows:0">    52<span style="font-family:'Nirmala UI'"><span>वां    संशोधन</span></span>, 1985</p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    42ⁿd Amendment, 1976     </p>    <p style="orphans:0;widows:0">    42<span style="font-family:'Nirmala UI'"><span>वां    संशोधन</span></span>, 1976</p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    44th Amendment, 1978     </p>    <p style="orphans:0;widows:0">    44<span style="font-family:'Nirmala UI'"><span>वां    संशोधन</span></span>, 1978</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_12" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    Articles of the Indian Constitution deals with the Fundamental    Duties?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का निम्नलिखित में    से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    अनुच्छेद मौलिक कर्तव्यों    से संबंधित है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 50     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>50</p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 52     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>52</p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51</p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51 'A'     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51 'A'</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_13" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Fundamental Duties    suggested by the Swaran Singh Committee were incorporated through    which Constitutional Amendment?<br> </b><br>     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्वर्ण    सिंह समिति द्वारा सुझाए गए    मौलिक कर्तव्यों को किस    संवैधानिक संशोधन के माध्यम    से सम्मिलित किया गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    44th Amendment     </p>    <p style="orphans:0;widows:0">    44<span style="font-family:'Nirmala UI'"><span>वां    संशोधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    42ⁿd Amendment     </p>    <p style="orphans:0;widows:0">    42<span style="font-family:'Nirmala UI'"><span>वां    संशोधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    40th Amendment     </p>    <p style="orphans:0;widows:0">    40<span style="font-family:'Nirmala UI'"><span>वां    संशोधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    48th Amendment     </p>    <p style="orphans:0;widows:0">    48<span style="font-family:'Nirmala UI'"><span>वां    संशोधन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_14" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The concept of    "Fundamental Duties" in the Indian Constitution was    added during the tenure of which prime minister?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान में </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्यों</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>की    अवधारणा किस प्रधानमंत्री    के कार्यकाल के दौरान जोड़ी    गई थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawaharlal Nehru        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>जवाहरलाल    नेहरू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Lal Bahadur Shastri<br>      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>लाल    बहादुर शास्त्री</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Indira Gandhi     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>इंदिरा    गांधी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Morarji Desai     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मोरारजी    देसाई</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_15" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The 86th Amendment added    a new Fundamental Duty related to which of the following?</b></p>    <p style="orphans:0;widows:0"><b>86</b><span style="font-family:'Nirmala UI'"><span>वें    संशोधन ने निम्नलिखित में    से किससे संबंधित एक नया    मौलिक कर्तव्य जोड़ा</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Defending the nation     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>राष्ट्र    की रक्षा करना। </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Protecting environment     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>पर्यावरण    की रक्षा करना। </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Safeguarding public property     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    संपत्ति की रक्षा करना। </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Educating children     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>बच्चों    को शिक्षित करना। </span></span>    </p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_16" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    Articles was introduced by the 86th Amendment to impose a duty on    parents to educate children?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा अनुच्छेद </span></span><b>86</b><span style="font-family:'Nirmala UI'"><span>वें    संशोधन द्वारा माता</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>पिता    पर बच्चों को शिक्षित करने    का कर्तव्य लगाने के लिए पेश    किया गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51A(k)      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51A(k)</p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 45     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>45</p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 39A     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>39A</p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 21A     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>21A</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_17" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What was one of the    reasons for including Fundamental Duties in the Constitution    according to HR Gokhale? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एच</span></span><b>.</b><span style="font-family:'Nirmala UI'"><span>आर</span></span><b>.    </b><span style="font-family:'Nirmala UI'"><span>गोखले    के अनुसार संविधान में मौलिक    कर्तव्यों को शामिल करने के    कारणों में से एक क्या था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To create a legal framework for taxes     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>करों के    लिए एक कानूनी ढांचा बनाना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To address anti-national activities and subversive agitations        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>राष्ट्र</span></span>-<span style="font-family:'Nirmala UI'"><span>विरोधी    गतिविधियों और विध्वंसक    आंदोलनों को संबोधित करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To enhance the rights of citizens     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>नागरिकों    के अधिकारों को बढ़ाना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To strengthen democracy by balancing rights with duties        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अधिकारों    को कर्तव्यों के साथ संतुलित    करके लोकतंत्र को मजबूत करना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_18" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article of the    Constitution of India mentions the Fundamental Duty of    safeguarding public property and abjuring violence?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    अनुच्छेद सार्वजनिक संपत्ति    की रक्षा और हिंसा का त्याग    करने के मूल कर्तव्य का उल्लेख    करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51A (h)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51A (h)</p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51A (i)        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51A (i)</p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51A (k)        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51A (k)</p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51A (j)        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51A (j)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_19" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    statements is/are correct regarding fundamental duties?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A. They serve as a    warning against anti-national elements and anti-social activities.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>B. They serve as a    source of inspiration for citizens and foster a sense of    discipline and commitment among them.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>C. There is no legal    sanction against violation of fundamental duties.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्यों के संबंध में    निम्नलिखित में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा</span></span><b>/</b><span style="font-family:'Nirmala UI'"><span>से    कथन सत्य है</span></span><b>/</b><span style="font-family:'Nirmala UI'"><span>हैं</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A. </b><span style="font-family:'Nirmala UI'"><span>वे    राष्ट्र</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>विरोधी    तत्त्वों और असामाजिक    गतिविधियों के खिलाफ चेतावनी    के रूप में कार्य करते हैं।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>B. </b><span style="font-family:'Nirmala UI'"><span>वे    नागरिकों के लिए प्रेरणा के    स्रोत के रूप में कार्य करते    हैं और उनमें अनुशासन और    प्रतिबद्धता की भावना को    बढ़ावा देते हैं।</span></span></p>    <p style="orphans:0;widows:0"><b>C.    </b><span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्यों के उल्लंघन के    खिलाफ कोई कानूनी प्रतिबंध    नहीं है।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only B and C     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>केवल </span></span>B    <span style="font-family:'Nirmala UI'"><span>और </span></span>C</p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only A and C     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>केवल </span></span>A    <span style="font-family:'Nirmala UI'"><span>और </span></span>C</p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only A and B     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>केवल </span></span>A    <span style="font-family:'Nirmala UI'"><span>और </span></span>B</p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A, B and C     </p>    <p style="orphans:0;widows:0">    A, B <span style="font-family:'Nirmala UI'"><span>और </span></span>C</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_20" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which of the    following Articles of the Constitution of India is it mentioned    that “it shall be the duty of every citizen of India to abide by    the Constitution and respect its ideals and institutions, the    National Flag and the National Anthem”?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के निम्नलिखित में    से किस अनुच्छेद में यह    उल्लेखित है कि </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>भारत    के प्रत्येक नागरिक का यह    कर्तव्य होगा कि वह संविधान    का पालन करे तथा उसके आदर्शों</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>संस्थाओं</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    ध्वज और राष्ट्रगान का आदर    करे</span></span><b>"?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (f)</p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (a)</p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (k)</p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (j)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_21" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    statements about Fundamental Duties is correct?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>I) Sardar Swaran Singh    recommended the inclusion of a chapter on fundamental duties in    the Constitution of India.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>II) Promotion of    cooperative societies is a fundamental duty.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्यों के बारे में    निम्नलिखित में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    कथन सही है</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>I) </b><span style="font-family:'Nirmala UI'"><span>सरदार    स्वर्ण सिंह ने भारत के संविधान    में मौलिक कर्तव्यों पर एक    अध्याय शामिल करने की सिफारिश    की।</span></span></p>    <p style="orphans:0;widows:0"><b>II)    </b><span style="font-family:'Nirmala UI'"><span>सहकारी    समितियों को बढ़ावा देना एक    मौलिक कर्तव्य है।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only 2     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>केवल </span></span>2</p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both 1 and 2     </p>    <p style="orphans:0;widows:0">    1 <span style="font-family:'Nirmala UI'"><span>और </span></span>2    <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only 1     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>केवल </span></span>1</p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Neither 1 nor 2     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>न तो </span></span>1,    <span style="font-family:'Nirmala UI'"><span>न ही </span></span>2</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_22" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which of the    following Articles of the Constitution of India is it mentioned    that “it shall be the duty of every citizen of India to defend    the country and render national service when called upon to do    so”?  </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के निम्नलिखित में    से किस अनुच्छेद में यह उल्लेख    किया गया है कि “यह भारत के    प्रत्येक नागरिक का कर्तव्य    होगा कि वह देश की रक्षा करे    और जब उसे ऐसा करने के लिए    कहा जाए तो राष्ट्रीय सेवा    प्रदान करे”</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (i)</p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (k)     </p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (d)     </p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (j)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_23" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article of the    Indian Constitution mentions that it shall be the duty of every    citizen of India to develop scientific temper?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के किस अनुच्छेद    में उल्लेख है कि यह प्रत्येक    भारतीय नागरिक का कर्तव्य    होगा कि वह वैज्ञानिक दृष्टिकोण    विकसित करे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51 A (j)</p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51 A (k)</p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51 A (h)</p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51 A (i)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_24" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article of the    Constitution of India mentions that “it shall be the duty of    every citizen of India to promote harmony and the spirit of common    brotherhood amongst all the people of India transcending    religious, linguistic and regional or sectional diversities; to    renounce practices derogatory to the dignity of women”?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का कौन सा अनुच्छेद    यह उल्लेख करता है कि “यह    भारत के प्रत्येक नागरिक का    कर्तव्य होगा कि वह भारत के    सभी लोगों के बीच धार्मिक</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भाषाई    और क्षेत्रीय या वर्गगत    विविधताओं से परे सद्भाव और    सामाजिक भ्रातृत्व की भावना    को बढ़ावा दे</span></span><b>;    </b><span style="font-family:'Nirmala UI'"><span>महिलाओं    की गरिमा के लिए अपमानजनक    प्रथाओं का त्याग करे”</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (k)</p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (e)</p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (d)</p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (a)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_25" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article of the    Constitution of India mentions that “it shall be the duty of    every citizen of India to protect and improve the natural    environment including forests, lakes, rivers and wild life, and to    have compassion for living creatures" ? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के किस अनुच्छेद    में यह उल्लेख है कि </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>यह    भारत के प्रत्येक नागरिक का    कर्तव्य होगा कि वह वनों</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>झीलों</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>नदियों    और वन्य जीवन सहित प्राकृतिक    पर्यावरण की रक्षा और सुधार    करे</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>और    जीवित प्राणियों के प्रति    करुणा रखे</span></span><b>"?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (b)     </p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (j)     </p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (g)</p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (e)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_26" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q27.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which of the    following Articles of the Constitution of India, is it mentioned    that “it shall be the duty of every citizen of India to value    and preserve the rich heritage of our composite culture”? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के निम्नलिखित में    से किस अनुच्छेद में यह उल्लेख    किया गया है कि “यह भारत के    प्रत्येक नागरिक का कर्तव्य    होगा कि वह हमारी समग्र    संस्कृति की समृद्ध विरासत    का मूल्य और संरक्षण करे”</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_26" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (f)</p></span></label><label class="opt"><input type="radio" name="opt_26" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (b)     </p></span></label><label class="opt"><input type="radio" name="opt_26" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (h)     </p></span></label><label class="opt"><input type="radio" name="opt_26" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (m)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_27" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q28.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is a violation of the 7th fundamental duty related to the    environment and wildlife?  </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा पर्यावरण और    वन्य जीवन से संबंधित </span></span><b>7</b><span style="font-family:'Nirmala UI'"><span>वें    मौलिक कर्तव्य का उल्लंघन    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_27" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Trafficking of wildlife animals     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>वन्यजीवों    की तस्करी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Work for the betterment of the wildlife      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>वन्यजीवों    के बेहतरी के लिए कार्य करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To prohibit exploitation of protected species        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संरक्षित    प्रजातियों के शोषण को रोकना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Avoid pollution of water     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>जल प्रदूषण    से बचना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_28" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q29.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    does NOT come under Fundamental Duties? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा मौलिक कर्तव्य    के अंतर्गत नहीं आता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_28" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To safeguard public property      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    संपत्ति की रक्षा करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To cherish and follow the noble ideals that inspired the national    struggle for freedom     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>उन महान    आदर्शों का पालन करना और उनका    पोषण करना जिन्होंने स्वतंत्रता    के लिए राष्ट्रीय संघर्ष को    प्रेरित किया</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To value and preserve rich heritage      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>समृद्ध    विरासत का मूल्य और संरक्षण    करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To secure a living wage     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>जीविका    मजदूरी सुनिश्चित करना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_29" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q30.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which of the    following Articles of India is it mentioned that “it shall be    the duty of every citizen of India to cherish and follow the noble    ideals which inspired our national struggle for freedom”?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के निम्नलिखित में से किस    अनुच्छेद में यह उल्लेखित    है कि “यह भारत के प्रत्येक    नागरिक का कर्तव्य होगा कि    वह उन महान आदर्शों का पालन    करे और उनका पोषण करे जिन्होंने    हमारे राष्ट्रीय स्वतंत्रता    संग्राम को प्रेरित किया    था”</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_29" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (b)</p></span></label><label class="opt"><input type="radio" name="opt_29" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (f)</p></span></label><label class="opt"><input type="radio" name="opt_29" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (a)</p></span></label><label class="opt"><input type="radio" name="opt_29" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    51A (i)     </p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_30" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q31.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    Articles of the Constitution of India lays down that it is our    duty to defend the country and render national service when called    upon to do so?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का निम्नलिखित में    से कौन सा अनुच्छेद यह निर्धारित    करता है कि देश की रक्षा करना    और आवश्यकता पड़ने पर राष्ट्रीय    सेवा प्रदान करना हमारा    कर्तव्य है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_30" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51 A (d)      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51 A (d)</p></span></label><label class="opt"><input type="radio" name="opt_30" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51 A (g)      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51 A (g)</p></span></label><label class="opt"><input type="radio" name="opt_30" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51 A (e)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51 A (e)</p></span></label><label class="opt"><input type="radio" name="opt_30" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51 A (f)      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51 A (f)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_31" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q32.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Arrange the following    Fundamental Duties in sequential order according to their mention    in the Constitution of India.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A. To abide by the    Constitution and respect its ideals and institutions.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>B. To uphold and protect    the sovereignty, unity and integrity of India.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>C. To cherish and follow    the noble ideals which inspired our national struggle for freedom.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>D. To safeguard public    property and to abjure violence.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान में उल्लिखित क्रम    के अनुसार निम्नलिखित मूल    कर्तव्यों को क्रमिक क्रम    में व्यवस्थित करें।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A. </b><span style="font-family:'Nirmala UI'"><span>संविधान    का पालन करना और इसके आदर्शों    और संस्थाओं का सम्मान करना।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>B. </b><span style="font-family:'Nirmala UI'"><span>भारत    की संप्रभुता</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>एकता    और अखंडता को बनाए रखना और    उसकी रक्षा करना।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>C. </b><span style="font-family:'Nirmala UI'"><span>उन    महान आदर्शों का पालन करना    और उनका पोषण करना जिन्होंने    हमारे राष्ट्रीय स्वतंत्रता    संग्राम को प्रेरित किया    था।</span></span></p>    <p style="orphans:0;widows:0"><b>D.    </b><span style="font-family:'Nirmala UI'"><span>सार्वजनिक    संपत्ति की रक्षा करना और    हिंसा का त्याग करना।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_31" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    B, A, D, C</p></span></label><label class="opt"><input type="radio" name="opt_31" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    A, D, C, B</p></span></label><label class="opt"><input type="radio" name="opt_31" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    A, C, B, D</p></span></label><label class="opt"><input type="radio" name="opt_31" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    A, B, C, D</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_32" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q33.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>As per Article 51A of    the Constitution of India, Fundamental Duty (h) is to develop the    ______________, humanism and the spirit of inquiry and reform.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान के अनुच्छेद </span></span><b>51A    </b><span style="font-family:'Nirmala UI'"><span>के    अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्य </span></span><b>(h)    </b><span style="font-family:'Nirmala UI'"><span>का    मकसद </span></span><b>_____________,    </b><span style="font-family:'Nirmala UI'"><span>मानवतावाद    और जांच और सुधार की भावना    को विकसित करना है।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_32" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    religious temper     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>धार्मिक    स्वभाव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    scientific temper     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>वैज्ञानिक    स्वभाव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    cultural temper     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>सांस्कृतिक    स्वभाव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    sociological temper     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>समाजशास्त्रीय    स्वभाव</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_33" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q34.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    articles of the Indian Constitution mentions the fundamental duty    "sovereignty, unity and integrity of India" is    mentioned?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के निम्नलिखित में    से किस अनुच्छेद में मौलिक    कर्तव्य </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>भारत    की संप्रभुता</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>एकता    और अखंडता</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>का    उल्लेख है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_33" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51A (b)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51A (b)</p></span></label><label class="opt"><input type="radio" name="opt_33" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51A (d)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51A (d)</p></span></label><label class="opt"><input type="radio" name="opt_33" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51A (e)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51A (e)</p></span></label><label class="opt"><input type="radio" name="opt_33" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 51A (c)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>51A (c)</p></span></label></div>
+          
+        </section>
+  </div>
+
+  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+
+  <div id="result-box">
+    <div class="res-title" id="res-title">Quiz Completed!</div>
+    <div class="res-score" id="res-score">0 / 34</div>
+    <div class="res-msg" id="res-msg"></div>
+  </div>
+
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
+</div>
+
+<!-- Custom Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
+    <p class="modal-text" id="modal-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
+      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const TOTAL = 34;
+  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+
+  const topStatus = document.getElementById('top-status');
+  const resetBtn = document.getElementById('reset-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const resultBox = document.getElementById('result-box');
+  const resTitle = document.getElementById('res-title');
+  const resScore = document.getElementById('res-score');
+  const resMsg = document.getElementById('res-msg');
+
+  const confirmModal = document.getElementById('confirm-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalText = document.getElementById('modal-text');
+  const modalCancel = document.getElementById('modal-cancel');
+  const modalOk = document.getElementById('modal-ok');
+
+  let pendingAction = null;
+
+  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalOk.textContent = okLabel;
+    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
+    pendingAction = onConfirm;
+    confirmModal.classList.add('open');
+  }
+
+  function closeConfirm() {
+    confirmModal.classList.remove('open');
+    pendingAction = null;
+  }
+
+  modalCancel.addEventListener('click', closeConfirm);
+  confirmModal.addEventListener('click', function(e) {
+    if (e.target === confirmModal) closeConfirm();
+  });
+  modalOk.addEventListener('click', function() {
+    const fn = pendingAction;
+    closeConfirm();
+    if (typeof fn === 'function') fn();
+  });
+
+  function clearAllInputs() {
+    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
+      input.checked = false;
+      input.disabled = false;
+    });
+  }
+
+  function resetQuiz() {
+    try {
+      localStorage.removeItem(quizId);
+    } catch (e) {
+      console.error("Could not clear localStorage:", e);
+    }
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.remove('locked');
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.checked = false;
+        input.disabled = false;
+      });
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
+    });
+
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function lockQuiz(scoreData) {
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.add('locked');
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.disabled = true;
+      });
+
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        const inputEl = opt.querySelector('input[type="radio"]');
+        const inputVal = inputEl.value;
+        const isCorrectOption = correctVals.includes(inputVal);
+
+        if (isCorrectOption) {
+          opt.classList.add('correct');
+        } else if (scoreData.choices && scoreData.choices[q.id] === inputVal && !isCorrectOption) {
+          opt.classList.add('wrong');
+        }
+
+        if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
+          inputEl.checked = true;
+        }
+      });
+
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.add('show');
+    });
+
+    if (submitBtn) submitBtn.style.display = 'none';
+    if (resultBox) resultBox.style.display = 'block';
+    if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+
+    if (scoreData.isPrevious) {
+      if (resTitle) {
+        resTitle.textContent = 'Previous Attempt Loaded';
+        resTitle.style.color = '#1a73e8';
+      }
+      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+    } else {
+      if (resTitle) {
+        resTitle.textContent = 'Quiz Submitted Successfully!';
+        resTitle.style.color = '#10b981';
+      }
+      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  }
+
+  function performSubmit() {
+    let finalScore = 0;
+    let userChoices = {};
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const selectedInput = q.querySelector('input[type="radio"]:checked');
+
+      if (selectedInput) {
+        const selectedVal = selectedInput.value;
+        userChoices[q.id] = selectedVal;
+        if (correctVals.includes(selectedVal)) {
+          finalScore++;
+        }
+      }
+    });
+
+    const scoreData = {
+      score: finalScore,
+      total: TOTAL,
+      choices: userChoices,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      localStorage.setItem(quizId, JSON.stringify(scoreData));
+    } catch (e) {
+      console.error("Could not save to localStorage:", e);
+    }
+
+    scoreData.isPrevious = false;
+    lockQuiz(scoreData);
+  }
+
+  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
+  let hasSavedAttempt = false;
+  try {
+    const savedData = localStorage.getItem(quizId);
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      if (parsed && typeof parsed.score === 'number') {
+        parsed.isPrevious = true;
+        lockQuiz(parsed);
+        hasSavedAttempt = true;
+      }
+    }
+  } catch (e) {
+    console.error("Local storage error:", e);
+  }
+
+  if (!hasSavedAttempt) {
+    clearAllInputs();
+  }
+
+  // 2. Handle Reset Button Click
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      openConfirm(
+        'Reset Quiz?',
+        'This will clear all your answers and score so you can attempt the quiz again.',
+        'Yes, Reset',
+        true,
+        resetQuiz
+      );
+    });
+  }
+
+  // 3. Handle Submit Button Click (supports partial attempts)
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      let attempted = 0;
+      document.querySelectorAll('.q').forEach(function(q) {
+        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      });
+
+      const msg = attempted < TOTAL
+        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
+        : 'Are you sure you want to submit your answers?';
+
+      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+    });
+  }
+})();
+</script>
+</body>
+</html>
