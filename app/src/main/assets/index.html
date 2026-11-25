@@ -4155,8 +4155,15 @@ function syncTestFrameTheme() {
   const isLight = document.documentElement.classList.contains('light');
   frame.style.background = isLight ? '#ffffff' : '#070a12';
   try {
+    if (frame.contentWindow) {
+      frame.contentWindow.postMessage({ type: 'RW_SET_THEME', theme: isLight ? 'light' : 'dark' }, '*');
+    }
     const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
     if (!doc || !doc.head) return;
+    if (doc.querySelector('meta[name="rw-theme-support"]')) {
+      doc.documentElement.classList.toggle('light', isLight);
+      return;
+    }
     let styleEl = doc.getElementById('rw-theme-sync');
     if (isLight) {
       if (styleEl) styleEl.remove();
