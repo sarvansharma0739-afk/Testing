@@ -58,7 +58,7 @@ public class MainActivity extends AppCompatActivity {
     private static final String PUSH_CHANNEL_ID = "royalworld_push";
     private static final String BUNNY_LIBRARY_ID = "808439";
     // Optional: Paste your Bunny Token Key here if you want offline-independent video signing even when Vercel is off:
-    private static final String BUNNY_TOKEN_KEY = "";
+    private static final String BUNNY_TOKEN_KEY = "c9b98878-03fe-4690-9460-45271c0d8892";
     private View customVideoView;
     private WebChromeClient.CustomViewCallback customViewCallback;
     private int localStreamPort = 0;
