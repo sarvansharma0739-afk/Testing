@@ -58,7 +58,7 @@ public class MainActivity extends AppCompatActivity {
     private static final String PUSH_CHANNEL_ID = "royalworld_push";
     private static final String BUNNY_LIBRARY_ID = "808439";
     // Optional: Paste your Bunny Token Key here if you want offline-independent video signing even when Vercel is off:
-    private static final String BUNNY_TOKEN_KEY = "c9b98878-03fe-4690-9460-45271c0d8892";
+    private static final String BUNNY_TOKEN_KEY = "";
     private View customVideoView;
     private WebChromeClient.CustomViewCallback customViewCallback;
     private int localStreamPort = 0;
@@ -124,7 +124,7 @@ public class MainActivity extends AppCompatActivity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(true);
-        settings.setAllowFileAccessFromFileURLs(false);
+        settings.setAllowFileAccessFromFileURLs(true);
         settings.setAllowUniversalAccessFromFileURLs(false);
         settings.setMediaPlaybackRequiresUserGesture(false);
 
@@ -593,7 +593,33 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public void saveOfflineVideo(String classId, String title, String videoUrl) {
-            saveOfflineVideoWithQuality(classId, title, videoUrl, "480p");
+            saveOfflineVideoWithMeta(classId, title, videoUrl, "RoyalWorld Batch", "General", "Lec");
+        }
+
+        @JavascriptInterface
+        public void saveOfflineVideoWithMeta(String classId, String title, String videoUrl, String courseTitle, String chapter, String lecNum) {
+            if (videoUrl == null || videoUrl.trim().isEmpty()) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "⚠️ Video link not available.", Toast.LENGTH_SHORT).show());
+                return;
+            }
+            String finalUrl = videoUrl.trim();
+            if (finalUrl.contains("mediadelivery.net/")) {
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})").matcher(finalUrl);
+                if (m.find()) {
+                    String signed = signBunnyVideo(m.group(1));
+                    if (signed != null && !signed.isEmpty()) finalUrl = signed;
+                }
+            }
+            Intent intent = new Intent(MainActivity.this, VideoDownloadService.class);
+            intent.setAction(VideoDownloadService.ACTION_START);
+            intent.putExtra(VideoDownloadService.EXTRA_CLASS_ID, classId);
+            intent.putExtra(VideoDownloadService.EXTRA_TITLE, title);
+            intent.putExtra(VideoDownloadService.EXTRA_URL, finalUrl);
+            intent.putExtra(VideoDownloadService.EXTRA_QUALITY, "480p");
+            intent.putExtra(VideoDownloadService.EXTRA_COURSE, courseTitle != null ? courseTitle : "Course");
+            intent.putExtra(VideoDownloadService.EXTRA_CHAPTER, chapter != null ? chapter : "Chapter");
+            intent.putExtra(VideoDownloadService.EXTRA_LEC_NUM, lecNum != null ? lecNum : "Lec");
+            ContextCompat.startForegroundService(MainActivity.this, intent);
         }
 
         @JavascriptInterface
