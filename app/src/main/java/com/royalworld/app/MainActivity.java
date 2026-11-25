@@ -10,20 +10,17 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Debug;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.Settings;
+import android.view.View;
 import android.view.WindowManager;
+import android.widget.FrameLayout;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -49,7 +46,6 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import android.content.pm.Signature;
 import java.security.MessageDigest;
 import java.util.Locale;
 import org.json.JSONArray;
@@ -57,32 +53,14 @@ import org.json.JSONObject;
 
 public class MainActivity extends AppCompatActivity {
     private WebView webView;
-    private View customView;
-    private WebChromeClient.CustomViewCallback customViewCallback;
-    private int originalSystemUiVisibility;
-    private static final int[] SALT_DATA = {110, 107, 99, 119, 117, 114, 123, 99, 14, 12, 14, 10, 99, 111, 121, 127, 105, 110, 121, 99, 119, 121, 101, 99, 5, 5, 4, 13};
-    private static final int[] SIGN_DATA = {70, 67, 75, 50, 71, 75, 67, 48, 75, 69, 73, 75, 55, 67, 75, 64, 69, 75, 48, 70, 75, 64, 69, 75, 53, 71, 75, 52, 70, 75, 67, 70, 75, 68, 68, 75, 52, 67, 75, 52, 64, 75, 48, 55, 75, 69, 48, 75, 69, 72, 75, 52, 50, 75, 69, 51, 75, 51, 70, 75, 73, 64, 75, 50, 70, 75, 68, 66, 75, 66, 55, 75, 51, 52, 75, 70, 65, 75, 53, 50, 75, 73, 67, 75, 67, 48, 75, 48, 55, 75, 69, 52, 75, 53, 64};
+    private static final byte XOR_KEY = (byte) 0x5A;
+    private static final String SECRET_SALT = "RW_KING_2026_SECURE_KEY_9981";
     private static final String PUSH_CHANNEL_ID = "royalworld_push";
-
-    private static byte getVaultXorByte() {
-        return (byte) (0x33 ^ 0x69);
-    }
-
-    private static String decodeMaskedBytes(int[] data, int mask) {
-        byte[] out = new byte[data.length];
-        for (int i = 0; i < data.length; i++) {
-            out[i] = (byte) (data[i] ^ mask);
-        }
-        return new String(out, StandardCharsets.UTF_8);
-    }
-
-    private static String getAuthSalt() {
-        return decodeMaskedBytes(SALT_DATA, 0x3C);
-    }
-
-    private static String getExpectedSignSha256() {
-        return decodeMaskedBytes(SIGN_DATA, 0x71);
-    }
+    private static final String BUNNY_LIBRARY_ID = "808439";
+    // Optional: Paste your Bunny Token Key here if you want offline-independent video signing even when Vercel is off:
+    private static final String BUNNY_TOKEN_KEY = "";
+    private View customVideoView;
+    private WebChromeClient.CustomViewCallback customViewCallback;
     private int localStreamPort = 0;
 
     private final BroadcastReceiver downloadProgressReceiver = new BroadcastReceiver() {
@@ -112,14 +90,8 @@ public class MainActivity extends AppCompatActivity {
         getWindow().setStatusBarColor(Color.parseColor("#080b12"));
         getWindow().setNavigationBarColor(Color.parseColor("#080b12"));
 
-        // 2. ENVIRONMENT & SIGNATURE SECURITY CHECKS
+        // 2. ENVIRONMENT SECURITY CHECKS
         String securityIssue = checkSecurityEnvironment();
-        if (securityIssue == null && !"com.royalworld.app".equals(getPackageName())) {
-            securityIssue = "App package integrity mismatch detected! Please use the official RoyalWorld app.";
-        }
-        if (securityIssue == null && !isSignatureValid()) {
-            securityIssue = "App signature mismatch detected! Please use the official RoyalWorld app.";
-        }
         if (securityIssue != null) {
             new AlertDialog.Builder(this)
                 .setTitle("🛡️ Security Alert")
@@ -152,44 +124,41 @@ public class MainActivity extends AppCompatActivity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(true);
-        settings.setAllowFileAccessFromFileURLs(true);
-        settings.setAllowUniversalAccessFromFileURLs(true);
+        settings.setAllowFileAccessFromFileURLs(false);
+        settings.setAllowUniversalAccessFromFileURLs(false);
         settings.setMediaPlaybackRequiresUserGesture(false);
 
         webView.addJavascriptInterface(new RoyalBridge(), "AndroidBridge");
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onShowCustomView(View view, CustomViewCallback callback) {
-                if (customView != null) {
-                    exitFullscreenVideo();
+                if (customVideoView != null) {
+                    callback.onCustomViewHidden();
                     return;
                 }
-                customView = view;
+                customVideoView = view;
                 customViewCallback = callback;
-                originalSystemUiVisibility = getWindow().getDecorView().getSystemUiVisibility();
-
                 FrameLayout decor = (FrameLayout) getWindow().getDecorView();
-                customView.setBackgroundColor(Color.BLACK);
-                decor.addView(customView, new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT
+                decor.addView(customVideoView, new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT
                 ));
-
-                webView.setVisibility(View.GONE);
                 getWindow().getDecorView().setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_FULLSCREEN
                     | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                     | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                 );
-                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
             }
 
             @Override
             public void onHideCustomView() {
-                exitFullscreenVideo();
+                if (customVideoView == null) return;
+                FrameLayout decor = (FrameLayout) getWindow().getDecorView();
+                decor.removeView(customVideoView);
+                customVideoView = null;
+                if (customViewCallback != null) customViewCallback.onCustomViewHidden();
+                customViewCallback = null;
+                getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
             }
         });
         webView.setWebViewClient(new WebViewClient() {
@@ -209,7 +178,7 @@ public class MainActivity extends AppCompatActivity {
                     return true;
                 }
                 if (url.startsWith("http://") || url.startsWith("https://")) {
-                    if (url.contains("127.0.0.1") || url.contains("localhost") || url.contains("mediadelivery.net") || url.contains("drive.google.com") || url.contains("royalworldofficial.vercel.app")) {
+                    if (url.contains("127.0.0.1") || url.contains("localhost") || url.contains("royalworldofficial.vercel.app") || url.contains("mediadelivery.net") || url.contains("drive.google.com")) {
                         return false;
                     }
                     openInChromeBrowser(url);
@@ -234,37 +203,6 @@ public class MainActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         try { unregisterReceiver(downloadProgressReceiver); } catch (Exception ignored) {}
-    }
-
-    private boolean isSignatureValid() {
-        try {
-            PackageInfo pkgInfo;
-            Signature[] sigs;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                pkgInfo = getPackageManager().getPackageInfo(
-                    getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
-                if (pkgInfo.signingInfo == null) return false;
-                sigs = pkgInfo.signingInfo.hasMultipleSigners()
-                    ? pkgInfo.signingInfo.getApkContentsSigners()
-                    : pkgInfo.signingInfo.getSigningCertificateHistory();
-            } else {
-                pkgInfo = getPackageManager().getPackageInfo(
-                    getPackageName(), PackageManager.GET_SIGNATURES);
-                sigs = pkgInfo.signatures;
-            }
-            if (sigs == null || sigs.length == 0) return false;
-
-            MessageDigest md = MessageDigest.getInstance("SHA-256");
-            byte[] digest = md.digest(sigs[0].toByteArray());
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < digest.length; i++) {
-                if (i > 0) sb.append(":");
-                sb.append(String.format(Locale.ROOT, "%02X", digest[i]));
-            }
-            return getExpectedSignSha256().equalsIgnoreCase(sb.toString());
-        } catch (Exception e) {
-            return false;
-        }
     }
 
     private String checkSecurityEnvironment() {
@@ -293,42 +231,7 @@ public class MainActivity extends AppCompatActivity {
         if (proxyHost != null && !proxyHost.isEmpty() && proxyPort != null && !proxyPort.isEmpty()) {
             return "Network Proxy / Packet Sniffer detected! Please disable VPN/Proxy settings and restart the app.";
         }
-        if (Debug.isDebuggerConnected() || Debug.waitingForDebugger()) {
-            return "Debugger detected! Please close debugging tools to use RoyalWorld.";
-        }
-        if (isHookingFrameworkDetected()) {
-            return "Hooking / tampering framework detected! RoyalWorld cannot run in a modified runtime.";
-        }
         return null;
-    }
-
-    private boolean isHookingFrameworkDetected() {
-        try {
-            StackTraceElement[] stack = Thread.currentThread().getStackTrace();
-            for (StackTraceElement el : stack) {
-                String cls = el.getClassName().toLowerCase(Locale.ROOT);
-                if (cls.contains("xposed") || cls.contains("frida") || cls.contains("substrate") || cls.contains("lsposed")) {
-                    return true;
-                }
-            }
-        } catch (Throwable ignored) {}
-
-        try {
-            File mapsFile = new File("/proc/self/maps");
-            if (mapsFile.exists() && mapsFile.canRead()) {
-                try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(mapsFile)))) {
-                    String mapLine;
-                    while ((mapLine = br.readLine()) != null) {
-                        String lower = mapLine.toLowerCase(Locale.ROOT);
-                        if (lower.contains("frida-agent") || lower.contains("frida-gadget") || lower.contains("xposedbridge")) {
-                            return true;
-                        }
-                    }
-                }
-            }
-        } catch (Throwable ignored) {}
-
-        return false;
     }
 
     private void openInChromeBrowser(String url) {
@@ -417,7 +320,7 @@ public class MainActivity extends AppCompatActivity {
                 int read;
                 while ((read = fis.read(buf)) != -1) {
                     if (!isPlaylist) {
-                        for (int i = 0; i < read; i++) buf[i] = (byte) (buf[i] ^ getVaultXorByte());
+                        for (int i = 0; i < read; i++) buf[i] = (byte) (buf[i] ^ XOR_KEY);
                     }
                     out.write(buf, 0, read);
                 }
@@ -467,7 +370,7 @@ public class MainActivity extends AppCompatActivity {
             long remaining = contentLen;
             int read;
             while (remaining > 0 && (read = fis.read(buf, 0, (int) Math.min(buf.length, remaining))) != -1) {
-                for (int i = 0; i < read; i++) buf[i] = (byte) (buf[i] ^ getVaultXorByte());
+                for (int i = 0; i < read; i++) buf[i] = (byte) (buf[i] ^ XOR_KEY);
                 out.write(buf, 0, read);
                 remaining -= read;
             }
@@ -479,33 +382,40 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void exitFullscreenVideo() {
-        if (customView == null) return;
-        FrameLayout decor = (FrameLayout) getWindow().getDecorView();
-        decor.removeView(customView);
-        customView = null;
-
-        webView.setVisibility(View.VISIBLE);
-        getWindow().getDecorView().setSystemUiVisibility(originalSystemUiVisibility);
-        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
-
-        if (customViewCallback != null) {
-            customViewCallback.onCustomViewHidden();
-            customViewCallback = null;
-        }
-    }
-
     @Override
     public void onBackPressed() {
-        if (customView != null) {
-            exitFullscreenVideo();
+        if (customVideoView != null) {
+            if (customViewCallback != null) customViewCallback.onCustomViewHidden();
             return;
         }
-        if (webView.canGoBack()) webView.goBack();
-        else super.onBackPressed();
+        if (webView != null) {
+            webView.evaluateJavascript("window.handleAndroidBack ? window.handleAndroidBack() : 'exit'", value -> {
+                if (value != null && value.contains("handled")) return;
+                if (webView.canGoBack()) webView.goBack();
+                else super.onBackPressed();
+            });
+            return;
+        }
+        super.onBackPressed();
     }
 
     public class RoyalBridge {
+        @JavascriptInterface
+        public String signBunnyVideo(String videoId) {
+            if (BUNNY_TOKEN_KEY == null || BUNNY_TOKEN_KEY.trim().isEmpty()) return "";
+            if (videoId == null || !videoId.matches("^[a-zA-Z0-9-]+$")) return "";
+            try {
+                long expires = (System.currentTimeMillis() / 1000L) + 7200L;
+                String raw = BUNNY_TOKEN_KEY.trim() + videoId + expires;
+                MessageDigest md = MessageDigest.getInstance("SHA-256");
+                byte[] hash = md.digest(raw.getBytes(StandardCharsets.UTF_8));
+                StringBuilder hex = new StringBuilder();
+                for (byte b : hash) hex.append(String.format("%02x", b));
+                return "https://player.mediadelivery.net/embed/" + BUNNY_LIBRARY_ID + "/" + videoId + "?token=" + hex.toString() + "&expires=" + expires;
+            } catch (Exception e) {
+                return "";
+            }
+        }
         @JavascriptInterface
         public void openExternal(String url) {
             openInChromeBrowser(url);
@@ -658,7 +568,7 @@ public class MainActivity extends AppCompatActivity {
 
         private String computeKeySignature(String devId, String tsHex, String nonce) throws Exception {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
-            String payload = getAuthSalt() + ":" + devId + ":" + tsHex + ":" + nonce;
+            String payload = SECRET_SALT + ":" + devId + ":" + tsHex + ":" + nonce;
             byte[] hash = md.digest(payload.getBytes(StandardCharsets.UTF_8));
             StringBuilder hex = new StringBuilder();
             for (int i = 0; i < 4; i++) hex.append(String.format("%02X", hash[i]));
@@ -751,7 +661,7 @@ public class MainActivity extends AppCompatActivity {
                 }
                 hlsDir.delete();
             }
-            runOnUiThread(() -> Toast.makeText(MainActivity.this, "🗑️ Deleted from Offline Save", Toast.LENGTH_SHORT).show());
+            runOnUiThread(() -> Toast.makeText(MainActivity.this, "🗑️ Deleted from Offline Vault", Toast.LENGTH_SHORT).show());
         }
     }
 }
