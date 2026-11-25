@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LECTURE-5 CITIZENSHIP — Quiz</title>
+<style>
+  * { box-sizing: border-box; overflow-wrap: break-word; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f4f5f7; color: #1c1e21;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
+  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+
+  /* Sticky Top Bar */
+  #top-bar {
+    position: sticky; top: 10px; z-index: 30;
+    background: #0f172a; color: #fff; border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  }
+  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  #reset-btn {
+    background: #ef4444; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    transition: background .15s, transform .1s; white-space: nowrap;
+  }
+  #reset-btn:hover { background: #dc2626; }
+  #reset-btn:active { transform: scale(0.97); }
+
+  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
+  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
+  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
+    cursor: pointer; transition: all .2s ease; background: #fff;
+  }
+  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
+  .opt-body p { margin: 0; }
+
+  /* Post-Submit / Locked State Styles */
+  .q.locked .opt { cursor: default; }
+  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
+  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+
+  /* Solutions initially hidden */
+  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
+  .sol.show { display: block; animation: fadeIn 0.4s ease; }
+  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
+
+  /* Branding */
+  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
+  .credit-foot { text-align: center; margin-top: 30px; }
+  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* UI Elements */
+  #submit-btn {
+    display: block; width: 100%; max-width: 400px; margin: 30px auto;
+    background: #1a73e8; color: white; border: none; border-radius: 12px;
+    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  }
+  #submit-btn:hover { background: #1557b0; }
+  #submit-btn:active { transform: scale(0.98); }
+
+  #result-box {
+    display: none; background: #fff; border-radius: 12px; padding: 24px;
+    text-align: center; margin: 30px auto; max-width: 500px;
+    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
+  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+
+  /* Custom Confirmation Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
+    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
+  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; }
+  .modal-btn {
+    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    border: none; cursor: pointer; transition: opacity .15s;
+  }
+  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
+  .modal-btn.confirm { background: #1a73e8; color: #fff; }
+  .modal-btn.danger { background: #ef4444; color: #fff; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>LECTURE-5 CITIZENSHIP — Quiz</h1>
+  <div class="meta">Total Questions: 61</div>
+  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
+
+  <div id="top-bar">
+    <span id="top-status">Questions: 61</span>
+    <button id="reset-btn" type="button">Reset Quiz</button>
+  </div>
+
+  <div id="quiz-container">
+    
+        <section class="q" id="q_0" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Subjects such as    Defence, Railways and Income Tax are placed under which List of    the Constitution of India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>रक्षा</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>रेलवे    और आय</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>कर    जैसे विषय</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान की किस सूची के अंतर्गत    आते हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Union List     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संघ    सूची</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    State List     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राज्य    सूची</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Residuary List     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अवशिष्ट    सूची</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Concurrent List     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>समवर्ती    सूची</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_1" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Seventh Schedule of    the Indian Constitution deals with:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान की सातवीं अनुसूची    निम्नलिखित से संबंधित है</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Panchayats     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पंचायत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Division of powers (lists)     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>शक्तियों    का विभाजन </span></span>(<span style="font-family:'Nirmala UI'"><span>सूचियाँ</span></span>)</p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fundamental Duties     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Emergency provisions     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आपातकालीन    प्रावधान</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_2" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Power of Judicial    Review was taken from the Constitution of which of the following    countries?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>न्यायिक    समीक्षा की शक्ति निम्नलिखित    में से किस देश के संविधान    से ली गई थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ireland     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आयरलैंड</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    United Kingdom      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यूनाइटेड    किंगडम</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    United States of America     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संयुक्त    राज्य अमेरिका</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     South Africa     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दक्षिण    अफ्रीका</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_3" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which schedule of the    Constitution specifies the division of powers between union and    states?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    की कौन सी अनुसूची संघ और    राज्यों के बीच शक्तियों के    विभाजन को निर्दिष्ट करती    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    5th Schedule     </p>    <p style="orphans:0;widows:0"> 5<span style="font-family:'Nirmala UI'"><span>वीं    अनुसूची</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    7th Schedule     </p>    <p style="orphans:0;widows:0"> 7<span style="font-family:'Nirmala UI'"><span>वीं    अनुसूची</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    9th Schedule     </p>    <p style="orphans:0;widows:0"> 9<span style="font-family:'Nirmala UI'"><span>वीं    अनुसूची</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    10th Schedule     </p>    <p style="orphans:0;widows:0"> 10<span style="font-family:'Nirmala UI'"><span>वीं    अनुसूची</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_4" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The feature of    ‘Bicameralism’ in the Indian Constitution is borrowed from the    Constitution of ______.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान में </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>द्विसदनीयता</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>की    विशेषता </span></span><b>______    </b><span style="font-family:'Nirmala UI'"><span>के    संविधान से ली गई है।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    France     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>फ्रांस    </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Germany     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जर्मनी    </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    South Africa     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दक्षिण    अफ्रीका </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Britain     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ब्रिटेन    </span></span>    </p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_5" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which four objectives of    the Constitution are explicitly mentioned in the Preamble of    India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान की उद्देशिका    में किन चार उद्देश्यों का    स्पष्ट रूप से उल्लेख किया    गया है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Parliament, President, Judiciary, Election     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संसद</span></span>,    <span style="font-family:'Nirmala UI'"><span>राष्ट्रपति</span></span>,    <span style="font-family:'Nirmala UI'"><span>न्यायपालिका</span></span>,    <span style="font-family:'Nirmala UI'"><span>निर्वाचन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rights, Duties, Laws, Governance     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अधिकार</span></span>,    <span style="font-family:'Nirmala UI'"><span>कर्तव्य</span></span>,    <span style="font-family:'Nirmala UI'"><span>विधि</span></span>,    <span style="font-family:'Nirmala UI'"><span>शासन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Justice, Liberty, Equality, Fraternity     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>न्याय</span></span>,    <span style="font-family:'Nirmala UI'"><span>स्वतंत्रता</span></span>,    <span style="font-family:'Nirmala UI'"><span>समता</span></span>,    <span style="font-family:'Nirmala UI'"><span>बंधुता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sovereign, Republic, Secular, Monarchy     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संप्रभु</span></span>,    <span style="font-family:'Nirmala UI'"><span>गणतंत्र</span></span>,    <span style="font-family:'Nirmala UI'"><span>पंथनिरपेक्ष</span></span>,    <span style="font-family:'Nirmala UI'"><span>राजतंत्र</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_6" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which resolution is the    Preamble of the Constitution based on, drafted by Pandit    Jawaharlal Nehru?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पंडित    जवाहरलाल नेहरू द्वारा    प्रारूपित संविधान की उद्देशिका    किस संकल्प पर आधारित है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Objectives Resolution     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उद्देश्य    प्रस्ताव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Directive Resolution     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>निदेशक    प्रस्ताव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fundamental Rights     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मूल    अधिकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Directive Principles     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>निदेशक    सिद्धांत</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_7" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Preamble declares    India to be a Secular State. What is the meaning of this?<br> </b><br>     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>उद्देशिका    में भारत को एक पंथनिरपेक्ष    राज्य घोषित किया गया है।    इसका क्या अभिप्राय है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    State protects all religions equally     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राज्य    सभी धर्मों की समान रूप से    रक्षा करता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Citizens must not practise any religion     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नागरिकों    को किसी भी धर्म का पालन नहीं    करना चाहिए।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Religion is banned by the State     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राज्य    द्वारा धर्म पर प्रतिबंध    लगाया गया है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    State promotes majority religion     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राज्य    बहुसंख्यक धर्म को बढ़ावा    देता है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_8" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    cases for the first time held the Preamble to be part of the    Constitution?<br> </b><br>     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किस मामले में पहली    बार प्रस्तावना को संविधान    का हिस्सा माना गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Kesavananda Bharati Case, 1973     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केशवानंद    भारती मामला</span></span>, 1973</p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Golaknath Case, 1967     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>गोलकनाथ    मामला</span></span>, 1967</p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    S.R. Bommai Case, 1994     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एस</span></span>.<span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>बोम्मई    मामला</span></span>, 1994</p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Berubari Case, 1960     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बेरुबारी    मामला</span></span>, 1960</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_9" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    features of the Constitution of India is NOT borrowed from the    United Kingdom?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान की निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सी    विशेषता यूनाइटेड किंगडम    के संविधान से <b>नहीं    </b>ली गई    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Speaker of Lok Sabha     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लोकसभा    अध्यक्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Single citizenship     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एकल    नागरिकता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Bicameral Parliament     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>द्विसदनीय    संसद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Appointment of state governors by the Centre        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केंद्र    द्वारा राज्यों के राज्यपालों    की नियुक्ति</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_10" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What is a unitary    feature of the Constitution of India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान की एकात्मक विशेषता    क्या है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Supremacy of the Constitution     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संविधान    की सर्वोच्चता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dual government     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>द्वैध    शासन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Bicameral legislature     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>द्विसदनी    विधानमंडल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Integrated judiciary     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एकीकृत    न्यायपालिका</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_11" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which term in the    Preamble indicates that India has an elected head of state, NOT    hereditary?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>उद्देशिका    में कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    पद यह इंगित करता है कि भारत    में राष्ट्राध्यक्ष वंशानुगत    <b>नहीं</b></span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>बल्कि    निर्वाचित होता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Socialist     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>समाजवादी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Secular     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>पंथनिरपेक्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sovereign     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संप्रभु</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Republic     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>गणतंत्र</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_12" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Part of the Indian    Constitution deals specifically with the Union executive    structure?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    भाग</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>विशेष    रूप से संघ की कार्यपालिका    संरचना से संबंधित है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part VI     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>VI</p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part V     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>V</p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part IV     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>IV</p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part III     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>III</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_13" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which Schedule are    the forms of oath and affirmation for various constitutional    offices specified?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>विभिन्न    संवैधानिक पदों के लिए शपथ    और प्रतिज्ञान के प्रारूप    किस अनुसूची में निर्दिष्ट    हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fourth Schedule     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चौथी    अनुसूची</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fifth Schedule      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पांचवीं    अनुसूची</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Tenth Schedule      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दसवीं    अनुसूची</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Third Schedule     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तीसरी    अनुसूची</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_14" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    Articles of the Indian Constitution empowers Parliament to make    laws relating to the acquisition and termination of the Indian    Citizenship?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का निम्नलिखित में    से कौन सा अनुच्छेद संसद को    भारतीय नागरिकता के अधिग्रहण    और समाप्ति से संबंधित कानून    बनाने का अधिकार देता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 12     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>12</p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 10     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>10</p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 7     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>7</p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 11     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>11</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_15" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is NOT a mode of acquiring Indian citizenship under the    Citizenship Act, 1955?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा नागरिकता    अधिनियम</span></span><b>,    1955 </b><span style="font-family:'Nirmala UI'"><span>के    तहत भारतीय नागरिकता प्राप्त    करने का तरीका नहीं है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    By descent     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वंश    द्वारा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    By adoption     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>गोद    लेने से</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    By registration      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पंजीकरण    द्वारा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    By birth     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जन्म    से</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_16" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    Ministries is responsible for granting Indian citizenship by    naturalisation?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा मंत्रालय    देशीयकरण द्वारा भारतीय    नागरिकता प्रदान करने के    लिए जिम्मेदार है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ministry of Law and Justice     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>विधि    एवं न्याय मंत्रालय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ministry of Parliamentary Affairs     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संसदीय    कार्य मंत्रालय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ministry of External Affairs     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>विदेश    मंत्रालय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ministry of Home Affairs     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>गृह    मंत्रालय</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_17" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which example best    reflects the need for the Constitution in daily life?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा उदाहरण दैनिक    जीवन में संविधान की आवश्यकता    को सर्वोत्तम रूप से दर्शाता    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Celebrating national festivals     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    त्योहार मनाना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Resolving a family dispute      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एक    पारिवारिक विवाद का समाधान    करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Buying groceries from a local store     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एक    स्थानीय दुकान से किराने का    सामान खरीदना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Class deciding rules for representation and resource sharing        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कक्षा    प्रतिनिधित्व और संसाधन    साझा करने के लिए नियम तय    करना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_18" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which part of the Indian    Constitution deals with special provisions for Scheduled Castes,    Scheduled Tribes, and other backwards classes?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का कौन सा भाग अनुसूचित    जातियों</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>अनुसूचित    जनजातियों और अन्य पिछड़े    वर्गों के लिए विशेष प्रावधानों    से संबंधित है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part III     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>III</p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part IX     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>IX</p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part XVI     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>XVI</p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     Part IV     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>IV</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_19" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article of the    Indian Constitution states that a person who had voluntarily    acquired the citizenship of a foreign State shall NOT be    considered a citizen of India at the commencement of the    Constitution under Articles 5, 6, or 8?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का कौन सा अनुच्छेद    कहता है कि जिस व्यक्ति ने    स्वेच्छा से किसी विदेशी    राज्य की नागरिकता प्राप्त    कर ली है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>उसे    अनुच्छेद </span></span><b>5,    6 </b><span style="font-family:'Nirmala UI'"><span>या    </span></span><b>8    </b><span style="font-family:'Nirmala UI'"><span>के    तहत संविधान के प्रारंभ में    भारत का नागरिक नहीं माना    जाएगा</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 9     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>9</p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 10     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>10</p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 12      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>12</p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 11      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>11</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_20" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is NOT a feature of India’s federal system, thereby reflecting    its unitary character?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन भारत की संघीय    प्रणाली की विशेषता नहीं    है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>इस    प्रकार इसकी एकात्मक चरित्र    को दर्शाता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Single citizenship for the entire country      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पूरे    देश के लिए एकल नागरिकता।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Requirement of some Constitutional Amendments to be ratified by    States     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कुछ    संवैधानिक संशोधनों को    राज्यों द्वारा अनुमोदित    करने की आवश्यकता।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    An upper house of Parliament (Rajya Sabha) representing the states        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संसद    का एक ऊपरी सदन </span></span>(<span style="font-family:'Nirmala UI'"><span>राज्यसभा</span></span>)    <span style="font-family:'Nirmala UI'"><span>राज्यों    का प्रतिनिधित्व करता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Division of powers between the Centre and States        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केंद्र    और राज्यों के बीच शक्तियों    का विभाजन।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_21" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Special provisions for    certain states are covered under which Part of the Indian    Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के किस भाग के अंतर्गत    कुछ राज्यों के लिए विशेष    प्रावधान शामिल हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part XIX     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>XIX</p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part XXII     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>XXII</p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part XX     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>XX</p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part XXI     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>XXI</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_22" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Eleventh Schedule of    the Indian Constitution relates to which of the following?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान की ग्यारहवीं अनुसूची    निम्नलिखित में से किससे    संबंधित है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Functions of municipalities     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>नगरपालिकाओं    के कार्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    State list subjects     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राज्य    सूची विषय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Powers and responsibilities of Panchayats      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पंचायतों    की शक्तियाँ और जिम्मेदारियाँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Anti-defection law     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दल</span></span>-<span style="font-family:'Nirmala UI'"><span>बदल    विरोधी कानून</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_23" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Article 6 of the    Constitution pertains to the citizenship of persons who migrated    to India from which of the following territories?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    का अनुच्छेद </span></span><b>6    </b><span style="font-family:'Nirmala UI'"><span>उन    व्यक्तियों की नागरिकता से    संबंधित है जो निम्नलिखित    में से किस क्षेत्र से भारत    में प्रवास कर गए थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Pakistan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पाकिस्तान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sri Lanka     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>श्रीलंका</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Bangladesh     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बांग्लादेश</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Myanmar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>म्यांमार</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_24" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>For the development of    cooperative societies, which part of the Constitution was amended    through the 97th Amendment?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सहकारी    समितियों के विकास के लिए</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>संविधान    के किस भाग को </span></span><b>97</b><span style="font-family:'Nirmala UI'"><span>वें    संशोधन के माध्यम से संशोधित    किया गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part IXB     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>IXB</p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part XII     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>XII</p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part XI     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>XI</p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part IXA     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भाग    </span></span>IXA</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_25" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Directive Principles    of State Policy in the Constitution of India have been adopted    from the:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान में राज्य के    नीति</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>निदेशक    तत्त्वों को किस देश से लिया    गया है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    French Constitution     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>फ्रांस    के संविधान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Canadian Constitution     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कनाडा    के संविधान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Irish Constitution     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आयरलैंड    के संविधान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    US Constitution     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अमेरिकी    के संविधान</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_26" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q27.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Fill in the blank using    words contained in the Preamble to the Constitution of India:</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>We, ______, having    solemnly resolved to constitute India into a SOVEREIGN SOCIALIST    SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens....</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>भारत    के संविधान की प्रस्तावना    में निहित शब्दों का प्रयोग    कर रिक्त स्थान की पूर्ति    कीजिए</span></span><b>:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>हम</span></span><b>,    ______, </b><span style="font-family:'Nirmala UI'"><span>भारत    को एक संप्रभु समाजवादी    धर्मनिरपेक्ष लोकतांत्रिक    गणराज्य के रूप में गठित करने    और अपने सभी नागरिकों को    सुरक्षित करने के लिए सत्यनिष्ठा    से संकल्प लिया है।</span></span><b>...</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_26" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Supreme Court     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सर्वोच्च    न्यायालय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Indian Parliament     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारतीय    संसद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Central Government     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केंद्र    सरकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The People of India     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारत    के लोग</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_27" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q28.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Indian Constitution    was the lengthiest Constitution at the time of its adoption which    originally had _________ Articles.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान अपने अंगीकरण के    समय सबसे लंबा संविधान था    जिसमें मूल रूप से </span></span><b>_________    </b><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    थे।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_27" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    395</p></span></label><label class="opt"><input type="radio" name="opt_27" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    448</p></span></label><label class="opt"><input type="radio" name="opt_27" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    444</p></span></label><label class="opt"><input type="radio" name="opt_27" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    348</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_28" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q29.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>As per Article 6 (b)(i)    of the Constitution of India, every person has a right to    citizenship of India, if he/she migrated from Pakistan before the    ________________ and he/she has been ordinarily resident in the    territory of India since the date of his/her migration.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान के अनुच्छेद </span></span><b>6    (b) (i) </b><span style="font-family:'Nirmala UI'"><span>के    अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>प्रत्येक    व्यक्ति को भारत की नागरिकता    का अधिकार है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>यदि    वह </span></span><b>_________    </b><span style="font-family:'Nirmala UI'"><span>से    पहले पाकिस्तान से पलायन कर    गया है और वह अपने प्रवास की    तारीख से सामान्यतः भारत के    क्षेत्र में निवासी रहा है।    </span></span>    </p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_28" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    19th of July 1948     </p>    <p style="orphans:0;widows:0"> 19    <span style="font-family:'Nirmala UI'"><span>जुलाई </span></span>1948</p></span></label><label class="opt"><input type="radio" name="opt_28" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    18th of July 1949     </p>    <p style="orphans:0;widows:0"> 18    <span style="font-family:'Nirmala UI'"><span>जुलाई </span></span>1949</p></span></label><label class="opt"><input type="radio" name="opt_28" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    17th of June 1947     </p>    <p style="orphans:0;widows:0"> 17    <span style="font-family:'Nirmala UI'"><span>जून </span></span>1947</p></span></label><label class="opt"><input type="radio" name="opt_28" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    18th of August 1947     </p>    <p style="orphans:0;widows:0"> 18    <span style="font-family:'Nirmala UI'"><span>अगस्त </span></span>1947</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_29" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q30.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Articles 5 to 11 of the    Constitution of India deals with the:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान के अनुच्छेद </span></span><b>5    </b><span style="font-family:'Nirmala UI'"><span>से    </span></span><b>11    </b><span style="font-family:'Nirmala UI'"><span>में    संबंधित है</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_29" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fundamental Duties     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौलिक    कर्तव्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Citizenship     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नागरिकता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fundamental Rights     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौलिक    अधिकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Indian Union     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारतीय    संघ</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_30" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q31.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>On ______, the    Constituent Assembly set up a Drafting Committee under the    Chairmanship of Dr. B.R. Ambedkar to prepare a Draft Constitution    for India.</b></p>    <p style="orphans:0;widows:0"><b>________    </b><span style="font-family:'Nirmala UI'"><span>को    संविधान सभा ने भारत के लिए    एक प्रारूपसंविधान तैयार    करने हेतु डॉ</span></span><b>.    </b><span style="font-family:'Nirmala UI'"><span>बी</span></span><b>.</b><span style="font-family:'Nirmala UI'"><span>आर</span></span><b>.    </b><span style="font-family:'Nirmala UI'"><span>अंबेडकर    की अध्यक्षता में एक प्रारूपसमिति    का गठन किया।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_30" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    29 August, 1947     </p>    <p style="orphans:0;widows:0"> 29    <span style="font-family:'Nirmala UI'"><span>अगस्त</span></span>,    1947</p></span></label><label class="opt"><input type="radio" name="opt_30" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    20 August, 1947     </p>    <p style="orphans:0;widows:0"> 20    <span style="font-family:'Nirmala UI'"><span>अगस्त</span></span>,    1947</p></span></label><label class="opt"><input type="radio" name="opt_30" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    18 August, 1947     </p>    <p style="orphans:0;widows:0"> 18    <span style="font-family:'Nirmala UI'"><span>अगस्त</span></span>,    1947</p></span></label><label class="opt"><input type="radio" name="opt_30" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    25 August, 1947     </p>    <p style="orphans:0;widows:0"> 25    <span style="font-family:'Nirmala UI'"><span>अगस्त</span></span>,    1947</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_31" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q32.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which one of the    following is not considered as harmful to the society?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से क्या समाज के लिए    हानिकारक नहीं माना जाता    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_31" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Child marriage     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बाल    विवाह</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dowry system     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दहेज    प्रथा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Untouchability     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अस्पृश्यता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Adult franchise     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वयस्क    मताधिकार</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_32" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q33.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which one of the    following is </b><b>NOT    </b><b>true    regarding the voting rights under the democratic system in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में लोकतांत्रिक प्रणाली    के अंतर्गत मतदान के अधिकार    के बारे में निम्नलिखित में    से क्या सत्य <b>नहीं</b>    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_32" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Any citizen over the age of 18 can vote, who registered their    names in Electoral List     </p>    <p style="orphans:0;widows:0"> 18    <span style="font-family:'Nirmala UI'"><span>वर्ष से    अधिक आयु का कोई भी नागरिक    मतदान कर सकता है</span></span>,    <span style="font-family:'Nirmala UI'"><span>जिन्होंने    मतदान सूची में अपना नाम दर्ज    कराया है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Those who are deemed unsound of mind can also vote        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जिन्हें    मानसिक विकलांग समझा जाता    है</span></span>, <span style="font-family:'Nirmala UI'"><span>वे    भी मतदान कर सकते हैं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only people with their names on the electoral roll are allowed to    vote     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    मतदाता सूची में नाम वाले    लोगों को मतदान करने की अनुमति    है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    There is no gender discrimination     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कोई    लैंगिक भेदभाव नहीं है</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_33" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q34.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Find the odd statement    with reference to the Constitution of India.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान के संदर्भ में    विषम कथन ज्ञात कीजिए।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_33" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It is the rule book of the nation     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यह    राष्ट्र की नियम पुस्तिका    है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It codifies rule of law     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यह    नियम कानून को संहिताबद्ध    करता है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It reflects fundamental political values     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यह    मौलिक राजनीतिक मूल्यों को    दर्शाता है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It is not a legal document     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यह    एक कानूनी दस्तावेज नहीं है</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_34" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q35.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article of the    Indian Constitution empowers Parliament to regulate the right of    citizenship by law?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का कौन सा अनुच्छेद    संसद को कानून द्वारा नागरिकता    के अधिकार को विनियमित करने    का अधिकार देता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_34" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 10     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>10</p></span></label><label class="opt"><input type="radio" name="opt_34" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 14     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>14</p></span></label><label class="opt"><input type="radio" name="opt_34" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 5     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>5</p></span></label><label class="opt"><input type="radio" name="opt_34" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 11     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>11</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_35" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q36.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What is one of the key    advantages of the parliamentary system in ensuring smooth    governance?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सुचारू    शासन सुनिश्चित करने में    संसदीय प्रणाली के प्रमुख    लाभों में से एक क्या है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_35" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The judiciary controls both the legislature and the executive.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>न्यायपालिका    विधायिका और कार्यपालिका    दोनों को नियंत्रित करती    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The executive has absolute power over the legislature.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>कार्यपालिका    को विधायिका पर पूर्ण अधिकार    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Prime Minister can dissolve the legislature at will.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>प्रधानमंत्री    अपनी इच्छानुसार विधायिका    को भंग कर सकता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It ensures harmony and cooperation between the legislature and the    executive.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यह    विधायिका और कार्यपालिका    के बीच सामंजस्य और सहयोग    सुनिश्चित करता है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_36" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q37.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    communities was NOT included for fast-track citizenship under    Citizenship Amendment Act (CAA) of 2019? </b>    </p>    <p style="orphans:0;widows:0"><b>2019    </b><span style="font-family:'Nirmala UI'"><span>के    नागरिकता संशोधन अधिनियम    </span></span><b>(CAA)    </b><span style="font-family:'Nirmala UI'"><span>के    तहत त्वरित नागरिकता के लिए    निम्नलिखित में से किस समुदाय    को शामिल नहीं किया गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_36" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sikh     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सिख</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Christian     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ईसाई</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Hindu     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>हिंदू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Muslims     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मुसलमान</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_37" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q38.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which criticism    highlights the parliamentary system’s departure from the    principle of separation of powers?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संसदीय    प्रणाली के शक्तियों के    पृथक्करण के सिद्धांत से    विचलन पर कौन सी आलोचना प्रकाश    डालती है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_37" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     The President has absolute control over the Prime Minister.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राष्ट्रपति    को प्रधानमंत्री पर पूर्ण    नियंत्रण है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The cabinet simultaneously leads the executive and legislature,    creating fusion of powers.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मंत्रिमंडल    एक साथ कार्यपालिका और विधायिका    का नेतृत्व करता है</span></span>,    <span style="font-family:'Nirmala UI'"><span>जिससे    शक्तियों का सम्मिश्रण होता    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The executive and legislature operate independently.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>कार्यपालिका    और विधायिका स्वतंत्र रूप    से कार्य करते हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ministers are appointed based on expertise rather than political    affiliation.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मंत्रियों    की नियुक्ति राजनीतिक संबद्धता    के बजाय विशेषज्ञता के आधार    पर की जाती है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_38" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q39.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who was considered as    'father of All Indian Services'?</b></p>    <p style="orphans:0;widows:0"><b>"</b><span style="font-family:'Nirmala UI'"><span>अखिल    भारतीय सेवाओं</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>के    </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>जनक</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>किसे    माना जाता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_38" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Lala Lajpat Rai     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लाला    लाजपत राय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Lal Bahadur Shastri     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लाल    बहादुर शास्त्री</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sardar Vallabhbhai Patel     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सरदार    वल्लभभाई पटेल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr. Sarvepalli Radhakrishnan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ</span></span>.    <span style="font-family:'Nirmala UI'"><span>सर्वपल्ली    राधाकृष्णन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_39" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q40.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who was the    vice-chairman of the constituent assembly that wrote the Indian    constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान लिखने वाली संविधान    सभा के उपाध्यक्ष कौन थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_39" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    G Durgabai Deshmukh     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जी    दुर्गाबाई देशमुख</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rajendra Prasad     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राजेंद्र    प्रसाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    H C Mookherjee     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एच    सी मुखर्जी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jaipal Singh     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जैपाल    सिंह</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_40" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q41.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    Articles of Indian Constitution describes the details for new    state formation, alternation, of boundaries etc.?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के निम्नलिखित में    से कौन सा अनुच्छेद नए राज्य    के गठन</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>सीमाओं    में परिवर्तन आदि का विवरण    देता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_40" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 2     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>2</p></span></label><label class="opt"><input type="radio" name="opt_40" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 3     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_40" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 1     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>1</p></span></label><label class="opt"><input type="radio" name="opt_40" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 10     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>10</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_41" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q42.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which among the    following is INCORRECT in the context of Federalism?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संघवाद    के संदर्भ में निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    गलत है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_41" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    There is no scope of dual citizenship in the case of federal    countries.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संघीय    देशों के मामले में दोहरी    नागरिकता का कोई दायरा नहीं    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To prevent the conflict between the centre and state, there is an    independent judiciary to settle disputes.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केंद्र    और राज्य के बीच संघर्ष को    रोकने के लिए</span></span>, <span style="font-family:'Nirmala UI'"><span>विवादों    को निपटाने के लिए एक स्वतंत्र    न्यायपालिका है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Each government is autonomous in its own sphere.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रत्येक    सरकार अपने क्षेत्र में    स्वायत्त है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Federalism is an institutional mechanism to accommodate two sets    of polities-one at the regional level and other at the national    level.<br>      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संघवाद    दो प्रकार की राजनीति को    समायोजित करने के लिए एक    संस्थागत तंत्र है </span></span>- <span style="font-family:'Nirmala UI'"><span>एक    क्षेत्रीय स्तर पर और दूसरा    राष्ट्रीय स्तर पर।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_42" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q43.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>After how many years    (approximately) of debate, the Constitution of India was signed?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कितने    वर्षों </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>लगभग</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>की    विवाद के बाद भारत के संविधान    पर हस्ताक्षर किए गए</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_42" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    3</p></span></label><label class="opt"><input type="radio" name="opt_42" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2</p></span></label><label class="opt"><input type="radio" name="opt_42" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    4</p></span></label><label class="opt"><input type="radio" name="opt_42" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    5</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_43" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q44.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>An introductory    statement in a constitution that states the reasons and guiding    values of the constitution is called:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    में वह परिचयात्मक कथन जिसमें    संविधान के कारणों और मार्गदर्शक    मूल्यों का उल्लेख किया जाता    है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>कहलाता    है</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_43" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Preamble     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रस्तावना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Clause     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>धारा    </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_43" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fundamental rights     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौलिक    अधिकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>    </p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_44" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q45.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In the Constitution of    India, principles of Liberty, Equality and Fraternity were    borrowed from:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>स्वतंत्रता</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>समानता    और बंधुत्व के सिद्धांत कहाँ    से ग्रहण किए गए थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_44" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    the United States Constitution      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संयुक्त    राज्य अमेरिका का संविधान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    the French Constitution      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>फ्रांसीसी    संविधान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    the British Constitution      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ब्रिटिश    संविधान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    the Irish Constitution      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आयरिश    संविधान</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_45" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q46.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>When is the Constitution    Day celebrated in India? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में संविधान दिवस कब मनाया    जाता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_45" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    26th November      </p>    <p style="orphans:0;widows:0"> 26th    <span style="font-family:'Nirmala UI'"><span>नवंबर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_45" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    24th January      </p>    <p style="orphans:0;widows:0"> 24th    <span style="font-family:'Nirmala UI'"><span>जनवरी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_45" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    15th August      </p>    <p style="orphans:0;widows:0"> 15th    <span style="font-family:'Nirmala UI'"><span>अगस्त</span></span></p></span></label><label class="opt"><input type="radio" name="opt_45" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    26th January      </p>    <p style="orphans:0;widows:0"> 26th    <span style="font-family:'Nirmala UI'"><span>जनवरी</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_46" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q47.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who was the first    President of Constituent Assembly of independent India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्वतंत्र    भारत की संविधान सभा के पहले    अध्यक्ष कौन थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_46" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr B.R.Ambedka     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ</span></span>.    <span style="font-family:'Nirmala UI'"><span>बी</span></span>.<span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>अम्बेडकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_46" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Pandit Jawaharlal Nehru     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पंडित    जवाहरलाल नेहरू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_46" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr Rajendra Prasad     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ</span></span>.    <span style="font-family:'Nirmala UI'"><span>राजेंद्र    प्रसाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_46" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     Dr Sachchidananda Sinha     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ</span></span>.    <span style="font-family:'Nirmala UI'"><span>सच्चिदानंद    सिन्हा</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_47" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q48.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Provision of 'First Past    the Post' in Indian Constitution has been adopted from the    constitution of:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान में </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>फर्स्ट    पास्ट द पोस्ट</span></span><b>'</b><b>    </b><span style="font-family:'Nirmala UI'"><span>का    प्रावधान किस देश के संविधान    से लिया गया है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_47" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ireland     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आयरलैंड</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    France     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>फ्रांस</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    USA     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संयुक्त    राज्य अमेरिका</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Britain     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ब्रिटेन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_48" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q49.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which foreign    constitution is the source of 'The idea of the Rule of Law' of the    Indian Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान में </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>कानून    का शासन</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>का    विचार किस विदेशी संविधान    से लिया गया है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_48" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Erstwhile USSR     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पूर्व    सोवियत संघ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    USA     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संयुक्त    राज्य अमेरिका</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Germany     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जर्मनी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    UK     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>ग्रेटब्रिटेन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_49" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q50.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A revised version of the    'India-Bangladesh Land Boundary Agreement' was adopted by the two    countries under which amendment to the Construction of India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान में किस संशोधन    के तहत भारत और बांग्लादेश    ने </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>भारत</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>बांग्लादेश    भूमि सीमा समझौता</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>के    संशोधित संस्करण को अपनाया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_49" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    101st Constitutional Amendment Bill, 2016     </p>    <p style="orphans:0;widows:0"> 101<span style="font-family:'Nirmala UI'"><span>वां    संवैधानिक संशोधन विधेयक</span></span>,    2016</p></span></label><label class="opt"><input type="radio" name="opt_49" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    98th Constitutional Amendment Bill, 2012     </p>    <p style="orphans:0;widows:0"> 98<span style="font-family:'Nirmala UI'"><span>वां    संवैधानिक संशोधन विधेयक</span></span>,    2012</p></span></label><label class="opt"><input type="radio" name="opt_49" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    99thConstitutional Amendment Bill, 2014     </p>    <p style="orphans:0;widows:0">    99<span style="font-family:'Nirmala UI'"><span>वांसंवैधानिक    संशोधन विधेयक</span></span>, 2014</p></span></label><label class="opt"><input type="radio" name="opt_49" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    100th Constitutional Amendment Bill, 2015     </p>    <p style="orphans:0;widows:0"> 100<span style="font-family:'Nirmala UI'"><span>वां    संवैधानिक संशोधन विधेयक</span></span>,    2015</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_50" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q51.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which is the most    important feature of federal government adopted by India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    द्वारा अपनाई गई संघीय सरकार    की सबसे महत्वपूर्ण विशेषता    कौन सी है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_50" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The state government has more power than the union government.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राज्य    सरकार के पास केंद्र सरकार    की तुलना में अधिक शक्तियाँ    हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The jurisdiction of all governments is the same.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सभी    सरकारों का अधिकार क्षेत्र    एक समान है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The relationship between the state and the center should be based    on cooperation.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राज्य    और केंद्र के बीच संबंध सहयोग    पर आधारित होने चाहिए।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The center is financially dependent on states.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केंद्र    आर्थिक रूप से राज्यों पर    निर्भर है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_51" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q52.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What was the total time    taken to draft the Constitution of India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    का संविधान तैयार करने में    कुल कितना समय लगा</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_51" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 years, 11 months and 18 days     </p>    <p style="orphans:0;widows:0"> 2    <span style="font-family:'Nirmala UI'"><span>वर्ष</span></span>,    11 <span style="font-family:'Nirmala UI'"><span>माह और </span></span>18    <span style="font-family:'Nirmala UI'"><span>दिन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 years, 9 months and 10 days     </p>    <p style="orphans:0;widows:0"> 2    <span style="font-family:'Nirmala UI'"><span>वर्ष</span></span>,    9 <span style="font-family:'Nirmala UI'"><span>माह    और </span></span>10 <span style="font-family:'Nirmala UI'"><span>दिन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 years, 7 months and 17 days     </p>    <p style="orphans:0;widows:0"> 2    <span style="font-family:'Nirmala UI'"><span>वर्ष</span></span>,    7 <span style="font-family:'Nirmala UI'"><span>माह    और </span></span>17 <span style="font-family:'Nirmala UI'"><span>दिन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 years, 10 months and 17 days     </p>    <p style="orphans:0;widows:0"> 2    <span style="font-family:'Nirmala UI'"><span>वर्ष</span></span>,    10 <span style="font-family:'Nirmala UI'"><span>माह    और </span></span>17 <span style="font-family:'Nirmala UI'"><span>दिन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_52" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q53.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    was</b><b> NOT</b><b>    the member of Draft Committee of the Indian Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन भारतीय संविधान    की प्रारूप समिति का सदस्य<b>    नहीं</b> था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_52" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr K.M. Munshi     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ    के</span></span>. <span style="font-family:'Nirmala UI'"><span>एम</span></span>.    <span style="font-family:'Nirmala UI'"><span>मुंशी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A. V. Thakkar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ए</span></span>.    <span style="font-family:'Nirmala UI'"><span>वी</span></span>.    <span style="font-family:'Nirmala UI'"><span>ठक्कर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    N. Gopalaswami Ayyangar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एन</span></span>.    <span style="font-family:'Nirmala UI'"><span>गोपालस्वामी    अय्यंगर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Syed Mohammad Saadullah     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सैय्यद    मोहम्मद सादुल्लाह</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_53" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q54.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>On being criticized for    borrowing features from other countries for the constitution, who    said the following- “Nobody holds any patent rights in the    fundamental ideas of a constitution.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    में अन्य देशों से उधार लेने    की विशेषताओं की आलोचना किए    जाने पर</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>किसने    कहा था</span></span><b>,    "</b><span style="font-family:'Nirmala UI'"><span>संविधान    के मौलिक विचारों के संदर्भ    में किसी को भी कोई विशेष    अधिकार नहीं है</span></span><b>"?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_53" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sardar Vallabhbhai Patel     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सरदार    वल्लभ भाई पटेल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_53" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr. BR Ambedkar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ    बी आर अम्बेडकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_53" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    C. Rajgopalachari     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सी</span></span>.    <span style="font-family:'Nirmala UI'"><span>राजगोपालाचारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_53" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawahar Lal Nehru     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जवाहर    लाल नेहरू</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_54" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q55.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who said in the    Constituent assembly debate on 27 August 1947, “I believe    separate electorates will be suicidal to the minorities."</b></p>    <p style="orphans:0;widows:0"><b>27    </b><span style="font-family:'Nirmala UI'"><span>अगस्त    </span></span><b>1947    </b><span style="font-family:'Nirmala UI'"><span>को    संविधान सभा की बहस में किसने    कहा था</span></span><b>,    "</b><span style="font-family:'Nirmala UI'"><span>मेरा    मानना है कि पृथक निर्वाचक    मंडल अल्पसंख्यकों के लिए    आत्मघाती होगा।</span></span><b>"?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_54" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    R V dhulekar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>वी</span></span>.    <span style="font-family:'Nirmala UI'"><span>धुलेकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    'Govind Bhallabh Pant     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>गोविंद    बल्लभ पंत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    B. Pocker Bahadur     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बी</span></span>.    <span style="font-family:'Nirmala UI'"><span>पोकर बहादुर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sardar Vallabhbhai Patel     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सरदार    वल्लभ भाई पटेल</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_55" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q56.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>An assertion and a    reason are given below.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Assertion: India is a    Sovereign country.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Reason: Its parliament    is placed in Delhi.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Choose the answer.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A. Both Assertion and    Reason are true and Reason is the correct explanation of    Assertion.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>B. Both Assertion and    Reason are true but Reason is not the correct explanation of    Assertion.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>C. Both Assertion and    Reason are false.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>D. Assertion is true but    Reason is false.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>नीचे    एक अभिकथन और एक कारण दिया    गया है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>अभिकथन</span></span><b>:    </b><span style="font-family:'Nirmala UI'"><span>भारत    एक संप्रभु देश है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>कारण</span></span><b>:    </b><span style="font-family:'Nirmala UI'"><span>इसका    संसद दिल्ली में स्थित है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>उत्तर    का चयन कीजिए।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A. </b><span style="font-family:'Nirmala UI'"><span>अभिकथन    और कारण दोनों सत्य हैं और    कारण</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>अभिकथन    का सही व्याख्या है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>B. </b><span style="font-family:'Nirmala UI'"><span>अभिकथन    और कारण दोनों सत्य हैं लेकिन    कारण</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>अभिकथन    का सही व्याख्या नहीं है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>C. </b><span style="font-family:'Nirmala UI'"><span>अभिकथन    और कारण दोनों असत्य हैं।</span></span></p>    <p style="orphans:0;widows:0"><b>D.    </b><span style="font-family:'Nirmala UI'"><span>अभिकथन    सत्य है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>लेकिन    कारण असत्य है।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_55" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    B</p></span></label><label class="opt"><input type="radio" name="opt_55" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    A</p></span></label><label class="opt"><input type="radio" name="opt_55" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    C</p></span></label><label class="opt"><input type="radio" name="opt_55" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    D</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_56" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q57.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Since the commencement    of the constitution, which act has provisions relating to    citizenship and loss of citizenship?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A. Citizenship Act, 1950</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>B. Citizenship Act, 1952</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>C. Citizenship Act, 1955</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>D. Citizenship Act, 1954</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>संविधान    के प्रारंभ होने के बाद से    किस अधिनियम में नागरिकता    पाने और गवाने सम्बन्धी    प्रावधान है</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A. </b><span style="font-family:'Nirmala UI'"><span>नागरिकता    अधिनियम</span></span><b>,    1950</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>B. </b><span style="font-family:'Nirmala UI'"><span>नागरिकता    अधिनियम</span></span><b>,    1952</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>C. </b><span style="font-family:'Nirmala UI'"><span>नागरिकता    अधिनियम</span></span><b>,    1955</b></p>    <p style="orphans:0;widows:0"><b>D.    </b><span style="font-family:'Nirmala UI'"><span>नागरिकता    अधिनियम</span></span><b>,    1954</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_56" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    B</p></span></label><label class="opt"><input type="radio" name="opt_56" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    C</p></span></label><label class="opt"><input type="radio" name="opt_56" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    A</p></span></label><label class="opt"><input type="radio" name="opt_56" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    D</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_57" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q58.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The term ‘secular’    was added to the Preamble of the Constitution of India by the 42nd    Constitutional Amendment Act in the year ________.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान की प्रस्तावना    में </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>धर्मनिरपेक्ष</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>शब्द    </span></span><b>42</b><span style="font-family:'Nirmala UI'"><span>वें    संविधान संशोधन अधिनियम    द्वारा किस वर्ष जोड़ा गया    था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_57" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1978</p></span></label><label class="opt"><input type="radio" name="opt_57" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1975</p></span></label><label class="opt"><input type="radio" name="opt_57" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1974</p></span></label><label class="opt"><input type="radio" name="opt_57" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1976</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_58" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q59.</span> <p style="orphans:0;widows:0;margin-bottom:0in">     <b>From which of the    following countries did India adopt the ‘procedure established    by the law’?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    ने निम्नलिखित में से किस    देश से ‘विधि द्वारा स्थापित    प्रक्रिया’ को अपनाया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_58" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The US     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संयुक्त    राज्य अमेरिका</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Brazil     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ब्राजील</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sri Lanka     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>श्रीलंका</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Japan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जापान</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_59" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q60.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The method of Election    of the President of the India in the Constitution was taken from    the Constitution of ___________. </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के राष्ट्रपति के चुनाव की    विधि किस देश के संविधान से    ली गई है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_59" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ireland     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आयरलैंड</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Canada     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कनाडा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    South Africa     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दक्षिण    अफ्रीका</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    the Unites States of America     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संयुक्त    राज्य अमेरिका</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_60" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q61.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is a matter included in the State List in the Seventh Schedule of    the Indian Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा भारतीय संविधान    की सातवीं अनुसूची में राज्य    सूची में शामिल मामला है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_60" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Extradition     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रत्यर्पण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_60" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    War and Peace     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>युद्ध    और शांति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_60" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Railway     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>रेलवे</span></span></p></span></label><label class="opt"><input type="radio" name="opt_60" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Markets and fairs     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बाजार    और मेले</span></span></p></span></label></div>
+          
+        </section>
+  </div>
+
+  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+
+  <div id="result-box">
+    <div class="res-title" id="res-title">Quiz Completed!</div>
+    <div class="res-score" id="res-score">0 / 61</div>
+    <div class="res-msg" id="res-msg"></div>
+  </div>
+
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
+</div>
+
+<!-- Custom Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
+    <p class="modal-text" id="modal-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
+      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const TOTAL = 61;
+  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+
+  const topStatus = document.getElementById('top-status');
+  const resetBtn = document.getElementById('reset-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const resultBox = document.getElementById('result-box');
+  const resTitle = document.getElementById('res-title');
+  const resScore = document.getElementById('res-score');
+  const resMsg = document.getElementById('res-msg');
+
+  const confirmModal = document.getElementById('confirm-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalText = document.getElementById('modal-text');
+  const modalCancel = document.getElementById('modal-cancel');
+  const modalOk = document.getElementById('modal-ok');
+
+  let pendingAction = null;
+
+  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalOk.textContent = okLabel;
+    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
+    pendingAction = onConfirm;
+    confirmModal.classList.add('open');
+  }
+
+  function closeConfirm() {
+    confirmModal.classList.remove('open');
+    pendingAction = null;
+  }
+
+  modalCancel.addEventListener('click', closeConfirm);
+  confirmModal.addEventListener('click', function(e) {
+    if (e.target === confirmModal) closeConfirm();
+  });
+  modalOk.addEventListener('click', function() {
+    const fn = pendingAction;
+    closeConfirm();
+    if (typeof fn === 'function') fn();
+  });
+
+  function clearAllInputs() {
+    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
+      input.checked = false;
+      input.disabled = false;
+    });
+  }
+
+  function resetQuiz() {
+    try {
+      localStorage.removeItem(quizId);
+    } catch (e) {
+      console.error("Could not clear localStorage:", e);
+    }
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.remove('locked');
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.checked = false;
+        input.disabled = false;
+      });
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
+    });
+
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function lockQuiz(scoreData) {
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.add('locked');
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.disabled = true;
+      });
+
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        const inputEl = opt.querySelector('input[type="radio"]');
+        const inputVal = inputEl.value;
+        const isCorrectOption = correctVals.includes(inputVal);
+
+        if (isCorrectOption) {
+          opt.classList.add('correct');
+        } else if (scoreData.choices && scoreData.choices[q.id] === inputVal && !isCorrectOption) {
+          opt.classList.add('wrong');
+        }
+
+        if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
+          inputEl.checked = true;
+        }
+      });
+
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.add('show');
+    });
+
+    if (submitBtn) submitBtn.style.display = 'none';
+    if (resultBox) resultBox.style.display = 'block';
+    if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+
+    if (scoreData.isPrevious) {
+      if (resTitle) {
+        resTitle.textContent = 'Previous Attempt Loaded';
+        resTitle.style.color = '#1a73e8';
+      }
+      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+    } else {
+      if (resTitle) {
+        resTitle.textContent = 'Quiz Submitted Successfully!';
+        resTitle.style.color = '#10b981';
+      }
+      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  }
+
+  function performSubmit() {
+    let finalScore = 0;
+    let userChoices = {};
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const selectedInput = q.querySelector('input[type="radio"]:checked');
+
+      if (selectedInput) {
+        const selectedVal = selectedInput.value;
+        userChoices[q.id] = selectedVal;
+        if (correctVals.includes(selectedVal)) {
+          finalScore++;
+        }
+      }
+    });
+
+    const scoreData = {
+      score: finalScore,
+      total: TOTAL,
+      choices: userChoices,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      localStorage.setItem(quizId, JSON.stringify(scoreData));
+    } catch (e) {
+      console.error("Could not save to localStorage:", e);
+    }
+
+    scoreData.isPrevious = false;
+    lockQuiz(scoreData);
+  }
+
+  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
+  let hasSavedAttempt = false;
+  try {
+    const savedData = localStorage.getItem(quizId);
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      if (parsed && typeof parsed.score === 'number') {
+        parsed.isPrevious = true;
+        lockQuiz(parsed);
+        hasSavedAttempt = true;
+      }
+    }
+  } catch (e) {
+    console.error("Local storage error:", e);
+  }
+
+  if (!hasSavedAttempt) {
+    clearAllInputs();
+  }
+
+  // 2. Handle Reset Button Click
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      openConfirm(
+        'Reset Quiz?',
+        'This will clear all your answers and score so you can attempt the quiz again.',
+        'Yes, Reset',
+        true,
+        resetQuiz
+      );
+    });
+  }
+
+  // 3. Handle Submit Button Click (supports partial attempts)
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      let attempted = 0;
+      document.querySelectorAll('.q').forEach(function(q) {
+        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      });
+
+      const msg = attempted < TOTAL
+        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
+        : 'Are you sure you want to submit your answers?';
+
+      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+    });
+  }
+})();
+</script>
+</body>
+</html>

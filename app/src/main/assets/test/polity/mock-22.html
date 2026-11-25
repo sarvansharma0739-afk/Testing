@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LECTURE-22 EMERGENCY &amp; UNION TERRITORIES — Quiz</title>
+<style>
+  * { box-sizing: border-box; overflow-wrap: break-word; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f4f5f7; color: #1c1e21;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
+  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+
+  /* Sticky Top Bar */
+  #top-bar {
+    position: sticky; top: 10px; z-index: 30;
+    background: #0f172a; color: #fff; border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  }
+  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  #reset-btn {
+    background: #ef4444; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    transition: background .15s, transform .1s; white-space: nowrap;
+  }
+  #reset-btn:hover { background: #dc2626; }
+  #reset-btn:active { transform: scale(0.97); }
+
+  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
+  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
+  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
+    cursor: pointer; transition: all .2s ease; background: #fff;
+  }
+  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
+  .opt-body p { margin: 0; }
+
+  /* Post-Submit / Locked State Styles */
+  .q.locked .opt { cursor: default; }
+  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
+  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+
+  /* Solutions initially hidden */
+  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
+  .sol.show { display: block; animation: fadeIn 0.4s ease; }
+  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
+
+  /* Branding */
+  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
+  .credit-foot { text-align: center; margin-top: 30px; }
+  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* UI Elements */
+  #submit-btn {
+    display: block; width: 100%; max-width: 400px; margin: 30px auto;
+    background: #1a73e8; color: white; border: none; border-radius: 12px;
+    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  }
+  #submit-btn:hover { background: #1557b0; }
+  #submit-btn:active { transform: scale(0.98); }
+
+  #result-box {
+    display: none; background: #fff; border-radius: 12px; padding: 24px;
+    text-align: center; margin: 30px auto; max-width: 500px;
+    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
+  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+
+  /* Custom Confirmation Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
+    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
+  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; }
+  .modal-btn {
+    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    border: none; cursor: pointer; transition: opacity .15s;
+  }
+  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
+  .modal-btn.confirm { background: #1a73e8; color: #fff; }
+  .modal-btn.danger { background: #ef4444; color: #fff; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>LECTURE-22 EMERGENCY &amp; UNION TERRITORIES — Quiz</h1>
+  <div class="meta">Total Questions: 37</div>
+  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
+
+  <div id="top-bar">
+    <span id="top-status">Questions: 37</span>
+    <button id="reset-btn" type="button">Reset Quiz</button>
+  </div>
+
+  <div id="quiz-container">
+    
+        <section class="q" id="q_0" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which situation best    demonstrates legislative flexibility of Indian federalism allowing    Parliament to legislate on State List temporarily?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कौन    सी स्थिति भारतीय संघवाद के    विधायी लचीलेपन को सबसे अच्छी    तरह प्रदर्शित करती है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जो    संसद को अस्थायी रूप से </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>राज्य    सूची</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>के    विषयों पर कानून बनाने की    अनुमति देता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Constitutional amendment     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संवैधानिक    संशोधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    National emergency     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    आपातकाल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Financial emergency     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>वित्तीय    आपातकाल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Judicial review     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>न्यायिक    समीक्षा</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_1" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>How many types of    emergencies can be proclaimed by the President of India under the    Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    के तहत भारत के राष्ट्रपति    द्वारा कितने प्रकार की आपात    स्थितियाँ घोषित की जा सकती    हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Two     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>दो</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Three     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>तीन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Four     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>चार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Five     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>पाँच</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_2" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Under which condition    can the President legislate for a State without the aid of    Parliament?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    परिस्थिति में राष्ट्रपति    संसद की सहायता के बिना किसी    राज्य के लिए कानून बना सकता    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    If the State Assembly is prorogued     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>यदि राज्य    विधानसभा स्थगित की जाती है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    During a Proclamation under Article 356     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>356 <span style="font-family:'Nirmala UI'"><span>के    अंतर्गत उद्घोषणा के दौरान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    If Governor fails to act on a Bill     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>यदि    राज्यपाल विधेयक पर कोई    कार्यवाही नहीं करता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    If Council of States makes a recommendation     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>यदि    राज्यसभा सिफारिश करती है</span></span></p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">    <b>Correct Answer:</b> B (During a Proclamation under Article 356)</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Explanation:</b>Article 356 allows the President to assume    state legislative powers during a state emergency.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    This occurs when constitutional machinery in a state fails.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Important SSC Facts:</b>Article 356 is also known as    'President’s Rule'.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    Maximum duration: 3 years (with parliamentary approval every 6    months).</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    First used in Punjab (1951).</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>SSC Exam Tip:</b> Remember Article 355 (duty to protect states)    precedes Article 356.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span><b>सही उत्तर</b></span></span><b>:</b>    B (<span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>356 <span style="font-family:'Nirmala UI'"><span>के    अंतर्गत उद्घोषणा के दौरान</span></span>)</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span><b>व्याख्या</b></span></span><b>:</b><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>356 <span style="font-family:'Nirmala UI'"><span>राष्ट्रपति    को राज्य आपातकाल में विधायी    शक्तियाँ प्रदान करता है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>यह तब लागू    होता है जब राज्य में संवैधानिक    तंत्र विफल हो जाता है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span><b>महत्वपूर्ण    </b></span></span><b>SSC </b><span style="font-family:'Nirmala UI'"><span><b>तथ्य</b></span></span><b>:</b><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>356 <span style="font-family:'Nirmala UI'"><span>को    </span></span>'<span style="font-family:'Nirmala UI'"><span>राष्ट्रपति    शासन</span></span>' <span style="font-family:'Nirmala UI'"><span>भी    कहते हैं।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>अधिकतम    अवधि</span></span>: 3 <span style="font-family:'Nirmala UI'"><span>वर्ष    </span></span>(<span style="font-family:'Nirmala UI'"><span>हर </span></span>6    <span style="font-family:'Nirmala UI'"><span>महीने में    संसदीय अनुमति आवश्यक</span></span>)<span style="font-family:'Nirmala UI'"><span>।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>पहला उपयोग</span></span>:    <span style="font-family:'Nirmala UI'"><span>पंजाब </span></span>(1951)<span style="font-family:'Nirmala UI'"><span>।</span></span></p>    <p style="orphans:0;widows:0"><b>SSC </b><span style="font-family:'Nirmala UI'"><span><b>परीक्षा    टिप</b></span></span><b>:</b> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>355 (<span style="font-family:'Nirmala UI'"><span>राज्यों    की सुरक्षा का दायित्व</span></span>)    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>356 <span style="font-family:'Nirmala UI'"><span>से    पहले आता है।</span></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_3" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Under which article can    the President recommend the imposition of President’s Rule if a    state fails to comply with constitutional norms?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    अनुच्छेद के तहत यदि कोई    राज्य संवैधानिक मानदंडों    का पालन करने में विफल रहता    है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>तो    राष्ट्रपति राष्ट्रपति शासन    लगाने की सिफारिश कर सकता    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 356     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>356</p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 352     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>352</p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 365     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>365</p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 360     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>360</p></span></label></div>
+          
+          <div class="sol">
+            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">    <b>Correct Answer:</b> C (Article 365)</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Explanation:</b>Article 365 allows the President to impose    President's Rule if a state fails to comply with central    directives under the Constitution.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    This is distinct from Article 356 (failure of constitutional    machinery) and Article 352 (national emergency).</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Important SSC Facts:</b>Article 356: Imposed for 'failure of    constitutional machinery' in a state (more common in exams).</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    Article 352: Deals with national emergency (war, external    aggression, armed rebellion).</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    Article 360: Financial emergency (never invoked in India).</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>SSC Exam Tip:</b> Article 365 is rarely asked but crucial for    distinguishing between types of central interventions.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span><b>सही उत्तर</b></span></span><b>:</b>    C (<span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>365)</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span><b>व्याख्या</b></span></span><b>:</b><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>365 <span style="font-family:'Nirmala UI'"><span>राष्ट्रपति    को राज्यों द्वारा संवैधानिक    निर्देशों का पालन न करने    पर राष्ट्रपति शासन लगाने    का अधिकार देता है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>यह अनुच्छेद    </span></span>356 (<span style="font-family:'Nirmala UI'"><span>संवैधानिक    तंत्र की विफलता</span></span>) <span style="font-family:'Nirmala UI'"><span>और    अनुच्छेद </span></span>352 (<span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    आपातकाल</span></span>) <span style="font-family:'Nirmala UI'"><span>से    अलग है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span><b>एसएससी    के महत्वपूर्ण तथ्य</b></span></span><b>:</b><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>356: <span style="font-family:'Nirmala UI'"><span>राज्य    में </span></span>'<span style="font-family:'Nirmala UI'"><span>संवैधानिक    तंत्र की विफलता</span></span>' <span style="font-family:'Nirmala UI'"><span>पर    लागू </span></span>(<span style="font-family:'Nirmala UI'"><span>परीक्षाओं    में अधिक पूछा जाता है</span></span>)<span style="font-family:'Nirmala UI'"><span>।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>352: <span style="font-family:'Nirmala UI'"><span>युद्ध</span></span>,    <span style="font-family:'Nirmala UI'"><span>बाहरी आक्रमण    या सशस्त्र विद्रोह के समय    राष्ट्रीय आपातकाल से संबंधित।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>360: <span style="font-family:'Nirmala UI'"><span>वित्तीय    आपातकाल </span></span>(<span style="font-family:'Nirmala UI'"><span>भारत    में कभी लागू नहीं किया गया</span></span>)<span style="font-family:'Nirmala UI'"><span>।</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span><b>एसएससी    परीक्षा टिप</b></span></span><b>:</b> <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>365 <span style="font-family:'Nirmala UI'"><span>कम    पूछा जाता है</span></span>, <span style="font-family:'Nirmala UI'"><span>लेकिन    केंद्रीय हस्तक्षेप के    प्रकारों को समझने के लिए    महत्वपूर्ण है।</span></span></p></div>
+          </div>
+        
+        </section>
+
+        <section class="q" id="q_4" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The 44th Constitutional    Amendment is often seen as a corrective to the excesses of the    Emergency period. Which of the following best reflects the core    constitutional safeguard reintroduced or strengthened by this    amendment?</b></p>    <p style="orphans:0;widows:0"><b>44</b><span style="font-family:'Nirmala UI'"><span>वाँ    संविधान संशोधन आपातकाल की    अवधि की अति का उत्तरदाता    माना जाता है। निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    कथन उस मुख्य संवैधानिक    सुरक्षा को सर्वोत्तम रूप    में दर्शाता है जिसे इस संशोधन    द्वारा पुनःस्थापित या सुदृढ़    किया गया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It allowed the Parliament to suspend all Fundamental Rights during    National Emergency.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>इसने    राष्ट्रीय आपातकाल के दौरान    संसद को सभी मौलिक अधिकार    निलंबित करने की अनुमति दी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It made the Right to Property a fundamental right under Article 19    again.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>इसने    संपत्ति के अधिकार को अनुच्छेद    </span></span>19 <span style="font-family:'Nirmala UI'"><span>के    अंतर्गत फिर से मौलिक अधिकार    बना दिया।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It mandated that National Emergency could be proclaimed only on    written advice of the Council of Ministers and added safeguards    against the misuse of Article 352.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>इसने यह    निर्धारित किया कि राष्ट्रीय    आपातकाल केवल मंत्रिपरिषद    की लिखित सलाह पर ही घोषित    किया जा सकता है और अनुच्छेद    </span></span>352 <span style="font-family:'Nirmala UI'"><span>के    दुरुपयोग को रोकने हेतु    सुरक्षा उपाय जोड़े।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It gave the Prime Minister the unilateral power to dissolve the    Lok Sabha during an Emergency.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>आपातकाल    के दौरान प्रधानमंत्री को    लोकसभा भंग करने का एकतरफ़ा    अधिकार दिया गया।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_5" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>During a National    Emergency, the term of Lok Sabha can be extended for: </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    आपातकाल के दौरान</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>लोकसभा    का कार्यकाल निम्नलिखित    अवधि के लिए बढ़ाया जा सकता    है</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    three months at a time     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>एक बार    में तीन महीने</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    six months at a time     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>एक बार    में छह महीने</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    one year at a time      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>एक    बार में एक वर्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    two years at a time     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>एक बार    में दो साल</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_6" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which type of emergency    has never been proclaimed in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में किस प्रकार के आपातकाल    की घोषणा कभी नहीं की गई है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    National Emergency     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    आपातकाल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    President's Rule     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>राष्ट्रपति    शासन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Financial Emergency     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>वित्तीय    आपातकाल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    None of the above     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>उपरोक्त    में से कोई नहीं</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_7" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>During a financial    emergency under Article 360, the president can:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span><b>360    </b><span style="font-family:'Nirmala UI'"><span>के    तहत वित्तीय आपातकाल के    दौरान</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>राष्ट्रपति    कर सकते हैं</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Reduce salaries of government employees     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>सरकारी    कर्मचारियों के वेतन में    कटौती</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dismiss State Governments     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>राज्य    सरकारों को बर्खास्त</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dissolve Parliament     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संसद को    भंग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Suspend Fundamental Rights     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मौलिक    अधिकारों को निलंबित</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_8" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who has the power to    recommend President's Rule in a state?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किसी    राज्य में राष्ट्रपति शासन    की सिफारिश करने की शक्ति    किसके पास है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Chief Minister     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मुख्यमंत्री</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Governor     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>राज्यपाल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Prime Minister     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>प्रधानमंत्री</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Supreme Court     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>उच्चतम    न्यायालय </span></span>(<span style="font-family:'Nirmala UI'"><span>सुप्रीम    कोर्ट</span></span>)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_9" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    statements about the Emergency provisions is true?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>आपातकालीन    प्रावधानों के संबंध में    निम्नलिखित में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    कथन सत्य है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Convert the federal system into a unitary one        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संघीय    व्यवस्था को एकात्मक व्यवस्था    में परिवर्तित करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Make India a monarchy     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>भारत को    राजतंत्र बनाना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Formalise a constitutional amendment     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संवैधानिक    संशोधन को औपचारिक रूप देना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Allow federalism to continue     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संघवाद    को जारी रखना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_10" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>After proclamation,    Financial Emergency must be approved within how many months by    Parliament?<br> </b><br>     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>उद्घोषणा    के बाद</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>संसद    द्वारा कितने माह के भीतर    वित्तीय आपातकाल को अनुमोदित    किया जाना चाहिए</span></span><b>?<br> <br> <br> </b><br>     </p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    AApproved by both Houses of Parliament within One months        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संसद के    दोनों सदनों द्वारा एक माह    के भीतर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Approved by both Houses of Parliament within Two months        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संसद के    दोनों सदनों द्वारा दो माह    के भीतर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Approved by both Houses of Parliament within Three months        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संसद के    दोनों सदनों द्वारा तीन माह    के भीतर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Approved by both Houses of Parliament within Six months        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संसद के    दोनों सदनों द्वारा छह माह    के भीतर</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_11" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which type of Emergency    could be implemented due to 'internal disturbance' before the 44th    Amendment of the Indian Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के </span></span><b>44</b><span style="font-family:'Nirmala UI'"><span>वें    संशोधन से पहले </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>आंतरिक    अशांति</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>के    कारण निम्नलिखित में से किस    प्रकार का आपातकाल लागू किया    जा सकता था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Financial Emergency     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>वित्तीय    आपातकाल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    President's Rule     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>राष्ट्रपति    शासन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    National Emergency     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    आपातकाल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Martial Law     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मार्शल    लॉ</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_12" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A national emergency    must be approved by Parliament within ______.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    आपातकाल को संसद द्वारा    </span></span><b>______    </b><span style="font-family:'Nirmala UI'"><span>में    अनुमोदित किया जाना चाहिए।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    45 Days     </p>    <p style="orphans:0;widows:0">    45 <span style="font-family:'Nirmala UI'"><span>दिनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    30 Days     </p>    <p style="orphans:0;widows:0">    30 <span style="font-family:'Nirmala UI'"><span>दिनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    90 Days     </p>    <p style="orphans:0;widows:0">    90 <span style="font-family:'Nirmala UI'"><span>दिनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    60 Days     </p>    <p style="orphans:0;widows:0">    60 <span style="font-family:'Nirmala UI'"><span>दिनों</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_13" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Suspension of    enforcement of Fundamental Rights except Articles 20 and 21 occurs    under which Article of the Indian Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के किस अनुच्छेद के    अंतर्गत</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span><b>20    </b><span style="font-family:'Nirmala UI'"><span>और    </span></span><b>21    </b><span style="font-family:'Nirmala UI'"><span>को    छोड़कर सभी प्रवर्तित मूल    अधिकारों को निलंबित किया    जाता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 359     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>359</p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 353     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>353</p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 352     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>352</p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 360     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>360</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_14" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>'Effect of Proclamation    of Emergency' is explicitly provided in which of the following    provisions of the Constitution of India?</b></p>    <p style="orphans:0;widows:0"><b>'</b><span style="font-family:'Nirmala UI'"><span>आपात    की उद्घोषणा का प्रभाव</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान के निम्नलिखित    में से किस प्रावधान में    स्पष्टतया प्रदान किया गया    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 350     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>350</p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 353     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>353</p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 256     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>256</p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 252     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>252</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_15" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>'Effect of Proclamation    of Emergency' is explicitly provided in which of the following    provisions of the Constitution of India?</b></p>    <p style="orphans:0;widows:0"><b>'</b><span style="font-family:'Nirmala UI'"><span>आपात    की उद्घोषणा का प्रभाव</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान के निम्नलिखित    में से किस प्रावधान में    स्पष्टतया प्रदान किया गया    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 350     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>350</p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 353     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>353</p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 256     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>256</p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 252     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>252</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_16" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article of the    Indian Constitution describes the provisions related to financial    emergency?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A. Article 148</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>B. Article 143</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>C. Article 360</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>D. Article 72</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के किस अनुच्छेद    में वित्तिय आपातकाल से    संबधित प्रावधान वर्णित    हैं</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A. </b><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span><b>148</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>B. </b><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span><b>143</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>C. </b><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span><b>360</b></p>    <p style="orphans:0;widows:0"><b>D.    </b><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span><b>72</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    C</p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    A</p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    B</p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    D</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_17" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>_______ enacted during    an emergency imposed by Mrs. Indira Gandhi, is also known as mini    constitution because of important &amp; large number of changes    made to it.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A. 42ⁿd Amendment Act</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>B. 44th Amendment Act</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>C. 74th Amendment Act</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>D. 73rd Amendment Act</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>श्रीमती    इंदिरा गांधी द्वारा लगाए    गए आपातकाल के दौरान </span></span><b>_______    </b><span style="font-family:'Nirmala UI'"><span>को    महत्वपूर्ण और बड़ी संख्या    में किए गए परिवर्तनों के    कारण मिनी संविधान के रूप    में भी जाना जाता है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A. 42</b><span style="font-family:'Nirmala UI'"><span>वां    संशोधन अधिनियम</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>B. 44</b><span style="font-family:'Nirmala UI'"><span>वां    संशोधन अधिनियम</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>C. 74</b><span style="font-family:'Nirmala UI'"><span>वाँ    संशोधन अधिनियम</span></span></p>    <p style="orphans:0;widows:0"><b>D.    73</b><span style="font-family:'Nirmala UI'"><span>वाँ    संशोधन अधिनियम</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    D</p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    A</p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    C</p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    B</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_18" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which article of the    Indian Constitution is related with the Duty of the Union to    protect States against external aggression and internal    disturbance?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का कौन सा अनुच्छेद    बाह्य आक्रमण और आंतरिक    अशांति से राज्य की रक्षा    करने का संघ का कर्तव्य से    संबंधित है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 348     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>348</p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 352     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>352</p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 355     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>355</p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 361     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>361</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_19" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    accurately reflects the constitutional provisions and historical    application of Financial Emergency under Article 360?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा अनुच्छेद </span></span><b>360    </b><span style="font-family:'Nirmala UI'"><span>के    तहत वित्तीय आपातकाल के    संवैधानिक प्रावधानों और    ऐतिहासिक अनुप्रयोग को सटीक    रूप से दर्शाता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    No Financial Emergency has ever been declared, but it allows    salary cuts of SC judges.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>कभी भी    वित्तीय आपातकाल की घोषणा    नहीं की गई है</span></span>, <span style="font-family:'Nirmala UI'"><span>लेकिन    इससे सुप्रीम कोर्ट के    न्यायाधीशों के वेतन में    कटौती की अनुमति मिलती है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A Financial Emergency was declared during the 1991 economic    crisis.     </p>    <p style="orphans:0;widows:0">    1991 <span style="font-family:'Nirmala UI'"><span>के    आर्थिक संकट के दौरान वित्तीय    आपातकाल घोषित किया गया था।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 360 allows states to withhold salaries of central    employees.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>360 <span style="font-family:'Nirmala UI'"><span>राज्यों    को केंद्रीय कर्मचारियों    का वेतन रोकने की अनुमति देता    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    During a Financial Emergency, only the President can dismiss the    Union Cabinet.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>वित्तीय    आपातकाल के दौरान केवल    राष्ट्रपति ही केंद्रीय    मंत्रिमंडल को बर्खास्त कर    सकता है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_20" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Under Article 352, what    legislative consequence follows a Proclamation of National    Emergency in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span><b>352    </b><span style="font-family:'Nirmala UI'"><span>के    अंतर्गत भारत में राष्ट्रीय    आपातकाल की घोषणा के बाद क्या    विधायी परिणाम होता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    States retain exclusive control over the State List        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>राज्यों    को राज्य सूची पर विशेष    नियंत्रण प्राप्त है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Parliament can legislate on any matter in the State List        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संसद    राज्य सूची के किसी भी विषय    पर कानून बना सकती है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rajya Sabha's approval is required for all State Bills        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>सभी राज्य    विधेयकों के लिए राज्यसभा    की मंजूरी आवश्यक है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    President dissolves all State Legislative Assemblies        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>राष्ट्रपति    ने सभी राज्य विधानसभाओं को    भंग कर दिया</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_21" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article allows    Parliament to legislate on a subject in the State List during a    National Emergency?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    अनुच्छेद संसद को राष्ट्रीय    आपातकाल के दौरान राज्य सूची    में किसी विषय पर कानून बनाने    की अनुमति देता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 250     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>250</p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 256     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>256</p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 254     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>254</p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 352     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>352</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_22" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A Proclamation of    National Emergency must be approved by each House within how many    months?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    आपातकाल की घोषणा को प्रत्येक    सदन द्वारा कितने महीनों के    भीतर अनुमोदित किया जाना    चाहिए</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1</p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    3</p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    6</p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    9</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_23" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who was the President of    India when emergency was declared in India in 1975?</b></p>    <p style="orphans:0;widows:0"><b>1975    </b><span style="font-family:'Nirmala UI'"><span>में    भारत में आपातकाल की घोषणा    के समय भारत के राष्ट्रपति    कौन थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Neelam Sanjiva Reddy        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>नीलम    संजीवा रेड्डी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    R Venkataraman     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>आर    वेंकटरमन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     Giani Zail Singh        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>ज्ञानी    जैल सिंह</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fakhruddin Ali Ahmed.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>फखरुद्दीन    अली अहमद।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_24" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>When was National    Emergency declared for the first time under Article 352?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span><b>352    </b><span style="font-family:'Nirmala UI'"><span>के    तहत पहली बार राष्ट्रीय    आपातकाल कब घोषित किया गया    था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1963-69</p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1961-65</p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1961-67</p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1962-68</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_25" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>On the night of ______    1975, Indira Gandhi recommended the imposition of Emergency to    president Fakhruddin Ali Ahmed.</b></p>    <p style="orphans:0;widows:0"><b>______    1975 </b><span style="font-family:'Nirmala UI'"><span>की    रात</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>इंदिरा    गांधी ने राष्ट्रपति फखरुद्दीन    अली अहमद को आपातकाल लगाने    की सिफारिश की।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    22ⁿd May     </p>    <p style="orphans:0;widows:0">    22 <span style="font-family:'Nirmala UI'"><span>मई</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    25th june     </p>    <p style="orphans:0;widows:0">    25 <span style="font-family:'Nirmala UI'"><span>जून</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1st July     </p>    <p style="orphans:0;widows:0">    1 <span style="font-family:'Nirmala UI'"><span>जुलाई    </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1st June     </p>    <p style="orphans:0;widows:0">    1 <span style="font-family:'Nirmala UI'"><span>जून</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_26" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q27.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who has the power to    create new states and alter boundaries of existing states?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नए    राज्यों का गठन करने और मौजूदा    राज्यों की सीमाओं में परिवर्तन    करने की शक्ति किसके पास है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_26" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Parliament     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संसद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    State Legislature     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>राज्य    विधानमंडल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Supreme Court     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>उच्चतम    न्यायालय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    President     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>राष्ट्रपति</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_27" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q28.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article of the    Indian Constitution empowers Parliament to form new states or    alter their boundaries?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    अनुच्छेद</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>संसद    को नए राज्य का निर्माण या    उनकी सीमाओं में परिवर्तन    करने का अधिकार देता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_27" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 6     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>6</p></span></label><label class="opt"><input type="radio" name="opt_27" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 3     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_27" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 5     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>5</p></span></label><label class="opt"><input type="radio" name="opt_27" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 2     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>2</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_28" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q29.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>As of November 2025,    Article 1 of the Indian Constitution classifies Indian territory    into how many distinct categories under Constitutional provisions?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नवंबर    </span></span><b>2025    </b><span style="font-family:'Nirmala UI'"><span>तक    प्राप्त जानकारी के अनुसार    भारतीय संविधान का अनुच्छेद    </span></span><b>1,    </b><span style="font-family:'Nirmala UI'"><span>भारतीय    राज्यक्षेत्र को संवैधानिक    प्रावधानों के तहत कितनी    अलग</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>अलग    श्रेणियों में वर्गीकृत    करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_28" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Four     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>चार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Three     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>तीन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Two     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दो</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Five     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पाँच</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_29" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q30.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Establishment of 28th    new state Jharkhand in India was executed in which of the    following year?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में </span></span><b>28</b><span style="font-family:'Nirmala UI'"><span>वें    नए राज्य झारखंड की स्थापना    निम्नलिखित में से किस वर्ष    की गई थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_29" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2001</p></span></label><label class="opt"><input type="radio" name="opt_29" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2000</p></span></label><label class="opt"><input type="radio" name="opt_29" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2010</p></span></label><label class="opt"><input type="radio" name="opt_29" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2014</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_30" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q31.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Under which Article does Parliament have the power to create a new    State or alter boundaries of existing States, with President's    recommendation and potential ratification by States?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    अनुच्छेद के तहत संसद के पास    एक नया राज्य बनाने या मौजूदा    राज्यों की सीमाओं को बदलने    की शक्ति है</span></span>, <span style="font-family:'Nirmala UI'"><span>राष्ट्रपति    की सिफारिश और राज्यों द्वारा    संभावित अनुसमर्थन के साथ</span></span>?</p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_30" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 2     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>2</p></span></label><label class="opt"><input type="radio" name="opt_30" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 3     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_30" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 4     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>4</p></span></label><label class="opt"><input type="radio" name="opt_30" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 368     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>368</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_31" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q32.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Andhra Pradesh was    bifurcated to bring Telangana as 29th state of Indian constitution    in which of the following year?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>आंध्र    प्रदेश का विभाजन कर तेलंगाना    को भारतीय संविधान के </span></span><b>29</b><span style="font-family:'Nirmala UI'"><span>वें    राज्य के रूप में निम्नलिखित    में से किस वर्ष लाया गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_31" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2011</p></span></label><label class="opt"><input type="radio" name="opt_31" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2012</p></span></label><label class="opt"><input type="radio" name="opt_31" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2014</p></span></label><label class="opt"><input type="radio" name="opt_31" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2018</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_32" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q33.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Under which article is    India described as a "Union of States"? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    अनुच्छेद के तहत भारत को    </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>राज्यों    का संघ</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>कहा    गया है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_32" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 1     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>1</p></span></label><label class="opt"><input type="radio" name="opt_32" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 352     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>352</p></span></label><label class="opt"><input type="radio" name="opt_32" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 368     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>368</p></span></label><label class="opt"><input type="radio" name="opt_32" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 3      </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>3</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_33" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q34.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is not permitted under Article 3 of the Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    के अनुच्छेद </span></span><b>3    </b><span style="font-family:'Nirmala UI'"><span>के    तहत निम्नलिखित में से किसकी    अनुमति नहीं है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_33" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Legislature's veto over state reorganisation        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>राज्य    पुनर्गठन पर विधानमंडल का    वीटो</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Increase in area of a state     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किसी    राज्य के क्षेत्रफल में    वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Change of name of a state     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किसी    राज्य का नाम परिवर्तन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Formation of a new state from a Union Territory        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक    केंद्र शासित प्रदेश से एक    नए राज्य का गठन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_34" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q35.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article empowers    Parliament to alter state boundaries and form new states?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कौन    सा अनुच्छेद संसद को राज्य    की सीमाओं में परिवर्तन करने    और नए राज्य बनाने का अधिकार    देता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_34" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 1     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>1</p></span></label><label class="opt"><input type="radio" name="opt_34" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 2     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>2</p></span></label><label class="opt"><input type="radio" name="opt_34" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 4     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>4</p></span></label><label class="opt"><input type="radio" name="opt_34" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 3     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>3</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_35" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q36.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Schedule of the    Constitution contains the names of States and Union Territories?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    की कौन सी अनुसूची में राज्यों    और केंद्र शासित प्रदेशों    के नाम शामिल हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_35" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    First     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पहली</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Second     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दूसरी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Third     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>तीसरी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fourth     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>चौथी</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_36" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q37.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Land Boundary    Agreement with Bangladesh was constitutionalized through which    Constitutional Amendment?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>बांग्लादेश    के साथ भूमि सीमा समझौता किस    संवैधानिक संशोधन के माध्यम    से संवैधानिकृत किया गया    था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_36" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ninety-Seventh Amendment     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सत्तानवेवाँ    संशोधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ninety-Eighth Amendment     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अट्ठानवेवाँ    संशोधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    One Hundredth Amendment     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सौवाँ    संशोधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    One Hundred and First Amendment     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक    सौ एकवाँ संशोधन</span></span></p></span></label></div>
+          
+        </section>
+  </div>
+
+  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+
+  <div id="result-box">
+    <div class="res-title" id="res-title">Quiz Completed!</div>
+    <div class="res-score" id="res-score">0 / 37</div>
+    <div class="res-msg" id="res-msg"></div>
+  </div>
+
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
+</div>
+
+<!-- Custom Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
+    <p class="modal-text" id="modal-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
+      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const TOTAL = 37;
+  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+
+  const topStatus = document.getElementById('top-status');
+  const resetBtn = document.getElementById('reset-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const resultBox = document.getElementById('result-box');
+  const resTitle = document.getElementById('res-title');
+  const resScore = document.getElementById('res-score');
+  const resMsg = document.getElementById('res-msg');
+
+  const confirmModal = document.getElementById('confirm-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalText = document.getElementById('modal-text');
+  const modalCancel = document.getElementById('modal-cancel');
+  const modalOk = document.getElementById('modal-ok');
+
+  let pendingAction = null;
+
+  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalOk.textContent = okLabel;
+    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
+    pendingAction = onConfirm;
+    confirmModal.classList.add('open');
+  }
+
+  function closeConfirm() {
+    confirmModal.classList.remove('open');
+    pendingAction = null;
+  }
+
+  modalCancel.addEventListener('click', closeConfirm);
+  confirmModal.addEventListener('click', function(e) {
+    if (e.target === confirmModal) closeConfirm();
+  });
+  modalOk.addEventListener('click', function() {
+    const fn = pendingAction;
+    closeConfirm();
+    if (typeof fn === 'function') fn();
+  });
+
+  function clearAllInputs() {
+    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
+      input.checked = false;
+      input.disabled = false;
+    });
+  }
+
+  function resetQuiz() {
+    try {
+      localStorage.removeItem(quizId);
+    } catch (e) {
+      console.error("Could not clear localStorage:", e);
+    }
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.remove('locked');
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.checked = false;
+        input.disabled = false;
+      });
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
+    });
+
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function lockQuiz(scoreData) {
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.add('locked');
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.disabled = true;
+      });
+
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        const inputEl = opt.querySelector('input[type="radio"]');
+        const inputVal = inputEl.value;
+        const isCorrectOption = correctVals.includes(inputVal);
+
+        if (isCorrectOption) {
+          opt.classList.add('correct');
+        } else if (scoreData.choices && scoreData.choices[q.id] === inputVal && !isCorrectOption) {
+          opt.classList.add('wrong');
+        }
+
+        if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
+          inputEl.checked = true;
+        }
+      });
+
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.add('show');
+    });
+
+    if (submitBtn) submitBtn.style.display = 'none';
+    if (resultBox) resultBox.style.display = 'block';
+    if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+
+    if (scoreData.isPrevious) {
+      if (resTitle) {
+        resTitle.textContent = 'Previous Attempt Loaded';
+        resTitle.style.color = '#1a73e8';
+      }
+      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+    } else {
+      if (resTitle) {
+        resTitle.textContent = 'Quiz Submitted Successfully!';
+        resTitle.style.color = '#10b981';
+      }
+      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  }
+
+  function performSubmit() {
+    let finalScore = 0;
+    let userChoices = {};
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const selectedInput = q.querySelector('input[type="radio"]:checked');
+
+      if (selectedInput) {
+        const selectedVal = selectedInput.value;
+        userChoices[q.id] = selectedVal;
+        if (correctVals.includes(selectedVal)) {
+          finalScore++;
+        }
+      }
+    });
+
+    const scoreData = {
+      score: finalScore,
+      total: TOTAL,
+      choices: userChoices,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      localStorage.setItem(quizId, JSON.stringify(scoreData));
+    } catch (e) {
+      console.error("Could not save to localStorage:", e);
+    }
+
+    scoreData.isPrevious = false;
+    lockQuiz(scoreData);
+  }
+
+  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
+  let hasSavedAttempt = false;
+  try {
+    const savedData = localStorage.getItem(quizId);
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      if (parsed && typeof parsed.score === 'number') {
+        parsed.isPrevious = true;
+        lockQuiz(parsed);
+        hasSavedAttempt = true;
+      }
+    }
+  } catch (e) {
+    console.error("Local storage error:", e);
+  }
+
+  if (!hasSavedAttempt) {
+    clearAllInputs();
+  }
+
+  // 2. Handle Reset Button Click
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      openConfirm(
+        'Reset Quiz?',
+        'This will clear all your answers and score so you can attempt the quiz again.',
+        'Yes, Reset',
+        true,
+        resetQuiz
+      );
+    });
+  }
+
+  // 3. Handle Submit Button Click (supports partial attempts)
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      let attempted = 0;
+      document.querySelectorAll('.q').forEach(function(q) {
+        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      });
+
+      const msg = attempted < TOTAL
+        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
+        : 'Are you sure you want to submit your answers?';
+
+      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+    });
+  }
+})();
+</script>
+</body>
+</html>

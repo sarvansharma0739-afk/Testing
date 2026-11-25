@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LECTURE-4 UNION &amp; ITS TERRITORY — Quiz</title>
+<style>
+  * { box-sizing: border-box; overflow-wrap: break-word; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f4f5f7; color: #1c1e21;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
+  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+
+  /* Sticky Top Bar */
+  #top-bar {
+    position: sticky; top: 10px; z-index: 30;
+    background: #0f172a; color: #fff; border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  }
+  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  #reset-btn {
+    background: #ef4444; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    transition: background .15s, transform .1s; white-space: nowrap;
+  }
+  #reset-btn:hover { background: #dc2626; }
+  #reset-btn:active { transform: scale(0.97); }
+
+  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
+  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
+  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
+    cursor: pointer; transition: all .2s ease; background: #fff;
+  }
+  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
+  .opt-body p { margin: 0; }
+
+  /* Post-Submit / Locked State Styles */
+  .q.locked .opt { cursor: default; }
+  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
+  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+
+  /* Solutions initially hidden */
+  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
+  .sol.show { display: block; animation: fadeIn 0.4s ease; }
+  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
+
+  /* Branding */
+  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
+  .credit-foot { text-align: center; margin-top: 30px; }
+  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* UI Elements */
+  #submit-btn {
+    display: block; width: 100%; max-width: 400px; margin: 30px auto;
+    background: #1a73e8; color: white; border: none; border-radius: 12px;
+    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  }
+  #submit-btn:hover { background: #1557b0; }
+  #submit-btn:active { transform: scale(0.98); }
+
+  #result-box {
+    display: none; background: #fff; border-radius: 12px; padding: 24px;
+    text-align: center; margin: 30px auto; max-width: 500px;
+    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
+  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+
+  /* Custom Confirmation Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
+    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
+  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; }
+  .modal-btn {
+    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    border: none; cursor: pointer; transition: opacity .15s;
+  }
+  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
+  .modal-btn.confirm { background: #1a73e8; color: #fff; }
+  .modal-btn.danger { background: #ef4444; color: #fff; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>LECTURE-4 UNION &amp; ITS TERRITORY — Quiz</h1>
+  <div class="meta">Total Questions: 35</div>
+  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
+
+  <div id="top-bar">
+    <span id="top-status">Questions: 35</span>
+    <button id="reset-btn" type="button">Reset Quiz</button>
+  </div>
+
+  <div id="quiz-container">
+    
+        <section class="q" id="q_0" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which authority has the    power to terminate or deprive a person of Indian citizenship under    the Citizenship Act 1955?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नागरिकता    अधिनियम </span></span><b>1955    </b><span style="font-family:'Nirmala UI'"><span>के    अंतर्गत किसी व्यक्ति की    भारतीय नागरिकता समाप्त    करने या उसे नागरिकता से    वंचित करने की शक्ति किस    प्राधिकारी</span></span><b>/</b><span style="font-family:'Nirmala UI'"><span>प्राधिकरण    के पास है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Parliament     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संसद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Supreme Court of India     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    का उच्चतम न्यायालय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The President of India and the Council of Ministers        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के राष्ट्रपति और मंत्रिपरिषद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ministry of Home Affairs (Central Government)        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>गृह    मंत्रालय </span></span>(<span style="font-family:'Nirmala UI'"><span>केंद्र    सरकार</span></span>)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_1" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The National population    register was created under the provision of _________ and</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>a) Citizen Act 1965</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>b) Citizenship Rules    2004</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>c) Citizenship Act 1955</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>d) Citizenship Rules    2003</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    जनसंख्या रजिस्टर </span></span><b>_________    </b><span style="font-family:'Nirmala UI'"><span>के    प्रावधान के तहत बनाया गया    था।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>a) </b><span style="font-family:'Nirmala UI'"><span>नागरिक    अधिनियम </span></span><b>1965</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>b) </b><span style="font-family:'Nirmala UI'"><span>नागरिकता    नियम </span></span><b>2004</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>c) </b><span style="font-family:'Nirmala UI'"><span>नागरिकता    अधिनियम </span></span><b>1955</b></p>    <p style="orphans:0;widows:0"><b>d)    </b><span style="font-family:'Nirmala UI'"><span>नागरिकता    नियम </span></span><b>2003</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    c-d</p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    a-c</p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    b-d</p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    a-b</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_2" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which    of the following statements accurately reflects the Citizenship    (Amendment) Rules, 2024, and their application under the    Citizenship (Amendment) Act, 2019?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नागरिकता    </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>संशोधन</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>नियम</span></span><b>,    2024 </b><span style="font-family:'Nirmala UI'"><span>तथा    नागरिकता </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>संशोधन</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>अधिनियम</span></span><b>,    2019 </b><span style="font-family:'Nirmala UI'"><span>के    तहत उनके अनुप्रयोग से संबंधित</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    कथन सही है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The rules introduce a fixed 6-year residency    requirement for naturalization, irrespective of the applicant's    country of origin.     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नियमों    के अंतर्गत प्राकृतिक नागरिकता    के लिए </span></span>6 <span style="font-family:'Nirmala UI'"><span>वर्षों    का निश्चित निवास अनिवार्य    किया गया है</span></span>, <span style="font-family:'Nirmala UI'"><span>चाहे    आवेदक की मूल राष्ट्रीयता    कोई भी हो।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Rules mandate that applicants must    demonstrate proficiency in an Eighth Schedule language, with    proficiency levels determined by the Central Government.        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नियमों    में यह अनिवार्य किया गया    है कि आवेदक आठवीं अनुसूची    में वर्णित किसी एक भाषा में    दक्षता प्रदर्शित करें</span></span>,    <span style="font-family:'Nirmala UI'"><span>और इस दक्षता    का निर्धारण केंद्र सरकार    द्वारा किया जाएगा।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The rules allow for automatic citizenship    for eligible applicants upon application, without any requirement    for verification or approval.     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नियमों    के अनुसार पात्र आवेदकों को    आवेदन करते ही स्वतः नागरिकता    प्राप्त हो जाती है</span></span>,    <span style="font-family:'Nirmala UI'"><span>इसके लिए    किसी प्रकार की जांच या    स्वीकृति की आवश्यकता नहीं    होती।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Rules exclude applicants from the Inner    Line Permit (ILP) regions and Sixth Schedule areas from the    provisions of the Citizenship (Amendment) Act, 2019.        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नियमों    के अंतर्गत इनर लाइन परमिट    </span></span>(ILP) <span style="font-family:'Nirmala UI'"><span>क्षेत्रों    और छठी अनुसूची वाले क्षेत्रों    के आवेदकों को नागरिकता    </span></span>(<span style="font-family:'Nirmala UI'"><span>संशोधन</span></span>)    <span style="font-family:'Nirmala UI'"><span>अधिनियम</span></span>,    2019 <span style="font-family:'Nirmala UI'"><span>की धारा    से बाहर रखा गया है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_3" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    amendment act of Indian constitution gave effect to the acquiring    of certain territories by India and transfer of certain other    territories to Bangladesh?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के निम्नलिखित में    से किस संशोधन अधिनियम ने    भारत द्वारा कुछ क्षेत्रों    के अधिग्रहण और कुछ अन्य    क्षेत्रों को बांग्लादेश    को हस्तांतरित करने को प्रभावी    किया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    91st Amendment act, 2003     </p>    <p style="orphans:0;widows:0">91<span style="font-family:'Nirmala UI'"><span>वां    संशोधन अधिनियम</span></span>, 2003</p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    97th Amendment act, 2011     </p>    <p style="orphans:0;widows:0">97<span style="font-family:'Nirmala UI'"><span>वां    संशोधन अधिनियम</span></span>, 2011</p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    100th Amendment act, 2015     </p>    <p style="orphans:0;widows:0">100<span style="font-family:'Nirmala UI'"><span>वां    संशोधन अधिनियम</span></span>, 2015</p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    96th Amendment act, 2011     </p>    <p style="orphans:0;widows:0">96<span style="font-family:'Nirmala UI'"><span>वां    संशोधन अधिनियम</span></span>, 2011</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_4" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who has the power to    create new states and alter boundaries of existing states?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नए    राज्यों का गठन करने और मौजूदा    राज्यों की सीमाओं में परिवर्तन    करने की शक्ति किसके पास है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Parliament     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संसद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    State Legislature     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>राज्य    विधानमंडल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Supreme Court     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>उच्चतम    न्यायालय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    President     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>राष्ट्रपति</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_5" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Citizenship provisions    are given in which part of the Indian Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के किस भाग में    नागरिकता के प्रावधान दिए    गए हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part I     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भाग    </span></span>I</p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part II     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भाग    </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part III     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भाग    </span></span>III</p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part IV     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भाग    </span></span>IV</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_6" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    correctly pairs the provision and its subject as per the Indian    Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    विकल्प</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के अनुसार प्रावधान    और उसके विषय को सही ढंग से    सुमेलित करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 7 – Power of Parliament to regulate citizenship        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>7 – <span style="font-family:'Nirmala UI'"><span>नागरिकता    को विनियमित करने की संसद    की शक्ति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 5 – Citizenship at commencement     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>5 – <span style="font-family:'Nirmala UI'"><span>प्रारंभ    में नागरिकता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 9 – Citizenship by registration     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>9 – <span style="font-family:'Nirmala UI'"><span>पंजीकरण    द्वारा नागरिकता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 11 – Citizenship by birth     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>11 – <span style="font-family:'Nirmala UI'"><span>जन्म    द्वारा नागरिकता</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_7" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Children of Indian    citizens born abroad become Indian citizens by descent only if the    birth is registered at an Indian consulate within what time    period?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>विदेश    में जन्मे भारतीय नागरिकों    के बच्चे वंश के आधार पर भारतीय    नागरिक तभी बनते हैं जब उनका    जन्म भारतीय वाणिज्य दूतावास    में </span></span><b>_______    </b><span style="font-family:'Nirmala UI'"><span>के    भीतर पंजीकृत कराया जाता    है।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Six months     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>छह    माह</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    One year     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक    वर्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Three years     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>तीन    वर्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Four years     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>चार    वर्ष</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_8" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Overseas Citizenship of    India cardholders receive lifelong visa facilities, but they    cannot obtain which of the following rights in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>विदेशी    नागरिकता कार्डधारकों को    आजीवन वीजा सुविधा प्राप्त    होती है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>लेकिन    वे भारत में निम्नलिखित में    से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    अधिकार प्राप्त नहीं कर सकते    हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Pay taxes     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>करों    का भुगतान करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Own property in India     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में संपत्ति का स्वामी बनना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Voting or holding a government job     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मतदान    करना या सरकारी नौकरी करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Study  in India     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में अध्ययन करना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_9" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article of the    Indian Constitution empowers Parliament to form new states or    alter their boundaries?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    अनुच्छेद</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>संसद    को नए राज्य का निर्माण या    उनकी सीमाओं में परिवर्तन    करने का अधिकार देता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 6     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>6</p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 3     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 5     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>5</p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 2     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>2</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_10" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which of the    following years was the Citizenship Act passed by the Indian    Parliament?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किस वर्ष में भारतीय    संसद द्वारा नागरिकता अधिनियम    पारित किया गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1950</p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1953</p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1952</p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1955</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_11" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>India follows which    model of citizenship under its Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    अपने संविधान के तहत नागरिकता    के किस मॉडल का अनुसरण करता    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    One: only Indian citizenship     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एकः    केवल भारतीय नागरिकता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Two: national and state     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दोः    राष्ट्रीय और राज्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Two: national and regional     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दोः    राष्ट्रीय और क्षेत्रीय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Three: local, state, national     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>तीनः    स्थानीय</span></span>, <span style="font-family:'Nirmala UI'"><span>राज्य</span></span>,    <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_12" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>As of November 2025,    Article 1 of the Indian Constitution classifies Indian territory    into how many distinct categories under Constitutional provisions?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नवंबर    </span></span><b>2025    </b><span style="font-family:'Nirmala UI'"><span>तक    प्राप्त जानकारी के अनुसार    भारतीय संविधान का अनुच्छेद    </span></span><b>1,    </b><span style="font-family:'Nirmala UI'"><span>भारतीय    राज्यक्षेत्र को संवैधानिक    प्रावधानों के तहत कितनी    अलग</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>अलग    श्रेणियों में वर्गीकृत    करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Four     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>चार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Three     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>तीन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Two     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दो</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Five     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पाँच</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_13" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>According to the    Constitution of India, Citizenship by incorporation of territory    applies when _________________.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भूभाग    के विलय द्वारा नागरिकता तब    लागू होती है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जब    </span></span><b>_____________</b><span style="font-family:'Nirmala UI'"><span>।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    India acquires new territory     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    नए क्षेत्र का अधिग्रहण करता    है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A citizen moves from one state to another     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक    नागरिक एक राज्य से दूसरे    राज्य में जाता है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A foreigner resides for five years     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक    विदेशी पाँच वर्ष तक निवास    करता है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A state is divided into two     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक    राज्य को दो भागों में विभाजित    किया जाता है</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_14" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Hindu, Sikh, Buddhist,    Jain, Parsi, and Christian citizens of which of the following    nations are eligible to receive Indian citizenship under the CAA,    2019, if they entered India on or before December 31, 2014?</b></p>    <p style="orphans:0;widows:0"><b>CAA,    2019 </b><span style="font-family:'Nirmala UI'"><span>के    अंतर्गत</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>यदि    हिंदू</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>सिख</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>बौद्ध</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जैन</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>पारसी    और ईसाई नागरिकों ने </span></span><b>31    </b><span style="font-family:'Nirmala UI'"><span>दिसंबर</span></span><b>,    2014 </b><span style="font-family:'Nirmala UI'"><span>को    या उससे पहले भारत में प्रवेश    किया है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>तो    वे निम्नलिखित में से किन    देशों से होने पर भारतीय    नागरिकता प्राप्त करने के    पात्र हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Afghanistan, Bangladesh, and Pakistan     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अफगानिस्तान</span></span>,    <span style="font-family:'Nirmala UI'"><span>बांग्लादेश    और पाकिस्तान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Bhutan, Bangladesh, and Maldives     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भूटान</span></span>,    <span style="font-family:'Nirmala UI'"><span>बांग्लादेश    और मालदीव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Pakistan, Myanmar, and Nepal     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पाकिस्तान</span></span>,    <span style="font-family:'Nirmala UI'"><span>म्यांमार    और नेपाल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Afghanistan, Sri Lanka, and Bangladesh     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अफगानिस्तान</span></span>,    <span style="font-family:'Nirmala UI'"><span>श्रीलंका    और बांग्लादेश</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_15" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which article implicitly    prohibits 'dual citizenship' in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    अनुच्छेद</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>अव्‍यक्‍त    रूप से </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>दोहरी    नागरिकता</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>को    प्रतिबंधित करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 9     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>9</p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 3     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 7     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>7</p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 5     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>5</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_16" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Establishment of 28th    new state Jharkhand in India was executed in which of the    following year?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में </span></span><b>28</b><span style="font-family:'Nirmala UI'"><span>वें    नए राज्य झारखंड की स्थापना    निम्नलिखित में से किस वर्ष    की गई थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2001</p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2000</p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2010</p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2014</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_17" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Under which Article does    Parliament have the power to create a new State or alter    boundaries of existing States, with President's recommendation and    potential ratification by States?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    अनुच्छेद के तहत संसद के पास    एक नया राज्य बनाने या मौजूदा    राज्यों की सीमाओं को बदलने    की शक्ति है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>राष्ट्रपति    की सिफारिश और राज्यों द्वारा    संभावित अनुसमर्थन के साथ</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 2     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>2</p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 3     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 4     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>4</p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 368     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>368</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_18" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Andhra Pradesh was    bifurcated to bring Telangana as 29th state of Indian constitution    in which of the following year?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>आंध्र    प्रदेश का विभाजन कर तेलंगाना    को भारतीय संविधान के </span></span><b>29</b><span style="font-family:'Nirmala UI'"><span>वें    राज्य के रूप में निम्नलिखित    में से किस वर्ष लाया गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2011</p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2012</p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2014</p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2018</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_19" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Under which article is    India described as a "Union of States"? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    अनुच्छेद के तहत भारत को    </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>राज्यों    का संघ</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>कहा    गया है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 1     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>1</p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 352     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>352</p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 368     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>368</p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 3      </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>3</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_20" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is not permitted under Article 3 of the Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    के अनुच्छेद </span></span><b>3    </b><span style="font-family:'Nirmala UI'"><span>के    तहत निम्नलिखित में से किसकी    अनुमति नहीं है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Legislature's veto over state reorganisation        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>राज्य    पुनर्गठन पर विधानमंडल का    वीटो</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Increase in area of a state     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किसी    राज्य के क्षेत्रफल में    वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Change of name of a state     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किसी    राज्य का नाम परिवर्तन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Formation of a new state from a Union Territory        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक    केंद्र शासित प्रदेश से एक    नए राज्य का गठन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_21" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The 'Citizenship    (Amendment) Act', 2019, aims to provide a fast-track to Indian    citizenship for minorities from which three countries?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नागरिकता    </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>संशोधन</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>अधिनियम</span></span><b>',    2019, </b><span style="font-family:'Nirmala UI'"><span>किन    तीन देशों के अल्पसंख्यकों    को भारतीय नागरिकता के लिए    त्वरित रास्ता प्रदान करना    चाहता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Nepal, Bhutan, Myanmar     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नेपाल</span></span>,    <span style="font-family:'Nirmala UI'"><span>भूटान</span></span>,    <span style="font-family:'Nirmala UI'"><span>म्यांमार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Afghanistan, Bangladesh, Pakistan     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अफगानिस्तान</span></span>,    <span style="font-family:'Nirmala UI'"><span>बांग्लादेश</span></span>,    <span style="font-family:'Nirmala UI'"><span>पाकिस्तान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sri Lanka, China, Nepal     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>श्रीलंका</span></span>,    <span style="font-family:'Nirmala UI'"><span>चीन</span></span>,    <span style="font-family:'Nirmala UI'"><span>नेपाल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Pakistan, Iraq, Iran     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पाकिस्तान</span></span>,    <span style="font-family:'Nirmala UI'"><span>इराक</span></span>,    <span style="font-family:'Nirmala UI'"><span>ईरान</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_22" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article empowers    Parliament to alter state boundaries and form new states?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कौन    सा अनुच्छेद संसद को राज्य    की सीमाओं में परिवर्तन करने    और नए राज्य बनाने का अधिकार    देता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 1     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>1</p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 2     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>2</p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 4     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>4</p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 3     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>3</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_23" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>According to the    Citizenship Act, 1955, a person born outside India on or after    December 10, 1992, shall be a citizen of India by descent if:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नागरिकता    अधिनियम</span></span><b>,    1955 </b><span style="font-family:'Nirmala UI'"><span>के    अनुसार</span></span><b>,    10 </b><span style="font-family:'Nirmala UI'"><span>दिसंबर    </span></span><b>1992    </b><span style="font-family:'Nirmala UI'"><span>को    या उसके बाद भारत के बाहर    पैदा हुआ व्यक्ति वंश के आधार    पर भारत का नागरिक होगा</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>यदि</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both parents are ordinarily resident in India at the time of birth        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>जन्म    के समय माता</span></span>-<span style="font-family:'Nirmala UI'"><span>पिता    दोनों भारत के सामान्य निवासी    हैं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Either parent is a citizen of India at the time of birth        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>जन्म    के समय माता</span></span>-<span style="font-family:'Nirmala UI'"><span>पिता    में से कोई एक भारत का नागरिक    है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only the mother is an Indian citizen     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>केवल    माँ ही भारतीय नागरिक है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only the father is an Indian citizen     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>केवल    पिता ही भारतीय नागरिक है</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_24" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A person born in India    between 26 January 1950 and 1 July 1987 is automatically    considered a citizen of India by:</b></p>    <p style="orphans:0;widows:0"><b>26    </b><span style="font-family:'Nirmala UI'"><span>जनवरी    </span></span><b>1950    </b><span style="font-family:'Nirmala UI'"><span>और    </span></span><b>1    </b><span style="font-family:'Nirmala UI'"><span>जुलाई    </span></span><b>1987    </b><span style="font-family:'Nirmala UI'"><span>के    बीच भारत में जन्मा कोई व्यक्ति    स्वतः भारत का नागरिक माना    जाता है</span></span><b>:</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    descent     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>वंश    से</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    birth     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>जन्म    से</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    registration     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पंजीकरण    से</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    naturalisation     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>प्राकृतिककरण    से</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_25" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What is the legal    consequence if an Indian citizen voluntarily acquires the    citizenship of a foreign country after the commencement of the    Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि    कोई भारतीय नागरिक संविधान    के प्रारंभ होने के बाद    स्वेच्छा से किसी विदेशी    देश की नागरिकता प्राप्त कर    लेता है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>तो    इसका कानूनी परिणाम क्या    होगा</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Citizenship is retained subject to conditions        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नागरिकता    शर्तों के अधीन बरकरार रखी    जाती है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dual citizenship is permitted     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दोहरी    नागरिकता की अनुमति है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Indian citizenship is suspended for three years        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    नागरिकता तीन साल के लिए    निलंबित कर दी जाती है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    He/She ceases to be an Indian citizen     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>वह</span></span>/<span style="font-family:'Nirmala UI'"><span>वह    भारतीय नागरिक नहीं रहता</span></span>/<span style="font-family:'Nirmala UI'"><span>रहती    है</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_26" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q27.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Schedule of the    Constitution contains the names of States and Union Territories?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    की कौन सी अनुसूची में राज्यों    और केंद्र शासित प्रदेशों    के नाम शामिल हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_26" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    First     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पहली</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Second     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दूसरी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Third     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>तीसरी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fourth     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>चौथी</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_27" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q28.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which year was the    Ninth Amendment to the Constitution passed in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में संविधान का नौवां संशोधन    किस वर्ष पारित हुआ था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_27" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1950</p></span></label><label class="opt"><input type="radio" name="opt_27" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1960</p></span></label><label class="opt"><input type="radio" name="opt_27" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1964</p></span></label><label class="opt"><input type="radio" name="opt_27" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1962</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_28" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q29.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>If the Government of    India revokes the citizenship of an individual for acting against    the interests of the country, which constitutional or statutory    provision empowers it to do so?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि    भारत सरकार किसी व्यक्ति की    नागरिकता को देश के हितों    के विरुद्ध कार्य करने के    लिए रद्द कर देती है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>तो    कौन सा संवैधानिक या वैधानिक    प्रावधान उसे ऐसा करने का    अधिकार देता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_28" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Section 6A of the Citizenship Act, 1955     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नागरिकता    अधिनियम</span></span>, 1955 <span style="font-family:'Nirmala UI'"><span>की    धारा </span></span>6A</p></span></label><label class="opt"><input type="radio" name="opt_28" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 11 of the Constitution     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    का अनुच्छेद </span></span>11</p></span></label><label class="opt"><input type="radio" name="opt_28" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Section 10 of the Citizenship Act, 1955     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नागरिकता    अधिनियम</span></span>, 1955 <span style="font-family:'Nirmala UI'"><span>की    धारा </span></span>10</p></span></label><label class="opt"><input type="radio" name="opt_28" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 5 of the Constitution     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    का अनुच्छेद </span></span>5</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_29" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q30.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which provision in Part    II of the Constitution defines one basis for citizenship at the    commencement, specifically that the person’s either parent was    born in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    के भाग </span></span><b>II    </b><span style="font-family:'Nirmala UI'"><span>में    कौन सा प्रावधान प्रारंभ    में नागरिकता के लिए एक आधार    को परिभाषित करता है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>विशेष    रूप से कि व्यक्ति के माता</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>पिता    में से किसी एक का जन्म भारत    में हुआ था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_29" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 5     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>5</p></span></label><label class="opt"><input type="radio" name="opt_29" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 8     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>8</p></span></label><label class="opt"><input type="radio" name="opt_29" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 6     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>6</p></span></label><label class="opt"><input type="radio" name="opt_29" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 9     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>9</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_30" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q31.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Citizenship    Amendment Act, 2019, provides citizenship to individuals belonging    to which communities if they entered India before 31st December    2014 from Pakistan or Afghanistan or Bangladesh?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नागरिकता    संशोधन अधिनियम</span></span><b>,    2019, </b><span style="font-family:'Nirmala UI'"><span>किन    समुदायों से संबंधित व्यक्तियों    को नागरिकता प्रदान करता    है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>यदि    वे </span></span><b>31    </b><span style="font-family:'Nirmala UI'"><span>दिसंबर    </span></span><b>2014    </b><span style="font-family:'Nirmala UI'"><span>से    पहले पाकिस्तान</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>अफगानिस्तान    या बांग्लादेश से भारत में    प्रवेश कर चुके हों</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_30" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Hindu, Sikh, Buddhist, Jain, Parsi, Christian        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>हिंदू</span></span>,    <span style="font-family:'Nirmala UI'"><span>सिख</span></span>,    <span style="font-family:'Nirmala UI'"><span>बौद्ध</span></span>,    <span style="font-family:'Nirmala UI'"><span>जैन</span></span>,    <span style="font-family:'Nirmala UI'"><span>पारसी</span></span>,    <span style="font-family:'Nirmala UI'"><span>ईसाई</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sikh, Christian, Hindu, Jain only     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>केवल    सिख</span></span>, <span style="font-family:'Nirmala UI'"><span>ईसाई</span></span>,    <span style="font-family:'Nirmala UI'"><span>हिंदू</span></span>,    <span style="font-family:'Nirmala UI'"><span>जैन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Muslim, Christian, Parsi, Sikh     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मुस्लिम</span></span>,    <span style="font-family:'Nirmala UI'"><span>ईसाई</span></span>,    <span style="font-family:'Nirmala UI'"><span>पारसी</span></span>,    <span style="font-family:'Nirmala UI'"><span>सिख</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Hindu, Muslim, Jain, Parsi     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>हिंदू</span></span>,    <span style="font-family:'Nirmala UI'"><span>मुस्लिम</span></span>,    <span style="font-family:'Nirmala UI'"><span>जैन</span></span>,    <span style="font-family:'Nirmala UI'"><span>पारसी</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_31" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q32.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which constitutional    article empowers the Indian Parliament to make laws regarding the    acquisition and termination of Indian citizenship after the    commencement of the Constitution of India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का कौन सा अनुच्छेद    भारतीय संसद को भारत के संविधान    के प्रारंभ के बाद भारतीय    नागरिकता के अधिग्रहण और    समाप्ति के संबंध में कानून    बनाने का अधिकार देता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_31" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 11     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>11</p></span></label><label class="opt"><input type="radio" name="opt_31" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 6     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>6</p></span></label><label class="opt"><input type="radio" name="opt_31" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 5     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>5</p></span></label><label class="opt"><input type="radio" name="opt_31" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 8     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>8</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_32" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q33.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What condition must be    fulfilled by a person born outside India after December 3, 2004,    to be considered an Indian citizen by descent?</b></p>    <p style="orphans:0;widows:0"><b>3    </b><span style="font-family:'Nirmala UI'"><span>दिसंबर</span></span><b>,    2004 </b><span style="font-family:'Nirmala UI'"><span>के    पश्चात भारत के बाहर जन्मे    किसी व्यक्ति को वंशक्रम के    आधार पर भारतीय नागरिकता    प्राप्त करने हेतु कौन सी    अनिवार्य शर्त पूर्ण करनी    होगी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_32" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both parents must be Indian citizens.     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दोनों    माता</span></span>-<span style="font-family:'Nirmala UI'"><span>पिता    भारतीय नागरिक होने चाहिए।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    They must reside in India for at least 5 years.        </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>उन्हें    कम से कम </span></span>5 <span style="font-family:'Nirmala UI'"><span>साल    तक भारत में रहना चाहिए।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    They must renounce any other nationality.     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>उन्हें    किसी अन्य राष्ट्रीयता का    त्याग करना होगा।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    They must reside in India for 10 years.     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>उन्हें    </span></span>10 <span style="font-family:'Nirmala UI'"><span>साल    तक भारत में रहना चाहिए।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_33" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q34.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which provision    addresses citizenship for persons who migrated from Pakistan    before India's Constitution commencement?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान के प्रारंभ से    पहले पाकिस्तान से प्रवासित    व्यक्तियों के लिए नागरिकता    का कौन सा प्रावधान संबोधित    करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_33" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 8     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>8</p></span></label><label class="opt"><input type="radio" name="opt_33" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 10     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>10</p></span></label><label class="opt"><input type="radio" name="opt_33" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 5     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>5</p></span></label><label class="opt"><input type="radio" name="opt_33" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 6     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>6</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_34" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q35.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Land Boundary    Agreement with Bangladesh was constitutionalized through which    Constitutional Amendment?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>बांग्लादेश    के साथ भूमि सीमा समझौता किस    संवैधानिक संशोधन के माध्यम    से संवैधानिकृत किया गया    था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_34" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ninety-Seventh Amendment     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सत्तानवेवाँ    संशोधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ninety-Eighth Amendment     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अट्ठानवेवाँ    संशोधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    One Hundredth Amendment     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सौवाँ    संशोधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    One Hundred and First Amendment     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक    सौ एकवाँ संशोधन</span></span></p></span></label></div>
+          
+        </section>
+  </div>
+
+  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+
+  <div id="result-box">
+    <div class="res-title" id="res-title">Quiz Completed!</div>
+    <div class="res-score" id="res-score">0 / 35</div>
+    <div class="res-msg" id="res-msg"></div>
+  </div>
+
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
+</div>
+
+<!-- Custom Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
+    <p class="modal-text" id="modal-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
+      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const TOTAL = 35;
+  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+
+  const topStatus = document.getElementById('top-status');
+  const resetBtn = document.getElementById('reset-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const resultBox = document.getElementById('result-box');
+  const resTitle = document.getElementById('res-title');
+  const resScore = document.getElementById('res-score');
+  const resMsg = document.getElementById('res-msg');
+
+  const confirmModal = document.getElementById('confirm-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalText = document.getElementById('modal-text');
+  const modalCancel = document.getElementById('modal-cancel');
+  const modalOk = document.getElementById('modal-ok');
+
+  let pendingAction = null;
+
+  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalOk.textContent = okLabel;
+    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
+    pendingAction = onConfirm;
+    confirmModal.classList.add('open');
+  }
+
+  function closeConfirm() {
+    confirmModal.classList.remove('open');
+    pendingAction = null;
+  }
+
+  modalCancel.addEventListener('click', closeConfirm);
+  confirmModal.addEventListener('click', function(e) {
+    if (e.target === confirmModal) closeConfirm();
+  });
+  modalOk.addEventListener('click', function() {
+    const fn = pendingAction;
+    closeConfirm();
+    if (typeof fn === 'function') fn();
+  });
+
+  function clearAllInputs() {
+    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
+      input.checked = false;
+      input.disabled = false;
+    });
+  }
+
+  function resetQuiz() {
+    try {
+      localStorage.removeItem(quizId);
+    } catch (e) {
+      console.error("Could not clear localStorage:", e);
+    }
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.remove('locked');
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.checked = false;
+        input.disabled = false;
+      });
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
+    });
+
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function lockQuiz(scoreData) {
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.add('locked');
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.disabled = true;
+      });
+
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        const inputEl = opt.querySelector('input[type="radio"]');
+        const inputVal = inputEl.value;
+        const isCorrectOption = correctVals.includes(inputVal);
+
+        if (isCorrectOption) {
+          opt.classList.add('correct');
+        } else if (scoreData.choices && scoreData.choices[q.id] === inputVal && !isCorrectOption) {
+          opt.classList.add('wrong');
+        }
+
+        if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
+          inputEl.checked = true;
+        }
+      });
+
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.add('show');
+    });
+
+    if (submitBtn) submitBtn.style.display = 'none';
+    if (resultBox) resultBox.style.display = 'block';
+    if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+
+    if (scoreData.isPrevious) {
+      if (resTitle) {
+        resTitle.textContent = 'Previous Attempt Loaded';
+        resTitle.style.color = '#1a73e8';
+      }
+      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+    } else {
+      if (resTitle) {
+        resTitle.textContent = 'Quiz Submitted Successfully!';
+        resTitle.style.color = '#10b981';
+      }
+      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  }
+
+  function performSubmit() {
+    let finalScore = 0;
+    let userChoices = {};
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const selectedInput = q.querySelector('input[type="radio"]:checked');
+
+      if (selectedInput) {
+        const selectedVal = selectedInput.value;
+        userChoices[q.id] = selectedVal;
+        if (correctVals.includes(selectedVal)) {
+          finalScore++;
+        }
+      }
+    });
+
+    const scoreData = {
+      score: finalScore,
+      total: TOTAL,
+      choices: userChoices,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      localStorage.setItem(quizId, JSON.stringify(scoreData));
+    } catch (e) {
+      console.error("Could not save to localStorage:", e);
+    }
+
+    scoreData.isPrevious = false;
+    lockQuiz(scoreData);
+  }
+
+  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
+  let hasSavedAttempt = false;
+  try {
+    const savedData = localStorage.getItem(quizId);
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      if (parsed && typeof parsed.score === 'number') {
+        parsed.isPrevious = true;
+        lockQuiz(parsed);
+        hasSavedAttempt = true;
+      }
+    }
+  } catch (e) {
+    console.error("Local storage error:", e);
+  }
+
+  if (!hasSavedAttempt) {
+    clearAllInputs();
+  }
+
+  // 2. Handle Reset Button Click
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      openConfirm(
+        'Reset Quiz?',
+        'This will clear all your answers and score so you can attempt the quiz again.',
+        'Yes, Reset',
+        true,
+        resetQuiz
+      );
+    });
+  }
+
+  // 3. Handle Submit Button Click (supports partial attempts)
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      let attempted = 0;
+      document.querySelectorAll('.q').forEach(function(q) {
+        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      });
+
+      const msg = attempted < TOTAL
+        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
+        : 'Are you sure you want to submit your answers?';
+
+      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+    });
+  }
+})();
+</script>
+</body>
+</html>

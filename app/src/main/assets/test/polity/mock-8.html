@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LECTURE-8 FUNDAMENTAL RIGHTS PART-3 — Quiz</title>
+<style>
+  * { box-sizing: border-box; overflow-wrap: break-word; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f4f5f7; color: #1c1e21;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
+  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+
+  /* Sticky Top Bar */
+  #top-bar {
+    position: sticky; top: 10px; z-index: 30;
+    background: #0f172a; color: #fff; border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  }
+  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  #reset-btn {
+    background: #ef4444; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    transition: background .15s, transform .1s; white-space: nowrap;
+  }
+  #reset-btn:hover { background: #dc2626; }
+  #reset-btn:active { transform: scale(0.97); }
+
+  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
+  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
+  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
+    cursor: pointer; transition: all .2s ease; background: #fff;
+  }
+  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
+  .opt-body p { margin: 0; }
+
+  /* Post-Submit / Locked State Styles */
+  .q.locked .opt { cursor: default; }
+  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
+  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+
+  /* Solutions initially hidden */
+  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
+  .sol.show { display: block; animation: fadeIn 0.4s ease; }
+  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
+
+  /* Branding */
+  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
+  .credit-foot { text-align: center; margin-top: 30px; }
+  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* UI Elements */
+  #submit-btn {
+    display: block; width: 100%; max-width: 400px; margin: 30px auto;
+    background: #1a73e8; color: white; border: none; border-radius: 12px;
+    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  }
+  #submit-btn:hover { background: #1557b0; }
+  #submit-btn:active { transform: scale(0.98); }
+
+  #result-box {
+    display: none; background: #fff; border-radius: 12px; padding: 24px;
+    text-align: center; margin: 30px auto; max-width: 500px;
+    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
+  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+
+  /* Custom Confirmation Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
+    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
+  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; }
+  .modal-btn {
+    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    border: none; cursor: pointer; transition: opacity .15s;
+  }
+  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
+  .modal-btn.confirm { background: #1a73e8; color: #fff; }
+  .modal-btn.danger { background: #ef4444; color: #fff; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>LECTURE-8 FUNDAMENTAL RIGHTS PART-3 — Quiz</h1>
+  <div class="meta">Total Questions: 28</div>
+  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
+
+  <div id="top-bar">
+    <span id="top-status">Questions: 28</span>
+    <button id="reset-btn" type="button">Reset Quiz</button>
+  </div>
+
+  <div id="quiz-container">
+    
+        <section class="q" id="q_0" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Right to Freedom of    Speech and Expression is guaranteed by which Article of the Indian    Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के किस अनुच्छेद    द्वारा भाषण और अभिव्यक्ति    की स्वतंत्रता के अधिकार की    गारंटी दी गई है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 25     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>25</p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 141(d)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>141(d)</p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 19(1)(a)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>19(1)(a)</p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 21(1)(c)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>21(1)(c)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_1" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Under which Articles of    the Indian Constitution are the Fundamental Rights enshrined?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के किन अनुच्छेदों    के तहत मौलिक अधिकारों को    शामिल किया गया है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Articles 18-45     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>18-45</p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Articles 14-24     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>14-24</p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Articles 10-32     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>10-32</p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Articles 12-35     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>12-35</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_2" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article of the    Indian Constitution safeguards the freedom of religion in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का कौन सा अनुच्छेद    भारत में धर्म की स्वतंत्रता    की रक्षा करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 27     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>27</p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 28     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>28</p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 26     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>26</p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     Article 25     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>25</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_3" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The advisory board under    provisions of Article 22 of the Constitution is to be consisted of    persons who are, or have been or are qualified to be appointed as    __________.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    के अनुच्छेद </span></span><b>22    </b><span style="font-family:'Nirmala UI'"><span>के    प्रावधानों के तहत सलाहकार    बोर्ड में ऐसे व्यक्ति शामिल    होते हैं जो </span></span><b>__________    </b><span style="font-family:'Nirmala UI'"><span>के    रूप में नियुक्त किए गए हैं</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>या    किए जा सकते हैं।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Judges of Lower court     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>निचली    अदालत के न्यायाधीश</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Judges of Supreme court     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>सर्वोच्च    न्यायालय के न्यायाधीश</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Judges of High court     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>उच्च    न्यायालय के न्यायाधीश</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Judges of District court      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>जिला    न्यायालय के न्यायाधीश</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_4" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which report is NOT    associated with Fundamental Rights?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कौन    सी रिपोर्ट मौलिक अधिकारों    से संबंधित नहीं है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Tej Bahadur Sapru Report     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>तेज बहादुर    सप्रू की रिपोर्ट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sarkaria Commission Report     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>सरकारिया    आयोग की रिपोर्ट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    JB Kripalani Report     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>जेबी    कृपलानी की रिपोर्ट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Motilal Nehru Report     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मोतीलाल    नेहरू रिपोर्ट</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_5" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Article of the    Constitution clarifies that policies like 'reservation' is not a    violation of right to equality? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    का कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    अनुच्छेद स्पष्ट करता है कि    </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>आरक्षण</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>जैसी    नीतियाँ समानता के अधिकार    का उल्लंघन नहीं है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 16 (4)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>16(4)</p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 14 (1)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>14(1)</p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 21      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>21</p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 15 (2)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>15(2)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_6" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>How many fundamental    rights were there at the time of adoption of the Indian    Constitution? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान को अपनाने के समय    कितने मौलिक अधिकार थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seven     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>सात</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Five     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>पाँच</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Six     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>छह</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Eight     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>आठ</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_7" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which year did the    44th Amendment remove the right to property from the list of    fundamental rights? </b>    </p>    <p style="orphans:0;widows:0"><b>44</b><span style="font-family:'Nirmala UI'"><span>वें    संशोधन द्वारा किस वर्ष    संपत्ति के अधिकार को मौलिक    अधिकारों की सूची से हटा दिया    गया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1975      </p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1978     </p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1981     </p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1973</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_8" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    </b><i><b>NOT </b></i><b>true    about Right to Religion in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा भारत में धर्म    के अधिकार के बारे में सही    <i><b>नहीं    </b></i>है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A person may choose any religion or may choose not to follow any    religion.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>कोई    व्यक्ति किसी भी धर्म को चुन    सकता है या किसी भी धर्म का    पालन न करने का विकल्प चुन    सकता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Everyone is free to choose a religion and practice that religion.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>हर कोई    एक धर्म चुनने और उस धर्म का    पालन करने के लिए स्वतंत्र    है। </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Freedom to profess, follow and propagate any religion.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>किसी भी    धर्म को मानने</span></span>, <span style="font-family:'Nirmala UI'"><span>पालन    करने और प्रचार करने की    स्वतंत्रता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Freedom for forcible conversions.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>जबरन    धर्मांतरण की स्वतंत्रता </span></span>    </p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_9" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    Articles of the Constitution gives the right to a candidate,    belonging to any caste, to apply for any of the public employment    opportunities?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    का निम्नलिखित में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    अनुच्छेद किसी भी जाति के    उम्मीदवार को सार्वजनिक    रोजगार के किसी भी अवसर के    लिए आवेदन करने का अधिकार    देता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 16 (2)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>16 (2)</p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 17 (2)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>17 (2)</p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 18 (2)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>18 (2)</p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 15 (2)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>15 (2)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_10" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Fundamental Rights are    protected and guaranteed by the ____ of the country.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मौलिक    अधिकार देश के </span></span><b>____    </b><span style="font-family:'Nirmala UI'"><span>द्वारा    संरक्षित और गारंटीकृत हैं।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    government     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>सरकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    constitution     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संविधान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    customs or usage     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>प्रथाएं    या प्रयोग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    panchayats     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>पंचायत</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_11" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who was the Prime    Minister when Right to Property was scrapped as a Fundamental    Right?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>जब    संपत्ति के अधिकार को मौलिक    अधिकार के रूप में समाप्त    कर दिया गया तब प्रधान मंत्री    कौन थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Charan Singh     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>चरण सिंह</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Indira Gandhi     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>इंदिरा    गांधी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Morarji Desai     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मोरारजी    देसाई</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawaharlal Nehru     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>जवाहर    लाल नेहरू</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_12" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The last Sub-Section (k)    on the education of children was added in 2002 as a part of the    Fundamental Duties. The same Amendment also introduced _________    in the Constitution.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>बच्चों    की शिक्षा पर अंतिम उप</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>धारा    </span></span><b>(K)    </b><span style="font-family:'Nirmala UI'"><span>को    </span></span><b>2002    </b><span style="font-family:'Nirmala UI'"><span>में    मौलिक कर्तव्यों के एक भाग    के रूप में जोड़ा गया था। उसी    संशोधन ने संविधान में    </span></span><b>_________    </b><span style="font-family:'Nirmala UI'"><span>भी    पेश किया।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 48A     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>48A</p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 21A     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>21A</p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 32A     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>32A</p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 11A     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>11A</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_13" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which writ literally    means 'what is your authority’?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    रिट शाब्दिक रूप से </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>आपका    अधिकार क्या है</span></span><b>?'    </b><span style="font-family:'Nirmala UI'"><span>का    अर्थ रखता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Quo-Warranto     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अधिकार</span></span>-<span style="font-family:'Nirmala UI'"><span>पृच्छा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Prohibition     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>प्रतिषेध</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Mandamus     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>परमादेश</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Habeas Corpus     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>बंदी    प्रत्यक्षीकरण</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_14" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>‘Reservation in    promotion’ comes under which Article of the Constitution? </b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पदोन्नति    में ‘आरक्षण’ संविधान के    किस अनुच्छेद के अंतर्गत    आता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 14 (4A)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>14 (4A)</p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 15 (3B)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>15 (3B)</p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 16 (4A)      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>16 (4A)</p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 19 (2)     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>19 (2)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_15" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    Fundamental Rights is available for Indians as well as foreigners?     </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    मौलिक अधिकार भारतीयों के    साथ</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>साथ    विदेशियों के लिए भी उपलब्ध    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Right to elementary education     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>प्राथमिक    शिक्षा का अधिकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Right of minorities to establish and administer educational    institutions     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अल्पसंख्यकों    को शैक्षणिक संस्थान स्थापित    करने और प्रशासित करने का    अधिकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Equality of opportunity in matters of public employment         </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    रोजगार के मामलों में समान    अवसर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Right to protection of language, script and culture of minorities        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अल्पसंख्यकों    की भाषा</span></span>, <span style="font-family:'Nirmala UI'"><span>लिपि    और संस्कृति के संरक्षण का    अधिकार</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_16" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Certiorari comes under    the:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>उत्प्रेषण    किसके अंतर्गत आता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    right against exploitation     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>शोषण के    विरुद्ध अधिकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    right to religious freedom     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>धार्मिक    स्वतंत्रता का अधिकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    right to constitutional remedies      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संवैधानिक    उपचारों का अधिकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    right to equality      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>समानता    का अधिकार</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_17" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which judgement did    the Supreme Court extend the scope of Article 21 and observed that    ‘the Right to education flows directly from the Right to life’?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    फैसले में सर्वोच्च न्यायालय    ने अनुच्छेद </span></span><b>21    </b><span style="font-family:'Nirmala UI'"><span>के    दायरे का विस्तार किया और    यह देखा कि </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>शिक्षा    का अधिकार सीधे जीवन के अधिकार    से निकलता है</span></span><b>'?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Kharak Singh v State of UP     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>खरक सिंह    बनाम उत्तर प्रदेश राज्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Malak Singh v State of Punjab     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मलक सिंह    बनाम पंजाब राज्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Neerja Choudhari v State of M. P     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>नीरजा    चौधरी बनाम मध्य प्रदेश राज्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Mohini Jain v State of Karnataka     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मोहिनी    जैन बनाम कर्नाटक राज्य</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_18" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Clause of Article    20 incorporates the doctrine of double jeopardy?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span><b>20    </b><span style="font-family:'Nirmala UI'"><span>का    कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    खंड दोहरे परिसंकट के सिद्धांत    को शामिल करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    4</p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    3</p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2</p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_19" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>X has been exercising    his freedom of trade in Chennai to earn his livelihood.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Such kind of freedom is    provided in which of the following Articles of the Indian    Constitution?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>X </b><span style="font-family:'Nirmala UI'"><span>अपनी    आजीविका कमाने के लिए चेन्नई    में व्यापार की अपनी स्वतंत्रता    का प्रयोग कर रहा है।</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के निम्नलिखित में    से किस अनुच्छेद में इस प्रकार    की स्वतंत्रता प्रदान की गई    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 18      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>18</p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 19       </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>19</p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 17      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>17</p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 16      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>16</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_20" data-correct="1">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which statement is FALSE    regarding fundamental rights mentioned in the Indian Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान में वर्णित मौलिक    अधिकारों के संबंध में कौन    सा कथन असत्य है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only Article 20 and 21 can be suspended during emergency        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>आपातकाल    के दौरान केवल अनुच्छेद </span></span>20    <span style="font-family:'Nirmala UI'"><span>और </span></span>21    <span style="font-family:'Nirmala UI'"><span>को निलंबित    किया जा सकता है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    They are justiciable     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>वे    न्याययोग्य हैं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Some fundamental rights are negative in nature        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>कुछ मौलिक    अधिकार नकारात्मक प्रकृति    के हैं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Can be suspended during emergency     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>आपातकाल    के दौरान निलंबित किया जा    सकता है</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_21" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    Articles of the Indian Constitution mentions the right to form    co-operative societies?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के निम्नलिखित में    से किस अनुच्छेद में सहकारी    समितियाँ बनाने के अधिकार    का उल्लेख है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    19 (1) (d)</p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    19 (1) (c)</p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    19 (1) (b)</p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    19 (1) (a)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_22" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    statements is FALSE about the right to freedom of religion    mentioned in the Indian Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान में उल्लिखित धार्मिक    स्वतंत्रता के अधिकार के    बारे में निम्नलिखित में से    कौन सा कथन असत्य है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It provides freedom to manage religious affairs.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>यह धार्मिक    मामलों के प्रबंधन की स्वतंत्रता    प्रदान करता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It provides freedom of worship.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>यह पूजा    की स्वतंत्रता प्रदान करता    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It is mentioned in Articles 25 to 28.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>इसका    उल्लेख अनुच्छेद </span></span>25 <span style="font-family:'Nirmala UI'"><span>से    </span></span>28 <span style="font-family:'Nirmala UI'"><span>तक    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It mentions that the state has its own religion.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>इसमें    उल्लेख है कि राज्य का अपना    धर्म है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_23" data-correct="4">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    statements about fundamental rights mentioned in the Indian    Constitution is FALSE?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान में उल्लिखित मौलिक    अधिकारों के बारे में निम्नलिखित    में से कौन सा कथन गलत है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    They provide necessary conditions for moral protection.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>वे नैतिक    सुरक्षा के लिए आवश्यक शर्तें    प्रदान करते हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The lay down the foundation for social justice.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>इसने    सामाजिक न्याय की नींव रखी।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    They provide necessary conditions for material protection.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>वे भौतिक    सुरक्षा के लिए आवश्यक शर्तें    प्रदान करते हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    They provide necessary conditions for practicing untouchability.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>वे    अस्पृश्यता का अभ्यास करने    के लिए आवश्यक शर्तें प्रदान    करते हैं।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_24" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Article related to    compulsory acquisition of property has been omitted now from the    Indian constitution. What is the number of this article?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संपत्ति    के अनिवार्य अधिग्रहण से    संबंधित अनुच्छेद को अब    भारतीय संविधान से हटा दिया    गया है। इस अनुच्छेद    की संख्या क्या है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    31D</p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    31</p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    31B</p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    31A</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_25" data-correct="3">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which among the    following is not a type of Right to freedom in the Indian    constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    भारतीय संविधान में स्वतंत्रता    के अधिकार का एक प्रकार नहीं    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Protection of certain rights regarding freedom of speech, etc.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>भाषण की    स्वतंत्रता</span></span>, <span style="font-family:'Nirmala UI'"><span>आदि    के संबंध में कुछ अधिकारों    का संरक्षण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Protection of life and personal liberty     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>जीवन और    व्यक्तिगत स्वतंत्रता का    संरक्षण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Offences for armed assembly     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>सशस्त्र    सभा के लिए अपराध</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Protection in respect of conviction for offences.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अपराधों    के लिए सजा के संबंध में    संरक्षण</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_26" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q27.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Assume a situation where    A has gone to a cinema hall with her friends to watch a movie. In    the next seat she realises that it is her maid who is also    watching the movie. Now A asks her maid to leave the cinema hall.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In the above scenario,    which of the following Article of the Constitution of India can    provide relief to the maid? </b>    </p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>मान    लीजिए कि </span></span><b>A    </b><span style="font-family:'Nirmala UI'"><span>अपनी    सहेलियों के साथ सिनेमा हॉल    में फिल्म देखने गई है। उसे    पता चलता है कि पास की सीट पर    उसकी नौकरानी बैठी है जो    फिल्म देख रही है। अब </span></span><b>A    </b><span style="font-family:'Nirmala UI'"><span>अपनी    नौकरानी को सिनेमा हॉल से    निकल जाने के लिए कहती है।</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>उपरोक्त    परिदृश्य में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का निम्नलिखित में    से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    अनुच्छेद नौकरानी को राहत    प्रदान कर सकता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_26" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 16     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>16</p></span></label><label class="opt"><input type="radio" name="opt_26" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 15     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>15</p></span></label><label class="opt"><input type="radio" name="opt_26" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 18     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>18</p></span></label><label class="opt"><input type="radio" name="opt_26" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Article 17     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अनुच्छेद    </span></span>17</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_27" data-correct="2">
+          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q28.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What are the two most    essential rights of a democracy?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>लोकतंत्र    के दो सबसे आवश्यक अधिकार    कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>से    हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_27" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Exploitation, Preventive detention     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>शोषण</span></span>,    <span style="font-family:'Nirmala UI'"><span>निवारक    निरोध</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Equality, Liberty     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>समानता</span></span>,    <span style="font-family:'Nirmala UI'"><span>स्वतंत्रता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Liberty, Preventive detention     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>स्वतंत्रता</span></span>,    <span style="font-family:'Nirmala UI'"><span>निवारक    निरोध</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Equality, Exploitation     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>समानता</span></span>,    <span style="font-family:'Nirmala UI'"><span>शोषण</span></span></p></span></label></div>
+          
+        </section>
+  </div>
+
+  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+
+  <div id="result-box">
+    <div class="res-title" id="res-title">Quiz Completed!</div>
+    <div class="res-score" id="res-score">0 / 28</div>
+    <div class="res-msg" id="res-msg"></div>
+  </div>
+
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
+</div>
+
+<!-- Custom Confirmation Modal -->
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
+    <p class="modal-text" id="modal-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
+      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const TOTAL = 28;
+  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+
+  const topStatus = document.getElementById('top-status');
+  const resetBtn = document.getElementById('reset-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const resultBox = document.getElementById('result-box');
+  const resTitle = document.getElementById('res-title');
+  const resScore = document.getElementById('res-score');
+  const resMsg = document.getElementById('res-msg');
+
+  const confirmModal = document.getElementById('confirm-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalText = document.getElementById('modal-text');
+  const modalCancel = document.getElementById('modal-cancel');
+  const modalOk = document.getElementById('modal-ok');
+
+  let pendingAction = null;
+
+  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalOk.textContent = okLabel;
+    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
+    pendingAction = onConfirm;
+    confirmModal.classList.add('open');
+  }
+
+  function closeConfirm() {
+    confirmModal.classList.remove('open');
+    pendingAction = null;
+  }
+
+  modalCancel.addEventListener('click', closeConfirm);
+  confirmModal.addEventListener('click', function(e) {
+    if (e.target === confirmModal) closeConfirm();
+  });
+  modalOk.addEventListener('click', function() {
+    const fn = pendingAction;
+    closeConfirm();
+    if (typeof fn === 'function') fn();
+  });
+
+  function clearAllInputs() {
+    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
+      input.checked = false;
+      input.disabled = false;
+    });
+  }
+
+  function resetQuiz() {
+    try {
+      localStorage.removeItem(quizId);
+    } catch (e) {
+      console.error("Could not clear localStorage:", e);
+    }
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.remove('locked');
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.checked = false;
+        input.disabled = false;
+      });
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
+    });
+
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function lockQuiz(scoreData) {
+    document.querySelectorAll('.q').forEach(function(q) {
+      q.classList.add('locked');
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+
+      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
+        input.disabled = true;
+      });
+
+      q.querySelectorAll('.opt').forEach(function(opt) {
+        const inputEl = opt.querySelector('input[type="radio"]');
+        const inputVal = inputEl.value;
+        const isCorrectOption = correctVals.includes(inputVal);
+
+        if (isCorrectOption) {
+          opt.classList.add('correct');
+        } else if (scoreData.choices && scoreData.choices[q.id] === inputVal && !isCorrectOption) {
+          opt.classList.add('wrong');
+        }
+
+        if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
+          inputEl.checked = true;
+        }
+      });
+
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.add('show');
+    });
+
+    if (submitBtn) submitBtn.style.display = 'none';
+    if (resultBox) resultBox.style.display = 'block';
+    if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+
+    if (scoreData.isPrevious) {
+      if (resTitle) {
+        resTitle.textContent = 'Previous Attempt Loaded';
+        resTitle.style.color = '#1a73e8';
+      }
+      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+    } else {
+      if (resTitle) {
+        resTitle.textContent = 'Quiz Submitted Successfully!';
+        resTitle.style.color = '#10b981';
+      }
+      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  }
+
+  function performSubmit() {
+    let finalScore = 0;
+    let userChoices = {};
+
+    document.querySelectorAll('.q').forEach(function(q) {
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const selectedInput = q.querySelector('input[type="radio"]:checked');
+
+      if (selectedInput) {
+        const selectedVal = selectedInput.value;
+        userChoices[q.id] = selectedVal;
+        if (correctVals.includes(selectedVal)) {
+          finalScore++;
+        }
+      }
+    });
+
+    const scoreData = {
+      score: finalScore,
+      total: TOTAL,
+      choices: userChoices,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      localStorage.setItem(quizId, JSON.stringify(scoreData));
+    } catch (e) {
+      console.error("Could not save to localStorage:", e);
+    }
+
+    scoreData.isPrevious = false;
+    lockQuiz(scoreData);
+  }
+
+  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
+  let hasSavedAttempt = false;
+  try {
+    const savedData = localStorage.getItem(quizId);
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      if (parsed && typeof parsed.score === 'number') {
+        parsed.isPrevious = true;
+        lockQuiz(parsed);
+        hasSavedAttempt = true;
+      }
+    }
+  } catch (e) {
+    console.error("Local storage error:", e);
+  }
+
+  if (!hasSavedAttempt) {
+    clearAllInputs();
+  }
+
+  // 2. Handle Reset Button Click
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      openConfirm(
+        'Reset Quiz?',
+        'This will clear all your answers and score so you can attempt the quiz again.',
+        'Yes, Reset',
+        true,
+        resetQuiz
+      );
+    });
+  }
+
+  // 3. Handle Submit Button Click (supports partial attempts)
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      let attempted = 0;
+      document.querySelectorAll('.q').forEach(function(q) {
+        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      });
+
+      const msg = attempted < TOTAL
+        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
+        : 'Are you sure you want to submit your answers?';
+
+      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+    });
+  }
+})();
+</script>
+</body>
+</html>
