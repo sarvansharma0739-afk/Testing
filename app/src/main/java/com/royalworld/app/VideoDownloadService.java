@@ -369,7 +369,7 @@ public class VideoDownloadService extends Service {
                 : ("https://player.mediadelivery.net/embed/808439/" + videoUuid);
             String embedHtml = fetchTextUrlWithReferer(embedUrl, "https://royalworldofficial.vercel.app/");
             if (embedHtml != null) {
-                Matcher pm = Pattern.compile("(https://[^\\"'\\s]+/playlist\\.m3u8[^\\"'\\s]*)").matcher(embedHtml);
+                Matcher pm = Pattern.compile("(https://[^\"'\\s]+/playlist\\.m3u8[^\"'\\s]*)").matcher(embedHtml);
                 if (pm.find()) {
                     String foundMaster = pm.group(1).replace("\\u0026", "&").replace("&amp;", "&");
                     int idx = foundMaster.indexOf("/playlist.m3u8");
