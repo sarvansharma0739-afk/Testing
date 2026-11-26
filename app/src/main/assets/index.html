@@ -260,7 +260,7 @@ header{
 
 /* Smooth Modal & Button Polish */
 .modal[style*="flex"] .modal-box{animation:modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);}
-.course-card, .test-card, .other-card, .sub-card{animation:cardRise 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;}
+.course-card, .test-card, .other-card, .sub-card{opacity:1; transform:none;}
 button:active, .btn:active, .btn-play:active, .btn-test:active, .btn-start-learning:active{transform:scale(0.97);}
 
 /* Grids */
@@ -439,22 +439,24 @@ button:active, .btn:active, .btn-play:active, .btn-test:active, .btn-start-learn
 .mark-done-circle:hover{border-color:var(--gold);}
 .mark-done-circle.done{background:var(--green); border-color:var(--green); color:#fff;}
 .class-title{margin:0; font-size:15.5px; font-weight:700; color:#fff; line-height:1.35;}
-.class-actions{display:flex; gap:8px; flex-wrap:wrap;}
+.class-actions{display:flex; gap:6px; flex-wrap:nowrap; align-items:stretch;}
 .btn-play{
-  flex:1; min-width:110px;
+  flex:1; min-width:0; white-space:nowrap;
   background:linear-gradient(135deg, var(--gold2), var(--gold));
   color:#0a0d14; font-weight:800; border-radius:10px;
-  padding:10px 14px; border:none; cursor:pointer;
-  display:inline-flex; align-items:center; justify-content:center; gap:6px;
-  font-size:13.5px; transition:0.2s; font-family:inherit;
+  padding:9px 8px; border:none; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  font-size:12.5px; transition:0.2s; font-family:inherit;
 }
 .btn-play:hover{filter:brightness(1.06);}
 .btn-notes{
+  flex:0 0 auto; white-space:nowrap;
   background:#1c273b; color:#fff; border:1px solid #32435e;
-  border-radius:10px; padding:0 14px;
-  display:inline-flex; align-items:center; justify-content:center; gap:5px;
-  text-decoration:none; font-size:13px; font-weight:700; transition:0.2s; min-height:38px;
+  border-radius:10px; padding:0 10px;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  text-decoration:none; font-size:12px; font-weight:700; transition:0.2s; min-height:36px;
 }
+.btn-dl{padding:0 10px !important; min-height:36px !important; font-size:12px !important; white-space:nowrap; flex:0 0 auto;}
 .btn-notes:hover{background:var(--blue); border-color:var(--blue); color:#070a12;}
 
 /* Test Cards WITH Score Badge ON TOP */
@@ -3058,7 +3060,7 @@ window.ROYAL_DATA = {
       "link2": "https://drive.google.com/file/d/12ExA7E9p2upec4yssUVuj-BnF5Gmp-li/view?usp=sharing"
     }
   ],
-  "lastUpdated": 1795707436273
+  "lastUpdated": 1795709353324
 };
 </script>
 
@@ -4362,7 +4364,7 @@ function openChapterSheetsModal(subId, encodedChapter, e) {
     : sheets.map((sh, idx) => `
         <div class="sheet-item-card">
           <div class="sheet-item-title">${idx + 1}. ${esc(sh.title || `Practice Sheet ${idx + 1}`)}</div>
-          <a href="${esc(sh.url)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(sh.url)}', '${esc(sh.title || 'Practice_Sheet')}')" class="sheet-item-link">${SVG_ICO.pdfRed} ${window.AndroidBridge ? 'Download PDF' : 'Open PDF ↗'}</a>
+          <a href="${esc(sh.url)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(sh.url)}', '${esc(sh.title || 'Practice_Sheet')}')" class="sheet-item-link">${SVG_ICO.pdfRed} ${window.AndroidBridge ? 'PDF' : 'Open PDF ↗'}</a>
         </div>
       `).join('');
   if (isAdmin) {
@@ -4451,11 +4453,11 @@ function renderClassCards(clsList, append = false) {
           </div>
           <h4 class="class-title">${esc(c.title)}</h4>
           <div class="class-actions">
-            <button class="btn-play" onclick="playVideo('${esc(c.id)}')">${SVG_ICO.play} ${offlineDownloads[c.id] ? 'Play Offline' : 'Play Lecture'}</button>
+            <button class="btn-play" onclick="playVideo('${esc(c.id)}')">${SVG_ICO.play} ${offlineDownloads[c.id] ? 'Offline' : 'Play'}</button>
             ${window.AndroidBridge ? (offlineDownloads[c.id]
-              ? `<button class="btn-dl done" onclick="playVideo('${esc(c.id)}')">✓ Offline</button>`
-              : `<button class="btn-dl" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', '${esc(chapter)}', 'Lec ${String(i + 1).padStart(2, '0')}', event)">⬇ ${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'RUNNING' ? downloadProgressMap[c.id].pct + '%' : 'Save'}</button>`) : ''}
-            ${safeNotes ? `<a href="${esc(safeNotes)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(safeNotes)}', '${esc(c.title + '_Notes')}')" class="btn-notes">${SVG_ICO.pdfRed} ${window.AndroidBridge ? 'Download PDF' : 'Notes'}</a>` : ''}
+              ? `<button class="btn-dl done" onclick="openOfflineVaultModal()">✓ Saved</button>`
+              : `<button class="btn-dl" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', '${esc(chapter)}', 'Lec ${String(i + 1).padStart(2, '0')}', event)">⬇ ${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'downloading' ? downloadProgressMap[c.id].pct + '%' : 'Save'}</button>`) : ''}
+            ${safeNotes ? `<a href="${esc(safeNotes)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(safeNotes)}', '${esc(c.title + '_Notes')}')" class="btn-notes">${SVG_ICO.pdfRed} PDF</a>` : ''}
           </div>
           ${isAdmin ? `
             <div class="admin-controls">
@@ -5645,6 +5647,7 @@ refreshOfflineDownloads();
 updateOnlineStatus();
 updateNotifBadge();
 ensureStudentName();
+showCourses();
 initAdCheck().then(() => {
   showCourses();
   syncRemoteRoyalData();
@@ -5699,5 +5702,13 @@ initAdCheck().then(() => {
     <span>Ranks</span>
   </button>
 </nav>
+<script>
+  try {
+    if (window.AndroidBridge) {
+      var tdEl = document.getElementById('tabDownloads');
+      if (tdEl) tdEl.style.display = 'flex';
+    }
+  } catch (e) {}
+</script>
 </body>
 </html>

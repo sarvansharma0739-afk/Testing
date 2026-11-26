@@ -470,27 +470,61 @@ public class MainActivity extends AppCompatActivity {
                 .replaceAll("[^a-zA-Z0-9._\\- ]", "_").replaceAll("\\s+", "_");
             final String fileName = safeTitle.toLowerCase().endsWith(".pdf") ? safeTitle : (safeTitle + ".pdf");
 
-            emitPdfProgress(fileName, 5, "Starting download...", "downloading");
+            emitPdfProgress(fileName, 5, "Connecting...", "downloading");
             new Thread(() -> {
                 try {
                     String dlUrl = rawUrl.trim();
+                    String driveId = null;
                     java.util.regex.Matcher gm = java.util.regex.Pattern.compile("/file/d/([a-zA-Z0-9_-]+)").matcher(dlUrl);
                     if (gm.find()) {
-                        dlUrl = "https://drive.google.com/uc?export=download&confirm=t&id=" + gm.group(1);
+                        driveId = gm.group(1);
                     } else if (dlUrl.contains("drive.google.com") && dlUrl.contains("id=")) {
                         java.util.regex.Matcher gm2 = java.util.regex.Pattern.compile("[?&]id=([a-zA-Z0-9_-]+)").matcher(dlUrl);
-                        if (gm2.find()) {
-                            dlUrl = "https://drive.google.com/uc?export=download&confirm=t&id=" + gm2.group(1);
-                        }
+                        if (gm2.find()) driveId = gm2.group(1);
+                    }
+                    if (driveId != null) {
+                        dlUrl = "https://drive.usercontent.google.com/download?id=" + driveId + "&export=download&confirm=t";
                     }
 
                     HttpURLConnection conn = (HttpURLConnection) new URL(dlUrl).openConnection();
                     conn.setInstanceFollowRedirects(true);
-                    conn.setConnectTimeout(20000);
-                    conn.setReadTimeout(30000);
-                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36");
+                    conn.setConnectTimeout(15000);
+                    conn.setReadTimeout(25000);
+                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36");
                     int code = conn.getResponseCode();
+                    if (code >= 400 && driveId != null) {
+                        conn.disconnect();
+                        dlUrl = "https://drive.google.com/uc?export=download&confirm=t&id=" + driveId;
+                        conn = (HttpURLConnection) new URL(dlUrl).openConnection();
+                        conn.setInstanceFollowRedirects(true);
+                        conn.setConnectTimeout(15000);
+                        conn.setReadTimeout(25000);
+                        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36");
+                        code = conn.getResponseCode();
+                    }
                     if (code >= 400) throw new Exception("HTTP " + code);
+
+                    String ctype = conn.getContentType();
+                    if (ctype != null && ctype.toLowerCase().contains("text/html") && driveId != null) {
+                        InputStream his = conn.getInputStream();
+                        ByteArrayOutputStream hbos = new ByteArrayOutputStream();
+                        byte[] hbuf = new byte[4096];
+                        int hr;
+                        while ((hr = his.read(hbuf)) != -1 && hbos.size() < 262144) hbos.write(hbuf, 0, hr);
+                        his.close();
+                        conn.disconnect();
+                        String html = new String(hbos.toByteArray(), StandardCharsets.UTF_8);
+                        java.util.regex.Matcher um = java.util.regex.Pattern.compile("name=\"uuid\"\\s+value=\"([^\"]+)\"").matcher(html);
+                        String confirmUrl = "https://drive.usercontent.google.com/download?id=" + driveId + "&export=download&confirm=t";
+                        if (um.find()) confirmUrl += "&uuid=" + java.net.URLEncoder.encode(um.group(1), "UTF-8");
+                        conn = (HttpURLConnection) new URL(confirmUrl).openConnection();
+                        conn.setInstanceFollowRedirects(true);
+                        conn.setConnectTimeout(15000);
+                        conn.setReadTimeout(25000);
+                        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36");
+                        code = conn.getResponseCode();
+                        if (code >= 400) throw new Exception("HTTP " + code);
+                    }
 
                     long total = conn.getContentLengthLong();
                     InputStream is = conn.getInputStream();
@@ -511,21 +545,30 @@ public class MainActivity extends AppCompatActivity {
 
                     byte[] buf = new byte[16384];
                     long downloaded = 0;
+                    long lastEmitTime = 0;
+                    int fakePct = 10;
                     int read;
-                    int lastPct = 5;
                     while ((read = is.read(buf)) != -1) {
                         os.write(buf, 0, read);
                         downloaded += read;
-                        int pct = total > 0 ? (int) Math.min(99, (downloaded * 100L) / total) : Math.min(95, lastPct + 3);
-                        if (pct >= lastPct + 5 || pct == 99) {
-                            lastPct = pct;
-                            String kb = String.format(java.util.Locale.US, "%.1f MB", downloaded / (1024.0 * 1024.0));
-                            emitPdfProgress(fileName, pct, "Downloading (" + kb + ")...", "downloading");
+                        long now = System.currentTimeMillis();
+                        if (now - lastEmitTime >= 250) {
+                            lastEmitTime = now;
+                            int pct;
+                            if (total > 0) {
+                                pct = (int) Math.min(99, Math.max(5, (downloaded * 100L) / total));
+                            } else {
+                                fakePct = Math.min(95, fakePct + 6);
+                                pct = fakePct;
+                            }
+                            String mb = String.format(java.util.Locale.US, "%.2f MB", downloaded / (1024.0 * 1024.0));
+                            emitPdfProgress(fileName, pct, "Downloading (" + mb + ")...", "downloading");
                         }
                     }
                     os.flush();
                     os.close();
                     is.close();
+                    conn.disconnect();
 
                     String finalMb = String.format(java.util.Locale.US, "%.2f MB", downloaded / (1024.0 * 1024.0));
                     emitPdfProgress(fileName, 100, "Saved to Downloads/RoyalWorld (" + finalMb + ")", "done");
