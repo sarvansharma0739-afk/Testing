@@ -763,6 +763,33 @@ html.light .rw-bottom-nav{
 .rw-bnav-btn svg{width:20px; height:20px;}
 .rw-bnav-btn.active{color:var(--gold2); background:rgba(240,196,92,0.12);}
 html.light .rw-bnav-btn.active{color:#b45309; background:rgba(217,119,6,0.12);}
+.live-status-pill{
+  display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:99px;
+  font-size:11px; font-weight:800; border:1px solid rgba(46,204,113,0.38);
+  background:rgba(46,204,113,0.12); color:#6ee7a0; white-space:nowrap;
+}
+.live-status-pill.offline{
+  border-color:rgba(239,68,68,0.45); background:rgba(239,68,68,0.14); color:#fca5a5;
+}
+.live-dot{
+  width:8px; height:8px; border-radius:50%; background:#2ecc71;
+  box-shadow:0 0 0 0 rgba(46,204,113,0.7);
+  animation:rwPulseGreen 1.6s infinite;
+}
+.live-status-pill.offline .live-dot{
+  background:#ef4444; box-shadow:0 0 0 0 rgba(239,68,68,0.7);
+  animation:rwPulseRed 1.4s infinite;
+}
+@keyframes rwPulseGreen{
+  0%{box-shadow:0 0 0 0 rgba(46,204,113,0.7);}
+  70%{box-shadow:0 0 0 7px rgba(46,204,113,0);}
+  100%{box-shadow:0 0 0 0 rgba(46,204,113,0);}
+}
+@keyframes rwPulseRed{
+  0%{box-shadow:0 0 0 0 rgba(239,68,68,0.75);}
+  70%{box-shadow:0 0 0 7px rgba(239,68,68,0);}
+  100%{box-shadow:0 0 0 0 rgba(239,68,68,0);}
+}
 .watch-progress-pill{
   font-size:11px; font-weight:800; padding:4px 9px; border-radius:99px;
   background:rgba(240,196,92,0.14); border:1px solid rgba(240,196,92,0.35); color:var(--gold2);
@@ -789,6 +816,129 @@ html.light .rw-bnav-btn.active{color:#b45309; background:rgba(217,119,6,0.12);}
 .test-s2-top.unattempted{background:rgba(255,255,255,0.03); border-bottom-color:var(--line); color:var(--muted); font-weight:600;}
 .test-s2-body{padding:16px; display:flex; flex-direction:column; gap:10px; flex:1;}
 
+
+/* === REFINED LIQUID GLASS THEME (DARK + LIGHT) === */
+:root{
+  --bg:#060811;
+  --panel:rgba(20, 26, 44, 0.56);
+  --panel2:rgba(15, 20, 35, 0.72);
+  --line:rgba(255, 255, 255, 0.085);
+  --line-strong:rgba(255, 255, 255, 0.16);
+  --lg-blur:blur(24px) saturate(165%);
+}
+html.light{
+  --bg:#f2f5fb;
+  --panel:rgba(255, 255, 255, 0.74);
+  --panel2:rgba(255, 255, 255, 0.88);
+  --line:rgba(15, 23, 42, 0.075);
+  --line-strong:rgba(15, 23, 42, 0.14);
+}
+body{
+  background:var(--bg) !important;
+  background-image:
+    radial-gradient(65% 45% at 15% 0%, rgba(232,185,72,0.14), transparent 70%),
+    radial-gradient(55% 45% at 88% 12%, rgba(56,189,248,0.12), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, rgba(99,102,241,0.10), transparent 70%) !important;
+  background-attachment:fixed !important;
+}
+html.light body{
+  background-image:
+    radial-gradient(65% 45% at 15% 0%, rgba(245,158,11,0.14), transparent 70%),
+    radial-gradient(55% 45% at 88% 12%, rgba(59,130,246,0.12), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, rgba(139,92,246,0.08), transparent 70%) !important;
+}
+header{
+  background:var(--panel) !important;
+  backdrop-filter:var(--lg-blur); -webkit-backdrop-filter:var(--lg-blur);
+  border:1px solid var(--line) !important;
+  border-radius:20px !important;
+  box-shadow:0 18px 42px rgba(0,0,0,0.34) !important;
+}
+html.light header{box-shadow:0 14px 34px rgba(15,23,42,0.08) !important;}
+.search-bar-wrap{margin-bottom:20px !important;}
+.global-search{
+  background:var(--panel) !important;
+  backdrop-filter:var(--lg-blur); -webkit-backdrop-filter:var(--lg-blur);
+  border:1px solid var(--line) !important;
+  border-radius:99px !important;
+}
+/* Clean borderless Section Header (no extra box clutter) */
+.app-nav{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  padding:4px 4px 10px !important;
+  margin-bottom:8px !important;
+}
+.course-card, .sub-card, .class-card, .test-card, .other-card, .modal-box{
+  background:var(--panel) !important;
+  backdrop-filter:var(--lg-blur); -webkit-backdrop-filter:var(--lg-blur);
+  border:1px solid var(--line) !important;
+  border-radius:22px !important;
+  box-shadow:0 18px 42px rgba(0,0,0,0.34) !important;
+}
+html.light .course-card, html.light .sub-card, html.light .class-card,
+html.light .test-card, html.light .other-card, html.light .modal-box{
+  box-shadow:0 14px 34px rgba(15,23,42,0.08) !important;
+}
+.course-card:hover, .sub-card:hover, .test-card:hover{
+  border-color:var(--line-strong) !important;
+}
+/* Subtle Blur on Locked Course Banner -> Crystal Clear when Unlocked */
+.c-thumb-wrap{position:relative; width:100%; overflow:hidden; border-radius:21px 21px 0 0;}
+.c-thumb-wrap .c-thumb{transition:filter 0.35s ease, transform 0.35s ease;}
+.c-thumb-wrap.is-locked .c-thumb{
+  filter:blur(2.6px) brightness(0.92);
+  transform:scale(1.03);
+}
+.c-thumb-wrap .badge-locked, .c-thumb-wrap .badge-soon{
+  position:absolute; top:12px; right:12px; z-index:2;
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+}
+/* Compact Floating Liquid Glass Bottom Dock */
+.rw-bottom-nav{
+  width:min(460px, calc(100% - 28px)) !important;
+  max-width:460px !important;
+  border-radius:99px !important;
+  background:rgba(15, 20, 35, 0.84) !important;
+  backdrop-filter:var(--lg-blur) !important; -webkit-backdrop-filter:var(--lg-blur) !important;
+  border:1px solid var(--line-strong) !important;
+  padding:6px 8px !important;
+  box-shadow:0 16px 40px rgba(0,0,0,0.46) !important;
+}
+html.light .rw-bottom-nav{
+  background:rgba(255,255,255,0.88) !important;
+  box-shadow:0 14px 34px rgba(15,23,42,0.14) !important;
+}
+.rw-bnav-btn{border-radius:99px !important; padding:7px 6px !important;}
+.rw-bnav-btn.active{background:rgba(255,255,255,0.10) !important;}
+html.light .rw-bnav-btn.active{background:rgba(15,23,42,0.07) !important;}
+
+/* FINAL Option 1: Natural 16:9 Edge-to-Edge Banner (Zero Side Blur, Zero Crop) + Slim Bottom */
+.c-thumb-wrap .c-thumb{height:auto !important; min-height:0 !important; aspect-ratio:16/9 !important; background-size:cover !important; background-position:center !important;}
+.course-card .c-info{padding:10px 13px 12px !important; gap:6px !important;}
+.course-card .c-title{font-size:15px !important; margin:0 !important; line-height:1.25 !important;}
+.course-card .c-meta{font-size:11.5px !important; margin:0 !important;}
+.course-card .card-prog-wrap{margin:1px 0 2px !important;}
+.course-card .card-prog-bar-bg{height:4.5px !important;}
+.course-card .btn-start-learning{padding:9.5px 12px !important; font-size:13px !important; border-radius:11px !important;}
+
+/* Mobile Top Bar Zero-Overlap Fix: Full RoyalWorld Name + Compact Controls + Pulsing Dot */
+header{flex-wrap:nowrap !important;}
+.brand{flex-shrink:0 !important; min-width:max-content !important;}
+.header-right{flex-shrink:0 !important; gap:6px !important;}
+@media (max-width:600px){
+  header{padding:9px 11px !important; gap:6px !important;}
+  .brand{gap:8px !important;}
+  .logo{width:34px !important; height:34px !important; font-size:14px !important; border-radius:10px !important;}
+  .brand h1{font-size:15.5px !important; white-space:nowrap !important;}
+  .brand p{display:none !important;}
+  .header-right{gap:5px !important;}
+  .streak-pill{padding:5px 8px !important; font-size:11px !important; gap:3px !important;}
+  .icon-pill-btn, .notif-btn{width:31px !important; height:31px !important; padding:0 !important;}
+  .live-status-pill{padding:6px 7px !important;}
+  #liveStatusText{display:none !important;}
+}
 </style>
 </head>
 <body oncontextmenu="return handleContextMenu(event);" onkeydown="return disableShortcuts(event);">
@@ -804,15 +954,13 @@ html.light .rw-bnav-btn.active{color:#b45309; background:rgba(217,119,6,0.12);}
       </div>
     </div>
     <div class="header-right">
-      <div id="offlineIndicator" class="offline-badge">⚡ OFFLINE</div>
-      <div class="streak-pill" id="streakPill" onclick="openLeaderboardModal()" title="Daily Study Streak (Complete a class 90%+ to grow)">🔥 <span id="streakCount">0</span>d</div>
-      <button type="button" class="icon-pill-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Dark / Light Mode" aria-label="Toggle Theme">🌙</button>
-      <button type="button" class="icon-pill-btn" id="apkOfflineBtn" style="display:none;" onclick="openOfflineVaultModal()" title="Offline Saved Videos" aria-label="Offline Videos">📥</button>
+      <div class="streak-pill" id="streakPill" onclick="openLeaderboardModal()" title="Daily Study Streak (Complete a class 90%+ to grow)"><svg class="rw-svg" style="width:14px;height:14px;color:#fb923c;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.7 3.2-1.5 5.1-2.6 6.8-.9 1.4-1.4 2.7-1.4 4.2a4 4 0 0 0 8 0c0-1.6-.7-3.1-1.6-4.4-.2 1.3-1 2.2-1.9 2.6.6-2.4.7-5.6-.5-9.2z"/></svg> <span id="streakCount">0</span>d</div>
+      <button type="button" class="icon-pill-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Dark / Light Mode" aria-label="Toggle Theme"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
       <button type="button" class="notif-btn" onclick="openNotificationsModal()" title="Notifications" aria-label="Notifications">
         <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <span class="notif-badge" id="notifBadge">0</span>
       </button>
-      <div class="pill" id="accessPill" onclick="handleAccessPillClick()" title="Access Status">🔒</div>
+      <div class="live-status-pill" id="liveStatusPill" title="Live Connection Status"><span class="live-dot"></span><span id="liveStatusText">Online</span></div>
     </div>
   </header>
 
@@ -822,10 +970,7 @@ html.light .rw-bnav-btn.active{color:#b45309; background:rgba(217,119,6,0.12);}
     <span id="maintenanceBannerText" style="flex:1;">Maintenance Notice</span>
   </div>
 
-  <!-- APK-only Quick Saved Strip (hidden on website) -->
-  <div id="apkQuickBar" style="display:none; align-items:center; gap:8px; margin-bottom:10px;">
-    <button type="button" id="apkBookmarkBtn" onclick="openBookmarksModal()" style="display:none; align-items:center; gap:5px; padding:6px 12px; border-radius:99px; font-size:11.5px; font-weight:700; border:1px solid var(--line); background:rgba(255,255,255,0.04); color:var(--text); cursor:pointer; white-space:nowrap;">🔖 Saved Lectures</button>
-  </div>
+
 
   <!-- CONTINUE LEARNING BANNER -->
   <div id="continueLearningBanner">
@@ -1283,7 +1428,7 @@ window.ROYAL_DATA = {
     "adMobEnabled": false,
     "adminSalt": "RW_SEC_V2_9f8a7b6c",
     "adminPassHash": "5eb69a6608382e1ad4734988a884ebb8ebdaf5e9fee7051c00442d06c792e909",
-    "firebaseDbUrl": ""
+    "firebaseDbUrl": "https://royalworld-7dad3-default-rtdb.asia-southeast1.firebasedatabase.app"
   },
   "testSubjects": [
     {
@@ -2894,7 +3039,7 @@ window.ROYAL_DATA = {
       "link2": "https://drive.google.com/file/d/12ExA7E9p2upec4yssUVuj-BnF5Gmp-li/view?usp=sharing"
     }
   ],
-  "lastUpdated": 1795687733984
+  "lastUpdated": 1795704769093
 };
 </script>
 
@@ -2974,17 +3119,19 @@ let offlineDownloads = {};
 let downloadProgressMap = {};
 let audioModeActive = false;
 
+const THEME_SVG_MOON = '<svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const THEME_SVG_SUN = '<svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
 function initThemeMode() {
   const mode = safeStorageGet(localStorage, 'rw_theme', 'dark');
   document.documentElement.classList.toggle('light', mode === 'light');
   const btn = document.getElementById('themeToggleBtn');
-  if (btn) btn.textContent = mode === 'light' ? '☀️' : '🌙';
+  if (btn) btn.innerHTML = mode === 'light' ? THEME_SVG_SUN : THEME_SVG_MOON;
 }
 function toggleThemeMode() {
   const isLight = document.documentElement.classList.toggle('light');
   safeStorageSet(localStorage, 'rw_theme', isLight ? 'light' : 'dark');
   const btn = document.getElementById('themeToggleBtn');
-  if (btn) btn.textContent = isLight ? '☀️' : '🌙';
+  if (btn) btn.innerHTML = isLight ? THEME_SVG_SUN : THEME_SVG_MOON;
   syncTestFrameTheme();
 }
 
@@ -3206,6 +3353,8 @@ function changePlaybackSpeed(val) {
 }
 
 function refreshOfflineDownloads() {
+  const td = document.getElementById('tabDownloads');
+  if (td) td.style.display = window.AndroidBridge ? 'flex' : 'none';
   if (window.AndroidBridge && window.AndroidBridge.getOfflineVideos) {
     try {
       const arr = JSON.parse(window.AndroidBridge.getOfflineVideos() || '[]');
@@ -3220,9 +3369,7 @@ window.onDownloadProgress = function(cid, pct, status, stateName) {
   if (stateName === 'COMPLETED') {
     refreshOfflineDownloads();
 if (window.AndroidBridge) {
-  const ob = document.getElementById('apkOfflineBtn'); if (ob) ob.style.display = 'grid';
-  const bb = document.getElementById('apkBookmarkBtn'); if (bb) bb.style.display = 'inline-flex';
-}
+    }
     showToast('✅ Video saved for Offline Play!');
   }
   if (currentView === 'classes') renderClassCards(getFilteredClasses(), false);
@@ -3249,19 +3396,31 @@ function openOfflineVaultModal() {
   const listEl = document.getElementById('offlineVaultList');
   const items = Object.values(offlineDownloads);
   if (items.length === 0) {
-    listEl.innerHTML = '<div class="empty" style="padding:24px;">Abhi koi offline video download nahi kiya hai.</div>';
+    listEl.innerHTML = '<div class="empty" style="padding:24px;">Abhi koi offline video download nahi kiya hai.<br><span style="font-size:12px; color:var(--muted);">Kisi bhi lecture par ⬇️ Save button dabayein, woh yahan Course aur Chapter ke saath save ho jayega.</span></div>';
   } else {
-    listEl.innerHTML = items.map(v => `
-      <div class="lb-row" style="flex-direction:column; align-items:stretch; gap:8px;">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-          <div>
-            <div style="font-size:11px; color:var(--gold2); font-weight:800;">${esc(v.courseTitle || 'Course')} • ${esc(v.chapter || 'Chapter')} • ${esc(v.lecNum || '')}</div>
-            <div style="font-size:14px; font-weight:800; color:#fff; margin-top:2px;">${esc(v.title || 'Lecture')}</div>
-            <div style="font-size:11px; color:var(--muted); margin-top:2px;">Size: ${esc(v.sizeMb || 'Saved')}</div>
-          </div>
-          <button class="admin-btn del" style="flex:none; padding:5px 9px;" onclick="deleteOfflineVideoItem('${esc(v.classId || v.id)}')">🗑</button>
+    const grouped = {};
+    items.forEach(v => {
+      const grp = `${v.courseTitle || 'RoyalWorld Batch'} — ${v.chapter || 'General'}`;
+      if (!grouped[grp]) grouped[grp] = [];
+      grouped[grp].push(v);
+    });
+    listEl.innerHTML = Object.entries(grouped).map(([grp, vids]) => `
+      <div style="margin-bottom:14px;">
+        <div style="font-size:12px; font-weight:800; color:var(--gold2); padding:6px 10px; background:rgba(240,196,92,0.10); border:1px solid rgba(240,196,92,0.28); border-radius:10px; margin-bottom:8px;">📁 ${esc(grp)} (${vids.length})</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${vids.map(v => `
+            <div class="lb-row" style="flex-direction:column; align-items:stretch; gap:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div>
+                  <div style="font-size:11px; color:var(--muted); font-weight:700;">${esc(v.lecNum || 'Lecture')} • Size: ${esc(v.sizeMb || 'Saved')}</div>
+                  <div style="font-size:14px; font-weight:800; color:var(--text); margin-top:2px;">${esc(v.title || 'Lecture')}</div>
+                </div>
+                <button class="admin-btn del" style="flex:none; padding:5px 9px;" onclick="deleteOfflineVideoItem('${esc(v.classId || v.id)}')">🗑</button>
+              </div>
+              <button class="btn-play" style="width:100%;" onclick="closeModals(); playVideo('${esc(v.classId || v.id)}')">▶ Play Offline Video</button>
+            </div>
+          `).join('')}
         </div>
-        <button class="btn-play" style="width:100%;" onclick="closeModals(); playVideo('${esc(v.classId || v.id)}')">▶ Play Offline Video</button>
       </div>
     `).join('');
   }
@@ -3758,8 +3917,9 @@ window.onRewardedAdCompleted = async function () {
 };
 
 function updateAccessStatus() {
-  const pill = document.getElementById('accessPill');
   clearInterval(globalTimerInterval);
+  if (isAnyCourseUnlocked()) startGlobalCountdownTimer();
+  return;
 
   if (!db.config.adsEnabled) {
     pill.innerHTML = `${SVG_ICO.unlock} <span class="pill-txt">OPEN</span>`;
@@ -3778,7 +3938,7 @@ function updateAccessStatus() {
 }
 
 function startGlobalCountdownTimer() {
-  const pill = document.getElementById('accessPill');
+  const pill = null;
   if (isAdmin || !db.config.adsEnabled) return;
   if (globalTimerInterval) clearInterval(globalTimerInterval);
 
@@ -3995,8 +4155,9 @@ function showCourses() {
 
       return `
         <div class="course-card">
-          <div class="c-thumb skeleton" data-bg="${esc(c.thumb)}">
-            ${c.comingSoon ? `<div class="badge-soon">COMING SOON</div>` : (isLockedCard ? `<div class="badge-locked">🔒 24h Pass</div>` : '')}
+          <div class="c-thumb-wrap ${isLockedCard ? 'is-locked' : ''}">
+            <div class="c-thumb skeleton" data-bg="${esc(c.thumb)}"></div>
+            ${c.comingSoon ? `<div class="badge-soon">COMING SOON</div>` : (isLockedCard ? `<div class="badge-locked">${SVG_ICO.lock} 24h Pass</div>` : '')}
           </div>
           <div class="c-info">
             ${timerHtml}
@@ -4200,7 +4361,7 @@ function renderClassCards(clsList, append = false) {
           <div class="class-top">
             <span class="class-num ${isDone ? 'completed' : ''}">Lec ${String(i + 1).padStart(2, '0')}</span>
             <div style="display:flex; align-items:center; gap:6px;">
-              ${window.AndroidBridge ? `<button class="bookmark-btn ${bookmarkedClasses[c.id] ? 'saved' : ''}" onclick="toggleBookmarkClass('${esc(c.id)}', event)" title="Bookmark Lecture">🔖</button>` : ''}
+              
               <button class="mark-done-circle ${isDone ? 'done' : ''}" onclick="toggleClassCompletion('${esc(c.id)}', event)" title="Mark as Completed">
                 ${isDone ? SVG_ICO.check : ''}
               </button>
@@ -4443,7 +4604,7 @@ function showTests(subjectId) {
       const attemptsCount = validSc ? (sc.attempts || 1) : 0;
       return `
         <div class="test-card sample2 ${validSc ? 'has-score' : ''}">
-          <div class="test-s2-top ${validSc ? '' : 'unattempted'}" onclick="openScoreModal('${esc(t.id)}')" style="cursor:pointer;" title="Click to update marks">
+          <div class="test-s2-top ${validSc ? '' : 'unattempted'}" title="Auto-captured on test submit">
             ${validSc
               ? `<span style="color:${sc.pct >= 50 ? '#55e895' : 'var(--gold2)'};">Score: ${esc(sc.score)}/${esc(sc.total)} • ${sc.pct}%</span>
                  <span style="color:#8ab8ff;">Attempt #${attemptsCount}</span>`
@@ -5245,8 +5406,16 @@ function downloadUpdatedHTML() {
 }
 
 function updateOnlineStatus() {
-  const badge = document.getElementById('offlineIndicator');
-  if (badge) badge.style.display = navigator.onLine ? 'none' : 'block';
+  const pill = document.getElementById('liveStatusPill');
+  const txt = document.getElementById('liveStatusText');
+  if (!pill || !txt) return;
+  if (navigator.onLine) {
+    pill.classList.remove('offline');
+    txt.textContent = 'Online';
+  } else {
+    pill.classList.add('offline');
+    txt.textContent = 'Offline';
+  }
 }
 window.addEventListener('online', updateOnlineStatus);
 window.addEventListener('offline', updateOnlineStatus);
@@ -5427,6 +5596,10 @@ initAdCheck().then(() => {
   <button class="rw-bnav-btn" id="tabOther" onclick="showOther()">
     <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
     <span>Other</span>
+  </button>
+  <button class="rw-bnav-btn" id="tabDownloads" style="display:none;" onclick="openOfflineVaultModal()">
+    <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span>Downloads</span>
   </button>
   <button class="rw-bnav-btn" id="tabRanks" onclick="openLeaderboardModal()">
     <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>

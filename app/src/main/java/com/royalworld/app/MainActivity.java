@@ -24,6 +24,7 @@ import android.widget.FrameLayout;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -35,6 +36,8 @@ import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import com.google.firebase.messaging.FirebaseMessaging;
 import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -45,6 +48,8 @@ import java.net.HttpURLConnection;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Locale;
@@ -185,6 +190,35 @@ public class MainActivity extends AppCompatActivity {
                     return true;
                 }
                 return false;
+            }
+
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                try {
+                    String url = request.getUrl().toString();
+                    if ("GET".equalsIgnoreCase(request.getMethod()) && (url.contains("mediadelivery.net/embed/") || url.contains("mediadelivery.net/play/"))) {
+                        HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
+                        conn.setInstanceFollowRedirects(true);
+                        conn.setConnectTimeout(15000);
+                        conn.setReadTimeout(15000);
+                        conn.setRequestProperty("Referer", "https://royalworldofficial.vercel.app/");
+                        conn.setRequestProperty("Origin", "https://royalworldofficial.vercel.app");
+                        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36");
+                        int code = conn.getResponseCode();
+                        if (code >= 200 && code < 300) {
+                            InputStream is = conn.getInputStream();
+                            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                            byte[] buf = new byte[8192];
+                            int r;
+                            while ((r = is.read(buf)) != -1) bos.write(buf, 0, r);
+                            is.close();
+                            Map<String, String> headers = new HashMap<>();
+                            headers.put("Cache-Control", "no-store");
+                            return new WebResourceResponse("text/html", "UTF-8", code, "OK", headers, new ByteArrayInputStream(bos.toByteArray()));
+                        }
+                    }
+                } catch (Exception ignored) {}
+                return super.shouldInterceptRequest(view, request);
             }
         });
 
