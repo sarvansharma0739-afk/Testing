@@ -174,6 +174,7 @@ public class VideoDownloadService extends Service {
         try {
             File vaultRoot = new File(getFilesDir(), "rw_vault");
             if (!vaultRoot.exists()) vaultRoot.mkdirs();
+            try { File nm = new File(vaultRoot, ".nomedia"); if (!nm.exists()) nm.createNewFile(); } catch (Exception ignored) {}
 
             sendProgressBroadcast(classId, 1, "Finding stream...", "downloading");
 

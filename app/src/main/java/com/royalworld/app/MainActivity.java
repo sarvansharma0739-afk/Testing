@@ -15,6 +15,9 @@ import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
+import android.provider.MediaStore;
+import android.content.pm.ActivityInfo;
+import android.content.ContentValues;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.Settings;
@@ -148,6 +151,7 @@ public class MainActivity extends AppCompatActivity {
                     FrameLayout.LayoutParams.MATCH_PARENT,
                     FrameLayout.LayoutParams.MATCH_PARENT
                 ));
+                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
                 getWindow().getDecorView().setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_FULLSCREEN
                     | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
@@ -163,6 +167,7 @@ public class MainActivity extends AppCompatActivity {
                 customVideoView = null;
                 if (customViewCallback != null) customViewCallback.onCustomViewHidden();
                 customViewCallback = null;
+                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
                 getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
             }
         });
@@ -450,6 +455,93 @@ public class MainActivity extends AppCompatActivity {
                 return "";
             }
         }
+
+        @JavascriptInterface
+        public void setFullscreenOrientation(boolean landscape) {
+            runOnUiThread(() -> setRequestedOrientation(
+                landscape ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            ));
+        }
+
+        @JavascriptInterface
+        public void downloadPdfToPhone(String rawUrl, String title) {
+            if (rawUrl == null || rawUrl.trim().isEmpty()) return;
+            final String safeTitle = (title != null && !title.trim().isEmpty() ? title.trim() : "RoyalWorld_Notes")
+                .replaceAll("[^a-zA-Z0-9._\- ]", "_").replaceAll("\s+", "_");
+            final String fileName = safeTitle.toLowerCase().endsWith(".pdf") ? safeTitle : (safeTitle + ".pdf");
+
+            emitPdfProgress(fileName, 5, "Starting download...", "downloading");
+            new Thread(() -> {
+                try {
+                    String dlUrl = rawUrl.trim();
+                    java.util.regex.Matcher gm = java.util.regex.Pattern.compile("/file/d/([a-zA-Z0-9_-]+)").matcher(dlUrl);
+                    if (gm.find()) {
+                        dlUrl = "https://drive.google.com/uc?export=download&confirm=t&id=" + gm.group(1);
+                    } else if (dlUrl.contains("drive.google.com") && dlUrl.contains("id=")) {
+                        java.util.regex.Matcher gm2 = java.util.regex.Pattern.compile("[?&]id=([a-zA-Z0-9_-]+)").matcher(dlUrl);
+                        if (gm2.find()) {
+                            dlUrl = "https://drive.google.com/uc?export=download&confirm=t&id=" + gm2.group(1);
+                        }
+                    }
+
+                    HttpURLConnection conn = (HttpURLConnection) new URL(dlUrl).openConnection();
+                    conn.setInstanceFollowRedirects(true);
+                    conn.setConnectTimeout(20000);
+                    conn.setReadTimeout(30000);
+                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36");
+                    int code = conn.getResponseCode();
+                    if (code >= 400) throw new Exception("HTTP " + code);
+
+                    long total = conn.getContentLengthLong();
+                    InputStream is = conn.getInputStream();
+                    OutputStream os;
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        ContentValues cv = new ContentValues();
+                        cv.put(MediaStore.Downloads.DISPLAY_NAME, fileName);
+                        cv.put(MediaStore.Downloads.MIME_TYPE, "application/pdf");
+                        cv.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/RoyalWorld");
+                        android.net.Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                        if (uri == null) throw new Exception("Cannot create file in Downloads");
+                        os = getContentResolver().openOutputStream(uri);
+                    } else {
+                        File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "RoyalWorld");
+                        if (!dir.exists()) dir.mkdirs();
+                        os = new FileOutputStream(new File(dir, fileName));
+                    }
+
+                    byte[] buf = new byte[16384];
+                    long downloaded = 0;
+                    int read;
+                    int lastPct = 5;
+                    while ((read = is.read(buf)) != -1) {
+                        os.write(buf, 0, read);
+                        downloaded += read;
+                        int pct = total > 0 ? (int) Math.min(99, (downloaded * 100L) / total) : Math.min(95, lastPct + 3);
+                        if (pct >= lastPct + 5 || pct == 99) {
+                            lastPct = pct;
+                            String kb = String.format(java.util.Locale.US, "%.1f MB", downloaded / (1024.0 * 1024.0));
+                            emitPdfProgress(fileName, pct, "Downloading (" + kb + ")...", "downloading");
+                        }
+                    }
+                    os.flush();
+                    os.close();
+                    is.close();
+
+                    String finalMb = String.format(java.util.Locale.US, "%.2f MB", downloaded / (1024.0 * 1024.0));
+                    emitPdfProgress(fileName, 100, "Saved to Downloads/RoyalWorld (" + finalMb + ")", "done");
+                } catch (Exception e) {
+                    emitPdfProgress(fileName, 0, "Download failed: " + e.getMessage(), "error");
+                }
+            }).start();
+        }
+
+        private void emitPdfProgress(String name, int pct, String status, String state) {
+            String js = "if(window.onPdfDownloadProgress){ window.onPdfDownloadProgress("
+                + JSONObject.quote(name) + "," + pct + ","
+                + JSONObject.quote(status) + "," + JSONObject.quote(state) + "); }";
+            runOnUiThread(() -> { if (webView != null) webView.evaluateJavascript(js, null); });
+        }
+
         @JavascriptInterface
         public void openExternal(String url) {
             openInChromeBrowser(url);

@@ -939,6 +939,25 @@ header{flex-wrap:nowrap !important;}
   .live-status-pill{padding:6px 7px !important;}
   #liveStatusText{display:none !important;}
 }
+
+/* In-App PDF Downloading Progress Bar (APK Only) */
+.rw-pdf-dl-bar{
+  position:fixed; left:50%; transform:translateX(-50%);
+  bottom:86px; z-index:950; width:min(440px, calc(100% - 28px));
+  background:rgba(15,20,35,0.95); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(240,196,92,0.42); border-radius:16px; padding:11px 14px;
+  box-shadow:0 14px 36px rgba(0,0,0,0.55); display:none; flex-direction:column; gap:6px;
+}
+html.light .rw-pdf-dl-bar{background:rgba(255,255,255,0.96); color:#0f172a;}
+.rw-pdf-dl-top{display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; font-weight:800;}
+.rw-pdf-dl-track{height:6px; border-radius:99px; background:rgba(255,255,255,0.12); overflow:hidden;}
+html.light .rw-pdf-dl-track{background:rgba(15,23,42,0.10);}
+.rw-pdf-dl-fill{height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,var(--gold),var(--gold2)); transition:width 0.2s ease;}
+.dl-count-badge{
+  position:absolute; top:2px; right:10px; min-width:16px; height:16px; padding:0 4px;
+  border-radius:99px; background:var(--gold2); color:#0a0e18; font-size:9.5px; font-weight:900;
+  display:none; align-items:center; justify-content:center;
+}
 </style>
 </head>
 <body oncontextmenu="return handleContextMenu(event);" onkeydown="return disableShortcuts(event);">
@@ -3039,7 +3058,7 @@ window.ROYAL_DATA = {
       "link2": "https://drive.google.com/file/d/12ExA7E9p2upec4yssUVuj-BnF5Gmp-li/view?usp=sharing"
     }
   ],
-  "lastUpdated": 1795704769093
+  "lastUpdated": 1795707436273
 };
 </script>
 
@@ -3352,6 +3371,14 @@ function changePlaybackSpeed(val) {
   if (vid) vid.playbackRate = parseFloat(val) || 1;
 }
 
+function updateOfflineBadgeCount() {
+  const b = document.getElementById('dlCountBadge');
+  if (!b) return;
+  const n = Object.keys(offlineDownloads || {}).length;
+  if (n > 0) { b.textContent = String(n); b.style.display = 'inline-flex'; }
+  else { b.style.display = 'none'; }
+}
+
 function refreshOfflineDownloads() {
   const td = document.getElementById('tabDownloads');
   if (td) td.style.display = window.AndroidBridge ? 'flex' : 'none';
@@ -3362,18 +3389,57 @@ function refreshOfflineDownloads() {
       arr.forEach(item => { if (item && item.classId) offlineDownloads[item.classId] = item; });
     } catch (e) {}
   }
+  updateOfflineBadgeCount();
 }
 
 window.onDownloadProgress = function(cid, pct, status, stateName) {
-  downloadProgressMap[cid] = { pct, status, stateName };
-  if (stateName === 'COMPLETED') {
+  const st = String(stateName || '').toLowerCase();
+  if (st === 'done' || st === 'completed') {
+    delete downloadProgressMap[cid];
     refreshOfflineDownloads();
-if (window.AndroidBridge) {
-    }
-    showToast('✅ Video saved for Offline Play!');
+    showToast('✅ Video saved in App Offline Vault!');
+  } else if (st === 'error' || st === 'cancelled') {
+    delete downloadProgressMap[cid];
+    showToast('⚠️ ' + (status || 'Download stopped'));
+  } else {
+    downloadProgressMap[cid] = { pct, status, stateName: st };
   }
   if (currentView === 'classes') renderClassCards(getFilteredClasses(), false);
+  const vm = document.getElementById('offlineVaultModal');
+  if (vm && vm.style.display === 'flex') openOfflineVaultModal();
 };
+
+let pdfHideTimer = null;
+window.onPdfDownloadProgress = function(name, pct, status, state) {
+  const bar = document.getElementById('rwPdfDownloadBar');
+  const nm = document.getElementById('rwPdfDlName');
+  const pc = document.getElementById('rwPdfDlPct');
+  const fl = document.getElementById('rwPdfDlFill');
+  const st = document.getElementById('rwPdfDlStatus');
+  if (!bar) return;
+  clearTimeout(pdfHideTimer);
+  bar.style.display = 'flex';
+  if (nm) nm.textContent = '📄 ' + (name || 'Notes.pdf');
+  if (pc) pc.textContent = (pct || 0) + '%';
+  if (fl) fl.style.width = Math.max(0, Math.min(100, Number(pct || 0))) + '%';
+  if (st) st.textContent = status || 'Downloading...';
+  if (state === 'done') {
+    showToast('✅ PDF Saved to Phone Downloads/RoyalWorld!');
+    pdfHideTimer = setTimeout(() => { bar.style.display = 'none'; }, 3600);
+  } else if (state === 'error') {
+    showToast('⚠️ ' + (status || 'PDF download failed'));
+    pdfHideTimer = setTimeout(() => { bar.style.display = 'none'; }, 4000);
+  }
+};
+
+function handlePdfDownload(e, url, title) {
+  if (!isSafeUrl(url)) { if (e) e.preventDefault(); return; }
+  if (window.AndroidBridge && window.AndroidBridge.downloadPdfToPhone) {
+    if (e) e.preventDefault();
+    window.AndroidBridge.downloadPdfToPhone(url, title || 'RoyalWorld_Notes');
+    return;
+  }
+}
 
 function startOfflineVideoDownload(classId, title, url, chapterName, lecLabel, e) {
   if (e) e.stopPropagation();
@@ -3395,8 +3461,24 @@ function openOfflineVaultModal() {
   refreshOfflineDownloads();
   const listEl = document.getElementById('offlineVaultList');
   const items = Object.values(offlineDownloads);
-  if (items.length === 0) {
-    listEl.innerHTML = '<div class="empty" style="padding:24px;">Abhi koi offline video download nahi kiya hai.<br><span style="font-size:12px; color:var(--muted);">Kisi bhi lecture par ⬇️ Save button dabayein, woh yahan Course aur Chapter ke saath save ho jayega.</span></div>';
+  const activeEntries = Object.entries(downloadProgressMap || {}).filter(([, v]) => v && v.stateName === 'downloading');
+  let activeHtml = '';
+  if (activeEntries.length > 0) {
+    activeHtml = `<div style="margin-bottom:14px;">
+      <div style="font-size:12px; font-weight:800; color:#7dd3fc; padding:6px 10px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3); border-radius:10px; margin-bottom:8px;">⏳ Downloading Now (${activeEntries.length})</div>
+      ${activeEntries.map(([cid, info]) => {
+        const clsObj = db.classes.find(x => x.id === cid);
+        const t = clsObj ? clsObj.title : 'Lecture';
+        return `<div class="lb-row" style="flex-direction:column; align-items:stretch; gap:6px; margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;"><span>${esc(t)}</span><span style="color:var(--gold2);">${info.pct || 0}%</span></div>
+          <div class="rw-pdf-dl-track"><div class="rw-pdf-dl-fill" style="width:${info.pct || 0}%;"></div></div>
+          <div style="font-size:11px; color:var(--muted);">${esc(info.status || 'Downloading...')}</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+  if (items.length === 0 && !activeHtml) {
+    listEl.innerHTML = '<div class="empty" style="padding:24px;">Abhi koi offline video download nahi kiya hai.<br><span style="font-size:12px; color:var(--muted);">Kisi bhi lecture par Save button dabayein — video sirf isi APK ke private vault me save hoga (Gallery/File Manager me nahi jayega).</span></div>';
   } else {
     const grouped = {};
     items.forEach(v => {
@@ -3404,7 +3486,7 @@ function openOfflineVaultModal() {
       if (!grouped[grp]) grouped[grp] = [];
       grouped[grp].push(v);
     });
-    listEl.innerHTML = Object.entries(grouped).map(([grp, vids]) => `
+    listEl.innerHTML = activeHtml + Object.entries(grouped).map(([grp, vids]) => `
       <div style="margin-bottom:14px;">
         <div style="font-size:12px; font-weight:800; color:var(--gold2); padding:6px 10px; background:rgba(240,196,92,0.10); border:1px solid rgba(240,196,92,0.28); border-radius:10px; margin-bottom:8px;">📁 ${esc(grp)} (${vids.length})</div>
         <div style="display:flex; flex-direction:column; gap:8px;">
@@ -4280,7 +4362,7 @@ function openChapterSheetsModal(subId, encodedChapter, e) {
     : sheets.map((sh, idx) => `
         <div class="sheet-item-card">
           <div class="sheet-item-title">${idx + 1}. ${esc(sh.title || `Practice Sheet ${idx + 1}`)}</div>
-          <a href="${esc(sh.url)}" target="_blank" rel="noopener noreferrer" class="sheet-item-link">${SVG_ICO.pdfRed} Open PDF ↗</a>
+          <a href="${esc(sh.url)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(sh.url)}', '${esc(sh.title || 'Practice_Sheet')}')" class="sheet-item-link">${SVG_ICO.pdfRed} ${window.AndroidBridge ? 'Download PDF' : 'Open PDF ↗'}</a>
         </div>
       `).join('');
   if (isAdmin) {
@@ -4373,7 +4455,7 @@ function renderClassCards(clsList, append = false) {
             ${window.AndroidBridge ? (offlineDownloads[c.id]
               ? `<button class="btn-dl done" onclick="playVideo('${esc(c.id)}')">✓ Offline</button>`
               : `<button class="btn-dl" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', '${esc(chapter)}', 'Lec ${String(i + 1).padStart(2, '0')}', event)">⬇ ${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'RUNNING' ? downloadProgressMap[c.id].pct + '%' : 'Save'}</button>`) : ''}
-            ${safeNotes ? `<a href="${esc(safeNotes)}" target="_blank" rel="noopener noreferrer" class="btn-notes">${SVG_ICO.pdfRed} Notes</a>` : ''}
+            ${safeNotes ? `<a href="${esc(safeNotes)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(safeNotes)}', '${esc(c.title + '_Notes')}')" class="btn-notes">${SVG_ICO.pdfRed} ${window.AndroidBridge ? 'Download PDF' : 'Notes'}</a>` : ''}
           </div>
           ${isAdmin ? `
             <div class="admin-controls">
@@ -4656,8 +4738,8 @@ function showOther() {
           <h3 class="test-title">${esc(o.title)}</h3>
           <p style="margin:0; font-size:13px; color:var(--muted); line-height:1.45;">${esc(o.desc || '')}</p>
           <div style="display:flex; gap:8px; margin-top:auto; flex-wrap:wrap;">
-            ${safeLink1 ? `<a href="${esc(safeLink1)}" target="_blank" rel="noopener noreferrer" onclick="openExternalLink(event, '${esc(safeLink1)}')" class="btn-start-learning" style="flex:1; min-width:120px;">${SVG_ICO.pdfRed} ${esc(lbl1)} ↗</a>` : ''}
-            ${safeLink2 ? `<a href="${esc(safeLink2)}" target="_blank" rel="noopener noreferrer" onclick="openExternalLink(event, '${esc(safeLink2)}')" class="btn-start-learning" style="flex:1; min-width:120px;">${SVG_ICO.docBlue} ${esc(lbl2)} ↗</a>` : ''}
+            ${safeLink1 ? `<a href="${esc(safeLink1)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(safeLink1)}', '${esc(o.title + '_' + lbl1)}')" class="btn-start-learning" style="flex:1; min-width:120px;">${SVG_ICO.pdfRed} ${esc(lbl1)} ${window.AndroidBridge ? '⬇' : '↗'}</a>` : ''}
+            ${safeLink2 ? `<a href="${esc(safeLink2)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(safeLink2)}', '${esc(o.title + '_' + lbl2)}')" class="btn-start-learning" style="flex:1; min-width:120px;">${SVG_ICO.docBlue} ${esc(lbl2)} ${window.AndroidBridge ? '⬇' : '↗'}</a>` : ''}
           </div>
           ${isAdmin ? `
             <div class="admin-controls">
@@ -5583,6 +5665,16 @@ initAdCheck().then(() => {
   </div>
 </div>
 
+<!-- IN-APP PDF DOWNLOAD PROGRESS BAR (APK) -->
+<div id="rwPdfDownloadBar" class="rw-pdf-dl-bar">
+  <div class="rw-pdf-dl-top">
+    <span id="rwPdfDlName" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Downloading PDF...</span>
+    <span id="rwPdfDlPct" style="color:var(--gold2); flex-shrink:0;">0%</span>
+  </div>
+  <div class="rw-pdf-dl-track"><div id="rwPdfDlFill" class="rw-pdf-dl-fill"></div></div>
+  <div id="rwPdfDlStatus" style="font-size:11px; color:var(--muted); font-weight:600;">Saving to Phone Downloads/RoyalWorld...</div>
+</div>
+
 <!-- FIXED BOTTOM FOOTER NAVIGATION: Batch | Test | Other | Ranks -->
 <nav class="rw-bottom-nav" role="tablist" aria-label="Main Navigation">
   <button class="rw-bnav-btn active" id="tabCourses" onclick="showCourses()">
@@ -5597,9 +5689,10 @@ initAdCheck().then(() => {
     <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
     <span>Other</span>
   </button>
-  <button class="rw-bnav-btn" id="tabDownloads" style="display:none;" onclick="openOfflineVaultModal()">
+  <button class="rw-bnav-btn" id="tabDownloads" style="display:none; position:relative;" onclick="openOfflineVaultModal()">
+    <span class="dl-count-badge" id="dlCountBadge">0</span>
     <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-    <span>Downloads</span>
+    <span>Offline</span>
   </button>
   <button class="rw-bnav-btn" id="tabRanks" onclick="openLeaderboardModal()">
     <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
