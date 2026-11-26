@@ -923,7 +923,7 @@ html.light .rw-bnav-btn.active{background:rgba(15,23,42,0.07) !important;}
 .course-card .c-meta{font-size:11.5px !important; margin:0 !important;}
 .course-card .card-prog-wrap{margin:1px 0 2px !important;}
 .course-card .card-prog-bar-bg{height:4.5px !important;}
-.course-card .btn-start-learning{padding:9.5px 12px !important; font-size:13px !important; border-radius:11px !important;}
+.course-card .btn-start-learning{padding:9.5px 12px !important; font-size:13px !important; border-radius:999px !important;}
 
 /* Mobile Top Bar Zero-Overlap Fix: Full RoyalWorld Name + Compact Controls + Pulsing Dot */
 header{flex-wrap:nowrap !important;}
@@ -960,13 +960,60 @@ html.light .rw-pdf-dl-track{background:rgba(15,23,42,0.10);}
   border-radius:99px; background:var(--gold2); color:#0a0e18; font-size:9.5px; font-weight:900;
   display:none; align-items:center; justify-content:center;
 }
+
+/* === FULL-WIDTH STICKY TOP BAR + PILL BUTTONS + ROUND SAVE/PDF === */
+header{
+  display:block !important; position:sticky !important; top:0 !important; z-index:900 !important; width:100% !important;
+  border-radius:0 !important; border-left:none !important; border-right:none !important; border-top:none !important;
+  border-bottom:1px solid var(--line) !important; margin:0 0 10px 0 !important; padding:0 !important;
+  background:rgba(10, 14, 26, 0.90) !important;
+  backdrop-filter:blur(22px) saturate(170%) !important; -webkit-backdrop-filter:blur(22px) saturate(170%) !important;
+  box-shadow:0 8px 24px rgba(0,0,0,0.28) !important;
+}
+html.light header{background:rgba(255,255,255,0.92) !important; box-shadow:0 6px 20px rgba(15,23,42,0.08) !important;}
+.hdr-inner{
+  width:100%; max-width:1100px; margin:0 auto; padding:10px 16px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:nowrap;
+}
+@media (max-width:600px){
+  .hdr-inner{padding:9px 12px; gap:6px;}
+}
+
+/* All Action Buttons -> Sleek Pill Shape */
+.course-card .btn-start-learning, .course-card .btn-unlock-course, .btn-start-learning, .btn-unlock-course, .btn-play, .btn-test, .btn-score-log, .btn-unlock-cta, .btn-resume, .admin-btn, .btn{
+  border-radius:999px !important;
+}
+.back-btn, .sub-num-badge{
+  border-radius:50% !important;
+}
+.live-status-pill{
+  width:34px !important; height:34px !important; padding:0 !important;
+  border-radius:50% !important; justify-content:center !important;
+}
+#liveStatusText{display:none !important;}
+.live-dot{
+  width:9px !important; height:9px !important;
+}
+.btn-score-log{padding:0 16px !important; font-weight:800 !important;}
+
+/* Save & PDF -> Clean Circular Icon-Only Buttons */
+.btn-dl{
+  width:38px !important; height:38px !important; min-height:38px !important;
+  padding:0 !important; border-radius:50% !important; flex:0 0 38px !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+}
+.btn-notes{
+  width:38px !important; height:38px !important; min-height:38px !important;
+  padding:0 !important; border-radius:50% !important; flex:0 0 38px !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+}
 </style>
 </head>
 <body oncontextmenu="return handleContextMenu(event);" onkeydown="return disableShortcuts(event);">
 
-<div class="wrap">
-  <!-- HEADER -->
-  <header>
+<!-- FULL-WIDTH STICKY TOP BAR -->
+<header>
+  <div class="hdr-inner">
     <div class="brand">
       <div class="logo" onclick="secretAdminLogin()" title="RoyalWorld">RW</div>
       <div>
@@ -983,7 +1030,10 @@ html.light .rw-pdf-dl-track{background:rgba(15,23,42,0.10);}
       </button>
       <div class="live-status-pill" id="liveStatusPill" title="Live Connection Status"><span class="live-dot"></span><span id="liveStatusText">Online</span></div>
     </div>
-  </header>
+  </div>
+</header>
+<div class="wrap">
+
 
   <!-- MAINTENANCE BANNER (Controlled via app_version.json) -->
   <div id="maintenanceBanner" style="display:none; margin-bottom:12px; padding:12px 14px; border-radius:14px; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.45); color:#fde68a; font-size:13px; font-weight:700; align-items:center; gap:10px;">
@@ -3060,7 +3110,7 @@ window.ROYAL_DATA = {
       "link2": "https://drive.google.com/file/d/12ExA7E9p2upec4yssUVuj-BnF5Gmp-li/view?usp=sharing"
     }
   ],
-  "lastUpdated": 1795709353324
+  "lastUpdated": 1795713651908
 };
 </script>
 
@@ -4455,9 +4505,9 @@ function renderClassCards(clsList, append = false) {
           <div class="class-actions">
             <button class="btn-play" onclick="playVideo('${esc(c.id)}')">${SVG_ICO.play} ${offlineDownloads[c.id] ? 'Offline' : 'Play'}</button>
             ${window.AndroidBridge ? (offlineDownloads[c.id]
-              ? `<button class="btn-dl done" onclick="openOfflineVaultModal()">✓ Saved</button>`
-              : `<button class="btn-dl" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', '${esc(chapter)}', 'Lec ${String(i + 1).padStart(2, '0')}', event)">⬇ ${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'downloading' ? downloadProgressMap[c.id].pct + '%' : 'Save'}</button>`) : ''}
-            ${safeNotes ? `<a href="${esc(safeNotes)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(safeNotes)}', '${esc(c.title + '_Notes')}')" class="btn-notes">${SVG_ICO.pdfRed} PDF</a>` : ''}
+              ? `<button class="btn-dl done" onclick="openOfflineVaultModal()" title="Saved Offline"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>`
+              : `<button class="btn-dl" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', '${esc(chapter)}', 'Lec ${String(i + 1).padStart(2, '0')}', event)" title="Save Offline">${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'downloading' ? `<span style="font-size:10.5px;font-weight:900;">${downloadProgressMap[c.id].pct}%</span>` : '<svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'}</button>`) : ''}
+            ${safeNotes ? `<a href="${esc(safeNotes)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(safeNotes)}', '${esc(c.title + '_Notes')}')" class="btn-notes" title="PDF">${SVG_ICO.pdfRed}</a>` : ''}
           </div>
           ${isAdmin ? `
             <div class="admin-controls">
@@ -4700,7 +4750,7 @@ function showTests(subjectId) {
             <span class="test-date">${SVG_ICO.calendar} ${esc(t.date || 'Available')}</span>
             <div class="test-btn-row">
               <button onclick="openSafeTestUrl('${esc(t.id)}', '${esc(t.link)}')" class="btn-test">${SVG_ICO.tests} ${validSc ? 'Retake Test' : 'Start Test'}</button>
-              <button onclick="openTestLeaderboard('${esc(t.id)}')" class="btn-score-log" title="Test Rank Leaderboard">🏆 Ranks</button>
+              <button onclick="openTestLeaderboard('${esc(t.id)}')" class="btn-score-log" title="Test Rank Leaderboard">Rank</button>
             </div>
             ${isAdmin ? `
               <div class="admin-controls">
