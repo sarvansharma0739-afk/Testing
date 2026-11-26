@@ -467,7 +467,7 @@ public class MainActivity extends AppCompatActivity {
         public void downloadPdfToPhone(String rawUrl, String title) {
             if (rawUrl == null || rawUrl.trim().isEmpty()) return;
             final String safeTitle = (title != null && !title.trim().isEmpty() ? title.trim() : "RoyalWorld_Notes")
-                .replaceAll("[^a-zA-Z0-9._\- ]", "_").replaceAll("\s+", "_");
+                .replaceAll("[^a-zA-Z0-9._\\- ]", "_").replaceAll("\\s+", "_");
             final String fileName = safeTitle.toLowerCase().endsWith(".pdf") ? safeTitle : (safeTitle + ".pdf");
 
             emitPdfProgress(fileName, 5, "Starting download...", "downloading");
