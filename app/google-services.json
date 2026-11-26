@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "235800714704",
+    "firebase_url": "https://royalworld-7dad3-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "royalworld-7dad3",
+    "storage_bucket": "royalworld-7dad3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:235800714704:android:f1ba760ab89aa53c2aedd5",
+        "android_client_info": {
+          "package_name": "com.royalworld.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAoTd8o42uCuKGo2oKfLU2MYxjb6yw_SoE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -738,6 +738,46 @@ html.light .sheet-item-title{ color:#0f172a; }
 .lb-row.me{border-color:var(--gold); background:rgba(240,196,92,0.10);}
 
 
+.wrap{padding-bottom:106px !important;}
+.rw-bottom-nav{
+  position:fixed; left:50%; transform:translateX(-50%);
+  bottom:calc(12px + env(safe-area-inset-bottom, 0px)); z-index:900;
+  width:calc(100% - 28px); max-width:1068px;
+  background:linear-gradient(135deg, rgba(25,33,52,0.96), rgba(14,20,33,0.96));
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--line); border-radius:18px;
+  display:flex; justify-content:space-around; align-items:center; gap:6px;
+  padding:7px 10px;
+  box-shadow:0 12px 34px rgba(0,0,0,0.50);
+}
+html.light .rw-bottom-nav{
+  background:rgba(255,255,255,0.96);
+  box-shadow:0 10px 28px rgba(15,23,42,0.12);
+}
+.rw-bnav-btn{
+  flex:1; max-width:120px; background:transparent; border:none; color:var(--muted);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  padding:6px 4px; border-radius:12px; font-size:11px; font-weight:700; cursor:pointer; font-family:inherit;
+  transition:0.18s;
+}
+.rw-bnav-btn svg{width:20px; height:20px;}
+.rw-bnav-btn.active{color:var(--gold2); background:rgba(240,196,92,0.12);}
+html.light .rw-bnav-btn.active{color:#b45309; background:rgba(217,119,6,0.12);}
+.watch-progress-pill{
+  font-size:11px; font-weight:800; padding:4px 9px; border-radius:99px;
+  background:rgba(240,196,92,0.14); border:1px solid rgba(240,196,92,0.35); color:var(--gold2);
+}
+.watch-progress-pill.done{background:rgba(46,204,113,0.16); border-color:rgba(46,204,113,0.45); color:#4de08a;}
+.key-verify-box{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); text-align:left;}
+.key-input-row{display:flex; gap:8px; margin-top:6px;}
+.key-input-row input{
+  flex:1; background:rgba(255,255,255,0.06); border:1px solid var(--line); border-radius:10px;
+  padding:10px 12px; color:#fff; font-size:13px; font-weight:700; outline:none; font-family:inherit;
+}
+.key-error-box{
+  display:none; margin-top:8px; padding:9px 11px; border-radius:10px; font-size:12px; font-weight:700;
+  background:rgba(239,68,68,0.14); border:1px solid rgba(239,68,68,0.45); color:#fca5a5; text-align:left;
+}
 .test-card.sample2{padding:0; overflow:hidden;}
 .test-s2-top{
   display:flex; align-items:center; justify-content:space-between; gap:8px;
@@ -765,6 +805,7 @@ html.light .sheet-item-title{ color:#0f172a; }
     </div>
     <div class="header-right">
       <div id="offlineIndicator" class="offline-badge">⚡ OFFLINE</div>
+      <div class="streak-pill" id="streakPill" onclick="openLeaderboardModal()" title="Daily Study Streak (Complete a class 90%+ to grow)">🔥 <span id="streakCount">0</span>d</div>
       <button type="button" class="icon-pill-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Dark / Light Mode" aria-label="Toggle Theme">🌙</button>
       <button type="button" class="icon-pill-btn" id="apkOfflineBtn" style="display:none;" onclick="openOfflineVaultModal()" title="Offline Saved Videos" aria-label="Offline Videos">📥</button>
       <button type="button" class="notif-btn" onclick="openNotificationsModal()" title="Notifications" aria-label="Notifications">
@@ -775,11 +816,15 @@ html.light .sheet-item-title{ color:#0f172a; }
     </div>
   </header>
 
-  <!-- Sample 2: Clean Streak & Leaderboard Strip Below Header -->
-  <div class="no-scrollbar" style="display:flex; align-items:center; gap:8px; overflow-x:auto; margin-bottom:12px; padding:2px 0;">
-    <div class="streak-pill" id="streakPill" onclick="openLeaderboardModal()" title="Daily Study Streak">🔥 <span id="streakCount">1</span>d Streak</div>
-    <button type="button" onclick="openLeaderboardModal()" style="display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border-radius:99px; font-size:11.5px; font-weight:700; border:1px solid rgba(240,196,92,0.38); background:rgba(240,196,92,0.08); color:var(--gold2); cursor:pointer; white-space:nowrap;">🏆 Top Learners</button>
-    <button type="button" id="apkBookmarkBtn" onclick="openBookmarksModal()" style="display:none; align-items:center; gap:5px; padding:6px 12px; border-radius:99px; font-size:11.5px; font-weight:700; border:1px solid var(--line); background:rgba(255,255,255,0.04); color:var(--text); cursor:pointer; white-space:nowrap;">🔖 Saved</button>
+  <!-- MAINTENANCE BANNER (Controlled via app_version.json) -->
+  <div id="maintenanceBanner" style="display:none; margin-bottom:12px; padding:12px 14px; border-radius:14px; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.45); color:#fde68a; font-size:13px; font-weight:700; align-items:center; gap:10px;">
+    <span style="font-size:18px;">🔧</span>
+    <span id="maintenanceBannerText" style="flex:1;">Maintenance Notice</span>
+  </div>
+
+  <!-- APK-only Quick Saved Strip (hidden on website) -->
+  <div id="apkQuickBar" style="display:none; align-items:center; gap:8px; margin-bottom:10px;">
+    <button type="button" id="apkBookmarkBtn" onclick="openBookmarksModal()" style="display:none; align-items:center; gap:5px; padding:6px 12px; border-radius:99px; font-size:11.5px; font-weight:700; border:1px solid var(--line); background:rgba(255,255,255,0.04); color:var(--text); cursor:pointer; white-space:nowrap;">🔖 Saved Lectures</button>
   </div>
 
   <!-- CONTINUE LEARNING BANNER -->
@@ -803,21 +848,7 @@ html.light .sheet-item-title{ color:#0f172a; }
     <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearGlobalSearch()" aria-label="Clear search">×</button>
   </div>
 
-  <!-- FULL-WIDTH 3-SECTION BAR BELOW SEARCH BAR: 1. Course | 2. Test | 3. Other -->
-  <div class="main-tabs" role="tablist" aria-label="Main Sections">
-    <button class="seg-tab active" id="tabCourses" onclick="showCourses()">
-      <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span>Course</span>
-    </button>
-    <button class="seg-tab" id="tabTests" onclick="showTestSubjects()">
-      <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>Test</span>
-    </button>
-    <button class="seg-tab" id="tabOther" onclick="showOther()">
-      <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-      <span>Other</span>
-    </button>
-  </div>
+
 
   <!-- ADMIN TOOLBAR (Hidden until verified via 5x Logo Click) -->
   <div class="toolbar" id="adminBar">
@@ -939,8 +970,16 @@ html.light .sheet-item-title{ color:#0f172a; }
         <li><span class="perk-check">✓</span> <span>Instant activation — bina kisi fee ke</span></li>
       </ul>
     </div>
-    <button class="btn-unlock-cta" onclick="confirmCourseUnlock()">Activate Batch →</button>
-    <p style="margin:10px 0 0; font-size:11.5px; color:var(--muted);">100% Free • Automatic activation after short ad</p>
+    <button class="btn-unlock-cta" id="btnGetUnlockKey" onclick="confirmCourseUnlock()">🔑 Get 5-Min Unlock Key →</button>
+    <div id="apkKeyVerifyBox" class="key-verify-box" style="display:none;">
+      <div style="font-size:11.5px; font-weight:800; color:var(--gold2);">Already got your key from AroLink? Paste here:</div>
+      <div class="key-input-row">
+        <input type="text" id="unlockKeyInput" placeholder="RWK-XXXX-XXXX..." autocomplete="off" />
+        <button type="button" class="btn" style="padding:10px 14px; font-size:12.5px;" onclick="verifyAndUnlockWithKey()">Verify</button>
+      </div>
+      <div id="unlockKeyError" class="key-error-box"></div>
+    </div>
+    <p id="adModalFootNote" style="margin:10px 0 0; font-size:11px; color:var(--muted);">100% Free • Automatic activation after short ad</p>
   </div>
 </div>
 
@@ -974,6 +1013,7 @@ html.light .sheet-item-title{ color:#0f172a; }
     </div>
     <div style="background:#0a0f1a; padding:10px 16px; color:#8899ac; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
       <span>🛡️ RoyalWorld Secure Player</span>
+      <span id="watchProgressPill" class="watch-progress-pill">Watching: 0%</span>
       <span id="playerStatusText" style="color:var(--gold2);"></span>
     </div>
   </div>
@@ -2621,7 +2661,7 @@ window.ROYAL_DATA = {
       "chapter": "Basics of Economy",
       "title": "Class - 11",
       "url": "https://player.mediadelivery.net/play/808439/0d788462-9f57-4429-8c7e-18f237c7c229",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1SHmwzDgyjAEhL7FBIcg86gtXmJG77Y2E/view?usp=sharing"
     },
     {
       "id": "cls_gcf0wzem4",
@@ -2686,6 +2726,22 @@ window.ROYAL_DATA = {
       "title": "Class - 6",
       "url": "https://player.mediadelivery.net/play/808439/619fc0f8-dfe5-4c26-a489-fb26e281f437",
       "notesUrl": ""
+    },
+    {
+      "id": "cls_zpz6utya6",
+      "subjectId": "sub_dmz02ufnk",
+      "chapter": "Basics of Economy",
+      "title": "Class - 13",
+      "url": "https://player.mediadelivery.net/play/808439/91e1cdad-8f73-4a0e-b966-23062a558ef8?token=510d48e5ac83cebc67e929fa365a138b418ca3f6975b7cc4f00d6e140213a7e5&expires=1795765091",
+      "notesUrl": "https://drive.google.com/file/d/1Cq3WmSStpH2MHPIBc7DYziBATy4iSvPQ/view?usp=sharing"
+    },
+    {
+      "id": "cls_g0h1bsd7l",
+      "subjectId": "sub_wz0jkyjc5",
+      "chapter": "Discount",
+      "title": "Class - 3",
+      "url": "https://player.mediadelivery.net/play/808439/49ddfe9f-477e-464c-b43c-fe4be974bec7?token=6b84928589c43da6fe45bdf462e2c19ad319955f0e3864bdee75db2ad9679fe9&expires=1795765045",
+      "notesUrl": "https://drive.google.com/file/d/16QlwZLHBQFjBhPsQBqPRQKvyKHn0lVCK/view?usp=sharing"
     }
   ],
   "chapterSheets": {
@@ -2810,6 +2866,12 @@ window.ROYAL_DATA = {
         "title": "PDF",
         "url": "https://drive.google.com/file/d/1J_Kln5k09UgeOXoBxLEwClhNYwLHM2cv/view?usp=sharing"
       }
+    ],
+    "sub_wz0jkyjc5::Discount": [
+      {
+        "title": "Digital notes",
+        "url": "https://drive.google.com/file/d/1IMfcGJjEicORKvCb2beuXAF1OhB_8tKK/view?usp=sharing"
+      }
     ]
   },
   "notifications": [
@@ -2822,20 +2884,6 @@ window.ROYAL_DATA = {
   ],
   "others": [
     {
-      "id": "oth_tg",
-      "title": "RoyalWorld Official Telegram",
-      "category": "Community",
-      "desc": "Daily PDFs, class alerts, aur important exam updates ke liye join karein.",
-      "link": "https://t.me/RoyalWorldOfficiall"
-    },
-    {
-      "id": "oth_wa",
-      "title": "RoyalWorld WhatsApp Channel",
-      "category": "Community",
-      "desc": "Instant batch notifications aur free mock test links seedha WhatsApp par.",
-      "link": "https://whatsapp.com/channel/0029VbE8ZojJ93wVnz8WRj3g"
-    },
-    {
       "id": "oth_polity_notes",
       "title": "Polity Digital Notes",
       "category": "Study PDF",
@@ -2845,7 +2893,8 @@ window.ROYAL_DATA = {
       "linkLabel2": "English PDF",
       "link2": "https://drive.google.com/file/d/12ExA7E9p2upec4yssUVuj-BnF5Gmp-li/view?usp=sharing"
     }
-  ]
+  ],
+  "lastUpdated": 1795687733984
 };
 </script>
 
@@ -2961,21 +3010,35 @@ function saveStudentProfile() {
 
 function recordDailyStudyActivity() {
   const today = new Date().toISOString().slice(0, 10);
-  const st = safeJsonParse(safeStorageGet(localStorage, 'rw_streak_data'), { count: 1, lastDate: today });
+  const st = safeJsonParse(safeStorageGet(localStorage, 'rw_streak_data'), { count: 0, lastDate: '' });
   if (st.lastDate !== today) {
     const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    st.count = (st.lastDate === yesterday) ? (st.count + 1) : 1;
+    st.count = (st.lastDate === yesterday && st.count > 0) ? (st.count + 1) : 1;
     st.lastDate = today;
     safeStorageSet(localStorage, 'rw_streak_data', JSON.stringify(st));
   }
   const elCount = document.getElementById('streakCount');
-  if (elCount) elCount.textContent = String(st.count);
-  syncLeaderboardToFirebase();
+  if (elCount) elCount.textContent = String(st.count || 0);
+  const p = getStudentProfile();
+  if (!p.name) {
+    setTimeout(() => {
+      const m = document.getElementById('studentProfileModal');
+      if (m && m.style.display !== 'flex') m.style.display = 'flex';
+    }, 900);
+  } else {
+    syncLeaderboardToFirebase();
+  }
 }
 function updateStreakUI() {
-  const st = safeJsonParse(safeStorageGet(localStorage, 'rw_streak_data'), { count: 1, lastDate: new Date().toISOString().slice(0, 10) });
+  const today = new Date().toISOString().slice(0, 10);
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  const st = safeJsonParse(safeStorageGet(localStorage, 'rw_streak_data'), { count: 0, lastDate: '' });
+  let count = Number(st.count || 0);
+  if (st.lastDate && st.lastDate !== today && st.lastDate !== yesterday) {
+    count = 0;
+  }
   const elCount = document.getElementById('streakCount');
-  if (elCount) elCount.textContent = String(st.count || 1);
+  if (elCount) elCount.textContent = String(count);
 }
 
 function toggleBookmarkClass(classId, e) {
@@ -3016,7 +3079,7 @@ async function syncLeaderboardToFirebase() {
   const baseUrl = (db.config && db.config.firebaseDbUrl || '').trim().replace(/\/$/, '');
   const p = getStudentProfile();
   if (!baseUrl || !p.name || !navigator.onLine) return;
-  const st = safeJsonParse(safeStorageGet(localStorage, 'rw_streak_data'), { count: 1 });
+  const st = safeJsonParse(safeStorageGet(localStorage, 'rw_streak_data'), { count: 0 });
   const lecturesWatched = Object.keys(completedClasses).length;
   try {
     await fetch(`${baseUrl}/leaderboard/${encodeURIComponent(p.id)}.json`, {
@@ -3042,15 +3105,18 @@ async function syncTestScoreToFirebase(testId, score, total, pct) {
 
 async function openLeaderboardModal() {
   const p = getStudentProfile();
-  const st = safeJsonParse(safeStorageGet(localStorage, 'rw_streak_data'), { count: 1 });
+  const st = safeJsonParse(safeStorageGet(localStorage, 'rw_streak_data'), { count: 0 });
   const myLectures = Object.keys(completedClasses).length;
-  document.getElementById('myStatsCard').innerHTML = `
+  const myCardEl = document.getElementById('myStatsCard');
+  myCardEl.style.cursor = 'pointer';
+  myCardEl.onclick = () => { closeModals(); document.getElementById('studentProfileModal').style.display = 'flex'; };
+  myCardEl.innerHTML = `
     <div>
       <div style="font-size:11px; color:var(--gold2); font-weight:800;">MY PROGRESS</div>
       <div style="font-size:15px; font-weight:800;">${esc(p.name || 'Student')}</div>
     </div>
     <div style="display:flex; gap:12px; font-size:12.5px; font-weight:800;">
-      <span>🔥 ${st.count || 1}d Streak</span>
+      <span>🔥 ${st.count || 0}d Streak</span>
       <span style="color:var(--gold2);">🎬 ${myLectures} Lectures</span>
     </div>
   `;
@@ -3070,7 +3136,7 @@ async function openLeaderboardModal() {
     } catch (e) {}
   }
   if (!rows.some(r => r.id === p.id)) {
-    rows.push({ id: p.id, name: p.name || 'You', lectures: myLectures, streak: st.count || 1 });
+    rows.push({ id: p.id, name: p.name || 'You (Tap my card to set name)', lectures: myLectures, streak: st.count || 0 });
   }
   rows.sort((a, b) => (b.lectures - a.lectures) || (b.streak - a.streak));
   listEl.innerHTML = rows.slice(0, 30).map((r, i) => `
@@ -3080,7 +3146,7 @@ async function openLeaderboardModal() {
         <span style="font-weight:700; font-size:13.5px;">${esc(r.name)}</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 ${r.streak || 1}d</span>
+        <span style="color:#fb923c;">🔥 ${r.streak || 0}d</span>
         <span style="color:var(--gold2);">🎬 ${r.lectures || 0}</span>
       </div>
     </div>
@@ -3339,7 +3405,7 @@ function handleAccessPillClick() {
 let verifiedUnlocksCache = {};
 
 async function verifyStoredUnlocks() {
-  if (window.location.protocol.startsWith('http')) {
+  if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('usercontent.goog')) {
     try {
       const r = await fetch('/api/unlock', { credentials: 'same-origin' });
       if (r.ok) {
@@ -3413,7 +3479,7 @@ function getLatestCourseExpiry() {
 }
 
 async function grantSignedUnlock(courseId, startedAt = 0) {
-  if (window.location.protocol.startsWith('http')) {
+  if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('usercontent.goog')) {
     try {
       const r = await fetch('/api/unlock', {
         method: 'POST',
@@ -3502,7 +3568,7 @@ async function initAdCheck() {
     }
   }
 
-  if (window.location.protocol.startsWith('http')) {
+  if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('usercontent.goog')) {
     try {
       const adm = await fetch('/api/admin-login', { credentials: 'same-origin' });
       if (adm.ok) {
@@ -3541,32 +3607,144 @@ function openBatchUnlockModal(courseId, isFromTest = false) {
     ? 'Koi bhi 1 batch pass activate karte hi saare Live Tests 24 ghante ke liye khul jayenge.'
     : 'Is batch ke lectures aur notes ko 24 ghante ke liye unlock karein.';
   document.getElementById('adPerkBatch').innerHTML = `<strong>${esc(batchName)}</strong> ke sabhi lectures &amp; notes`;
+  const isApkEnv = Boolean(window.AndroidBridge);
+  const keyBoxEl = document.getElementById('apkKeyVerifyBox');
+  const ctaBtnEl = document.getElementById('btnGetUnlockKey');
+  const footNoteEl = document.getElementById('adModalFootNote');
+  const errEl = document.getElementById('unlockKeyError');
+  if (errEl) errEl.style.display = 'none';
+  if (keyBoxEl) keyBoxEl.style.display = isApkEnv ? 'block' : 'none';
+  if (ctaBtnEl) ctaBtnEl.textContent = isApkEnv ? '🔑 Get 5-Min Unlock Key →' : 'Activate Batch →';
+  if (footNoteEl) footNoteEl.textContent = isApkEnv ? 'Device-locked • Expires in 5 mins • Bypassed keys will not work' : '100% Free • Automatic activation after short ad';
   document.getElementById('adModal').style.display = 'flex';
 }
 
-function confirmCourseUnlock() {
+function getRwDeviceId() {
+  if (window.AndroidBridge && window.AndroidBridge.getDeviceId) {
+    try {
+      const id = window.AndroidBridge.getDeviceId();
+      if (id) return String(id);
+    } catch (e) {}
+  }
+  let did = safeStorageGet(localStorage, 'rw_device_id');
+  if (!did) {
+    did = 'RW-DEV-' + Math.random().toString(36).slice(2, 10).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+    safeStorageSet(localStorage, 'rw_device_id', did);
+  }
+  return did;
+}
+
+function showUnlockKeyError(msg) {
+  const el = document.getElementById('unlockKeyError');
+  if (el) { el.textContent = msg; el.style.display = 'block'; }
+  showToast(msg);
+}
+
+async function confirmCourseUnlock() {
   const courseId = pendingUnlockCourseId || (db.courses[0] ? db.courses[0].id : null);
   if (!courseId) return;
+  const errEl = document.getElementById('unlockKeyError');
+  if (errEl) errEl.style.display = 'none';
 
+  const deviceId = getRwDeviceId();
   safeStorageSet(localStorage, 'rw_pending_unlock_v2', JSON.stringify({
     courseId,
+    deviceId,
     nonce: generateId(),
     startedAt: Date.now()
   }));
 
-  if (window.AndroidBridge && window.AndroidBridge.showRewardedAd) {
-    window.AndroidBridge.showRewardedAd();
+  // Website: Normal Ad Link flow (No AroLink 5-min key system on website)
+  if (!window.AndroidBridge) {
+    const course = db.courses.find(c => c.id === courseId);
+    const targetAdLink = (course && course.adLink && course.adLink.trim() !== '') ? course.adLink.trim() : db.config.adLink;
+    if (!isSafeUrl(targetAdLink)) {
+      showToast('⚠️ Admin config error: Valid HTTPS Ad link set karein.');
+      return;
+    }
+    window.location.href = targetAdLink;
     return;
   }
 
-  const course = db.courses.find(c => c.id === courseId);
-  const targetAdLink = (course && course.adLink && course.adLink.trim() !== '') ? course.adLink.trim() : db.config.adLink;
-  if (!isSafeUrl(targetAdLink)) {
-    showToast('⚠️ Admin config error: Valid HTTPS Ad link set karein.');
+  // APK Only: High-Security AroLink 5-Min Key System
+  const btn = document.getElementById('btnGetUnlockKey');
+  if (btn) { btn.disabled = true; btn.textContent = 'Generating AroLink...'; }
+  let targetUrl = '';
+  try {
+    const r = await fetch('https://royalworldofficial.vercel.app/api/key-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ courseId, deviceId })
+    });
+    if (r.ok) {
+      const d = await r.json();
+      if (d && d.shortUrl) targetUrl = d.shortUrl;
+    }
+  } catch (e) {}
+  if (btn) { btn.disabled = false; btn.textContent = '🔑 Get 5-Min Unlock Key →'; }
+
+  if (!targetUrl) {
+    const course = db.courses.find(c => c.id === courseId);
+    targetUrl = (course && course.adLink && course.adLink.trim() !== '') ? course.adLink.trim() : db.config.adLink;
+  }
+  if (!isSafeUrl(targetUrl)) {
+    showUnlockKeyError('⚠️ Valid AroLink / HTTPS Ad link configured nahi hai.');
     return;
   }
-  window.location.href = targetAdLink;
+  if (window.AndroidBridge.openExternal) {
+    window.AndroidBridge.openExternal(targetUrl);
+  }
 }
+
+async function verifyAndUnlockWithKey() {
+  const input = document.getElementById('unlockKeyInput');
+  const key = (input ? input.value : '').trim();
+  const courseId = pendingUnlockCourseId || (db.courses[0] ? db.courses[0].id : null);
+  const errEl = document.getElementById('unlockKeyError');
+  if (errEl) errEl.style.display = 'none';
+  if (!key) { showUnlockKeyError('⚠️ Pehle unlock key paste karein.'); return; }
+
+  const deviceId = getRwDeviceId();
+  const apiBase = window.location.protocol.startsWith('http') ? '' : 'https://royalworldofficial.vercel.app';
+  try {
+    const r = await fetch(`${apiBase}/api/verify-key`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ key, courseId, deviceId })
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) {
+      if (d && d.code === 'BYPASSED_KEY') {
+        showUnlockKeyError('🚫 Bypassed key will not work! Telegram bot ya bypasser use na karein — AroLink ko normal browser me 15s complete karein.');
+      } else if (d && d.code === 'EXPIRED_KEY') {
+        showUnlockKeyError('⏰ Key expire ho chuki hai (5-min limit). Nayi key generate karein.');
+      } else if (d && d.code === 'DEVICE_MISMATCH') {
+        showUnlockKeyError('🔒 Yeh key kisi doosre phone par bani hai. Apne phone se key generate karein.');
+      } else {
+        showUnlockKeyError('⚠️ ' + ((d && d.message) || 'Invalid unlock key.'));
+      }
+      return;
+    }
+    await grantSignedUnlock(d.courseId || courseId, Date.now() - 20000);
+    if (input) input.value = '';
+    closeModals();
+    refreshCurrentView();
+    showToast('🎉 Batch 24 ghante ke liye unlock ho gaya!');
+  } catch (e) {
+    showUnlockKeyError('⚠️ Server se verify nahi ho paya. Internet check karein.');
+  }
+}
+
+window.handleIncomingKeyFromDeepLink = function(key, cid) {
+  if (cid) pendingUnlockCourseId = cid;
+  openAdModal(pendingUnlockCourseId || (db.courses[0] ? db.courses[0].id : null));
+  const input = document.getElementById('unlockKeyInput');
+  if (input && key) {
+    input.value = key;
+    verifyAndUnlockWithKey();
+  }
+};
 
 window.onRewardedAdCompleted = async function () {
   const pending = safeJsonParse(safeStorageGet(localStorage, 'rw_pending_unlock_v2'), null);
@@ -4370,8 +4548,13 @@ async function playVideo(classIdOrUrl) {
     nativeVid.src = window.AndroidBridge.getLocalStreamUrl(cls.id);
     const savedPos = videoPositions[cls.id] || 0;
     nativeVid.onloadedmetadata = () => { if (savedPos > 5 && savedPos < nativeVid.duration - 5) nativeVid.currentTime = savedPos; };
-    nativeVid.ontimeupdate = () => { videoPositions[cls.id] = Math.floor(nativeVid.currentTime); safeStorageSet(localStorage, 'rw_video_positions', JSON.stringify(videoPositions)); };
-    nativeVid.onended = () => markActiveClassCompleted();
+    resetWatchProgress(cls.id);
+    nativeVid.ontimeupdate = () => {
+      videoPositions[cls.id] = Math.floor(nativeVid.currentTime);
+      safeStorageSet(localStorage, 'rw_video_positions', JSON.stringify(videoPositions));
+      trackActualWatchProgress(nativeVid.currentTime, nativeVid.duration);
+    };
+    nativeVid.onended = () => finalizeWatchOnEnded(nativeVid.duration);
     document.getElementById('playerStatusText').textContent = 'Offline Vault (No Internet Needed)';
     document.getElementById('playerModal').dataset.activeClassId = cls.id;
     document.getElementById('playerModal').style.display = 'flex';
@@ -4406,6 +4589,7 @@ async function playVideo(classIdOrUrl) {
         if (data && data.url) {
           iframe.src = data.url;
           document.getElementById('playerStatusText').textContent = 'Token Verified';
+          document.getElementById('playerModal').dataset.activeClassId = cls ? cls.id : '';
           document.getElementById('playerModal').style.display = 'flex';
           return;
         }
@@ -4433,7 +4617,67 @@ function markActiveClassCompleted() {
   else if (currentView === 'courses') showCourses();
 }
 
-// Listen for Bunny Stream / Player.js video completion events
+let rwWatchState = { classId: '', actualSec: 0, duration: 0, lastPos: -1, completed: false };
+
+function resetWatchProgress(cid) {
+  rwWatchState = { classId: cid || '', actualSec: 0, duration: 0, lastPos: -1, completed: Boolean(cid && completedClasses[cid]) };
+  const pill = document.getElementById('watchProgressPill');
+  if (pill) {
+    pill.textContent = rwWatchState.completed ? '✓ Completed' : 'Watching: 0%';
+    pill.classList.toggle('done', rwWatchState.completed);
+  }
+}
+
+function trackActualWatchProgress(currentSec, durationSec) {
+  const cur = Number(currentSec || 0);
+  const dur = Number(durationSec || 0);
+  if (dur > 0) rwWatchState.duration = dur;
+  if (rwWatchState.lastPos >= 0) {
+    const delta = cur - rwWatchState.lastPos;
+    if (delta > 0 && delta <= 4.0) {
+      rwWatchState.actualSec += delta;
+    }
+  }
+  rwWatchState.lastPos = cur;
+  if (rwWatchState.duration > 10 && !rwWatchState.completed) {
+    const pct = Math.min(100, Math.round((rwWatchState.actualSec / rwWatchState.duration) * 100));
+    const pill = document.getElementById('watchProgressPill');
+    if (pill) pill.textContent = `Watching: ${pct}%`;
+    if ((rwWatchState.actualSec / rwWatchState.duration) >= 0.90) {
+      rwWatchState.completed = true;
+      if (pill) { pill.textContent = '✓ Completed (90%+)'; pill.classList.add('done'); }
+      markActiveClassCompleted();
+    }
+  }
+}
+
+function finalizeWatchOnEnded(durationSec) {
+  const dur = Number(durationSec || rwWatchState.duration || 0);
+  if (dur > 10 && (rwWatchState.actualSec / dur) >= 0.80 && !rwWatchState.completed) {
+    rwWatchState.completed = true;
+    const pill = document.getElementById('watchProgressPill');
+    if (pill) { pill.textContent = '✓ Completed'; pill.classList.add('done'); }
+    markActiveClassCompleted();
+  } else if (dur > 10 && !rwWatchState.completed) {
+    showToast('⚠️ Class complete karne ke liye video ko bina skip kiye 90% tak dekhein.');
+  }
+}
+
+(function attachBunnyPlayerJsHook() {
+  const vf = document.getElementById('videoFrame');
+  if (!vf) return;
+  vf.addEventListener('load', () => {
+    const cid = document.getElementById('playerModal').dataset.activeClassId || '';
+    resetWatchProgress(cid);
+    try {
+      if (vf.contentWindow && vf.src && vf.src.includes('mediadelivery.net')) {
+        vf.contentWindow.postMessage(JSON.stringify({ context: 'player.js', version: '0.0.11', method: 'addEventListener', value: 'timeupdate' }), '*');
+        vf.contentWindow.postMessage(JSON.stringify({ context: 'player.js', version: '0.0.11', method: 'addEventListener', value: 'ended' }), '*');
+      }
+    } catch (e) {}
+  });
+})();
+
 window.addEventListener('message', (event) => {
   const d = event.data;
   if (!d) return;
@@ -4442,8 +4686,10 @@ window.addEventListener('message', (event) => {
     try { parsed = JSON.parse(d); } catch (e) { parsed = d; }
   }
   const evtName = (parsed && (parsed.event || parsed.type || parsed.name || '')).toString().toLowerCase();
-  if (evtName === 'ended' || evtName === 'finish' || evtName === 'complete' || d === 'ended') {
-    markActiveClassCompleted();
+  if (evtName === 'timeupdate' && parsed.value) {
+    trackActualWatchProgress(parsed.value.seconds, parsed.value.duration);
+  } else if (evtName === 'ended' || evtName === 'finish' || evtName === 'complete' || d === 'ended') {
+    finalizeWatchOnEnded(parsed && parsed.value ? parsed.value.duration : 0);
   }
 });
 
@@ -4490,7 +4736,7 @@ async function verifyAdmin() {
 
   let serverVerified = false;
   let serverAnswered = false;
-  if (window.location.protocol.startsWith('http')) {
+  if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('usercontent.goog')) {
     try {
       const r = await fetch('/api/admin-login', {
         method: 'POST',
@@ -4542,7 +4788,7 @@ async function verifyAdmin() {
 function adminLogout() {
   isAdmin = false;
   clearTimeout(adminIdleTimer);
-  if (window.location.protocol.startsWith('http')) {
+  if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('usercontent.goog')) {
     fetch('/api/admin-login', { method: 'DELETE', credentials: 'same-origin' }).catch(() => {});
   }
   document.getElementById('adminBar').style.display = 'none';
@@ -4896,6 +5142,11 @@ const REMOTE_DATA_URL = 'https://royalworldofficial.vercel.app/royal_data.json';
 
 function applySyncedData(remote) {
   if (!remote || typeof remote !== 'object') return;
+  const localTs = Number(db.lastUpdated || 0);
+  const remoteTs = Number(remote.lastUpdated || 0);
+  if (localTs > 0 && remoteTs > 0 && remoteTs < localTs) {
+    return; // Local index.html is newer than remote royal_data.json
+  }
   if (Array.isArray(remote.courses)) db.courses = remote.courses;
   if (Array.isArray(remote.subjects)) db.subjects = remote.subjects;
   if (Array.isArray(remote.classes)) db.classes = remote.classes;
@@ -4921,7 +5172,7 @@ async function syncRemoteRoyalData() {
   const cached = safeJsonParse(safeStorageGet(localStorage, 'rw_remote_data_cache'), null);
   if (cached) applySyncedData(cached);
 
-  if (!navigator.onLine) return;
+  if (!navigator.onLine || window.location.protocol === 'about:' || window.location.protocol === 'blob:' || window.location.hostname.includes('usercontent.goog')) return;
   const fetchUrl = window.location.protocol.startsWith('http') ? '/royal_data.json?t=' + Date.now() : REMOTE_DATA_URL + '?t=' + Date.now();
   try {
     const r = await fetch(fetchUrl, { cache: 'no-store' });
@@ -4940,6 +5191,7 @@ async function syncRemoteRoyalData() {
 }
 
 function downloadUpdatedJSON() {
+  db.lastUpdated = Date.now();
   const exportObj = JSON.parse(JSON.stringify(db));
   if (exportObj.config) {
     delete exportObj.config.adminPass;
@@ -4957,6 +5209,7 @@ function downloadUpdatedJSON() {
 }
 
 function downloadUpdatedHTML() {
+  db.lastUpdated = Date.now();
   const clone = document.documentElement.cloneNode(true);
   const cloneAdminBar = clone.querySelector('#adminBar');
   if (cloneAdminBar) cloneAdminBar.style.display = 'none';
@@ -4969,6 +5222,14 @@ function downloadUpdatedHTML() {
   clone.querySelector('#tabCourses').classList.add('active');
   clone.querySelector('#tabTests').classList.remove('active');
   clone.querySelector('#tabOther').classList.remove('active');
+  ['coursesGrid', 'subjectsGrid', 'classesGrid', 'testSubjectsGrid', 'testsGrid', 'otherGrid'].forEach(gid => {
+    const g = clone.querySelector('#' + gid);
+    if (g) g.innerHTML = '';
+  });
+  const clb = clone.querySelector('#continueLearningBanner');
+  if (clb) clb.style.display = 'none';
+  const toastEl = clone.querySelector('#rwToast');
+  if (toastEl) { toastEl.classList.remove('show'); toastEl.textContent = ''; }
 
   const safeJson = JSON.stringify(db, null, 2).replace(/</g, '\\u003c');
   const newScriptBlock = '<scr' + 'ipt id="appDataScript">\nwindow.ROYAL_DATA = ' + safeJson + ';\n</scr' + 'ipt>';
@@ -5015,12 +5276,12 @@ function renderNotificationsList() {
     return;
   }
   listEl.innerHTML = list.map(n => `
-    <div style="background:#080c15; border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:12px; padding:12px 14px;">
+    <div style="background:var(--panel2); border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:12px; padding:12px 14px;">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-        <h4 style="margin:0; font-size:14px; font-weight:800; color:#fff;">${esc(n.title)}</h4>
+        <h4 style="margin:0; font-size:14px; font-weight:800; color:var(--text);">${esc(n.title)}</h4>
         <span style="font-size:11px; color:var(--muted); white-space:nowrap;">${esc(n.date || '')}</span>
       </div>
-      <p style="margin:6px 0 0; font-size:12.5px; color:#cfd8e6; line-height:1.45;">${esc(n.message)}</p>
+      <p style="margin:6px 0 0; font-size:12.5px; color:var(--muted); line-height:1.45;">${esc(n.message)}</p>
       ${isAdmin ? `<div style="margin-top:8px; text-align:right;"><button class="admin-btn del" style="flex:none; padding:4px 10px;" onclick="deleteNotification('${esc(n.id)}')">🗑 Delete</button></div>` : ''}
     </div>
   `).join('');
@@ -5075,6 +5336,57 @@ window.handleAndroidBack = function() {
   return 'exit';
 };
 
+
+let pendingApkUpdateUrl = '';
+async function checkAppUpdateAndMaintenance() {
+  if (!window.AndroidBridge || !navigator.onLine || window.location.protocol === 'about:' || window.location.protocol === 'blob:' || window.location.hostname.includes('usercontent.goog')) return;
+  const verUrl = window.location.protocol.startsWith('http')
+    ? '/app_version.json?t=' + Date.now()
+    : 'https://royalworldofficial.vercel.app/app_version.json?t=' + Date.now();
+  try {
+    const r = await fetch(verUrl, { cache: 'no-store' });
+    if (!r.ok) return;
+    const info = await r.json();
+    if (!info || typeof info !== 'object') return;
+
+    if (info.maintenanceMode) {
+      const mb = document.getElementById('maintenanceBanner');
+      const mt = document.getElementById('maintenanceBannerText');
+      if (mb && mt) {
+        mt.textContent = info.maintenanceMessage || 'App maintenance chal raha hai, thodi der baad try karein.';
+        mb.style.display = 'flex';
+      }
+    }
+
+    if (window.AndroidBridge && window.AndroidBridge.getAppVersionCode) {
+      const currentCode = Number(window.AndroidBridge.getAppVersionCode() || 0);
+      const latestCode = Number(info.latestVersionCode || 0);
+      if (latestCode > currentCode && info.apkUrl) {
+        pendingApkUpdateUrl = info.apkUrl;
+        const badge = document.getElementById('updVersionBadge');
+        const notes = document.getElementById('updReleaseNotes');
+        const laterBtn = document.getElementById('btnUpdateLater');
+        const closeBtn = document.getElementById('closeUpdateModalBtn');
+        if (badge) badge.textContent = `Version ${info.versionName || latestCode} Available`;
+        if (notes) notes.textContent = info.releaseNotes || 'Naye features aur bug fixes ke liye app update karein.';
+        if (laterBtn) laterBtn.style.display = info.forceUpdate ? 'none' : 'block';
+        if (closeBtn) closeBtn.style.display = info.forceUpdate ? 'none' : 'block';
+        document.getElementById('appUpdateModal').style.display = 'flex';
+      }
+    }
+  } catch (e) {}
+}
+
+function triggerApkUpdateDownload() {
+  if (!pendingApkUpdateUrl) return;
+  if (window.AndroidBridge && window.AndroidBridge.downloadAndInstallUpdate) {
+    window.AndroidBridge.downloadAndInstallUpdate(pendingApkUpdateUrl);
+    showToast('⬇️ Update download shuru ho gaya hai — notification bar check karein!');
+  } else if (window.AndroidBridge && window.AndroidBridge.openExternal) {
+    window.AndroidBridge.openExternal(pendingApkUpdateUrl);
+  }
+}
+
 // Initialize
 initThemeMode();
 updateStreakUI();
@@ -5085,7 +5397,41 @@ ensureStudentName();
 initAdCheck().then(() => {
   showCourses();
   syncRemoteRoyalData();
+  checkAppUpdateAndMaintenance();
 });
 </script>
+
+<!-- In-App APK Update Modal -->
+<div id="appUpdateModal" class="modal">
+  <div class="modal-box unlock-modal-box" style="max-width:400px;">
+    <button class="close-modal" id="closeUpdateModalBtn" onclick="closeModals()">×</button>
+    <div class="unlock-icon-ring">🚀</div>
+    <div class="vip-pass-badge" id="updVersionBadge">New Update Available</div>
+    <h3 class="modal-title" style="color:#fff; margin-bottom:6px;">RoyalWorld Update Ready</h3>
+    <p id="updReleaseNotes" style="color:var(--muted); font-size:13px; margin:0 0 14px; line-height:1.5; white-space:pre-line; text-align:left; background:rgba(255,255,255,0.04); padding:10px 12px; border-radius:10px; border:1px solid var(--line);"></p>
+    <button class="btn-unlock-cta" id="btnDownloadApkUpdate" onclick="triggerApkUpdateDownload()">⬇️ Download &amp; Install Update</button>
+    <button type="button" id="btnUpdateLater" class="btn btn-ghost" style="width:100%; margin-top:8px;" onclick="closeModals()">Baad me</button>
+  </div>
+</div>
+
+<!-- FIXED BOTTOM FOOTER NAVIGATION: Batch | Test | Other | Ranks -->
+<nav class="rw-bottom-nav" role="tablist" aria-label="Main Navigation">
+  <button class="rw-bnav-btn active" id="tabCourses" onclick="showCourses()">
+    <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    <span>Batch</span>
+  </button>
+  <button class="rw-bnav-btn" id="tabTests" onclick="showTestSubjects()">
+    <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>Test</span>
+  </button>
+  <button class="rw-bnav-btn" id="tabOther" onclick="showOther()">
+    <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    <span>Other</span>
+  </button>
+  <button class="rw-bnav-btn" id="tabRanks" onclick="openLeaderboardModal()">
+    <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+    <span>Ranks</span>
+  </button>
+</nav>
 </body>
 </html>
