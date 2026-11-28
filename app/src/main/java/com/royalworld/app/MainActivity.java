@@ -25,6 +25,7 @@ import android.view.Display;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
+import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -168,8 +169,16 @@ public class MainActivity extends AppCompatActivity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(true);
         settings.setAllowFileAccessFromFileURLs(true);
-        settings.setAllowUniversalAccessFromFileURLs(false);
+        settings.setAllowUniversalAccessFromFileURLs(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+        settings.setJavaScriptCanOpenWindowsAutomatically(true);
+        settings.setDatabaseEnabled(true);
+        try {
+            CookieManager cm = CookieManager.getInstance();
+            cm.setAcceptCookie(true);
+            cm.setAcceptThirdPartyCookies(webView, true);
+        } catch (Throwable ignored) {}
 
         webView.addJavascriptInterface(new RoyalBridge(), "AndroidBridge");
         webView.setWebChromeClient(new WebChromeClient() {
@@ -223,7 +232,7 @@ public class MainActivity extends AppCompatActivity {
                     return true;
                 }
                 if (url.startsWith("http://") || url.startsWith("https://")) {
-                    if (url.contains("127.0.0.1") || url.contains("localhost") || url.contains("royalworldofficial.vercel.app") || url.contains("mediadelivery.net") || url.contains("drive.google.com")) {
+                    if (url.contains("127.0.0.1") || url.contains("localhost") || url.contains("royalworldofficial.vercel.app") || url.contains("mediadelivery.net") || url.contains("b-cdn.net") || url.contains("bunnycdn.com") || url.contains("drive.google.com")) {
                         return false;
                     }
                     openInChromeBrowser(url);
@@ -363,10 +372,22 @@ public class MainActivity extends AppCompatActivity {
         try {
             BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
             String reqLine = in.readLine();
-            if (reqLine == null || !reqLine.startsWith("GET ")) {
+            if (reqLine == null) {
                 client.close();
                 return;
             }
+            if (reqLine.startsWith("OPTIONS ")) {
+                OutputStream o = client.getOutputStream();
+                o.write("HTTP/1.1 204 No Content\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, HEAD, OPTIONS\r\nAccess-Control-Allow-Headers: Range\r\nConnection: close\r\n\r\n".getBytes(StandardCharsets.UTF_8));
+                o.flush();
+                client.close();
+                return;
+            }
+            if (!reqLine.startsWith("GET ") && !reqLine.startsWith("HEAD ")) {
+                client.close();
+                return;
+            }
+            boolean isHead = reqLine.startsWith("HEAD ");
             String pathPart = reqLine.split(" ")[1].split("\\?")[0];
             OutputStream out = client.getOutputStream();
 
@@ -474,6 +495,32 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public class RoyalBridge {
+        @JavascriptInterface
+        public String fetchSignedVideoUrl(String videoId) {
+            if (videoId == null || !videoId.matches("^[a-zA-Z0-9-]+$")) return "";
+            try {
+                String apiUrl = "https://royalworldofficial.vercel.app/api/sign-video?videoId=" + videoId;
+                HttpURLConnection conn = (HttpURLConnection) new URL(apiUrl).openConnection();
+                conn.setInstanceFollowRedirects(true);
+                conn.setConnectTimeout(12000);
+                conn.setReadTimeout(12000);
+                conn.setRequestProperty("Referer", "https://royalworldofficial.vercel.app/");
+                conn.setRequestProperty("Origin", "https://royalworldofficial.vercel.app");
+                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36");
+                if (conn.getResponseCode() >= 200 && conn.getResponseCode() < 300) {
+                    BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
+                    StringBuilder sb = new StringBuilder();
+                    String line;
+                    while ((line = br.readLine()) != null) sb.append(line);
+                    br.close();
+                    JSONObject obj = new JSONObject(sb.toString());
+                    String signed = obj.optString("url", "");
+                    if (signed.startsWith("https://")) return signed;
+                }
+            } catch (Exception ignored) {}
+            return "";
+        }
+
         @JavascriptInterface
         public String signBunnyVideo(String videoId) {
             if (BUNNY_TOKEN_KEY == null || BUNNY_TOKEN_KEY.trim().isEmpty()) return "";

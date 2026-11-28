@@ -212,7 +212,7 @@ public class VideoDownloadService extends Service {
                 if (trimmed.startsWith("#")) {
                     playlistOutputLines.add(trimmed);
                 } else {
-                    String segUrl = trimmed.startsWith("http") ? trimmed : (baseSegmentUrl + trimmed);
+                    String segUrl = resolveRelativeUrl(baseSegmentUrl, trimmed);
                     String localName = "seg_" + segIdx + ".rwts";
                     segmentUrls.add(segUrl);
                     playlistOutputLines.add(localName);
@@ -361,68 +361,69 @@ public class VideoDownloadService extends Service {
         sendProgressBroadcast(classId, 100, "Saved (" + sizeMb + ")", "done");
     }
 
+    private String resolveRelativeUrl(String baseUrl, String rel) {
+        if (rel == null) return "";
+        if (rel.startsWith("http://") || rel.startsWith("https://")) return rel;
+        try {
+            return new URL(new URL(baseUrl), rel).toString();
+        } catch (Exception e) {
+            return baseUrl + rel;
+        }
+    }
+
+    private String fetchFreshSignedEmbedUrl(String videoUuid) {
+        try {
+            String apiUrl = "https://royalworldofficial.vercel.app/api/sign-video?videoId=" + videoUuid;
+            String resp = fetchTextUrlWithReferer(apiUrl, "https://royalworldofficial.vercel.app/");
+            if (resp != null && resp.contains("http")) {
+                JSONObject obj = new JSONObject(resp.trim());
+                String u = obj.optString("url", "");
+                if (u.startsWith("https://")) return u;
+            }
+        } catch (Exception ignored) {}
+        return null;
+    }
+
     private String[] resolveBunnyHlsPlaylist(String rawUrl, String videoUuid, String requestedQuality) {
         String baseRoot = "https://" + BUNNY_CDN_HOST + "/" + videoUuid + "/";
-        // 0. Try extracting live CDN playlist URL directly from Bunny embed player HTML
-        try {
-            String embedUrl = rawUrl.contains("mediadelivery.net/")
-                ? rawUrl.replace("/play/", "/embed/")
-                : ("https://player.mediadelivery.net/embed/808439/" + videoUuid);
-            String embedHtml = fetchTextUrlWithReferer(embedUrl, "https://royalworldofficial.vercel.app/");
-            if (embedHtml != null) {
-                Matcher pm = Pattern.compile("(https://[^\"'\\s]+/playlist\\.m3u8[^\"'\\s]*)").matcher(embedHtml);
+
+        // 0. Always fetch a FRESH signed Bunny embed URL from Vercel /api/sign-video first!
+        List<String> embedCandidates = new ArrayList<>();
+        String freshSigned = fetchFreshSignedEmbedUrl(videoUuid);
+        if (freshSigned != null) embedCandidates.add(freshSigned);
+        if (rawUrl != null && rawUrl.contains("mediadelivery.net/")) {
+            embedCandidates.add(rawUrl.replace("/play/", "/embed/"));
+        }
+        embedCandidates.add("https://player.mediadelivery.net/embed/808439/" + videoUuid);
+
+        for (String embedUrl : embedCandidates) {
+            try {
+                String embedHtml = fetchTextUrlWithReferer(embedUrl, "https://royalworldofficial.vercel.app/");
+                if (embedHtml == null) continue;
+                Matcher pm = Pattern.compile("(https://[^\"'\\s<>]+/playlist\\.m3u8[^\"'\\s<>]*)").matcher(embedHtml);
                 if (pm.find()) {
-                    String foundMaster = pm.group(1).replace("\\u0026", "&").replace("&amp;", "&");
-                    int idx = foundMaster.indexOf("/playlist.m3u8");
-                    if (idx > 0) baseRoot = foundMaster.substring(0, idx + 1);
+                    String foundMaster = pm.group(1)
+                        .replace("\\u0026", "&")
+                        .replace("&amp;", "&")
+                        .replace("\\/", "/");
                     String masterHtml = fetchTextUrlWithReferer(foundMaster, "https://player.mediadelivery.net/");
                     if (masterHtml != null && masterHtml.contains("#EXTM3U")) {
-                        String[] picked = pickVariantFromMaster(masterHtml, baseRoot, requestedQuality);
+                        String[] picked = pickVariantFromMaster(masterHtml, foundMaster, requestedQuality);
                         if (picked != null) return picked;
                     }
                 }
-            }
-        } catch (Exception ignored) {}
-
-        // 1. Try direct master playlist.m3u8 on Bunny CDN
-        String master = fetchTextUrl(baseRoot + "playlist.m3u8");
-        if (master != null && master.contains("#EXTM3U")) {
-            String[] lines = master.split("\\r?\\n");
-            List<String> variants = new ArrayList<>();
-            for (String l : lines) {
-                String t = l.trim();
-                if (!t.isEmpty() && !t.startsWith("#") && t.contains(".m3u8")) {
-                    variants.add(t);
-                }
-            }
-            String[] prefs = "720p".equals(requestedQuality)
-                ? new String[]{"720p", "480p", "360p", "1080p", "240p"}
-                : new String[]{"480p", "360p", "720p", "240p", "1080p"};
-
-            for (String p : prefs) {
-                for (String v : variants) {
-                    if (v.contains(p)) {
-                        String subUrl = v.startsWith("http") ? v : (baseRoot + v);
-                        String subText = fetchTextUrl(subUrl);
-                        if (subText != null && subText.contains("#EXTM3U")) {
-                            String subBase = subUrl.substring(0, subUrl.lastIndexOf('/') + 1);
-                            return new String[]{p, subText, subBase};
-                        }
-                    }
-                }
-            }
-            // If no named resolution matched, pick first valid variant
-            for (String v : variants) {
-                String subUrl = v.startsWith("http") ? v : (baseRoot + v);
-                String subText = fetchTextUrl(subUrl);
-                if (subText != null && subText.contains("#EXTM3U")) {
-                    String subBase = subUrl.substring(0, subUrl.lastIndexOf('/') + 1);
-                    return new String[]{requestedQuality, subText, subBase};
-                }
-            }
+            } catch (Exception ignored) {}
         }
 
-        // 2. Fallback to direct quality paths
+        // 1. Fallback: Try direct master playlist.m3u8 on Bunny CDN
+        String directMasterUrl = baseRoot + "playlist.m3u8";
+        String master = fetchTextUrl(directMasterUrl);
+        if (master != null && master.contains("#EXTM3U")) {
+            String[] picked = pickVariantFromMaster(master, directMasterUrl, requestedQuality);
+            if (picked != null) return picked;
+        }
+
+        // 2. Fallback: Direct quality paths
         String[] tryQ = "720p".equals(requestedQuality)
             ? new String[]{"720p", "480p", "360p"}
             : new String[]{"480p", "360p", "720p"};
@@ -430,7 +431,7 @@ public class VideoDownloadService extends Service {
             String subUrl = baseRoot + q + "/video.m3u8";
             String subText = fetchTextUrl(subUrl);
             if (subText != null && subText.contains("#EXTM3U")) {
-                return new String[]{q, subText, baseRoot + q + "/"};
+                return new String[]{q, subText, subUrl};
             }
         }
         return null;
@@ -442,26 +443,38 @@ public class VideoDownloadService extends Service {
         return m.find() ? m.group(1) : null;
     }
 
-
-    private String[] pickVariantFromMaster(String master, String baseRoot, String requestedQuality) {
-        String[] lines = master.split("\r?\n");
+    private String[] pickVariantFromMaster(String master, String masterUrl, String requestedQuality) {
+        String[] lines = master.split("\\r?\\n");
         List<String> variants = new ArrayList<>();
         for (String l : lines) {
             String t = l.trim();
             if (!t.isEmpty() && !t.startsWith("#") && t.contains(".m3u8")) variants.add(t);
         }
+        String masterQuery = "";
+        int qIdx = masterUrl.indexOf('?');
+        if (qIdx > 0) masterQuery = masterUrl.substring(qIdx);
+
         String[] prefs = "720p".equals(requestedQuality)
             ? new String[]{"720p", "480p", "360p", "1080p", "240p"}
             : new String[]{"480p", "360p", "720p", "240p", "1080p"};
         for (String p : prefs) {
             for (String v : variants) {
                 if (v.contains(p)) {
-                    String subUrl = v.startsWith("http") ? v : (baseRoot + v);
+                    String subUrl = resolveRelativeUrl(masterUrl, v);
+                    if (!subUrl.contains("?") && !masterQuery.isEmpty()) subUrl += masterQuery;
                     String subText = fetchTextUrl(subUrl);
                     if (subText != null && subText.contains("#EXTM3U")) {
-                        return new String[]{p, subText, subUrl.substring(0, subUrl.lastIndexOf('/') + 1)};
+                        return new String[]{p, subText, subUrl};
                     }
                 }
+            }
+        }
+        for (String v : variants) {
+            String subUrl = resolveRelativeUrl(masterUrl, v);
+            if (!subUrl.contains("?") && !masterQuery.isEmpty()) subUrl += masterQuery;
+            String subText = fetchTextUrl(subUrl);
+            if (subText != null && subText.contains("#EXTM3U")) {
+                return new String[]{requestedQuality, subText, subUrl};
             }
         }
         return null;
@@ -470,12 +483,14 @@ public class VideoDownloadService extends Service {
     private String fetchTextUrlWithReferer(String urlStr, String referer) {
         try {
             HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
+            conn.setInstanceFollowRedirects(true);
             conn.setRequestProperty("Referer", referer);
-            conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36");
-            conn.setConnectTimeout(12000);
-            conn.setReadTimeout(15000);
+            conn.setRequestProperty("Origin", referer.endsWith("/") ? referer.substring(0, referer.length() - 1) : referer);
+            conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36");
+            conn.setConnectTimeout(15000);
+            conn.setReadTimeout(18000);
             if (conn.getResponseCode() >= 400) return null;
-            BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+            BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
             StringBuilder sb = new StringBuilder();
             String line;
             while ((line = br.readLine()) != null) sb.append(line).append("\n");
@@ -485,22 +500,7 @@ public class VideoDownloadService extends Service {
     }
 
     private String fetchTextUrl(String urlStr) {
-        try {
-            HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
-            conn.setRequestProperty("Referer", "https://player.mediadelivery.net/");
-            conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36");
-            conn.setConnectTimeout(12000);
-            conn.setReadTimeout(15000);
-            if (conn.getResponseCode() >= 400) return null;
-            BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream()));
-            StringBuilder sb = new StringBuilder();
-            String line;
-            while ((line = br.readLine()) != null) sb.append(line).append("\n");
-            br.close();
-            return sb.toString();
-        } catch (Exception e) {
-            return null;
-        }
+        return fetchTextUrlWithReferer(urlStr, "https://player.mediadelivery.net/");
     }
 
     private long downloadAndEncryptWithRetry(String urlStr, File outFile, AtomicBoolean cancelled) {
@@ -508,10 +508,12 @@ public class VideoDownloadService extends Service {
             if (cancelled.get()) return -1;
             try {
                 HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
+                conn.setInstanceFollowRedirects(true);
                 conn.setRequestProperty("Referer", "https://player.mediadelivery.net/");
-                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36");
-                conn.setConnectTimeout(12000);
-                conn.setReadTimeout(20000);
+                conn.setRequestProperty("Origin", "https://player.mediadelivery.net");
+                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36");
+                conn.setConnectTimeout(15000);
+                conn.setReadTimeout(25000);
                 if (conn.getResponseCode() >= 400) continue;
                 InputStream is = conn.getInputStream();
                 FileOutputStream fos = new FileOutputStream(outFile);

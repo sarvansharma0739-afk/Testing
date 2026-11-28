@@ -2,110 +2,513 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RoyalWorld | One-Time Access Key Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>RoyalWorld | Secure One-Time Key Verification</title>
 <style>
-  :root { --bg:#080b12; --panel:#111722; --gold:#e8bd62; --gold2:#f7d98c; --green:#2ecc71; --text:#f4f6fa; --muted:#9ba8bb; }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:18px; background:radial-gradient(circle at top, #172235 0%, #080b12 65%); color:var(--text); font-family:system-ui,-apple-system,sans-serif; }
-  .card { width:100%; max-width:440px; background:var(--panel); border:1px solid rgba(232,189,98,0.35); border-radius:22px; padding:26px 20px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.75); }
-  .badge { width:56px; height:56px; margin:0 auto 12px; border-radius:16px; background:linear-gradient(135deg, #f7d98c, #c8912e); color:#0b0f19; display:grid; place-items:center; font-weight:900; font-size:21px; box-shadow:0 8px 25px rgba(232,189,98,0.3); }
+  :root {
+    --bg:#070a12; --panel:#101625; --gold:#e8bd62; --gold2:#f8df95;
+    --green:#2ecc71; --red:#ff5a5f; --text:#f4f6fa; --muted:#9ba8bb; --line:rgba(255,255,255,0.10);
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:18px;
+    background:radial-gradient(circle at top, #172235 0%, #070a12 68%);
+    color:var(--text); font-family:system-ui,-apple-system,sans-serif;
+    user-select:none; -webkit-user-select:none;
+  }
+  .card {
+    width:100%; max-width:440px; background:var(--panel);
+    border:1px solid rgba(232,189,98,0.36); border-radius:22px;
+    padding:26px 20px; text-align:center;
+    box-shadow:0 24px 60px rgba(0,0,0,0.8);
+  }
+  .badge {
+    width:58px; height:58px; margin:0 auto 12px; border-radius:16px;
+    background:linear-gradient(135deg, #f8df95, #c8912e); color:#0b0f19;
+    display:grid; place-items:center; font-weight:900; font-size:22px;
+    box-shadow:0 8px 26px rgba(232,189,98,0.32);
+  }
+  .badge.err {
+    background:linear-gradient(135deg, #ff7979, #c0392b); color:#fff;
+    box-shadow:0 8px 26px rgba(255,90,95,0.35);
+  }
   h1 { margin:0 0 6px; font-size:20px; color:#fff; }
   p { margin:0 0 16px; color:var(--muted); font-size:13px; line-height:1.5; }
   .dev-box { text-align:left; margin-bottom:14px; }
-  .dev-box label { display:block; font-size:11px; color:var(--gold2); font-weight:700; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.8px; }
-  .dev-input { width:100%; background:#080b12; border:1px solid #2d3b52; border-radius:10px; padding:11px 12px; color:#fff; font-family:monospace; font-size:14px; outline:none; }
+  .dev-box label {
+    display:block; font-size:11px; color:var(--gold2); font-weight:700;
+    margin-bottom:5px; text-transform:uppercase; letter-spacing:0.8px;
+  }
+  .dev-input {
+    width:100%; background:#080b12; border:1px solid #2d3b52; border-radius:11px;
+    padding:11px 12px; color:#fff; font-family:monospace; font-size:14px; outline:none;
+  }
   .dev-input:focus { border-color:var(--gold); }
-  .key-box { background:#080b12; border:1.5px dashed var(--gold); border-radius:14px; padding:15px; margin-bottom:16px; }
-  .key-label { font-size:11px; text-transform:uppercase; letter-spacing:1.3px; color:var(--gold); font-weight:700; margin-bottom:6px; }
-  .key-val { font-family:monospace; font-size:17px; font-weight:900; letter-spacing:1px; color:#fff; word-break:break-all; }
-  .timer-pill { display:inline-block; margin-top:8px; background:rgba(231, 76, 60, 0.15); border:1px solid rgba(231, 76, 60, 0.4); color:#ff7979; font-size:11px; font-weight:700; padding:3px 10px; border-radius:99px; }
-  .btn { width:100%; border:none; border-radius:12px; padding:13px; font-size:14.5px; font-weight:800; cursor:pointer; margin-bottom:10px; display:block; text-decoration:none; transition:0.2s; }
-  .btn-gold { background:linear-gradient(90deg, #e8bd62, #f7d98c); color:#0b0f19; }
-  .btn-green { background:linear-gradient(90deg, #2ecc71, #27ae60); color:#fff; }
-  .note { font-size:11px; color:var(--muted); margin-top:8px; line-height:1.4; }
+  .verify-box {
+    background:#080b12; border:1px solid var(--line); border-radius:16px;
+    padding:18px 14px; margin-bottom:16px;
+  }
+  .ring {
+    width:72px; height:72px; margin:0 auto 10px; border-radius:50%;
+    border:4px solid rgba(232,189,98,0.22); border-top-color:var(--gold2);
+    display:grid; place-items:center; font-size:22px; font-weight:900; color:var(--gold2);
+    font-variant-numeric:tabular-nums;
+  }
+  .ring.spin { animation:rwSpin 1.1s linear infinite; }
+  @keyframes rwSpin { to { transform:rotate(360deg); } }
+  .prog-track {
+    height:6px; border-radius:99px; background:#192338; overflow:hidden; margin:10px 0 8px;
+  }
+  .prog-fill {
+    height:100%; width:0%; border-radius:99px;
+    background:linear-gradient(90deg, var(--gold), var(--gold2));
+    transition:width 0.35s ease;
+  }
+  .challenge-row {
+    display:none; margin-top:12px; padding-top:12px; border-top:1px dashed rgba(255,255,255,0.12);
+  }
+  .challenge-q {
+    font-size:13.5px; font-weight:800; color:var(--gold2); margin-bottom:10px;
+  }
+  .challenge-btns {
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;
+  }
+  .ch-btn {
+    background:#151f33; color:#fff; border:1px solid rgba(232,189,98,0.4);
+    border-radius:11px; padding:11px 6px; font-size:16px; font-weight:900;
+    cursor:pointer; font-family:inherit; transition:0.18s;
+  }
+  .ch-btn:hover { background:var(--gold); color:#0b0f19; }
+  .key-box {
+    background:#080b12; border:1.5px dashed var(--gold); border-radius:14px;
+    padding:15px; margin-bottom:16px;
+  }
+  .key-label {
+    font-size:11px; text-transform:uppercase; letter-spacing:1.3px;
+    color:var(--gold); font-weight:700; margin-bottom:6px;
+  }
+  .key-val {
+    font-family:monospace; font-size:17px; font-weight:900;
+    letter-spacing:1px; color:#fff; word-break:break-all;
+    user-select:all; -webkit-user-select:all;
+  }
+  .timer-pill {
+    display:inline-block; margin-top:8px; background:rgba(231,76,60,0.15);
+    border:1px solid rgba(231,76,60,0.42); color:#ff8a8e;
+    font-size:11px; font-weight:700; padding:4px 11px; border-radius:99px;
+    font-variant-numeric:tabular-nums;
+  }
+  .btn {
+    width:100%; border:none; border-radius:999px; padding:13px 16px;
+    font-size:14.5px; font-weight:800; cursor:pointer; margin-bottom:10px;
+    display:block; text-decoration:none; transition:0.2s; font-family:inherit;
+  }
+  .btn-gold { background:linear-gradient(135deg, #f8df95, #e0ac3d); color:#0b0f19; }
+  .btn-green { background:linear-gradient(135deg, #2ecc71, #27ae60); color:#fff; }
+  .btn-red { background:linear-gradient(135deg, #ff6b6b, #d63031); color:#fff; }
+  .note { font-size:11px; color:var(--muted); margin-top:8px; line-height:1.45; }
+  .err-box {
+    background:rgba(255,90,95,0.12); border:1px solid rgba(255,90,95,0.42);
+    border-radius:14px; padding:14px; margin-bottom:16px;
+    color:#ffb3b6; font-size:13px; line-height:1.5; text-align:left;
+  }
+  .hidden { display:none !important; }
 </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 <div class="card">
-  <div class="badge">RW</div>
-  <h1>✅ Unique Access Key Ready!</h1>
-  <p>Yeh <strong>One-Time Device-Locked Key</strong> sirf aapke phone par 1 baar kaam karegi aur <strong>15 minute</strong> mein expire ho jayegi.</p>
 
-  <div class="dev-box" id="deviceInputWrap">
-    <label>Your Device ID (Auto-Detected or Paste from App)</label>
-    <input type="text" id="deviceIdField" class="dev-input" placeholder="Paste Device ID from App" oninput="regenerateUniqueKey()">
+  <!-- STATE 1: BLOCKED / EXPIRED / DIRECT LINK / BOT DETECTED -->
+  <div id="blockedView" class="hidden">
+    <div class="badge err">🚫</div>
+    <h1 id="blockedTitle">Link Expired / Direct Access Blocked</h1>
+    <p id="blockedSub">Yeh key generator link sirf <strong>1 baar</strong> valid ad complete karne ke baad hi kaam karta hai.</p>
+    <div class="err-box" id="blockedReason">
+      Copy kiya hua URL, bookmark, ya Telegram bypass bot se key generate nahi hogi. Nayi key ke liye dobara ad complete karein.
+    </div>
+    <a id="retryAdBtn" href="https://arolinks.com/Ay7J" class="btn btn-gold">🔁 Watch Short Ad &amp; Get New Key</a>
+    <div class="note">RoyalWorld Anti-Bypass Security • One-Time Verified Access</div>
   </div>
 
-  <div class="key-box">
-    <div class="key-label">Your One-Time Key</div>
-    <div class="key-val" id="accessKeyText">Generating...</div>
-    <div class="timer-pill">⏳ Valid for 15 Minutes • Single Use Only</div>
+  <!-- STATE 2: HUMAN + 15s ANTI-BOT VERIFICATION -->
+  <div id="verifyView" class="hidden">
+    <div class="badge">🛡️</div>
+    <h1>Verifying Human Access...</h1>
+    <p>Bot bypass rokne ke liye <strong>15 second</strong> wait karein. Is page ko band ya background me mat daalein.</p>
+
+    <div class="dev-box" id="deviceInputWrap">
+      <label>Your Device ID (Auto-Detected or Paste from App)</label>
+      <input type="text" id="deviceIdField" class="dev-input" placeholder="Paste Device ID from App">
+    </div>
+
+    <div class="verify-box">
+      <div class="ring" id="timerCircle">15</div>
+      <div id="verifyStatus" style="font-size:12.5px; font-weight:700; color:var(--gold2);">Checking browser security...</div>
+      <div class="prog-track"><div class="prog-fill" id="verifyProg"></div></div>
+      <div style="font-size:11px; color:var(--muted);">Tab active rakhein — background me timer ruk jayega</div>
+
+      <div class="challenge-row" id="humanChallengeBox">
+        <div class="challenge-q" id="challengeQuestion">Confirm Human: ...</div>
+        <div class="challenge-btns" id="challengeOptions"></div>
+      </div>
+    </div>
+    <div class="note">One-Time URL • Key generate hone ke baad ye link expire ho jayega.</div>
   </div>
 
-  <button class="btn btn-gold" onclick="copyKey()">📋 Copy Unique Key</button>
-  <a id="deepLinkBtn" href="#" class="btn btn-green">🚀 Open App & Auto-Unlock</a>
-  <div class="note">Har baar ad complete karne par ek bilkul nayi unique key generate hoti hai.</div>
+  <!-- STATE 3: ONE-TIME KEY GENERATED -->
+  <div id="keyView" class="hidden">
+    <div class="badge">RW</div>
+    <h1>✅ One-Time Access Key Ready!</h1>
+    <p>Yeh <strong>Single-Use Device-Locked Key</strong> turant copy karein — refresh karne par ye page expire ho jayega.</p>
+
+    <div class="key-box">
+      <div class="key-label">Your One-Time Key</div>
+      <div class="key-val" id="accessKeyText">---</div>
+      <div class="timer-pill" id="keyExpirePill">⏳ Expires in 05:00 • Single Use</div>
+    </div>
+
+    <button type="button" class="btn btn-gold" id="copyBtn" onclick="copyKey()">📋 Copy Unique Key</button>
+    <a id="deepLinkBtn" href="#" class="btn btn-green">🚀 Open App &amp; Auto-Unlock</a>
+    <div class="note">Ab is URL ko dobara open karne par naya ad dekhna padega.</div>
+  </div>
+
 </div>
 
 <script>
-const SECRET_SALT = "RW_KING_2026_SECURE_KEY_9981";
-const params = new URLSearchParams(window.location.search);
-const batchParam = params.get('b') || '';
+(function () {
+  'use strict';
 
-// Auto-fill Device ID from URL (?d=...) or saved browser storage
-const urlDevId = (params.get('d') || '').trim().toUpperCase();
-if (urlDevId) {
-  localStorage.setItem('rw_last_device_id', urlDevId);
-}
-const savedDevId = urlDevId || localStorage.getItem('rw_last_device_id') || '';
-document.getElementById('deviceIdField').value = savedDevId;
-if (urlDevId) {
-  document.getElementById('deviceInputWrap').style.display = 'none';
-}
+  const AD_REDIRECT_URL = "https://arolinks.com/Ay7J";
+  const WAIT_SECONDS = 15;
+  const KEY_TTL_SECONDS = 300; // 5 minutes
+  const REUSE_COOLDOWN_MS = 20 * 60 * 60 * 1000; // 20 hours cooldown if same URL/referrer reused
+  const ALLOWED_REFERRERS = [
+    "arolinks", "gplinks", "droplink", "adrinolinks", "shrink", "short",
+    "linkvertise", "ouo", "exe.io", "fc.lc", "t.co", "bit.ly", "tinyurl", "vplink", "mdisk", "earn"
+  ];
 
-function randomNonce4() {
-  const arr = new Uint8Array(2);
-  crypto.getRandomValues(arr);
-  return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-}
-
-async function regenerateUniqueKey() {
-  const devId = (document.getElementById('deviceIdField').value || '').trim().toUpperCase();
-  if (!devId) {
-    document.getElementById('accessKeyText').innerText = "Enter Device ID Above";
-    return;
+  // Reconstruct salt dynamically so plain text grep/scrapers can't read it directly
+  function _s() {
+    const p = [82,87,95,75,73,78,71,95,50,48,50,54,95,83,69,67,85,82,69,95,75,69,89,95,57,57,56,49];
+    return p.map(c => String.fromCharCode(c)).join('');
   }
-  localStorage.setItem('rw_last_device_id', devId);
 
-  // Exact current epoch seconds in 8-char hex + random 4-char nonce -> ALWAYS unique every single time!
-  const epochSec = Math.floor(Date.now() / 1000);
-  const tsHex = epochSec.toString(16).toUpperCase().padStart(8, '0');
-  const nonce = randomNonce4();
+  const params = new URLSearchParams(window.location.search);
+  const batchParam = (params.get('b') || '').trim();
+  const urlDevId = (params.get('d') || '').trim().toUpperCase();
+  const urlToken = (params.get('tok') || params.get('s') || '').trim();
+  const rawHref = window.location.href;
+  const rawRef = (document.referrer || '').trim();
 
-  const payload = `${SECRET_SALT}:${devId}:${tsHex}:${nonce}`;
-  const msgBuffer = new TextEncoder().encode(payload);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  const sig = hashArray.slice(0, 4).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  // Immediately strip query params from address bar so copied URL is useless!
+  try {
+    if (window.location.search || window.location.hash) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  } catch (e) {}
 
-  const key = `RW-${tsHex}-${nonce}-${sig}`;
-  document.getElementById('accessKeyText').innerText = key;
-  document.getElementById('deepLinkBtn').href = `royalworld://unlock?key=${encodeURIComponent(key)}&b=${encodeURIComponent(batchParam)}`;
-}
-
-function copyKey() {
-  const key = document.getElementById('accessKeyText').innerText;
-  if (!key.startsWith('RW-')) {
-    alert("⚠️ Pehle apna Device ID daalein!");
-    return;
+  function showBlocked(title, reason) {
+    document.getElementById('verifyView').classList.add('hidden');
+    document.getElementById('keyView').classList.add('hidden');
+    document.getElementById('blockedTitle').textContent = title;
+    document.getElementById('blockedReason').innerHTML = reason;
+    document.getElementById('retryAdBtn').href = AD_REDIRECT_URL;
+    document.getElementById('blockedView').classList.remove('hidden');
   }
-  navigator.clipboard.writeText(key).then(() => {
-    alert("✅ Unique Key Copied: " + key + "\nAb RoyalWorld App khol kar paste kar dein!");
+
+  // --- LAYER 1: ANTI-BOT / HEADLESS / AUTOMATION DETECTION ---
+  function isBotEnvironment() {
+    try {
+      if (navigator.webdriver) return "Automated browser / WebDriver detected.";
+      const ua = (navigator.userAgent || '').toLowerCase();
+      if (/(headless|phantom|puppeteer|playwright|selenium|python|curl|wget|http\.client|bot|spider|crawl|telegrambot|bypass)/i.test(ua)) {
+        return "Bypass bot ya automated scraper detect hua hai.";
+      }
+      if (!window.screen || screen.width < 100 || screen.height < 100) {
+        return "Invalid headless screen environment detected.";
+      }
+      if (!navigator.languages || navigator.languages.length === 0) {
+        return "Bot environment detected (no browser language).";
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  // --- LAYER 2: STRICT AD-REFERRER CHECK (BLOCKS BOOKMARKS & COPIED URLS) ---
+  function verifyReferrerAndNavigation() {
+    // Block browser reload / back-forward cache reuse
+    try {
+      const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+      if (navEntries && navEntries[0] && (navEntries[0].type === 'reload' || navEntries[0].type === 'back_forward')) {
+        return "Page reload ya Back button se dobara key generate nahi hogi. Naya ad complete karein.";
+      }
+    } catch (e) {}
+
+    if (!rawRef) {
+      return "Direct URL / Bookmark blocked! Is page ko seedhe link paste karke nahi khola ja sakta — AroLink ad complete karke aayein.";
+    }
+    try {
+      const refHost = new URL(rawRef).hostname.toLowerCase();
+      const curHost = window.location.hostname.toLowerCase();
+      if (refHost === curHost) {
+        return "Same-site reload/direct link blocked! Dobara ad link ke through aayein.";
+      }
+      const ok = ALLOWED_REFERRERS.some(k => refHost.includes(k));
+      if (!ok) {
+        return "Unverified source (" + refHost + ")! Sirf official AroLink ad complete karne par hi key milegi.";
+      }
+    } catch (e) {
+      return "Invalid referrer! Official ad link se open karein.";
+    }
+    return null;
+  }
+
+  // --- LAYER 3: ONE-TIME URL BURN STORAGE (localStorage + Cookie + IndexedDB) ---
+  async function sha256Hex(str) {
+    const buf = new TextEncoder().encode(str);
+    const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function getCookie(name) {
+    const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+
+  function setCookie(name, val, maxAgeSec) {
+    try {
+      document.cookie = name + '=' + encodeURIComponent(val) + '; path=/; max-age=' + maxAgeSec + '; SameSite=Lax';
+    } catch (e) {}
+  }
+
+  function idbGet(key) {
+    return new Promise(resolve => {
+      try {
+        if (!window.indexedDB) return resolve(null);
+        const req = indexedDB.open('rw_key_guard_v1', 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
+        req.onsuccess = () => {
+          try {
+            const g = req.result.transaction('kv', 'readonly').objectStore('kv').get(key);
+            g.onsuccess = () => resolve(g.result || null);
+            g.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        };
+        req.onerror = () => resolve(null);
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function idbSet(key, val) {
+    try {
+      if (!window.indexedDB) return;
+      const req = indexedDB.open('rw_key_guard_v1', 1);
+      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
+      req.onsuccess = () => {
+        try { req.result.transaction('kv', 'readwrite').objectStore('kv').put(val, key); } catch (e) {}
+      };
+    } catch (e) {}
+  }
+
+  async function isVisitAlreadyBurned(visitSig) {
+    try {
+      const lsMap = JSON.parse(localStorage.getItem('rw_burned_visits') || '{}');
+      if (lsMap[visitSig]) return true;
+    } catch (e) {}
+    if (getCookie('rw_last_burn') === visitSig) return true;
+    const idbVal = await idbGet('burn_' + visitSig);
+    if (idbVal) return true;
+    return false;
+  }
+
+  async function burnVisitForever(visitSig) {
+    const now = Date.now();
+    try {
+      const lsMap = JSON.parse(localStorage.getItem('rw_burned_visits') || '{}');
+      lsMap[visitSig] = now;
+      localStorage.setItem('rw_burned_visits', JSON.stringify(lsMap));
+    } catch (e) {}
+    setCookie('rw_last_burn', visitSig, 86400 * 30);
+    idbSet('burn_' + visitSig, String(now));
+  }
+
+  // --- LAYER 4: 15-SECOND FOCUS-AWARE TIMER + REAL HUMAN TAP CHALLENGE ---
+  let remaining = WAIT_SECONDS;
+  let humanInteracted = false;
+  let challengeAnswer = 0;
+  let currentVisitSig = '';
+  let generatedKey = '';
+
+  ['pointerdown', 'touchstart', 'mousemove', 'keydown'].forEach(ev => {
+    window.addEventListener(ev, (e) => { if (e && e.isTrusted) humanInteracted = true; }, { passive: true, once: true });
   });
-}
 
-regenerateUniqueKey();
+  function setupHumanChallenge() {
+    const a = Math.floor(Math.random() * 8) + 2;
+    const b = Math.floor(Math.random() * 7) + 2;
+    challengeAnswer = a + b;
+    const wrong1 = challengeAnswer + (Math.random() > 0.5 ? 1 : 2);
+    const wrong2 = Math.max(1, challengeAnswer - (Math.random() > 0.5 ? 1 : 2));
+    const opts = [challengeAnswer, wrong1, wrong2].sort(() => Math.random() - 0.5);
+
+    document.getElementById('challengeQuestion').textContent = `🤖 Human Check: ${a} + ${b} = ? (Tap correct answer)`;
+    const wrap = document.getElementById('challengeOptions');
+    wrap.innerHTML = '';
+    opts.forEach(num => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ch-btn';
+      btn.textContent = String(num);
+      btn.addEventListener('click', (e) => {
+        if (!e.isTrusted) {
+          showBlocked("🚫 Bot Click Blocked", "Synthetic/bot click detect hua hai. Real browser me manual tap karein.");
+          return;
+        }
+        if (num !== challengeAnswer) {
+          document.getElementById('verifyStatus').textContent = "❌ Galat jawab! Dobara try karein.";
+          setupHumanChallenge();
+          return;
+        }
+        finalizeAndGenerateKey();
+      });
+      wrap.appendChild(btn);
+    });
+    document.getElementById('humanChallengeBox').style.display = 'block';
+  }
+
+  function randomNonce4() {
+    const arr = new Uint8Array(2);
+    crypto.getRandomValues(arr);
+    return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+
+  async function finalizeAndGenerateKey() {
+    const devId = (document.getElementById('deviceIdField').value || '').trim().toUpperCase();
+    if (!devId) {
+      document.getElementById('verifyStatus').textContent = "⚠️ Pehle upar apna Device ID paste karein!";
+      document.getElementById('deviceIdField').focus();
+      return;
+    }
+    try { localStorage.setItem('rw_last_device_id', devId); } catch (e) {}
+
+    // Double check visit wasn't burned already
+    if (await isVisitAlreadyBurned(currentVisitSig)) {
+      showBlocked("🚫 Link Already Used", "Yeh link pehle hi use ho chuka hai. Nayi key ke liye dobara ad complete karein.");
+      return;
+    }
+
+    // Burn this visit immediately so refresh/re-open can NEVER generate another key
+    await burnVisitForever(currentVisitSig);
+
+    const epochSec = Math.floor(Date.now() / 1000);
+    const tsHex = epochSec.toString(16).toUpperCase().padStart(8, '0');
+    const nonce = randomNonce4();
+    const payload = `${_s()}:${devId}:${tsHex}:${nonce}`;
+    const hashHex = (await sha256Hex(payload)).toUpperCase();
+    const sig = hashHex.slice(0, 8);
+
+    generatedKey = `RW-${tsHex}-${nonce}-${sig}`;
+    document.getElementById('accessKeyText').textContent = generatedKey;
+    document.getElementById('deepLinkBtn').href = `royalworld://unlock?key=${encodeURIComponent(generatedKey)}&b=${encodeURIComponent(batchParam)}`;
+
+    document.getElementById('verifyView').classList.add('hidden');
+    document.getElementById('keyView').classList.remove('hidden');
+
+    // Start live 5-minute key expiry countdown
+    let left = KEY_TTL_SECONDS;
+    const pill = document.getElementById('keyExpirePill');
+    const expTimer = setInterval(() => {
+      left--;
+      if (left <= 0) {
+        clearInterval(expTimer);
+        showBlocked("⏰ Key Expired", "5 minute poore ho gaye hain. Nayi key ke liye dobara ad complete karein.");
+        return;
+      }
+      const m = String(Math.floor(left / 60)).padStart(2, '0');
+      const s = String(left % 60).padStart(2, '0');
+      pill.textContent = `⏳ Expires in ${m}:${s} • Single Use`;
+    }, 1000);
+  }
+
+  window.copyKey = function () {
+    if (!generatedKey || !generatedKey.startsWith('RW-')) return;
+    navigator.clipboard.writeText(generatedKey).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = "✅ Key Copied! Ab App me Paste Karein";
+      setTimeout(() => { btn.textContent = "📋 Copy Unique Key"; }, 2500);
+    }).catch(() => {
+      alert("Key: " + generatedKey);
+    });
+  };
+
+  // --- BOOT SEQUENCE ---
+  (async function boot() {
+    const botErr = isBotEnvironment();
+    if (botErr) {
+      showBlocked("🚫 Bypass Bot Blocked", botErr);
+      return;
+    }
+
+    const refErr = verifyReferrerAndNavigation();
+    if (refErr) {
+      showBlocked("🚫 Direct / Reused Link Blocked", refErr);
+      return;
+    }
+
+    // Build unique signature for this exact ad-redirect visit (referrer + token + batch + 20h window)
+    const windowSlot = Math.floor(Date.now() / REUSE_COOLDOWN_MS);
+    currentVisitSig = (await sha256Hex(`${rawRef}|${urlToken}|${batchParam}|${urlDevId}|${windowSlot}`)).slice(0, 20);
+
+    if (await isVisitAlreadyBurned(currentVisitSig)) {
+      showBlocked("🚫 One-Time Link Already Used", "Is ad link se key pehle hi generate ho chuki hai. Dobara key lene ke liye naya ad complete karein.");
+      return;
+    }
+
+    // Setup Device ID field
+    let savedDev = urlDevId;
+    if (!savedDev) {
+      try { savedDev = (localStorage.getItem('rw_last_device_id') || '').trim().toUpperCase(); } catch (e) {}
+    } else {
+      try { localStorage.setItem('rw_last_device_id', savedDev); } catch (e) {}
+    }
+    const devInp = document.getElementById('deviceIdField');
+    devInp.value = savedDev;
+    if (urlDevId) document.getElementById('deviceInputWrap').style.display = 'none';
+
+    // Show Verification View & start 15s focus-aware countdown
+    document.getElementById('verifyView').classList.remove('hidden');
+    const circle = document.getElementById('timerCircle');
+    const prog = document.getElementById('verifyProg');
+    const status = document.getElementById('verifyStatus');
+    circle.textContent = String(remaining);
+
+    const tick = setInterval(() => {
+      if (document.hidden || !document.hasFocus()) {
+        status.textContent = "⏸️ Paused — Wapas isi screen par rahein";
+        return;
+      }
+      remaining--;
+      const pct = Math.round(((WAIT_SECONDS - remaining) / WAIT_SECONDS) * 100);
+      circle.textContent = String(Math.max(0, remaining));
+      prog.style.width = pct + '%';
+      status.textContent = remaining > 0
+        ? `Verifying session... (${remaining}s left)`
+        : "✅ Verified! Neeche Human Check complete karein:";
+
+      if (remaining <= 0) {
+        clearInterval(tick);
+        circle.textContent = "✓";
+        circle.style.borderColor = "var(--green)";
+        circle.style.color = "var(--green)";
+        setupHumanChallenge();
+      }
+    }, 1000);
+  })();
+})();
 </script>
 </body>
 </html>
