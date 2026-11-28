@@ -2,465 +2,622 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MATH SSC Ratio-6</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#070a12">
+<meta name="rw-theme-support" content="true">
+<title>MATH SSC Ratio-6 | RoyalWorld</title>
 <style>
-  * { box-sizing: border-box; overflow-wrap: break-word; }
+  :root {
+    --bg: #060811;
+    --panel: rgba(20, 26, 44, 0.56);
+    --panel2: rgba(15, 20, 35, 0.72);
+    --gold: #f0c45c;
+    --gold2: #f8df95;
+    --text: #f4f6fa;
+    --muted: #9aa8bd;
+    --line: rgba(255, 255, 255, 0.085);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --lg-blur: blur(24px) saturate(165%);
+    --blue: #6ea8ff;
+    --red: #ff5a5f;
+    --green: #2ecc71;
+  }
+  html.light {
+    --bg: #f2f5fb;
+    --panel: rgba(255, 255, 255, 0.78);
+    --panel2: rgba(255, 255, 255, 0.92);
+    --line: rgba(15, 23, 42, 0.085);
+    --line-strong: rgba(15, 23, 42, 0.16);
+  }
+  * { box-sizing: border-box; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; padding: 24px 16px 80px;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    background: #f4f5f7; color: #1c1e21;
+    margin: 0;
+    padding: 0 0 80px;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(232,185,72,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(56,189,248,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(99,102,241,0.10), transparent 70%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
   }
-  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
-  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
-  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+  html.light body {
+    color: #0f172a;
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(245,158,11,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(59,130,246,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(139,92,246,0.08), transparent 70%);
+  }
 
-  /* Sticky Top Bar */
+  /* Full-Width Sticky Liquid Glass Top Bar */
   #top-bar {
-    position: sticky; top: 10px; z-index: 30;
-    background: #0f172a; color: #fff; border-radius: 12px;
-    padding: 12px 16px; margin-bottom: 20px;
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    position: sticky; top: 0; z-index: 900; width: 100%;
+    background: rgba(10, 14, 26, 0.90);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    margin-bottom: 18px;
   }
-  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  html.light #top-bar {
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  .hdr-inner {
+    width: 100%; max-width: 860px; margin: 0 auto; padding: 10px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .rw-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .back-btn {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+    background: rgba(240,196,92,0.10); color: var(--gold2);
+    border: 1px solid rgba(240,196,92,0.38);
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease; padding: 0;
+  }
+  .back-btn:hover { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #0a0d14; border-color: transparent; }
+  html.light .back-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .rw-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #f8df95, #b88326);
+    color: #0a0d14; display: grid; place-items: center;
+    font-weight: 900; font-size: 15px;
+    box-shadow: 0 6px 18px rgba(240,196,92,0.25);
+    flex-shrink: 0;
+  }
+  .rw-brand-title { font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.15; white-space: nowrap; }
+  .rw-brand-sub { font-size: 10px; color: var(--gold2); opacity: 0.8; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+  html.light .rw-brand-title { color: #0f172a; }
+  html.light .rw-brand-sub { color: #b45309; }
+
+  .top-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .icon-pill-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(240,196,92,0.35); background: rgba(240,196,92,0.08);
+    color: var(--gold2); display: grid; place-items: center; cursor: pointer; transition: 0.2s;
+  }
+  html.light .icon-pill-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .top-pill {
+    border: 1px solid rgba(240,196,92,0.35); color: var(--gold2); background: rgba(240,196,92,0.08);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    white-space: nowrap;
+  }
+  html.light .top-pill { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
   #reset-btn {
-    background: #ef4444; color: #fff; border: none; border-radius: 8px;
-    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
-    transition: background .15s, transform .1s; white-space: nowrap;
+    background: rgba(255, 90, 95, 0.14); color: #ff8a8e;
+    border: 1px solid rgba(255, 90, 95, 0.45); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap; font-family: inherit;
   }
-  #reset-btn:hover { background: #dc2626; }
-  #reset-btn:active { transform: scale(0.97); }
+  #reset-btn:hover { background: #ff5a5f; color: #fff; border-color: #ff5a5f; }
+  html.light #reset-btn { color: #dc2626; border-color: rgba(220,38,38,0.35); background: rgba(239,68,68,0.10); }
 
-  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
-  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
-  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 10; }
 
+  /* Title Hero Card */
+  .hero-header {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 22px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+  }
+  html.light .hero-header { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  h1 { font-size: 1.3rem; margin: 0 0 6px; font-weight: 800; color: var(--gold2); line-height: 1.35; }
+  html.light h1 { color: #b45309; }
+  .meta { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+  html.light .meta { color: #475569; }
+
+  /* Branding */
+  .credit { color: var(--text); font-size: 0.88rem; font-weight: 700; margin-top: 10px; }
+  html.light .credit { color: #0f172a; }
+  .credit-foot { text-align: center; margin-top: 32px; color: var(--muted); font-size: 0.84rem; font-weight: 700; }
+  .credit a, .credit-foot a, .q-link a, .brand-gold { color: var(--gold2); font-weight: 700; text-decoration: none; }
+  html.light .credit a, html.light .credit-foot a, html.light .q-link a, html.light .brand-gold { color: #b45309; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.78rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* Question Cards */
+  .q {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s;
+  }
+  html.light .q { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  .q:hover { border-color: var(--line-strong); }
+  .q-head { font-size: 1.02rem; margin-bottom: 16px; line-height: 1.65; font-weight: 600; color: var(--text); }
+  html.light .q-head { color: #0f172a; }
+  .q-head p { margin: 0 0 6px; }
+  .q-num {
+    display: inline-block;
+    background: rgba(240, 196, 92, 0.14);
+    color: var(--gold2);
+    border: 1px solid rgba(240, 196, 92, 0.35);
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    margin-right: 8px;
+  }
+  html.light .q-num { color: #b45309; background: rgba(245,158,11,0.12); border-color: rgba(180,83,9,0.3); }
+
+  /* Options */
   .opts { display: flex; flex-direction: column; gap: 10px; }
   .opt {
     display: flex; align-items: flex-start; gap: 12px;
-    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
-    cursor: pointer; transition: all .2s ease; background: #fff;
+    border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    cursor: pointer; transition: all 0.2s ease; background: var(--panel2); color: var(--text);
   }
-  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
-  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
-  .opt-body p { margin: 0; }
+  html.light .opt { color: #0f172a; border-color: #cbd5e1; background: #f8fafc; }
+  .opt:hover { border-color: var(--gold); background: rgba(240,196,92,0.08); }
+  html.light .opt:hover { background: #f1f5f9; border-color: #d97706; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.15); cursor: pointer; accent-color: var(--gold); }
+  .opt-body p { margin: 0; line-height: 1.5; }
 
-  /* Post-Submit / Locked State Styles */
+  /* Post-Submit / Locked State */
   .q.locked .opt { cursor: default; }
-  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
-  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
-  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+  .q.locked .opt:hover { background: var(--panel2); border-color: var(--line); }
+  html.light .q.locked .opt:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: rgba(46, 204, 113, 0.16) !important; border-color: var(--green) !important; box-shadow: 0 0 0 1px var(--green); }
+  .q.locked .opt.wrong { background: rgba(255, 90, 95, 0.16) !important; border-color: var(--red) !important; }
 
-  /* Solutions initially hidden */
-  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
-  .sol.show { display: block; animation: fadeIn 0.4s ease; }
-  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
-  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
-
-  /* Branding */
-  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
-  .credit-foot { text-align: center; margin-top: 30px; }
-  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
-  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
-  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
-
-  /* UI Elements */
-  #submit-btn {
-    display: block; width: 100%; max-width: 400px; margin: 30px auto;
-    background: #1a73e8; color: white; border: none; border-radius: 12px;
-    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
-    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  /* Solutions */
+  .sol {
+    display: none; margin-top: 16px; padding: 16px;
+    border-top: 1px dashed var(--line);
+    border-left: 4px solid var(--gold);
+    background: rgba(8, 11, 18, 0.55);
+    border-radius: 12px;
   }
-  #submit-btn:hover { background: #1557b0; }
+  html.light .sol { background: #f8fafc; border-top-color: #e2e8f0; }
+  .sol.show { display: block; animation: fadeIn 0.35s ease; }
+  .sol-tag { font-weight: 800; color: var(--gold2); margin-bottom: 8px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.6px; }
+  html.light .sol-tag { color: #b45309; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.94rem; line-height: 1.55; color: #dbe4f0; }
+  html.light .sol-body p { color: #334155; }
+
+  /* Pill CTA Submit Button */
+  #submit-btn {
+    display: block; width: 100%; max-width: 420px; margin: 28px auto;
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #0a0d14; border: none; border-radius: 999px;
+    padding: 15px 24px; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(240, 196, 92, 0.32);
+    transition: filter 0.2s, transform 0.15s; font-family: inherit;
+  }
+  #submit-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
   #submit-btn:active { transform: scale(0.98); }
 
+  /* Result Card */
   #result-box {
-    display: none; background: #fff; border-radius: 12px; padding: 24px;
-    text-align: center; margin: 30px auto; max-width: 500px;
-    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: none;
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px; padding: 26px;
+    text-align: center; margin: 28px auto; max-width: 500px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
   }
-  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
-  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
-  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+  .res-title { font-size: 1.25rem; font-weight: 800; color: var(--gold2); margin-bottom: 8px; }
+  html.light .res-title { color: #b45309; }
+  .res-score { font-size: 2.6rem; font-weight: 900; color: var(--green); }
+  .res-msg { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-top: 10px; }
 
-  /* Custom Confirmation Modal */
-  .modal-backdrop {
-    display: none; position: fixed; inset: 0; z-index: 100;
-    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-card {
-    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
-    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-  }
-  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
-  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
-  .modal-actions { display: flex; gap: 10px; justify-content: center; }
-  .modal-btn {
-    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
-    border: none; cursor: pointer; transition: opacity .15s;
-  }
-  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
-  .modal-btn.confirm { background: #1a73e8; color: #fff; }
-  .modal-btn.danger { background: #ef4444; color: #fff; }
+  .rw-modal-bg { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.68); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 16px; }
+  .rw-modal-bg.open { display: flex; }
+  .rw-modal-card { background: var(--panel); backdrop-filter: var(--lg-blur); border: 1px solid var(--line); border-radius: 22px; max-width: 380px; width: 100%; padding: 22px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
+  html.light .rw-modal-card { background: #ffffff; border-color: #e2e8f0; color: #0f172a; }
 
+  @media (max-width: 600px) {
+    .hdr-inner { padding: 9px 12px; gap: 6px; }
+    .rw-brand-sub { display: none; }
+    .rw-brand-title { font-size: 14.5px; }
+    .top-pill { padding: 5px 9px; font-size: 11px; }
+    #reset-btn { padding: 5px 10px; font-size: 11px; }
+  }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+  .watermark { position: fixed; inset: 0; z-index: 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%23f0c45c%22%20fill-opacity%3D%220.07%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalWorld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
 </style>
 </head>
 <body>
 <div class="watermark" aria-hidden="true"></div>
-<div class="wrap">
-  <h1>MATH SSC Ratio-6</h1>
-  <div class="meta">Total Questions: 28</div>
-  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
-
   <div id="top-bar">
-    <span id="top-status">Questions: 28</span>
-    <button id="reset-btn" type="button">Reset Quiz</button>
+    <div class="hdr-inner">
+      <div class="rw-brand">
+        <button type="button" class="back-btn" id="quizBackBtn" title="Go Back" aria-label="Go Back">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="rw-logo">RW</div>
+        <div>
+          <div class="rw-brand-title">RoyalWorld</div>
+          <div class="rw-brand-sub">Premium Learning</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <button type="button" id="quizThemeBtn" class="icon-pill-btn" title="Dark / Light Mode" aria-label="Toggle Theme"></button>
+        <span class="top-pill" id="top-status">Q: 28</span>
+        <button id="reset-btn" type="button">↻ Reset</button>
+      </div>
+    </div>
+  </div>
+
+<div class="wrap">
+  <div class="hero-header">
+    <h1>MATH SSC Ratio-6</h1>
+    <div class="meta">Total Questions: 28 • Attempt &amp; Submit to View Score &amp; Solutions</div>
+    <div class="credit"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a></div>
   </div>
 
   <div id="quiz-container">
     
         <section class="q" id="q_0" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.1 What is the ratio of the mean proportional between 4.8 and 10.8 and the third proportional to 0.4 and 2.4?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>4.8 और 10.8 के बीच माध्य समानुपाती और 0.4 और 2.4 के बीच तीसरे समानुपाती का अनुपात क्या है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 2 : 3</p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 1 : 2</p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 3 : 2</p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 2 : 1</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 1 : 2</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 1 : 2</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_1" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.2 If 2x+1, x+2, 2 and 5 are in proportion, then what is the mean proportional between 3.5(1-x) and 8(1+x)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि 2x+1, x+2, 2 और 5 समानुपाती हैं, तो 3.5(1-x) और 8(1+x) का मध्यानुपाती ज्ञात कीजिये</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 5.5</p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 4.25</p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 5.25</p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 4.5</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 5.25</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 5.25</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_2" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.3 If four distinct positive numbers, a, b, c and d, in the order given are in proportion, then which of the following options is NOT correct?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि चार भिन्न धनात्मक संख्याएँ a, b, c और d दिए गए क्रम में समानुपाती हैं, तो निम्नलिखित में से कौन-सा विकल्प सही नहीं है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) b, a, d and c, in the order given are in proportion.</p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) c, d, b and a, in the order given are in proportion.</p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) d, c, b and a, in the order given are in proportion.</p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) a, c, b and d, in the order given are in proportion.</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) c, d, b and a, in the order given are in proportion.</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) c, d, b and a, in the order given are in proportion.</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_3" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.4 Find two numbers such that their mean proportional is 18 and the third proportion to them is 144.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दो ऐसी संख्याओ को ज्ञात करे जिनका औसत अनुपातिक 18 और तीसरा अनुपातिक 144 है|</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 6 and 42</p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 9 and 36</p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 3 and 18</p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 6 and 12</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 9 and 36</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 9 and 36</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_4" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.5 What number should be added to each of the numbers 103, 135, 110 and 144 so that the resulting numbers are in proportion?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>103, 135, 110 और 144 में प्रत्येक संख्या में कौनसी संख्या जोड़ी जानी चाहिए की जिसके परिणामस्वरूप प्राप्त संख्याएं समानुपात में हो?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 12</p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 15</p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 9</p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 6</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 9</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 9</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_5" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.6 When x is subtracted from each of 19, 28, 55 and 91, the numbers so obtained in this order are in proportion. What is the value of x?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>जब x को 19, 28, 55 और 91 में से प्रत्येक से घटाया जाता है, तो इस क्रम में प्राप्त संख्याएं समानुपात में होती हैं<br>x का मान ज्ञात करें?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 9</p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 5</p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 8</p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 7</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 7</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 7</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_6" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.7 What x is added to each of 2, 3, 30 and 35, then the numbers obtained in this order, are in proportion. What is the mean proportional between x+7 and (x-2)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>जब 2, 3, 30 और 35 में से प्रत्येक में x जोड़ा जाता है, तो इस क्रम में प्राप्त संख्याएं समानुपाती होती है। x+7 और (x-2) के बीच का माध्य समानुपाती क्या होगा?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 7</p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 4</p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 5</p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 6</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 6</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 6</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_7" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.8 When x is subtracted from each of the numbers 54, 49, 22 and 21, the numbers so obtained are in proportion. The ratio of 8x-25 to 7x-26 is:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संख्याओं 54, 49, 22 और 21 में से प्रत्येक से x को घटाने पर प्राप्त संख्याएं समानुपात में हैं<br>8x-25 और 7x-26 का अनुपात ज्ञात करें</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 5 : 4</p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 15 : 13</p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 29 : 24</p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 27 : 26</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 29 : 24</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 29 : 24</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_8" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.9 When x is added to each of the numbers 7, 11, 18 and 23, then the number so obtained are in proportion. What is the mean proportional between the (x-1) and (2x-10)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>जब x को 7, 11, 18 और 23 में से प्रत्येक में जोड़ा जाता है, तो प्राप्त संख्याएँ समानुपात में होती हैं। (x-1) और (2x-10) के बीच माध्य समानुपातिक क्या है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 68</p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 78</p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 98</p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 48</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 48</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 48</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_9" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.10 A varies directly as B and inversely as C. When A = 4/3 and C = 9/14, then B = 3/7. When A = 4√3 and B = 30, then C = ?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>A, B के अनुक्रमानुपाती और C के व्युत्क्रमानुपाती है। जब A = 4<br>3 और C = 9<br>14 है, तो B = 3<br>7 है, जब A = 4√3 और B = 30 है, तो C का मान ज्ञात कीजिए।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 5√3</p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 6√5</p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 6√3</p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 3√5</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 5√3</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 5√3</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_10" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.11 R varies directly as S and inversely as T. When R = 2/3 and T = 5/7 then S = 4/21. Find S when R = 3/4 and T = 1/9.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>R, S के अनुक्रमानुपाती और T के व्युत्क्रमानुपाती है। जब R = 2<br>3 और T = 5<br>7 तो S = 4<br>21 होता हैं। S का पता लगाएँ जब R = 3<br>4 और T = 1<br>9 हैं।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 1/15</p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 7/10</p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 3/5</p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 1/30</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 1/30</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 1/30</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_11" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.12 A varies jointly with B and C. A = 6 when B = 3 and C = 2. Find A when B = 5 and C = 7.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>A संयुक्त रूप से B और C का अनुक्रमानुपाती है। B = 3 और C = 2 होने पर A = 6 होता है<br>B = 5 और C = 7 होने पर, A का मान ज्ञात किजिए</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 17.5</p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 105</p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 35</p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 70</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 35</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 35</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_12" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.13 X varies directly as √Y. When Y = 20.25, X = 18. When X = 7.2, then Y = ?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>X, √Y के अनुक्रमानुपाती है। जब Y = 20.25 हो, तो X = 18 जब X = 7.2 हो, तो Y का मान ज्ञात कीजिए।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 4.84</p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 2.56</p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 1.96</p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 3.24</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 3.24</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 3.24</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_13" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.14 A varies directly as the positive square root of B, and inversely as the cube of C. If A = 15, when B = 27 and C = 2, then find B when A = 9 and C = 2.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>A, B के धनात्मक वर्गमूल के अनुक्रमानुपाती है, और C के घन के व्युत्क्रमानुपाती है। B = 27 और C = 2 होने पर A = 15 है, तो A = 9 और C = 2 होने पर, B ज्ञात कीजिए</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 28142</p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 243/25</p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 26437</p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 27551</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 243/25</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 243/25</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_14" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.15 'x' varies directly with the cube of 'y', and inversely with the square of 'z'. If x = 1/36 when y = 2 and z = 3, then what is the value of 800x when y = 3 and z = 5?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>'x', 'y' के घन के साथ सीधे समानुपाती है, और 'z' के वर्ग के साथ व्युत्क्रमानुपाती होता है। यदि x = 1<br>36 है जब y = 2 और z = 3 है, तो 800x का मान क्या है जब y = 3 और z = 5 है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 9/800</p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 27</p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 800/9</p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 9</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) 27</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) 27</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_15" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.16 M varies inversely as (N² + 3). If M = 3 when N = 3, then what will be the value of M when N² = 69?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>M, (N² + 3) के व्युत्क्रमानुपाती है। यदि M = 3 जब N = 3 हो, तो N² = 69 होने पर M का मान क्या होगा?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 1/2</p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 1</p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) √69</p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 1/4</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 1/2</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 1/2</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_16" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.17 A varies directly as B+18 and A = 108 when B = 36. Find the value of A when B = 68.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>A, B+18 के अनुक्रमानुपाती है और B = 36 होने पर, A = 108 होता है। A का मान ज्ञात कीजिए जब B = 68 हो।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 75</p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 86</p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 127</p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 172</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 172</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 172</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_17" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.18 The height of a tree varies as the square root of its age (between 5 to 17 yr). When the age of the tree is 9 yr, its height is 4 ft. What will be the height of the tree at the age of 16 yr?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक पेड़ की ऊंचाई उसकी उम्र के वर्गमूल (5 से 17 वर्ष के बीच) के अनुसार बदलती रहती है। अभी पेड़ की उम्र 9 साल है और उसकी ऊंचाई 4 फीट है। 16 साल की उम्र में पेड़ की ऊंचाई क्या होगी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 5 ft 4 inch</p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 5 ft 5 inch</p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 4 ft 4 inch</p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 4 ft 5 inch</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 5 ft 4 inch</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 5 ft 4 inch</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_18" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.19 The force (in pound-force) needed to keep a car from skidding on a curve varies directly with the weight of the car (in pounds) and the square of its speed (in miles per hour [mph]) and inversely with the radius (in feet) of the curve. Suppose 6125 pound-force is required to keep a 2750 pound car, travelling at a speed of 35 mph, from skidding on a curve of radius 550 feet. How much pound-force is then required to keep a 3600 pound car, travelling at a speed of 50 mph, from skidding on a curve of radius 750 feet?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक कार को एक कर्व (मोड) पर फिसलने से रोकने के लिए आवश्यक बल (पाउंड-बल में), कार के वजन (पाउंड में) तथा उसकी चाल के वर्ग मील प्रति घंटे [mph] में) के अनुक्रमानुपाती है और कर्व (मोड) की त्रिज्या (फुट में) के व्युत्क्रमानुपाती है। मान लीजिए कि 550 फीट त्रिज्या के कर्व (मोड) पर फिसलने से रोकने के लिए 35 mph की चाल से चलने वाली 2750 पाउंड की कार के लिए 6125 पाउंड- बल की आवश्यकता है। 50 mph की चाल से चलने वाली 3600 पाउंड की कार को 750 फीट त्रिज्या वाले कर्व (मोड) पर फिसलने से रोकने के लिए कितने पाउंड-बल की आवश्यकता होगी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 11960</p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 12150</p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 12240</p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 12000</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 12000</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 12000</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_19" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.20 If (x+y):(y+z):(z+x) = 7:9:13 for positive reals x, y, z, find x:y:z?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि धनात्मक वास्तविक x, y, z के लिए (x+y):(y+z):(z+x) = 7:9:13 है, तो x:y:z का मान कितना होगा?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 7:2:11</p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 5:4:8</p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 11:3:15</p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 13:9:7</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 11:3:15</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 11:3:15</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_20" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.21 If a+b : b+c : c+a = 5:7:6 and 2a-3b+4c = 66 then value of c will be?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि a+b : b+c : c+a = 5:7:6 और 2a-3b+4c = 66 तो c का मान कया होगा?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 12</p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 18</p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 24</p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 132</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 24</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 24</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_21" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.22 If a, b and c are positive number such that a²+b² : b²+c² : c²+a² = 34:61:45, then b-a : c-b : c-a = \_\_\_\_\_\_\_\_.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि a, b और c तीन ऐसी धनात्मक संख्याएं हैं कि a²+b² : b²+c² : c²+a² = 34:61:45 हैं तो b-a : c-b : c-a = \_\_\_\_\_\_\_\_</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 3 : 2 : 1</p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 3 : 1 : 2</p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 1 : 2 : 3</p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 2 : 1 : 3</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 2 : 1 : 3</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 2 : 1 : 3</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_22" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.23 A tank has a mixture of solutions A, B, and C in the respective ratio of 7:8:5. 40 litres of this mixture is drained out, and subsequently, 15 litres of solution A and 5 litres of solution C are added to the tank. If the resultant quantity of solution A is 25 litres less than the resultant quantity of solution B, what was the initial quantity of mixture in the tank (in litres)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक टैंक में A, B और C का मिश्रण 7:8:5 के अनुपात में है। इस मिश्रण का 40 लीटर निकाल दिया जाता है, और उसके बाद, टैंक में 15 लीटर घोल A और 5 लीटर घोल C डाला जाता है। यदि परिणामी घोल मे A की मात्रा घोल B की परिणामी मात्रा से 25 लीटर कम है, तो टैंक में मिश्रण की प्रारंभिक मात्रा (लीटर में) क्या थी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 840</p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 240</p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 890</p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 320</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 840</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 840</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_23" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.24 A container holds a mixture of Orange, Apple, and Guava juices in the ratio of 5:7:4 respectively. 24 litres of this mixture is taken out, and then 10 litres of orange juice and 6 litres of guava juice are added to the vessel. If the resultant quantity of apple juice is 14 litres more than the resultant quantity of orange juice, what was the initial quantity of mixture in the vessel (in litres)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक पात्र में क्रमशः संतरे, सेब और अमरूद के रस का मिश्रण 5:7:4 के अनुपात में है। इस मिश्रण के 24 लीटर को निकाल दिया जाता है, और फिर पात्र में 10 लीटर संतरे का रस और 6 लीटर अमरूद का रस डाला जाता है। यदि परिणामस्वरूप सेब के रस की मात्रा संतरे के रस से 14 लीटर अधिक है, तो पात्र में मिश्रण की प्रारंभिक मात्रा (लीटर में) क्या थी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 216</p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 210</p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 214</p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 235</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 216</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 216</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_24" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.25 Three years ago, the age of a person was six times the age of his younger brother. Eight years later, the age of the person will be three years less than twice the age of his younger brother. Find the present ages of the person and his younger brother.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>तीन वर्ष पहले, एक व्यक्ति की आयु उसके छोटे भाई की आयु की छह गुनी थी। आठ वर्ष बाद, व्यक्ति की आयु उसके छोटे भाई की आयु के दोगुने से तीन वर्ष कम होगी। व्यक्ति और उसके छोटे भाई की वर्तमान आयु ज्ञात करें।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 15 years and 5 years</p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 5 years and 15 years</p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 12 years and 4 years</p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 4 years and 12 years</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 15 years and 5 years</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 15 years and 5 years</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_25" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.26 The value of a stone is proportional to the square of its weight. A stone worth ₹1,20,000 is broken into two pieces in the ratio of 2:3. What is the total price of the two small stones?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किसी पत्थर का मान उसके भार के वर्ग के समानुपाती होता है| ₹1,20,000 मूल्य के एक पत्थर को 2:3 अनुपात में दो टुकड़ों में तोड़ा जाता है| दो छोटे पत्थरों का कुल मूल्य कितना है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹68,400</p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹62,400</p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹66,500</p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹65,400</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) ₹62,400</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) ₹62,400</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_26" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q27.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.27 The cost of a diamond varies directly as the square of its weight. Once, this diamond broke into four pieces with weights in the ratio of 4:3:2:1. When the pieces were sold, the merchant got ₹63,000 less than the price of the original unbroken diamond. Find the original price of the diamond.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक हीरे की कीमत उसके वजन के वर्ग के अनुक्रमानुपाती है। एक बार, यह हीरा वजन के 4:3:2:1 के अनुपात में चार टुकड़ों में टूट गया। जब टुकड़ों को बेचा गया, तो व्यापारी को उस हीरे की कीमत से ₹63,000 कम मिले। हीरे की मूल कीमत ज्ञात कीजिए।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_26" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹86,000</p></span></label><label class="opt"><input type="radio" name="opt_26" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹80,000</p></span></label><label class="opt"><input type="radio" name="opt_26" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹90,000</p></span></label><label class="opt"><input type="radio" name="opt_26" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹75,000</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) ₹90,000</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) ₹90,000</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_27" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q28.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.28 The sum of the ages of the 4 members of Sinha family is 140 years. 5 years ago the ages of the 4 members Nishu, Vicky, Mrs Sinha and Mr Sinha were in the ratio of 2:3:7:8. After how many years would Nishu be as old as the present age of his mother?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सिन्हा परिवार के 4 सदस्यों की आयु का योग 140 वर्ष है। 5 वर्ष पहले 4 सदस्यों निशु, विक्की, श्रीमती सिन्हा और श्री सिन्हा की आयु 2:3:7:8 के अनुपात में थी। कितने वर्ष बाद निशु की आयु उसकी माँ की वर्तमान आयु के बराबर होगी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_27" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 10 yrs</p></span></label><label class="opt"><input type="radio" name="opt_27" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 17 yrs</p></span></label><label class="opt"><input type="radio" name="opt_27" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 30 yrs</p></span></label><label class="opt"><input type="radio" name="opt_27" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 32 yrs</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) 30 yrs</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) 30 yrs</code></span></p></div>
           </div>
         
         </section>
   </div>
 
-  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+  <button id="submit-btn" type="button">SUBMIT QUIZ ✓</button>
 
   <div id="result-box">
     <div class="res-title" id="res-title">Quiz Completed!</div>
@@ -468,111 +625,94 @@
     <div class="res-msg" id="res-msg"></div>
   </div>
 
-  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
-</div>
-
-<!-- Custom Confirmation Modal -->
-<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
-  <div class="modal-card">
-    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
-    <p class="modal-text" id="modal-text"></p>
-    <div class="modal-actions">
-      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
-      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a> • RoyalWorld Premium Learning</footer>
+  <div id="rw-confirm-modal" class="rw-modal-bg" role="dialog" aria-modal="true">
+    <div class="rw-modal-card">
+      <h3 id="rw-m-title" style="margin:0 0 8px; font-size:1.1rem; color:var(--gold2);">Confirm</h3>
+      <p id="rw-m-text" style="margin:0 0 18px; font-size:0.92rem; color:var(--muted);"></p>
+      <div style="display:flex; gap:10px;">
+        <button type="button" id="rw-m-cancel" style="flex:1; padding:10px; border-radius:999px; border:1px solid var(--line-strong); background:transparent; color:var(--muted); font-weight:700; cursor:pointer;">Cancel</button>
+        <button type="button" id="rw-m-ok" style="flex:1; padding:10px; border-radius:999px; border:none; background:linear-gradient(135deg,#f8df95,#f0c45c); color:#0a0d14; font-weight:800; cursor:pointer;">Confirm</button>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
 (function() {
-  const TOTAL = 28;
-  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
 
-  const topStatus = document.getElementById('top-status');
-  const resetBtn = document.getElementById('reset-btn');
+  const themeBtn = document.getElementById('quizThemeBtn');
+  function applyRwTheme(isLight) {
+    document.documentElement.classList.toggle('light', !!isLight);
+    if (themeBtn) themeBtn.innerHTML = isLight ? SUN_SVG : MOON_SVG;
+  }
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      applyRwTheme(window.parent.document.documentElement.classList.contains('light'));
+    } else if (localStorage.getItem('rw_theme') === 'light') {
+      applyRwTheme(true);
+    } else {
+      applyRwTheme(false);
+    }
+  } catch (e) { applyRwTheme(false); }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function() {
+      const nextLight = !document.documentElement.classList.contains('light');
+      applyRwTheme(nextLight);
+      try { localStorage.setItem('rw_theme', nextLight ? 'light' : 'dark'); } catch (e) {}
+    });
+  }
+
+  window.addEventListener('message', function(ev) {
+    if (ev.data && ev.data.type === 'RW_SET_THEME') {
+      applyRwTheme(ev.data.theme === 'light');
+    }
+  });
+
+  const backBtn = document.getElementById('quizBackBtn');
+  if (backBtn) {
+    backBtn.addEventListener('click', function() {
+      try {
+        if (window.parent && window.parent !== window) {
+          if (typeof window.parent.closeTestRunner === 'function') {
+            window.parent.closeTestRunner();
+            return;
+          }
+          window.parent.postMessage({ type: 'RW_CLOSE_TEST' }, '*');
+          return;
+        }
+      } catch (e) {}
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = '/';
+    });
+  }
+
+  const TOTAL = 28;
+  const quizId = 'rw_quiz_' + encodeURIComponent(document.title || 'quiz').substring(0, 40);
+
   const submitBtn = document.getElementById('submit-btn');
+  const resetBtn = document.getElementById('reset-btn');
+  const topStatus = document.getElementById('top-status');
   const resultBox = document.getElementById('result-box');
   const resTitle = document.getElementById('res-title');
   const resScore = document.getElementById('res-score');
   const resMsg = document.getElementById('res-msg');
 
-  const confirmModal = document.getElementById('confirm-modal');
-  const modalTitle = document.getElementById('modal-title');
-  const modalText = document.getElementById('modal-text');
-  const modalCancel = document.getElementById('modal-cancel');
-  const modalOk = document.getElementById('modal-ok');
-
-  let pendingAction = null;
-
-  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
-    modalTitle.textContent = title;
-    modalText.textContent = text;
-    modalOk.textContent = okLabel;
-    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
-    pendingAction = onConfirm;
-    confirmModal.classList.add('open');
-  }
-
-  function closeConfirm() {
-    confirmModal.classList.remove('open');
-    pendingAction = null;
-  }
-
-  modalCancel.addEventListener('click', closeConfirm);
-  confirmModal.addEventListener('click', function(e) {
-    if (e.target === confirmModal) closeConfirm();
-  });
-  modalOk.addEventListener('click', function() {
-    const fn = pendingAction;
-    closeConfirm();
-    if (typeof fn === 'function') fn();
-  });
-
-  function clearAllInputs() {
-    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
-      input.checked = false;
-      input.disabled = false;
-    });
-  }
-
-  function resetQuiz() {
-    try {
-      localStorage.removeItem(quizId);
-    } catch (e) {
-      console.error("Could not clear localStorage:", e);
-    }
-
-    document.querySelectorAll('.q').forEach(function(q) {
-      q.classList.remove('locked');
-      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
-        input.checked = false;
-        input.disabled = false;
-      });
-      q.querySelectorAll('.opt').forEach(function(opt) {
-        opt.classList.remove('correct', 'wrong');
-      });
-      const sol = q.querySelector('.sol');
-      if (sol) sol.classList.remove('show');
-    });
-
-    if (resultBox) resultBox.style.display = 'none';
-    if (submitBtn) submitBtn.style.display = 'block';
-    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  document.querySelectorAll('.q input[type="radio"]').forEach(inp => { inp.checked = false; });
 
   function lockQuiz(scoreData) {
-    document.querySelectorAll('.q').forEach(function(q) {
+    document.querySelectorAll('.q').forEach(q => {
       q.classList.add('locked');
-      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
 
-      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
-        input.disabled = true;
-      });
+      q.querySelectorAll('input').forEach(input => { input.disabled = true; });
 
-      q.querySelectorAll('.opt').forEach(function(opt) {
-        const inputEl = opt.querySelector('input[type="radio"]');
-        const inputVal = inputEl.value;
+      q.querySelectorAll('.opt').forEach(opt => {
+        const input = opt.querySelector('input');
+        const inputVal = input.value;
         const isCorrectOption = correctVals.includes(inputVal);
 
         if (isCorrectOption) {
@@ -582,7 +722,7 @@
         }
 
         if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
-          inputEl.checked = true;
+          input.checked = true;
         }
       });
 
@@ -593,104 +733,110 @@
     if (submitBtn) submitBtn.style.display = 'none';
     if (resultBox) resultBox.style.display = 'block';
     if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
-    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = scoreData.score + ' / ' + TOTAL;
 
     if (scoreData.isPrevious) {
       if (resTitle) {
-        resTitle.textContent = 'Previous Attempt Loaded';
-        resTitle.style.color = '#1a73e8';
+        resTitle.textContent = 'Already Attempted!';
+        resTitle.style.color = 'var(--gold2)';
       }
-      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top if you want to attempt again.';
     } else {
       if (resTitle) {
         resTitle.textContent = 'Quiz Submitted Successfully!';
-        resTitle.style.color = '#10b981';
+        resTitle.style.color = '#2ecc71';
       }
-      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top anytime to re-attempt.';
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
     }
   }
 
-  function performSubmit() {
-    let finalScore = 0;
-    let userChoices = {};
+  let rwPendingFn = null;
+  const rwModal = document.getElementById('rw-confirm-modal');
+  function rwConfirm(title, text, onOk) {
+    document.getElementById('rw-m-title').textContent = title;
+    document.getElementById('rw-m-text').textContent = text;
+    rwPendingFn = onOk;
+    rwModal.classList.add('open');
+  }
+  document.getElementById('rw-m-cancel').addEventListener('click', () => { rwModal.classList.remove('open'); rwPendingFn = null; });
+  document.getElementById('rw-m-ok').addEventListener('click', () => { const fn = rwPendingFn; rwModal.classList.remove('open'); rwPendingFn = null; if (fn) fn(); });
 
-    document.querySelectorAll('.q').forEach(function(q) {
-      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
-      const selectedInput = q.querySelector('input[type="radio"]:checked');
+  function doResetQuiz() {
+    try { localStorage.removeItem(quizId); } catch (e) {}
 
-      if (selectedInput) {
-        const selectedVal = selectedInput.value;
-        userChoices[q.id] = selectedVal;
-        if (correctVals.includes(selectedVal)) {
-          finalScore++;
-        }
-      }
+    document.querySelectorAll('.q').forEach(q => {
+      q.classList.remove('locked');
+      q.querySelectorAll('input').forEach(input => {
+        input.disabled = false;
+        input.checked = false;
+      });
+      q.querySelectorAll('.opt').forEach(opt => {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
     });
 
-    const scoreData = {
-      score: finalScore,
-      total: TOTAL,
-      choices: userChoices,
-      timestamp: new Date().toISOString()
-    };
-
-    try {
-      localStorage.setItem(quizId, JSON.stringify(scoreData));
-    } catch (e) {
-      console.error("Could not save to localStorage:", e);
-    }
-
-    scoreData.isPrevious = false;
-    lockQuiz(scoreData);
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Q: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
-  let hasSavedAttempt = false;
+  if (resetBtn) resetBtn.addEventListener('click', () => rwConfirm('Reset Quiz?', 'Are you sure you want to reset this quiz and attempt again?', doResetQuiz));
+
   try {
     const savedData = localStorage.getItem(quizId);
     if (savedData) {
       const parsed = JSON.parse(savedData);
-      if (parsed && typeof parsed.score === 'number') {
-        parsed.isPrevious = true;
-        lockQuiz(parsed);
-        hasSavedAttempt = true;
-      }
+      parsed.isPrevious = true;
+      lockQuiz(parsed);
     }
-  } catch (e) {
-    console.error("Local storage error:", e);
-  }
+  } catch (e) {}
 
-  if (!hasSavedAttempt) {
-    clearAllInputs();
-  }
-
-  // 2. Handle Reset Button Click
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function() {
-      openConfirm(
-        'Reset Quiz?',
-        'This will clear all your answers and score so you can attempt the quiz again.',
-        'Yes, Reset',
-        true,
-        resetQuiz
-      );
-    });
-  }
-
-  // 3. Handle Submit Button Click (supports partial attempts)
   if (submitBtn) {
     submitBtn.addEventListener('click', function() {
       let attempted = 0;
-      document.querySelectorAll('.q').forEach(function(q) {
-        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      document.querySelectorAll('.q').forEach(q => {
+        if (q.querySelector('input:checked')) attempted++;
       });
 
       const msg = attempted < TOTAL
-        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
-        : 'Are you sure you want to submit your answers?';
+        ? 'You have only answered ' + attempted + ' out of ' + TOTAL + ' questions. Are you sure you want to submit?'
+        : 'Are you sure you want to submit your quiz?';
+      rwConfirm('Submit Quiz?', msg, function() {
+        let finalScore = 0;
+        let userChoices = {};
 
-      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+        document.querySelectorAll('.q').forEach(q => {
+          const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
+          const selectedInput = q.querySelector('input:checked');
+
+          if (selectedInput) {
+            const selectedVal = selectedInput.value;
+            userChoices[q.id] = selectedVal;
+            if (correctVals.includes(selectedVal)) finalScore++;
+          }
+        });
+
+        const scoreData = {
+          score: finalScore,
+          total: TOTAL,
+          choices: userChoices,
+          timestamp: new Date().toISOString()
+        };
+
+        try { localStorage.setItem(quizId, JSON.stringify(scoreData)); } catch (e) {}
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'RW_TEST_SCORE', score: finalScore, total: TOTAL }, '*');
+          }
+        } catch (e) {}
+
+        scoreData.isPrevious = false;
+        lockQuiz(scoreData);
+      });
     });
   }
 })();

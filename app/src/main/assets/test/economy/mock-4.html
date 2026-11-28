@@ -2,461 +2,618 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LECTURE-4 NATIONAL INCOME — Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#070a12">
+<meta name="rw-theme-support" content="true">
+<title>LECTURE-4 NATIONAL INCOME — Quiz | RoyalWorld</title>
 <style>
-  * { box-sizing: border-box; overflow-wrap: break-word; }
+  :root {
+    --bg: #060811;
+    --panel: rgba(20, 26, 44, 0.56);
+    --panel2: rgba(15, 20, 35, 0.72);
+    --gold: #f0c45c;
+    --gold2: #f8df95;
+    --text: #f4f6fa;
+    --muted: #9aa8bd;
+    --line: rgba(255, 255, 255, 0.085);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --lg-blur: blur(24px) saturate(165%);
+    --blue: #6ea8ff;
+    --red: #ff5a5f;
+    --green: #2ecc71;
+  }
+  html.light {
+    --bg: #f2f5fb;
+    --panel: rgba(255, 255, 255, 0.78);
+    --panel2: rgba(255, 255, 255, 0.92);
+    --line: rgba(15, 23, 42, 0.085);
+    --line-strong: rgba(15, 23, 42, 0.16);
+  }
+  * { box-sizing: border-box; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; padding: 24px 16px 80px;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    background: #f4f5f7; color: #1c1e21;
+    margin: 0;
+    padding: 0 0 80px;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(232,185,72,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(56,189,248,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(99,102,241,0.10), transparent 70%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
   }
-  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
-  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
-  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+  html.light body {
+    color: #0f172a;
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(245,158,11,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(59,130,246,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(139,92,246,0.08), transparent 70%);
+  }
 
-  /* Sticky Top Bar */
+  /* Full-Width Sticky Liquid Glass Top Bar */
   #top-bar {
-    position: sticky; top: 10px; z-index: 30;
-    background: #0f172a; color: #fff; border-radius: 12px;
-    padding: 12px 16px; margin-bottom: 20px;
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    position: sticky; top: 0; z-index: 900; width: 100%;
+    background: rgba(10, 14, 26, 0.90);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    margin-bottom: 18px;
   }
-  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  html.light #top-bar {
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  .hdr-inner {
+    width: 100%; max-width: 860px; margin: 0 auto; padding: 10px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .rw-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .back-btn {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+    background: rgba(240,196,92,0.10); color: var(--gold2);
+    border: 1px solid rgba(240,196,92,0.38);
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease; padding: 0;
+  }
+  .back-btn:hover { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #0a0d14; border-color: transparent; }
+  html.light .back-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .rw-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #f8df95, #b88326);
+    color: #0a0d14; display: grid; place-items: center;
+    font-weight: 900; font-size: 15px;
+    box-shadow: 0 6px 18px rgba(240,196,92,0.25);
+    flex-shrink: 0;
+  }
+  .rw-brand-title { font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.15; white-space: nowrap; }
+  .rw-brand-sub { font-size: 10px; color: var(--gold2); opacity: 0.8; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+  html.light .rw-brand-title { color: #0f172a; }
+  html.light .rw-brand-sub { color: #b45309; }
+
+  .top-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .icon-pill-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(240,196,92,0.35); background: rgba(240,196,92,0.08);
+    color: var(--gold2); display: grid; place-items: center; cursor: pointer; transition: 0.2s;
+  }
+  html.light .icon-pill-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .top-pill {
+    border: 1px solid rgba(240,196,92,0.35); color: var(--gold2); background: rgba(240,196,92,0.08);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    white-space: nowrap;
+  }
+  html.light .top-pill { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
   #reset-btn {
-    background: #ef4444; color: #fff; border: none; border-radius: 8px;
-    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
-    transition: background .15s, transform .1s; white-space: nowrap;
+    background: rgba(255, 90, 95, 0.14); color: #ff8a8e;
+    border: 1px solid rgba(255, 90, 95, 0.45); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap; font-family: inherit;
   }
-  #reset-btn:hover { background: #dc2626; }
-  #reset-btn:active { transform: scale(0.97); }
+  #reset-btn:hover { background: #ff5a5f; color: #fff; border-color: #ff5a5f; }
+  html.light #reset-btn { color: #dc2626; border-color: rgba(220,38,38,0.35); background: rgba(239,68,68,0.10); }
 
-  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
-  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
-  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 10; }
 
+  /* Title Hero Card */
+  .hero-header {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 22px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+  }
+  html.light .hero-header { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  h1 { font-size: 1.3rem; margin: 0 0 6px; font-weight: 800; color: var(--gold2); line-height: 1.35; }
+  html.light h1 { color: #b45309; }
+  .meta { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+  html.light .meta { color: #475569; }
+
+  /* Branding */
+  .credit { color: var(--text); font-size: 0.88rem; font-weight: 700; margin-top: 10px; }
+  html.light .credit { color: #0f172a; }
+  .credit-foot { text-align: center; margin-top: 32px; color: var(--muted); font-size: 0.84rem; font-weight: 700; }
+  .credit a, .credit-foot a, .q-link a, .brand-gold { color: var(--gold2); font-weight: 700; text-decoration: none; }
+  html.light .credit a, html.light .credit-foot a, html.light .q-link a, html.light .brand-gold { color: #b45309; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.78rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* Question Cards */
+  .q {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s;
+  }
+  html.light .q { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  .q:hover { border-color: var(--line-strong); }
+  .q-head { font-size: 1.02rem; margin-bottom: 16px; line-height: 1.65; font-weight: 600; color: var(--text); }
+  html.light .q-head { color: #0f172a; }
+  .q-head p { margin: 0 0 6px; }
+  .q-num {
+    display: inline-block;
+    background: rgba(240, 196, 92, 0.14);
+    color: var(--gold2);
+    border: 1px solid rgba(240, 196, 92, 0.35);
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    margin-right: 8px;
+  }
+  html.light .q-num { color: #b45309; background: rgba(245,158,11,0.12); border-color: rgba(180,83,9,0.3); }
+
+  /* Options */
   .opts { display: flex; flex-direction: column; gap: 10px; }
   .opt {
     display: flex; align-items: flex-start; gap: 12px;
-    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
-    cursor: pointer; transition: all .2s ease; background: #fff;
+    border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    cursor: pointer; transition: all 0.2s ease; background: var(--panel2); color: var(--text);
   }
-  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
-  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
-  .opt-body p { margin: 0; }
+  html.light .opt { color: #0f172a; border-color: #cbd5e1; background: #f8fafc; }
+  .opt:hover { border-color: var(--gold); background: rgba(240,196,92,0.08); }
+  html.light .opt:hover { background: #f1f5f9; border-color: #d97706; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.15); cursor: pointer; accent-color: var(--gold); }
+  .opt-body p { margin: 0; line-height: 1.5; }
 
-  /* Post-Submit / Locked State Styles */
+  /* Post-Submit / Locked State */
   .q.locked .opt { cursor: default; }
-  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
-  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
-  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+  .q.locked .opt:hover { background: var(--panel2); border-color: var(--line); }
+  html.light .q.locked .opt:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: rgba(46, 204, 113, 0.16) !important; border-color: var(--green) !important; box-shadow: 0 0 0 1px var(--green); }
+  .q.locked .opt.wrong { background: rgba(255, 90, 95, 0.16) !important; border-color: var(--red) !important; }
 
-  /* Solutions initially hidden */
-  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
-  .sol.show { display: block; animation: fadeIn 0.4s ease; }
-  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
-  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
-
-  /* Branding */
-  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
-  .credit-foot { text-align: center; margin-top: 30px; }
-  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
-  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
-  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
-
-  /* UI Elements */
-  #submit-btn {
-    display: block; width: 100%; max-width: 400px; margin: 30px auto;
-    background: #1a73e8; color: white; border: none; border-radius: 12px;
-    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
-    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  /* Solutions */
+  .sol {
+    display: none; margin-top: 16px; padding: 16px;
+    border-top: 1px dashed var(--line);
+    border-left: 4px solid var(--gold);
+    background: rgba(8, 11, 18, 0.55);
+    border-radius: 12px;
   }
-  #submit-btn:hover { background: #1557b0; }
+  html.light .sol { background: #f8fafc; border-top-color: #e2e8f0; }
+  .sol.show { display: block; animation: fadeIn 0.35s ease; }
+  .sol-tag { font-weight: 800; color: var(--gold2); margin-bottom: 8px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.6px; }
+  html.light .sol-tag { color: #b45309; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.94rem; line-height: 1.55; color: #dbe4f0; }
+  html.light .sol-body p { color: #334155; }
+
+  /* Pill CTA Submit Button */
+  #submit-btn {
+    display: block; width: 100%; max-width: 420px; margin: 28px auto;
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #0a0d14; border: none; border-radius: 999px;
+    padding: 15px 24px; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(240, 196, 92, 0.32);
+    transition: filter 0.2s, transform 0.15s; font-family: inherit;
+  }
+  #submit-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
   #submit-btn:active { transform: scale(0.98); }
 
+  /* Result Card */
   #result-box {
-    display: none; background: #fff; border-radius: 12px; padding: 24px;
-    text-align: center; margin: 30px auto; max-width: 500px;
-    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: none;
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px; padding: 26px;
+    text-align: center; margin: 28px auto; max-width: 500px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
   }
-  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
-  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
-  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+  .res-title { font-size: 1.25rem; font-weight: 800; color: var(--gold2); margin-bottom: 8px; }
+  html.light .res-title { color: #b45309; }
+  .res-score { font-size: 2.6rem; font-weight: 900; color: var(--green); }
+  .res-msg { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-top: 10px; }
 
-  /* Custom Confirmation Modal */
-  .modal-backdrop {
-    display: none; position: fixed; inset: 0; z-index: 100;
-    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-card {
-    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
-    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-  }
-  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
-  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
-  .modal-actions { display: flex; gap: 10px; justify-content: center; }
-  .modal-btn {
-    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
-    border: none; cursor: pointer; transition: opacity .15s;
-  }
-  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
-  .modal-btn.confirm { background: #1a73e8; color: #fff; }
-  .modal-btn.danger { background: #ef4444; color: #fff; }
+  .rw-modal-bg { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.68); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 16px; }
+  .rw-modal-bg.open { display: flex; }
+  .rw-modal-card { background: var(--panel); backdrop-filter: var(--lg-blur); border: 1px solid var(--line); border-radius: 22px; max-width: 380px; width: 100%; padding: 22px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
+  html.light .rw-modal-card { background: #ffffff; border-color: #e2e8f0; color: #0f172a; }
 
+  @media (max-width: 600px) {
+    .hdr-inner { padding: 9px 12px; gap: 6px; }
+    .rw-brand-sub { display: none; }
+    .rw-brand-title { font-size: 14.5px; }
+    .top-pill { padding: 5px 9px; font-size: 11px; }
+    #reset-btn { padding: 5px 10px; font-size: 11px; }
+  }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+  .watermark { position: fixed; inset: 0; z-index: 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%23f0c45c%22%20fill-opacity%3D%220.07%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalWorld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
 </style>
 </head>
 <body>
 <div class="watermark" aria-hidden="true"></div>
-<div class="wrap">
-  <h1>LECTURE-4 NATIONAL INCOME — Quiz</h1>
-  <div class="meta">Total Questions: 46</div>
-  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
-
   <div id="top-bar">
-    <span id="top-status">Questions: 46</span>
-    <button id="reset-btn" type="button">Reset Quiz</button>
+    <div class="hdr-inner">
+      <div class="rw-brand">
+        <button type="button" class="back-btn" id="quizBackBtn" title="Go Back" aria-label="Go Back">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="rw-logo">RW</div>
+        <div>
+          <div class="rw-brand-title">RoyalWorld</div>
+          <div class="rw-brand-sub">Premium Learning</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <button type="button" id="quizThemeBtn" class="icon-pill-btn" title="Dark / Light Mode" aria-label="Toggle Theme"></button>
+        <span class="top-pill" id="top-status">Q: 46</span>
+        <button id="reset-btn" type="button">↻ Reset</button>
+      </div>
+    </div>
+  </div>
+
+<div class="wrap">
+  <div class="hero-header">
+    <h1>LECTURE-4 NATIONAL INCOME — Quiz</h1>
+    <div class="meta">Total Questions: 46 • Attempt &amp; Submit to View Score &amp; Solutions</div>
+    <div class="credit"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a></div>
   </div>
 
   <div id="quiz-container">
     
         <section class="q" id="q_0" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The Human Development Index (HDI) uses logarithmic transformation for Gross National Income (GNI) per capita, and aims to:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मानव विकास सूचकांक (एचडीआई) प्रति व्यक्ति सकल राष्ट्रीय आय (जीएनआई) के लिए लघुगणकीय परिवर्तन का उपयोग करता है, और इसका लक्ष्य है:</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Reduce the impact of extremely high incomes. / <span style="font-family:'Nirmala UI'"><span>अत्यधिक उच्च आय के प्रभाव को कम करना।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Give more weight to higher incomes. / <span style="font-family:'Nirmala UI'"><span>उच्च आय को ज्यादा महत्व देना।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Exclude income from natural resource extraction. / <span style="font-family:'Nirmala UI'"><span>प्राकृतिक संसाधन निष्कर्षण से प्राप्त आय को छोड़ देना।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Adjust for inflation. / <span style="font-family:'Nirmala UI'"><span>मुद्रास्फीति के लिए समायोजन करना।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_1" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which indicator is used to measure the standard-of-living dimension of the Human Development Index (HDI)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मानव विकास सूचकांक (HDI) के जीवन स्तर के आयाम को मापने के लिए निम्नलिखित में से किस सूचक का उपयोग किया जाता है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Gross National Income (GNI) per capita Purchasing Power Parity (PPP) / <span style="font-family:'Nirmala UI'"><span>क्रय शक्ति समता (PPP) के आधार पर प्रति व्यक्ति सकल राष्ट्रीय आय (GNI)</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Gross Domestic Product (GDP) per capita Purchasing Power Parity (PPP) / <span style="font-family:'Nirmala UI'"><span>क्रय शक्ति समता (PPP) के आधार पर प्रति व्यक्ति सकल घरेलू उत्पाद (GDP)</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Net National Product (NNP) per capita Purchasing Power Parity (PPP) / <span style="font-family:'Nirmala UI'"><span>क्रय शक्ति समता (PPP) के आधार पर प्रति व्यक्ति शुद्ध राष्ट्रीय उत्पाद (NNP)</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Disposable income per capita Purchasing Power Parity (PPP) / <span style="font-family:'Nirmala UI'"><span>क्रय शक्ति समता (PPP) के आधार पर प्रति व्यक्ति प्रयोज्य आय</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_2" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>What is the formula for net investment?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>शुद्ध निवेश का सूत्र क्या है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Gross investment - taxes / <span style="font-family:'Nirmala UI'"><span>सकल निवेश - कर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Gross investment - interest expense / <span style="font-family:'Nirmala UI'"><span>सकल निवेश - ब्याज व्यय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Gross investment - depreciation / <span style="font-family:'Nirmala UI'"><span>सकल निवेश - मूल्यह्रास</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Gross investment - dividend / <span style="font-family:'Nirmala UI'"><span>सकल निवेश - लाभांश</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_3" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which country has the highest GDP in South Asia?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दक्षिण एशिया में सबसे ज्यादा जीडीपी किस देश की है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">India / <span style="font-family:'Nirmala UI'"><span>भारत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Pakistan / <span style="font-family:'Nirmala UI'"><span>पाकिस्तान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Bangladesh / <span style="font-family:'Nirmala UI'"><span>बांग्लादेश</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Sri Lanka / <span style="font-family:'Nirmala UI'"><span>श्रीलंका</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_4" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which of the following statement regarding nominal and real GDP (Gross Domestic Product) is correct?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सांकेतिक GDP (Gross Domestic Product) और वास्तविक GDP (Gross Domestic Product) के संबंध में निम्नलिखित में से कौन-सा कथन सही है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Real GDP is calculated using current-year prices whereas nominal GDP uses base-year prices. / <span style="font-family:'Nirmala UI'"><span>वास्तविक GDP की गणना चालू वर्ष की कीमतों का उपयोग करके की जाती है, जबकि सांकेतिक GDP आधार वर्ष की कीमतों का उपयोग करता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Real GDP and nominal GDP always remain equal in every accounting year. / <span style="font-family:'Nirmala UI'"><span>वास्तविक GDP और सांकेतिक GDP प्रत्येक लेखा वर्ष में सदैव समान रहते हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Real GDP removes the effect of price changes through constant-base-year prices. / <span style="font-family:'Nirmala UI'"><span>वास्तविक GDP, स्थिर आधार वर्ष की कीमतों के माध्यम से मूल्य परिवर्तनों के प्रभाव को हटाता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Real GDP excludes services while nominal GDP includes both goods and services. / <span style="font-family:'Nirmala UI'"><span>वास्तविक GDP में सेवाएँ शामिल नहीं होतीं, जबकि सांकेतिक GDP में वस्तुएँ और सेवाएँ दोनों शामिल होती हैं।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_5" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In the Human Development Index (HDI), the dimension of a decent standard of living is primarily measured by which of the following?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मानव विकास सूचकांक (HDI) में सभ्य जीवन स्तर के आयाम को मुख्य रूप से निम्नलिखित में से किसके द्वारा मापा जाता है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Access to Transportation (AT) per capita / <span style="font-family:'Nirmala UI'"><span>प्रति व्यक्ति परिवहन तक पहुँच (AT)</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Population Density (PD) per square kilometer / <span style="font-family:'Nirmala UI'"><span>प्रति वर्ग किलोमीटर जनसंख्या घनत्व (PD)</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Availability of Housing (AH) per household / <span style="font-family:'Nirmala UI'"><span>प्रति परिवार आवास की उपलब्धता (AH)</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Gross National Income (GNI) per capita / <span style="font-family:'Nirmala UI'"><span>प्रति व्यक्ति सकल राष्ट्रीय आय (GNI)</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_6" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which of the following statement regarding Net Domestic Product (NDP) at market prices is correct? (GDP =Gross Domestic Product)</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>बाजार मूल्य पर शुद्ध घरेलू उत्पाद (Net Domestic Product, NDP) के संबंध में निम्नलिखित में से कौन-सा कथन सही है? (GDP = सकल घरेलू उत्पाद)</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Net Domestic Product at market prices exceeds GDP at market prices by the amount of depreciation. / <span style="font-family:'Nirmala UI'"><span>बाजार मूल्य पर शुद्ध घरेलू उत्पाद, मूल्यह्रास (Depreciation) की राशि के बराबर बाजार मूल्य पर GDP से अधिक होता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Net Domestic Product at market prices equals GDP at market prices after deducting depreciation. / <span style="font-family:'Nirmala UI'"><span>बाजार मूल्य पर शुद्ध घरेलू उत्पाद, मूल्यह्रास (Depreciation) घटाने के बाद बाजार मूल्य पर GDP के बराबर होता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Net Domestic Product at market prices equals GDP at market prices after adding indirect taxes. / <span style="font-family:'Nirmala UI'"><span>बाजार मूल्य पर शुद्ध घरेलू उत्पाद, अप्रत्यक्ष कर (Indirect Taxes) जोड़ने के बाद बाजार मूल्य पर GDP के बराबर होता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Net Domestic Product at market prices excludes both depreciation and net factor income abroad. / <span style="font-family:'Nirmala UI'"><span>बाजार मूल्य पर शुद्ध घरेलू उत्पाद में मूल्यह्रास (Depreciation) तथा विदेशों से शुद्ध साधन आय (Net Factor Income from Abroad) दोनों शामिल नहीं होते हैं।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_7" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Who among the following is credited with making one of the earliest estimates of India's per capita income during the colonial period?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>औपनिवेशिक काल के दौरान भारत की प्रति व्यक्ति आय का सबसे पहला अनुमान लगाने का श्रेय निम्नलिखित में से किसे दिया जाता है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">B. R. Ambedkar / <span style="font-family:'Nirmala UI'"><span>बी. आर. अंबेडकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">P. C. Mahalanobis / <span style="font-family:'Nirmala UI'"><span>पी. सी. महालनोबिस</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Dadabhai Naoroji / <span style="font-family:'Nirmala UI'"><span>दादाभाई नौरोजी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Jawaharlal Nehru / <span style="font-family:'Nirmala UI'"><span>जवाहरलाल नेहरू</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_8" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In national income accounting, depreciation is subtracted from which of the following measures?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>राष्ट्रीय आय लेखांकन में, मूल्यह्रास को निम्नलिखित में से किस माप से घटाया जाता है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">GDP to get NDP / <span style="font-family:'Nirmala UI'"><span>जीडीपी से एनडीपी प्राप्त करने के लिए</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">GNP to get GDP / <span style="font-family:'Nirmala UI'"><span>जीएनपी से जीडीपी प्राप्त करने के लिए</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">NNP to get GNP / <span style="font-family:'Nirmala UI'"><span>एनएनपी से जीएनपी प्राप्त करने के लिए</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Personal income / <span style="font-family:'Nirmala UI'"><span>व्यक्तिगत आय</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_9" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>National income is:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>राष्ट्रीय आय है:</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Total savings of the economy / <span style="font-family:'Nirmala UI'"><span>अर्थव्यवस्था की कुल बचत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Income of the government / <span style="font-family:'Nirmala UI'"><span>सरकार की आय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Income of individuals only / <span style="font-family:'Nirmala UI'"><span>केवल व्यक्तियों की आय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Total value of goods and services produced in a country / <span style="font-family:'Nirmala UI'"><span>किसी देश में उत्पादित वस्तुओं और सेवाओं का कुल मूल्य</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_10" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>What is the difference between Gross National Product (GNP) and Gross Domestic Product (GDP)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सकल राष्ट्रीय उत्पाद (जीएनपी) और सकल घरेलू उत्पाद (जीडीपी) में क्या अंतर है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Income of a resident from investment abroad / <span style="font-family:'Nirmala UI'"><span>विदेश में निवेश से निवासी की आय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Depreciation / <span style="font-family:'Nirmala UI'"><span>मूल्यह्रास</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Consumption of capital / <span style="font-family:'Nirmala UI'"><span>पूंजी की खपत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Taxes / <span style="font-family:'Nirmala UI'"><span>कर</span></span></p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in"><b>Correct Answer:</b> A (Income of a resident from investment abroad)</p><p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span><b>सही उत्तर:</b></span></span> A (विदेश में निवेश से निवासी की आय)</p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_11" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The difference between potential GDP and actual GDP is known as —</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संभावित GDP और वास्तविक GDP के अंतर को क्या कहा जाता है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Output gap / <span style="font-family:'Nirmala UI'"><span>उत्पादन अंतर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Fiscal space / <span style="font-family:'Nirmala UI'"><span>राजकोषीय गुंजाइश</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Structural deficit / <span style="font-family:'Nirmala UI'"><span>संरचनात्मक घाटा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Budget surplus / <span style="font-family:'Nirmala UI'"><span>बजट अधिशेष</span></span></p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in"><b>Correct Answer:</b> A (Output gap)</p><p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span><b>सही उत्तर:</b></span></span> A (उत्पादन अंतर)</p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_12" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>What is the principal macroeconomic indicator used to measure the overall value of all final goods and services produced within India's borders?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत की सीमाओं के भीतर उत्पादित सभी अंतिम वस्तुओं और सेवाओं के समग्र मूल्य को मापने के लिए उपयोग किया जाने वाला प्रमुख समष्टि आर्थिक संकेतक क्या है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">GDP / <span style="font-family:'Nirmala UI'"><span>जीडीपी (GDP)</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">NSDP / <span style="font-family:'Nirmala UI'"><span>एनएसडीपी (NSDP)</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">CPI / <span style="font-family:'Nirmala UI'"><span>सीपीआई (CPI)</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">GNP / <span style="font-family:'Nirmala UI'"><span>जीएनपी (GNP)</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_13" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In 2025, India witnesses a significant surge in remittances from Non-Resident Indians (NRIs) and outbound profit repatriation by foreign companies. Which of the following best explains how these flows affect the relationship between Gross Domestic Product (GDP) and Gross National Product (GNP)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>2025 में भारत में अनिवासी भारतीयों (NRI) से प्रेषणों तथा विदेशी कंपनियों द्वारा लाभ पुनः प्रवर्तन में उल्लेखनीय वृद्धि देखी जाती है। निम्नलिखित में से कौन-सा कथन यह स्पष्ट करता है कि ये प्रवाह सकल घरेलू उत्पाद (GDP) और सकल राष्ट्रीय उत्पाद (GNP) के बीच संबंध को किस प्रकार प्रभावित करते हैं?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">GDP will increase and GNP will remain constant due to no change in domestic production / <span style="font-family:'Nirmala UI'"><span>GDP में वृद्धि होगी और GNP स्थिर रहेगा क्योंकि घरेलू उत्पादन में कोई परिवर्तन नहीं हुआ है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">GNP will exceed GDP as remittances (inflow) add to factor income from abroad, while repatriation (outflow) reduces GDP / <span style="font-family:'Nirmala UI'"><span>सकल राष्ट्रीय उत्पाद (GNP), सकल घरेलू उत्पाद (GDP) से अधिक होगा क्योंकि प्रवासी भारतीयों द्वारा भेजे गए धन (remittances) से कारक आय में वृद्धि होती है, जबकि देश से बाहर भेजी गई आय (repatriation) से GDP में कमी आती है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">GDP will exceed GNP as net factor income from abroad is negative due to higher profit outflows than remittance inflows / <span style="font-family:'Nirmala UI'"><span>सकल घरेलू उत्पाद (GDP), सकल राष्ट्रीय उत्पाद (GNP) से अधिक होगा क्योंकि विदेश से प्राप्त शुद्ध कारक आय नकारात्मक है, जो प्रेषण आगमनों की तुलना में मुनाफे की बहिर्गमन अधिक होने के कारण है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Both GDP and GNP will remain unaffected by external sector transactions / <span style="font-family:'Nirmala UI'"><span>जीडीपी (GDP) और जीएनपी (GNP) दोनों ही बाह्य क्षेत्रीय लेन-देन से अप्रभावित रहेंगे।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_14" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which of the following is NOT correct?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित में से कौन-सा सही नहीं है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Private Income = Factor income from net domestic product accruing to the private sector + National debt interest + Net factor income from abroad + Current transfers from government + Other net transfers from the rest of the world / <span style="font-family:'Nirmala UI'"><span>निजी आय = निजी क्षेत्र को प्राप्त होने वाले शुद्ध घरेलू उत्पाद से कारक आय + राष्ट्रीय ऋण ब्याज + विदेश से शुद्ध कारक आय + सरकार से वर्तमान हस्तांतरण + दुनिया के बाकी हिस्सों से अन्य शुद्ध हस्तांतरण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Net National Product at factor cost ≡ Net National Product at market prices – Net indirect taxes (Net indirect taxes ≡ Indirect taxes + Subsidies) / <span style="font-family:'Nirmala UI'"><span>कारक लागत पर शुद्ध राष्ट्रीय उत्पाद ≡ बाजार मूल्यों पर शुद्ध राष्ट्रीय उत्पाद - शुद्ध अप्रत्यक्ष कर (शुद्ध अप्रत्यक्ष कर ≡ अप्रत्यक्ष कर + सब्सिडी)</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">National Disposable Income = Net National Product at market prices + Other current transfers from the rest of the world / <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय प्रयोज्य आय = बाजार मूल्यों पर शुद्ध राष्ट्रीय उत्पाद + दुनिया के बाकी हिस्सों से अन्य वर्तमान हस्तांतरण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Personal Disposable Income (PDI) ≡ Personal Income – Personal tax payments – Non-tax payments / <span style="font-family:'Nirmala UI'"><span>व्यक्तिगत प्रयोज्य आय (PDI) ≡ व्यक्तिगत आय - व्यक्तिगत कर भुगतान - गैर-कर भुगतान</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_15" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>What is a transfer income?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्थानांतरण आय क्या है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Earned income / <span style="font-family:'Nirmala UI'"><span>अर्जित आय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Disposable income / <span style="font-family:'Nirmala UI'"><span>व्यय योग्य आय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Unearned income / <span style="font-family:'Nirmala UI'"><span>अनर्जित आय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Public income / <span style="font-family:'Nirmala UI'"><span>सार्वजनिक आय</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_16" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Personal disposable income refers to:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>व्यक्तिगत प्रयोज्य आय का तात्पर्य है:</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">personal income which is available for consumption and saving / <span style="font-family:'Nirmala UI'"><span>व्यक्तिगत आय जो उपभोग और बचत के लिए उपलब्ध है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">personal income plus direct taxes / <span style="font-family:'Nirmala UI'"><span>व्यक्तिगत आय प्लस प्रत्यक्ष कर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">payment to the government / <span style="font-family:'Nirmala UI'"><span>सरकार को भुगतान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">private income which is available for consumption and saving / <span style="font-family:'Nirmala UI'"><span>निजी आय जो उपभोग और बचत के लिए उपलब्ध है</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_17" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Expenditure on military, infrastructure and government institutions are examples of which of the following?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सैन्य, बुनियादी ढांचे और सरकारी संस्थानों पर व्यय निम्नलिखित में से किसके उदाहरण हैं?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Government final consumption expenditure / <span style="font-family:'Nirmala UI'"><span>सरकारी अंतिम उपभोग व्यय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Private final consumption expenditure / <span style="font-family:'Nirmala UI'"><span>निजी अंतिम उपभोग व्यय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Fixed capital expenditure / <span style="font-family:'Nirmala UI'"><span>निश्चित पूंजीगत व्यय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Government investment / <span style="font-family:'Nirmala UI'"><span>सरकारी निवेश</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_18" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which of the following best distinguishes Gross National Product (GNP) from Gross Domestic Product (GDP)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित में से कौन सकल राष्ट्रीय उत्पाद (जीएनपी) को सकल घरेलू उत्पाद (जीडीपी) से सर्वोत्तम रूप से अलग करता है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">GNP includes only exports while GDP includes imports / <span style="font-family:'Nirmala UI'"><span>जीएनपी में केवल निर्यात शामिल है जबकि जीडीपी में आयात शामिल है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">GNP accounts for net income from abroad, GDP does not / <span style="font-family:'Nirmala UI'"><span>जीएनपी विदेश से प्राप्त शुद्ध आय का प्रतिनिधित्व करता है, जीडीपी का नहीं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">GNP excludes production by foreign companies in India / <span style="font-family:'Nirmala UI'"><span>जीएनपी में भारत में विदेशी कंपनियों द्वारा किया गया उत्पादन शामिल नहीं है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">GDP includes depreciation while GNP does not / <span style="font-family:'Nirmala UI'"><span>सकल घरेलू उत्पाद में मूल्यह्रास शामिल है जबकि सकल राष्ट्रीय उत्पाद में मूल्यह्रास शामिल नहीं है</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_19" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>National income measured at constant prices is called:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्थिर कीमतों पर मापी गई राष्ट्रीय आय को क्या कहा जाता है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Real income / <span style="font-family:'Nirmala UI'"><span>वास्तविक आय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Nominal income / <span style="font-family:'Nirmala UI'"><span>सांकेतिक आय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Disposable income / <span style="font-family:'Nirmala UI'"><span>प्रयोज्य आय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Net factor income / <span style="font-family:'Nirmala UI'"><span>शुद्ध कारक आय</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_20" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In the context of Indian economy, which of the following is correct regarding Personal disposable Income (PDI)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय अर्थव्यवस्था के संदर्भ में, व्यक्तिगत प्रयोज्य आय (PDI) के संबंध में निम्नलिखित में से कौन सा सही है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">PDI = Personal Income - Personal tax payments + Non-tax payments / <span style="font-family:'Nirmala UI'"><span>PDI = व्यक्तिगत आय - व्यक्तिगत कर भुगतान + गैर-कर भुगतान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">PDI = Personal Income - Personal tax payments - Non-tax payments / <span style="font-family:'Nirmala UI'"><span>PDI = व्यक्तिगत आय - व्यक्तिगत कर भुगतान - गैर-कर भुगतान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">PDI = National Income - Personal tax payments + Non-tax payments / <span style="font-family:'Nirmala UI'"><span>PDI = राष्ट्रीय आय - व्यक्तिगत कर भुगतान + गैर-कर भुगतान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">PDI = National Income - Personal tax payments - Non-tax payments / <span style="font-family:'Nirmala UI'"><span>PDI = राष्ट्रीय आय - व्यक्तिगत कर भुगतान - गैर-कर भुगतान</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_21" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>The real gross domestic product (GDP) is calculated in a way such that, the goods and services are evaluated at ______.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>वास्तविक सकल देशीय उत्पाद (जीडीपी) की गणना इस प्रकार की जाती है कि, वस्तुओं और सेवाओं का मूल्यांकन ______ पर किया जाता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">some constant set of prices / <span style="font-family:'Nirmala UI'"><span>कीमतों के कुछ स्थिर समुच्चय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">prices set by world trade organisation / <span style="font-family:'Nirmala UI'"><span>विश्व व्यापार संगठन द्वारा निर्धारित मूल्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">prices set by International monetary fund / <span style="font-family:'Nirmala UI'"><span>अंतर्राष्ट्रीय मुद्रा कोष द्वारा निर्धारित मूल्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">the lowest prices observed in the economy / <span style="font-family:'Nirmala UI'"><span>अर्थव्यवस्था में देखी गई सबसे कम कीमतें</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_22" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In India, what was the share of industrial sector in GDP in 1950-1951?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत में, 1950-1951 में सकल घरेलू उत्पाद में औद्योगिक क्षेत्र का हिस्सा कितना था?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">5% / <span style="font-family:'Nirmala UI'"><span></span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">13% / <span style="font-family:'Nirmala UI'"><span></span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">50% / <span style="font-family:'Nirmala UI'"><span></span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">65% / <span style="font-family:'Nirmala UI'"><span></span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_23" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which of the following is NOT an example of transfer payments given by the government to the households?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित में से कौन सा सरकार द्वारा परिवारों को दिए जाने वाले अंतरण अदायगी का उदाहरण नहीं है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Pensions / <span style="font-family:'Nirmala UI'"><span>पेंशन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Interest of National debt / <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय ऋण का ब्याज</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Scholarship / <span style="font-family:'Nirmala UI'"><span>छात्रवृत्ति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Prize / <span style="font-family:'Nirmala UI'"><span>पुरस्कार</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_24" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>GDP at current prices is calculated using:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>वर्तमान कीमतों पर GDP की गणना किसका उपयोग करके की जाती है:</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Constant base-year prices / <span style="font-family:'Nirmala UI'"><span>स्थिर आधार-वर्ष कीमतें</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Prices of the current year / <span style="font-family:'Nirmala UI'"><span>चालू वर्ष की कीमतें</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">International market rates / <span style="font-family:'Nirmala UI'"><span>अंतर्राष्ट्रीय बाजार दरें</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Wholesale price index / <span style="font-family:'Nirmala UI'"><span>थोक मूल्य सूचकांक</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_25" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>What does "per capita income" refer to in economic terms?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>आर्थिक शब्दों में "प्रति व्यक्ति आय" का क्या मतलब है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Average family income / <span style="font-family:'Nirmala UI'"><span>औसत पारिवारिक आय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Total income of a country / <span style="font-family:'Nirmala UI'"><span>किसी देश की कुल आय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Total income divided by population / <span style="font-family:'Nirmala UI'"><span>कुल आय को जनसंख्या से भाग देने पर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Government income / <span style="font-family:'Nirmala UI'"><span>सरकारी आय</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_26" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q27.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which of the following components is excluded from Gross Domestic Product?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित में से कौन सा घटक सकल घरेलू उत्पाद से बाहर रखा गया है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_26" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Imports / <span style="font-family:'Nirmala UI'"><span>आयात</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Net exports / <span style="font-family:'Nirmala UI'"><span>शुद्ध निर्यात</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Government spending / <span style="font-family:'Nirmala UI'"><span>सरकारी खर्च</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Investment / <span style="font-family:'Nirmala UI'"><span>निवेश</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_27" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q28.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which of the following will increase the Gross Domestic Product but not the Gross National Product of a country?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित में से कौन-सा किसी देश के सकल घरेलू उत्पाद में वृद्धि करेगा लेकिन सकल राष्ट्रीय उत्पाद में नहीं?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_27" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Interest received from foreign government bonds / <span style="font-family:'Nirmala UI'"><span>विदेशी सरकारी बांडों से प्राप्त ब्याज</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Profits of domestic companies earned abroad / <span style="font-family:'Nirmala UI'"><span>घरेलु कंपनियों द्वारा विदेशों में अर्जित लाभ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Profits earned by a foreign company operating within the country / <span style="font-family:'Nirmala UI'"><span>देश के भीतर संचालित किसी विदेशी कंपनी द्वारा अर्जित लाभ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Increase in remittances from abroad / <span style="font-family:'Nirmala UI'"><span>विदेश से धन प्रेषण में वृद्धि</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_28" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q29.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>What does GDP measure?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>GDP क्या मापती है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_28" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">The total income of all citizens / <span style="font-family:'Nirmala UI'"><span>सभी नागरिकों की कुल आय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">The total value of final goods and services produced in a country / <span style="font-family:'Nirmala UI'"><span>एक देश में उत्पादित अंतिम वस्तुओं और सेवाओं का कुल मूल्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">The total savings in a country / <span style="font-family:'Nirmala UI'"><span>एक देश में कुल बचत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">The total exports of a country / <span style="font-family:'Nirmala UI'"><span>किसी देश का कुल निर्यात</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_29" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q30.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>What is a key factor considered in the World Happiness Report's ranking?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>विश्व प्रसन्नता रिपोर्ट की रैंकिंग में मुख्य कारक क्या माना जाता है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_29" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Military Strength / <span style="font-family:'Nirmala UI'"><span>सैन्य शक्ति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">GDP per capita / <span style="font-family:'Nirmala UI'"><span>प्रति व्यक्ति जी डी पी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Internet Speed / <span style="font-family:'Nirmala UI'"><span>इंटरनेट स्पीड</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Forest Cover / <span style="font-family:'Nirmala UI'"><span>वन आवरण</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_30" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q31.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which sector's share in GDP increased significantly by 1990, reflecting a shift in the Indian economy?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>1990 तक GDP में किस क्षेत्र की हिस्सेदारी में उल्लेखनीय वृद्धि हुई, जो भारतीय अर्थव्यवस्था में बदलाव को दर्शाती है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_30" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Services / <span style="font-family:'Nirmala UI'"><span>सेवाएं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Agriculture / <span style="font-family:'Nirmala UI'"><span>कृषि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Industry / <span style="font-family:'Nirmala UI'"><span>उद्योग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Mining / <span style="font-family:'Nirmala UI'"><span>खनन</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_31" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q32.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which of the following statements is/are correct? I. Intermediate goods are goods used as inputs in the production of other goods II. Capital goods are durable goods used in production that do not get transformed into the final product.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित में से कौन सा सही है/हैं? कथन I: मध्यवर्ती वस्तुएँ वे वस्तुएँ हैं जिनका उपयोग अन्य वस्तुओं के उत्पादन में इनपुट के रूप में किया जाता है कथन II: पूंजीगत वस्तुएँ उत्पादन में उपयोग की जाने वाली टिकाऊ वस्तुएँ हैं जो अंतिम उत्पाद में परिवर्तित नहीं होती हैं।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_31" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Both statements I and II are correct / <span style="font-family:'Nirmala UI'"><span>कथन I और II दोनों सही हैं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Both statements I and II are incorrect / <span style="font-family:'Nirmala UI'"><span>कथन I और II दोनों गलत हैं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Statement I is correct, Statement II is incorrect / <span style="font-family:'Nirmala UI'"><span>कथन I सही है, कथन II गलत है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Statement I is incorrect, Statement II is correct / <span style="font-family:'Nirmala UI'"><span>कथन I गलत है, कथन II सही है</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_32" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q33.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>What has been the trend in India’s per capita income since the 1991 reforms?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>1991 के सुधारों के बाद से भारत की प्रति व्यक्ति आय में क्या रुझान रहा है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_32" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">No significant change / <span style="font-family:'Nirmala UI'"><span>कोई महत्वपूर्ण परिवर्तन नहीं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Constant decline / <span style="font-family:'Nirmala UI'"><span>निरंतर गिरावट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Fluctuating without a pattern / <span style="font-family:'Nirmala UI'"><span>बिना किसी निश्चित पैटर्न के उतार-चढ़ाव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Gradual increase / <span style="font-family:'Nirmala UI'"><span>धीरे-धीरे वृद्धि</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_33" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q34.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which sector dominated India's national income before independence?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्वतंत्रता से पहले भारत की राष्ट्रीय आय में किस क्षेत्र का प्रभुत्व था?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_33" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Industry / <span style="font-family:'Nirmala UI'"><span>उद्योग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Agriculture / <span style="font-family:'Nirmala UI'"><span>कृषि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Trade and transport / <span style="font-family:'Nirmala UI'"><span>व्यापार और परिवहन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Banking / <span style="font-family:'Nirmala UI'"><span>बैंकिंग</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_34" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q35.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which of the following statements regarding the estimation of India’s national and per capita income during the colonial rule is correct?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>औपनिवेशिक शासन के दौरान भारत की राष्ट्रीय और प्रति व्यक्ति आय के आकलन के संबंध में निम्नलिखित में से कौन सा कथन सही है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_34" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">The colonial government never made any sincere attempt to estimate India’s national and per capita income. / <span style="font-family:'Nirmala UI'"><span>औपनिवेशिक सरकार ने भारत की राष्ट्रीय और प्रति व्यक्ति आय का अनुमान लगाने का कभी कोई ईमानदार प्रयास नहीं किया।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">The colonial government estimated India’s national and per capita income sincerely every year. / <span style="font-family:'Nirmala UI'"><span>औपनिवेशिक सरकार ने हर साल ईमानदारी से भारत की राष्ट्रीय और प्रति व्यक्ति आय का अनुमान लगाया।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">The colonial government estimated India’s per capita income but ignored national income. / <span style="font-family:'Nirmala UI'"><span>औपनिवेशिक सरकार ने भारत की प्रति व्यक्ति आय का अनुमान लगाया लेकिन राष्ट्रीय आय को नजरअंदाज कर दिया।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">The colonial government estimated India’s national income but ignored per capita income. / <span style="font-family:'Nirmala UI'"><span>औपनिवेशिक सरकार ने भारत की राष्ट्रीय आय का अनुमान लगाया लेकिन प्रति व्यक्ति आय को नजरअंदाज कर दिया।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_35" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q36.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Equilibrium national income occurs where aggregate supply _______</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संतुलन राष्ट्रीय आय तब होती है जब कुल आपूर्ति _______</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_35" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">equals aggregate consumption / <span style="font-family:'Nirmala UI'"><span>कुल खपत के बराबर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">equals aggregate demand / <span style="font-family:'Nirmala UI'"><span>कुल मांग के बराबर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">equals aggregate production / <span style="font-family:'Nirmala UI'"><span>कुल उत्पादन के बराबर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">equals aggregate expenditure / <span style="font-family:'Nirmala UI'"><span>कुल व्यय के बराबर</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_36" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q37.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which multiplier theory states that the economy will flourish the more the government spends?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कौन सा गुणक सिद्धांत कहता है कि सरकार जितना अधिक खर्च करेगी, अर्थव्यवस्था उतनी ही अधिक समृद्ध होगी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_36" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Earning Multiplier / <span style="font-family:'Nirmala UI'"><span>आय गुणक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Fiscal Multiplier / <span style="font-family:'Nirmala UI'"><span>राजकोषीय गुणक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Keynesian Multiplier / <span style="font-family:'Nirmala UI'"><span>कीनेसियन गुणक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Investment Multiplier / <span style="font-family:'Nirmala UI'"><span>निवेश गुणक</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_37" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q38.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which of the following options is a final good in the context of Indian economy?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय अर्थव्यवस्था के संदर्भ में निम्नलिखित में से कौन सा अंतिम वस्तु है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_37" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Sugar / <span style="font-family:'Nirmala UI'"><span>चीनी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Wheat / <span style="font-family:'Nirmala UI'"><span>गेहूँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Biscuits / <span style="font-family:'Nirmala UI'"><span>बिस्कुट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Flour / <span style="font-family:'Nirmala UI'"><span>आटा</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_38" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q39.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>We should consider the value of final goods only while estimating GDP because:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>GDP का अनुमान लगाते समय केवल अंतिम वस्तुओं के मूल्य पर विचार करना चाहिए क्योंकि:</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_38" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">it increases the cost / <span style="font-family:'Nirmala UI'"><span>यह लागत बढ़ाता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">the value of intermediate goods includes the value of final goods / <span style="font-family:'Nirmala UI'"><span>मध्यवर्ती वस्तुओं के मूल्य में अंतिम वस्तुओं का मूल्य शामिल होता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">It promotes production process in the economy. / <span style="font-family:'Nirmala UI'"><span>यह अर्थव्यवस्था में उत्पादन प्रक्रिया को बढ़ावा देता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">the value of final goods already includes the value of intermediate goods / <span style="font-family:'Nirmala UI'"><span>अंतिम वस्तुओं के मूल्य में पहले से ही मध्यवर्ती वस्तुओं का मूल्य शामिल होता है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_39" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q40.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In India, National Income is computed by:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत में राष्ट्रीय आय की गणना निम्न द्वारा की जाती है:</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_39" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">NITI Aayog / <span style="font-family:'Nirmala UI'"><span>नीति आयोग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Central Statistical Organisation / <span style="font-family:'Nirmala UI'"><span>केंद्रीय सांख्यिकी संगठन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Ministry of Finance / <span style="font-family:'Nirmala UI'"><span>वित्त मंत्रित्व</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">National Sample Survey Office / <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय नमूना सर्वेक्षण कार्यालय</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_40" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q41.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Personal Disposable Income is the part of the aggregate income which belongs to the ________.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>वैयक्तिक प्रयोज्य आय कुल आय का वह हिस्सा है जो ________ से संबंधित है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_40" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">households / <span style="font-family:'Nirmala UI'"><span>घरेलू क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_40" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">firm / <span style="font-family:'Nirmala UI'"><span>फर्म</span></span></p></span></label><label class="opt"><input type="radio" name="opt_40" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">government / <span style="font-family:'Nirmala UI'"><span>सरकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_40" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">foreign banks / <span style="font-family:'Nirmala UI'"><span>विदेशी बैंकों</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_41" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q42.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In the context of Indian economy, which of the following is included in the factor cost?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय अर्थव्यवस्था के संदर्भ में, निम्नलिखित में से किसे कारक लागत में शामिल किया जाता है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_41" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Production taxes only / <span style="font-family:'Nirmala UI'"><span>केवल उत्पादन कर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Only the payment to factors of production / <span style="font-family:'Nirmala UI'"><span>केवल उत्पादन के कारकों का भुगतान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Product tax only / <span style="font-family:'Nirmala UI'"><span>केवल उत्पाद कर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Both the product and production taxes / <span style="font-family:'Nirmala UI'"><span>उत्पाद और उत्पादन कर दोनों</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_42" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q43.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which of the following statement regarding income is correct? I. Out of private income, what finally reaches the households is known as personal income. II. The total national income of the country is composed of two parts private income and public income.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>आय के संदर्भ में निम्नलिखित में से कौन सा कथन सही है? II. निजी आय में से जो अंततः घरेलू क्षेत्र तक पहुँचता है उसे वैयक्तिक आय कहते हैं। ।।. देश की कुल राष्ट्रीय आय दो भागों निजी आय और सार्वजनिक आय से बनी होती है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_42" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Only I / <span style="font-family:'Nirmala UI'"><span>केवल ।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Only II / <span style="font-family:'Nirmala UI'"><span>केवल ।।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Both I and II / <span style="font-family:'Nirmala UI'"><span>। और ।। दोनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Neither I nor II / <span style="font-family:'Nirmala UI'"><span>न तो। और न ही ॥</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_43" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q44.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>In the context of wear and tear in production process, the replacement investment is same as__________.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>उत्पादन प्रक्रिया में टूट-फूट के संदर्भ में, प्रतिस्थापन निवेश_______ के समान होता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_43" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">depreciation of capital / <span style="font-family:'Nirmala UI'"><span>पूंजी का मूल्यह्रास</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">subsidy given by government / <span style="font-family:'Nirmala UI'"><span>सरकार द्वारा दी जाने वाली सब्सिडी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">wage of total staffs / <span style="font-family:'Nirmala UI'"><span>कुल कर्मचारियों का वेतन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">entrepreneurship cost / <span style="font-family:'Nirmala UI'"><span>उद्यमिता लागत</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_44" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q45.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which of the following is usually excluded when measuring a country's Gross Domestic Product (GDP)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किसी देश के सकल घरेलू उत्पाद (जीडीपी) को मापते समय आमतौर पर निम्नलिखित में से किसे बाहर रखा जाता है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_44" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Consumer spending on final goods and services. / <span style="font-family:'Nirmala UI'"><span>अंतिम वस्तुओं और सेवाओं पर उपभोक्ता व्यय।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Government expenditure on public services. / <span style="font-family:'Nirmala UI'"><span>सार्वजनिक सेवाओं पर सरकारी व्यय।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">The value of intermediate goods used in production. / <span style="font-family:'Nirmala UI'"><span>उत्पादन में प्रयुक्त मध्यवर्ती वस्तुओं का मूल्य।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Net exports (Exports - Imports). / <span style="font-family:'Nirmala UI'"><span>शुद्ध निर्यात (निर्यात - आयात)।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_45" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q46.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Read the below statements marked as Assertion (A) and Reason (R). Mark the correct option: Assertion (A): GDP doesn't really tell the whole story when it comes to how well people in a country are actually doing. Reason (R): That's mainly because it doesn't take into account stuff like wear and tear of machines, pollution, or even how the money is divided among people.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नीचे दिए गए कथनों को अभिकथन (A) और कारण (R) के रूप में चिह्नित करें। सही विकल्प चुनें: अभिकथन (A): जब किसी देश के लोगों की वास्तविक स्थिति की बात आती है, तो सकल घरेलू उत्पाद (GDP) वास्तव में पूरी कहानी नहीं बताता है। कारण (R): ऐसा मुख्यतः इसलिए है क्योंकि यह मशीनों की टूट-फूट, प्रदूषण, या यहाँ तक कि लोगों के बीच धन के वितरण जैसी बातों को ध्यान में नहीं रखता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_45" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Both A and R are true, and R is the correct explanation of A. / <span style="font-family:'Nirmala UI'"><span>A और R दोनों सत्य हैं, तथा R, A का सही स्पष्टीकरण है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_45" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">Both A and R are true, but R is not the correct explanation of A. / <span style="font-family:'Nirmala UI'"><span>A और R दोनों सत्य हैं, लेकिन R, A का सही स्पष्टीकरण नहीं है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_45" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">A is true, but R is false. / <span style="font-family:'Nirmala UI'"><span>A सत्य है, लेकिन R असत्य है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_45" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">A is false, but R is true. / <span style="font-family:'Nirmala UI'"><span>A असत्य है, लेकिन R सत्य है।</span></span></p></span></label></div>
           
         </section>
   </div>
 
-  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+  <button id="submit-btn" type="button">SUBMIT QUIZ ✓</button>
 
   <div id="result-box">
     <div class="res-title" id="res-title">Quiz Completed!</div>
@@ -464,111 +621,94 @@
     <div class="res-msg" id="res-msg"></div>
   </div>
 
-  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
-</div>
-
-<!-- Custom Confirmation Modal -->
-<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
-  <div class="modal-card">
-    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
-    <p class="modal-text" id="modal-text"></p>
-    <div class="modal-actions">
-      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
-      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a> • RoyalWorld Premium Learning</footer>
+  <div id="rw-confirm-modal" class="rw-modal-bg" role="dialog" aria-modal="true">
+    <div class="rw-modal-card">
+      <h3 id="rw-m-title" style="margin:0 0 8px; font-size:1.1rem; color:var(--gold2);">Confirm</h3>
+      <p id="rw-m-text" style="margin:0 0 18px; font-size:0.92rem; color:var(--muted);"></p>
+      <div style="display:flex; gap:10px;">
+        <button type="button" id="rw-m-cancel" style="flex:1; padding:10px; border-radius:999px; border:1px solid var(--line-strong); background:transparent; color:var(--muted); font-weight:700; cursor:pointer;">Cancel</button>
+        <button type="button" id="rw-m-ok" style="flex:1; padding:10px; border-radius:999px; border:none; background:linear-gradient(135deg,#f8df95,#f0c45c); color:#0a0d14; font-weight:800; cursor:pointer;">Confirm</button>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
 (function() {
-  const TOTAL = 46;
-  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
 
-  const topStatus = document.getElementById('top-status');
-  const resetBtn = document.getElementById('reset-btn');
+  const themeBtn = document.getElementById('quizThemeBtn');
+  function applyRwTheme(isLight) {
+    document.documentElement.classList.toggle('light', !!isLight);
+    if (themeBtn) themeBtn.innerHTML = isLight ? SUN_SVG : MOON_SVG;
+  }
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      applyRwTheme(window.parent.document.documentElement.classList.contains('light'));
+    } else if (localStorage.getItem('rw_theme') === 'light') {
+      applyRwTheme(true);
+    } else {
+      applyRwTheme(false);
+    }
+  } catch (e) { applyRwTheme(false); }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function() {
+      const nextLight = !document.documentElement.classList.contains('light');
+      applyRwTheme(nextLight);
+      try { localStorage.setItem('rw_theme', nextLight ? 'light' : 'dark'); } catch (e) {}
+    });
+  }
+
+  window.addEventListener('message', function(ev) {
+    if (ev.data && ev.data.type === 'RW_SET_THEME') {
+      applyRwTheme(ev.data.theme === 'light');
+    }
+  });
+
+  const backBtn = document.getElementById('quizBackBtn');
+  if (backBtn) {
+    backBtn.addEventListener('click', function() {
+      try {
+        if (window.parent && window.parent !== window) {
+          if (typeof window.parent.closeTestRunner === 'function') {
+            window.parent.closeTestRunner();
+            return;
+          }
+          window.parent.postMessage({ type: 'RW_CLOSE_TEST' }, '*');
+          return;
+        }
+      } catch (e) {}
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = '/';
+    });
+  }
+
+  const TOTAL = 46;
+  const quizId = 'rw_quiz_' + encodeURIComponent(document.title || 'quiz').substring(0, 40);
+
   const submitBtn = document.getElementById('submit-btn');
+  const resetBtn = document.getElementById('reset-btn');
+  const topStatus = document.getElementById('top-status');
   const resultBox = document.getElementById('result-box');
   const resTitle = document.getElementById('res-title');
   const resScore = document.getElementById('res-score');
   const resMsg = document.getElementById('res-msg');
 
-  const confirmModal = document.getElementById('confirm-modal');
-  const modalTitle = document.getElementById('modal-title');
-  const modalText = document.getElementById('modal-text');
-  const modalCancel = document.getElementById('modal-cancel');
-  const modalOk = document.getElementById('modal-ok');
-
-  let pendingAction = null;
-
-  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
-    modalTitle.textContent = title;
-    modalText.textContent = text;
-    modalOk.textContent = okLabel;
-    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
-    pendingAction = onConfirm;
-    confirmModal.classList.add('open');
-  }
-
-  function closeConfirm() {
-    confirmModal.classList.remove('open');
-    pendingAction = null;
-  }
-
-  modalCancel.addEventListener('click', closeConfirm);
-  confirmModal.addEventListener('click', function(e) {
-    if (e.target === confirmModal) closeConfirm();
-  });
-  modalOk.addEventListener('click', function() {
-    const fn = pendingAction;
-    closeConfirm();
-    if (typeof fn === 'function') fn();
-  });
-
-  function clearAllInputs() {
-    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
-      input.checked = false;
-      input.disabled = false;
-    });
-  }
-
-  function resetQuiz() {
-    try {
-      localStorage.removeItem(quizId);
-    } catch (e) {
-      console.error("Could not clear localStorage:", e);
-    }
-
-    document.querySelectorAll('.q').forEach(function(q) {
-      q.classList.remove('locked');
-      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
-        input.checked = false;
-        input.disabled = false;
-      });
-      q.querySelectorAll('.opt').forEach(function(opt) {
-        opt.classList.remove('correct', 'wrong');
-      });
-      const sol = q.querySelector('.sol');
-      if (sol) sol.classList.remove('show');
-    });
-
-    if (resultBox) resultBox.style.display = 'none';
-    if (submitBtn) submitBtn.style.display = 'block';
-    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  document.querySelectorAll('.q input[type="radio"]').forEach(inp => { inp.checked = false; });
 
   function lockQuiz(scoreData) {
-    document.querySelectorAll('.q').forEach(function(q) {
+    document.querySelectorAll('.q').forEach(q => {
       q.classList.add('locked');
-      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
 
-      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
-        input.disabled = true;
-      });
+      q.querySelectorAll('input').forEach(input => { input.disabled = true; });
 
-      q.querySelectorAll('.opt').forEach(function(opt) {
-        const inputEl = opt.querySelector('input[type="radio"]');
-        const inputVal = inputEl.value;
+      q.querySelectorAll('.opt').forEach(opt => {
+        const input = opt.querySelector('input');
+        const inputVal = input.value;
         const isCorrectOption = correctVals.includes(inputVal);
 
         if (isCorrectOption) {
@@ -578,7 +718,7 @@
         }
 
         if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
-          inputEl.checked = true;
+          input.checked = true;
         }
       });
 
@@ -589,104 +729,110 @@
     if (submitBtn) submitBtn.style.display = 'none';
     if (resultBox) resultBox.style.display = 'block';
     if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
-    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = scoreData.score + ' / ' + TOTAL;
 
     if (scoreData.isPrevious) {
       if (resTitle) {
-        resTitle.textContent = 'Previous Attempt Loaded';
-        resTitle.style.color = '#1a73e8';
+        resTitle.textContent = 'Already Attempted!';
+        resTitle.style.color = 'var(--gold2)';
       }
-      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top if you want to attempt again.';
     } else {
       if (resTitle) {
         resTitle.textContent = 'Quiz Submitted Successfully!';
-        resTitle.style.color = '#10b981';
+        resTitle.style.color = '#2ecc71';
       }
-      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top anytime to re-attempt.';
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
     }
   }
 
-  function performSubmit() {
-    let finalScore = 0;
-    let userChoices = {};
+  let rwPendingFn = null;
+  const rwModal = document.getElementById('rw-confirm-modal');
+  function rwConfirm(title, text, onOk) {
+    document.getElementById('rw-m-title').textContent = title;
+    document.getElementById('rw-m-text').textContent = text;
+    rwPendingFn = onOk;
+    rwModal.classList.add('open');
+  }
+  document.getElementById('rw-m-cancel').addEventListener('click', () => { rwModal.classList.remove('open'); rwPendingFn = null; });
+  document.getElementById('rw-m-ok').addEventListener('click', () => { const fn = rwPendingFn; rwModal.classList.remove('open'); rwPendingFn = null; if (fn) fn(); });
 
-    document.querySelectorAll('.q').forEach(function(q) {
-      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
-      const selectedInput = q.querySelector('input[type="radio"]:checked');
+  function doResetQuiz() {
+    try { localStorage.removeItem(quizId); } catch (e) {}
 
-      if (selectedInput) {
-        const selectedVal = selectedInput.value;
-        userChoices[q.id] = selectedVal;
-        if (correctVals.includes(selectedVal)) {
-          finalScore++;
-        }
-      }
+    document.querySelectorAll('.q').forEach(q => {
+      q.classList.remove('locked');
+      q.querySelectorAll('input').forEach(input => {
+        input.disabled = false;
+        input.checked = false;
+      });
+      q.querySelectorAll('.opt').forEach(opt => {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
     });
 
-    const scoreData = {
-      score: finalScore,
-      total: TOTAL,
-      choices: userChoices,
-      timestamp: new Date().toISOString()
-    };
-
-    try {
-      localStorage.setItem(quizId, JSON.stringify(scoreData));
-    } catch (e) {
-      console.error("Could not save to localStorage:", e);
-    }
-
-    scoreData.isPrevious = false;
-    lockQuiz(scoreData);
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Q: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
-  let hasSavedAttempt = false;
+  if (resetBtn) resetBtn.addEventListener('click', () => rwConfirm('Reset Quiz?', 'Are you sure you want to reset this quiz and attempt again?', doResetQuiz));
+
   try {
     const savedData = localStorage.getItem(quizId);
     if (savedData) {
       const parsed = JSON.parse(savedData);
-      if (parsed && typeof parsed.score === 'number') {
-        parsed.isPrevious = true;
-        lockQuiz(parsed);
-        hasSavedAttempt = true;
-      }
+      parsed.isPrevious = true;
+      lockQuiz(parsed);
     }
-  } catch (e) {
-    console.error("Local storage error:", e);
-  }
+  } catch (e) {}
 
-  if (!hasSavedAttempt) {
-    clearAllInputs();
-  }
-
-  // 2. Handle Reset Button Click
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function() {
-      openConfirm(
-        'Reset Quiz?',
-        'This will clear all your answers and score so you can attempt the quiz again.',
-        'Yes, Reset',
-        true,
-        resetQuiz
-      );
-    });
-  }
-
-  // 3. Handle Submit Button Click (supports partial attempts)
   if (submitBtn) {
     submitBtn.addEventListener('click', function() {
       let attempted = 0;
-      document.querySelectorAll('.q').forEach(function(q) {
-        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      document.querySelectorAll('.q').forEach(q => {
+        if (q.querySelector('input:checked')) attempted++;
       });
 
       const msg = attempted < TOTAL
-        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
-        : 'Are you sure you want to submit your answers?';
+        ? 'You have only answered ' + attempted + ' out of ' + TOTAL + ' questions. Are you sure you want to submit?'
+        : 'Are you sure you want to submit your quiz?';
+      rwConfirm('Submit Quiz?', msg, function() {
+        let finalScore = 0;
+        let userChoices = {};
 
-      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+        document.querySelectorAll('.q').forEach(q => {
+          const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
+          const selectedInput = q.querySelector('input:checked');
+
+          if (selectedInput) {
+            const selectedVal = selectedInput.value;
+            userChoices[q.id] = selectedVal;
+            if (correctVals.includes(selectedVal)) finalScore++;
+          }
+        });
+
+        const scoreData = {
+          score: finalScore,
+          total: TOTAL,
+          choices: userChoices,
+          timestamp: new Date().toISOString()
+        };
+
+        try { localStorage.setItem(quizId, JSON.stringify(scoreData)); } catch (e) {}
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'RW_TEST_SCORE', score: finalScore, total: TOTAL }, '*');
+          }
+        } catch (e) {}
+
+        scoreData.isPrevious = false;
+        lockQuiz(scoreData);
+      });
     });
   }
 })();

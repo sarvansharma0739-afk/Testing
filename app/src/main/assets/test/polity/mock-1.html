@@ -2,612 +2,769 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LECTURE-1 MAKING OF CONSTITUTION — Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#070a12">
+<meta name="rw-theme-support" content="true">
+<title>LECTURE-1 MAKING OF CONSTITUTION — Quiz | RoyalWorld</title>
 <style>
-  * { box-sizing: border-box; overflow-wrap: break-word; }
+  :root {
+    --bg: #060811;
+    --panel: rgba(20, 26, 44, 0.56);
+    --panel2: rgba(15, 20, 35, 0.72);
+    --gold: #f0c45c;
+    --gold2: #f8df95;
+    --text: #f4f6fa;
+    --muted: #9aa8bd;
+    --line: rgba(255, 255, 255, 0.085);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --lg-blur: blur(24px) saturate(165%);
+    --blue: #6ea8ff;
+    --red: #ff5a5f;
+    --green: #2ecc71;
+  }
+  html.light {
+    --bg: #f2f5fb;
+    --panel: rgba(255, 255, 255, 0.78);
+    --panel2: rgba(255, 255, 255, 0.92);
+    --line: rgba(15, 23, 42, 0.085);
+    --line-strong: rgba(15, 23, 42, 0.16);
+  }
+  * { box-sizing: border-box; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; padding: 24px 16px 80px;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    background: #f4f5f7; color: #1c1e21;
+    margin: 0;
+    padding: 0 0 80px;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(232,185,72,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(56,189,248,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(99,102,241,0.10), transparent 70%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
   }
-  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
-  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
-  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+  html.light body {
+    color: #0f172a;
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(245,158,11,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(59,130,246,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(139,92,246,0.08), transparent 70%);
+  }
 
-  /* Sticky Top Bar */
+  /* Full-Width Sticky Liquid Glass Top Bar */
   #top-bar {
-    position: sticky; top: 10px; z-index: 30;
-    background: #0f172a; color: #fff; border-radius: 12px;
-    padding: 12px 16px; margin-bottom: 20px;
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    position: sticky; top: 0; z-index: 900; width: 100%;
+    background: rgba(10, 14, 26, 0.90);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    margin-bottom: 18px;
   }
-  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  html.light #top-bar {
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  .hdr-inner {
+    width: 100%; max-width: 860px; margin: 0 auto; padding: 10px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .rw-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .back-btn {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+    background: rgba(240,196,92,0.10); color: var(--gold2);
+    border: 1px solid rgba(240,196,92,0.38);
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease; padding: 0;
+  }
+  .back-btn:hover { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #0a0d14; border-color: transparent; }
+  html.light .back-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .rw-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #f8df95, #b88326);
+    color: #0a0d14; display: grid; place-items: center;
+    font-weight: 900; font-size: 15px;
+    box-shadow: 0 6px 18px rgba(240,196,92,0.25);
+    flex-shrink: 0;
+  }
+  .rw-brand-title { font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.15; white-space: nowrap; }
+  .rw-brand-sub { font-size: 10px; color: var(--gold2); opacity: 0.8; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+  html.light .rw-brand-title { color: #0f172a; }
+  html.light .rw-brand-sub { color: #b45309; }
+
+  .top-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .icon-pill-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(240,196,92,0.35); background: rgba(240,196,92,0.08);
+    color: var(--gold2); display: grid; place-items: center; cursor: pointer; transition: 0.2s;
+  }
+  html.light .icon-pill-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .top-pill {
+    border: 1px solid rgba(240,196,92,0.35); color: var(--gold2); background: rgba(240,196,92,0.08);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    white-space: nowrap;
+  }
+  html.light .top-pill { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
   #reset-btn {
-    background: #ef4444; color: #fff; border: none; border-radius: 8px;
-    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
-    transition: background .15s, transform .1s; white-space: nowrap;
+    background: rgba(255, 90, 95, 0.14); color: #ff8a8e;
+    border: 1px solid rgba(255, 90, 95, 0.45); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap; font-family: inherit;
   }
-  #reset-btn:hover { background: #dc2626; }
-  #reset-btn:active { transform: scale(0.97); }
+  #reset-btn:hover { background: #ff5a5f; color: #fff; border-color: #ff5a5f; }
+  html.light #reset-btn { color: #dc2626; border-color: rgba(220,38,38,0.35); background: rgba(239,68,68,0.10); }
 
-  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
-  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
-  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 10; }
 
+  /* Title Hero Card */
+  .hero-header {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 22px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+  }
+  html.light .hero-header { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  h1 { font-size: 1.3rem; margin: 0 0 6px; font-weight: 800; color: var(--gold2); line-height: 1.35; }
+  html.light h1 { color: #b45309; }
+  .meta { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+  html.light .meta { color: #475569; }
+
+  /* Branding */
+  .credit { color: var(--text); font-size: 0.88rem; font-weight: 700; margin-top: 10px; }
+  html.light .credit { color: #0f172a; }
+  .credit-foot { text-align: center; margin-top: 32px; color: var(--muted); font-size: 0.84rem; font-weight: 700; }
+  .credit a, .credit-foot a, .q-link a, .brand-gold { color: var(--gold2); font-weight: 700; text-decoration: none; }
+  html.light .credit a, html.light .credit-foot a, html.light .q-link a, html.light .brand-gold { color: #b45309; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.78rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* Question Cards */
+  .q {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s;
+  }
+  html.light .q { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  .q:hover { border-color: var(--line-strong); }
+  .q-head { font-size: 1.02rem; margin-bottom: 16px; line-height: 1.65; font-weight: 600; color: var(--text); }
+  html.light .q-head { color: #0f172a; }
+  .q-head p { margin: 0 0 6px; }
+  .q-num {
+    display: inline-block;
+    background: rgba(240, 196, 92, 0.14);
+    color: var(--gold2);
+    border: 1px solid rgba(240, 196, 92, 0.35);
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    margin-right: 8px;
+  }
+  html.light .q-num { color: #b45309; background: rgba(245,158,11,0.12); border-color: rgba(180,83,9,0.3); }
+
+  /* Options */
   .opts { display: flex; flex-direction: column; gap: 10px; }
   .opt {
     display: flex; align-items: flex-start; gap: 12px;
-    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
-    cursor: pointer; transition: all .2s ease; background: #fff;
+    border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    cursor: pointer; transition: all 0.2s ease; background: var(--panel2); color: var(--text);
   }
-  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
-  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
-  .opt-body p { margin: 0; }
+  html.light .opt { color: #0f172a; border-color: #cbd5e1; background: #f8fafc; }
+  .opt:hover { border-color: var(--gold); background: rgba(240,196,92,0.08); }
+  html.light .opt:hover { background: #f1f5f9; border-color: #d97706; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.15); cursor: pointer; accent-color: var(--gold); }
+  .opt-body p { margin: 0; line-height: 1.5; }
 
-  /* Post-Submit / Locked State Styles */
+  /* Post-Submit / Locked State */
   .q.locked .opt { cursor: default; }
-  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
-  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
-  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+  .q.locked .opt:hover { background: var(--panel2); border-color: var(--line); }
+  html.light .q.locked .opt:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: rgba(46, 204, 113, 0.16) !important; border-color: var(--green) !important; box-shadow: 0 0 0 1px var(--green); }
+  .q.locked .opt.wrong { background: rgba(255, 90, 95, 0.16) !important; border-color: var(--red) !important; }
 
-  /* Solutions initially hidden */
-  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
-  .sol.show { display: block; animation: fadeIn 0.4s ease; }
-  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
-  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
-
-  /* Branding */
-  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
-  .credit-foot { text-align: center; margin-top: 30px; }
-  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
-  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
-  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
-
-  /* UI Elements */
-  #submit-btn {
-    display: block; width: 100%; max-width: 400px; margin: 30px auto;
-    background: #1a73e8; color: white; border: none; border-radius: 12px;
-    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
-    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  /* Solutions */
+  .sol {
+    display: none; margin-top: 16px; padding: 16px;
+    border-top: 1px dashed var(--line);
+    border-left: 4px solid var(--gold);
+    background: rgba(8, 11, 18, 0.55);
+    border-radius: 12px;
   }
-  #submit-btn:hover { background: #1557b0; }
+  html.light .sol { background: #f8fafc; border-top-color: #e2e8f0; }
+  .sol.show { display: block; animation: fadeIn 0.35s ease; }
+  .sol-tag { font-weight: 800; color: var(--gold2); margin-bottom: 8px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.6px; }
+  html.light .sol-tag { color: #b45309; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.94rem; line-height: 1.55; color: #dbe4f0; }
+  html.light .sol-body p { color: #334155; }
+
+  /* Pill CTA Submit Button */
+  #submit-btn {
+    display: block; width: 100%; max-width: 420px; margin: 28px auto;
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #0a0d14; border: none; border-radius: 999px;
+    padding: 15px 24px; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(240, 196, 92, 0.32);
+    transition: filter 0.2s, transform 0.15s; font-family: inherit;
+  }
+  #submit-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
   #submit-btn:active { transform: scale(0.98); }
 
+  /* Result Card */
   #result-box {
-    display: none; background: #fff; border-radius: 12px; padding: 24px;
-    text-align: center; margin: 30px auto; max-width: 500px;
-    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: none;
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px; padding: 26px;
+    text-align: center; margin: 28px auto; max-width: 500px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
   }
-  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
-  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
-  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+  .res-title { font-size: 1.25rem; font-weight: 800; color: var(--gold2); margin-bottom: 8px; }
+  html.light .res-title { color: #b45309; }
+  .res-score { font-size: 2.6rem; font-weight: 900; color: var(--green); }
+  .res-msg { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-top: 10px; }
 
-  /* Custom Confirmation Modal */
-  .modal-backdrop {
-    display: none; position: fixed; inset: 0; z-index: 100;
-    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-card {
-    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
-    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-  }
-  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
-  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
-  .modal-actions { display: flex; gap: 10px; justify-content: center; }
-  .modal-btn {
-    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
-    border: none; cursor: pointer; transition: opacity .15s;
-  }
-  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
-  .modal-btn.confirm { background: #1a73e8; color: #fff; }
-  .modal-btn.danger { background: #ef4444; color: #fff; }
+  .rw-modal-bg { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.68); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 16px; }
+  .rw-modal-bg.open { display: flex; }
+  .rw-modal-card { background: var(--panel); backdrop-filter: var(--lg-blur); border: 1px solid var(--line); border-radius: 22px; max-width: 380px; width: 100%; padding: 22px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
+  html.light .rw-modal-card { background: #ffffff; border-color: #e2e8f0; color: #0f172a; }
 
+  @media (max-width: 600px) {
+    .hdr-inner { padding: 9px 12px; gap: 6px; }
+    .rw-brand-sub { display: none; }
+    .rw-brand-title { font-size: 14.5px; }
+    .top-pill { padding: 5px 9px; font-size: 11px; }
+    #reset-btn { padding: 5px 10px; font-size: 11px; }
+  }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+  .watermark { position: fixed; inset: 0; z-index: 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%23f0c45c%22%20fill-opacity%3D%220.07%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalWorld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
 </style>
 </head>
 <body>
 <div class="watermark" aria-hidden="true"></div>
-<div class="wrap">
-  <h1>LECTURE-1 MAKING OF CONSTITUTION — Quiz</h1>
-  <div class="meta">Total Questions: 69</div>
-  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
-
   <div id="top-bar">
-    <span id="top-status">Questions: 69</span>
-    <button id="reset-btn" type="button">Reset Quiz</button>
+    <div class="hdr-inner">
+      <div class="rw-brand">
+        <button type="button" class="back-btn" id="quizBackBtn" title="Go Back" aria-label="Go Back">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="rw-logo">RW</div>
+        <div>
+          <div class="rw-brand-title">RoyalWorld</div>
+          <div class="rw-brand-sub">Premium Learning</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <button type="button" id="quizThemeBtn" class="icon-pill-btn" title="Dark / Light Mode" aria-label="Toggle Theme"></button>
+        <span class="top-pill" id="top-status">Q: 69</span>
+        <button id="reset-btn" type="button">↻ Reset</button>
+      </div>
+    </div>
+  </div>
+
+<div class="wrap">
+  <div class="hero-header">
+    <h1>LECTURE-1 MAKING OF CONSTITUTION — Quiz</h1>
+    <div class="meta">Total Questions: 69 • Attempt &amp; Submit to View Score &amp; Solutions</div>
+    <div class="credit"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a></div>
   </div>
 
   <div id="quiz-container">
     
         <section class="q" id="q_0" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who was the President of    the Constituent Assembly in the year of 1946?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>वर्ष    </span></span><b>1946    </b><span style="font-family:'Nirmala UI'"><span>में    संविधान सभा के अध्यक्ष कौन    थे</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    B.R. Ambedkar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बी</span></span>.    <span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>अम्बेडकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawaharlal Nehru     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जवाहरलाल    नेहरू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rajendra Prasad     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राजेन्द्र    प्रसाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sardar Vallabhbhai Patel     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सरदार    वल्लभभाई पटेल</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_1" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who is regarded as the    chief architect and Chairman of the Drafting Committee of the    Indian Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान की प्रारूप समिति    के मुख्य वास्तुकार और अध्यक्ष    किसे माना जाता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawaharlal Nehru     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जवाहरलाल    नेहरू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr. B.R. Ambedkar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ</span></span>.    <span style="font-family:'Nirmala UI'"><span>बी</span></span>.<span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>अम्बेडकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rajendra Prasad     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राजेंद्र    प्रसाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sardar Patel     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सरदार    पटेल</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_2" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    was the advisor to the Constituent Assembly?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन संविधान सभा का    सलाहकार था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    B. N. Rau     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बी</span></span>.    <span style="font-family:'Nirmala UI'"><span>एन</span></span>.    <span style="font-family:'Nirmala UI'"><span>राव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    B. R. Ambedkar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बी</span></span>.    <span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>अंबेडकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Pattabhi Sitaramayya     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पट्टाभि    सीतारमैया</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Alladi Krishnaswamy     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अल्लादी    कृष्णास्वामी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_3" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    stated in the Constituent Assembly that on 26th January 1950,    India was going to enter a life of contradictions?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किसने संविधान सभा    में कहा था कि </span></span><b>26    </b><span style="font-family:'Nirmala UI'"><span>जनवरी</span></span><b>,    1950 </b><span style="font-family:'Nirmala UI'"><span>को    भारत विरोधाभासों के जीवन    में प्रवेश करने वाला था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr. B. R. Ambedkar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ</span></span>.    <span style="font-family:'Nirmala UI'"><span>बी</span></span>.    <span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>अम्बेडकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawaharlal Nehru     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जवाहर    लाल नेहरू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Mahatma Gandhi     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>महात्मा    गांधी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    S. P. Mukherjee     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एस</span></span>.    <span style="font-family:'Nirmala UI'"><span>पी</span></span>.    <span style="font-family:'Nirmala UI'"><span>मुखर्जी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_4" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    statements about Alladi Krishnaswami Ayyar, as a drafting member    of the Constitution of India, are correct?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>1. He favoured the role    of the Supreme Court in taking important decisions related to the    interpretation of the Constitution of India.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>2. He felt that the    Supreme Court had to draw the line between liberty and social    control.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>3. He believed in the    dominance of the executive over the judiciary.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>4. He favoured a    dictatorial form of governance.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Select the correct    answer using the code given below.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>भारत    के संविधान के आलेखन </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>प्रारूपण</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>सदस्य    के रूप में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>अल्लादि    कृष्णास्वामी अय्यर के बारे    में निम्नलिखित में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>से    कथन सही हैं</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>1. </b><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान के निर्वचन से    संबंधित महत्त्वपूर्ण    निर्णयों के लिए जाने में    उच्चतम न्यायालय की भूमिका    के वे पक्षधर थे।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>2. </b><span style="font-family:'Nirmala UI'"><span>उनका    यह मानना था कि स्वतंत्रता    और सामाजिक निग्रह के बीच    उच्चतम न्यायालय को एक रेखा    खींचनी पड़ेगी।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>3. </b><span style="font-family:'Nirmala UI'"><span>न्यायपालिका    पर कार्यपालिका के प्रभुत्व    में उनका विश्वास था।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>4. </b><span style="font-family:'Nirmala UI'"><span>वे    शासन के एक अधिनायकीय स्वरूप    के पक्षधर थे।</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नीचे    दिए गए कूट का प्रयोग कर सही    उत्तर चुनिए।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 and 2 only     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1 <span style="font-family:'Nirmala UI'"><span>और    </span></span>2</p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 2 and 3     </p>    <p style="orphans:0;widows:0"> 1,    2, <span style="font-family:'Nirmala UI'"><span>और </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    3 and 4     </p>    <p style="orphans:0;widows:0"> 3    <span style="font-family:'Nirmala UI'"><span>और </span></span>4</p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 2 and 4     </p>    <p style="orphans:0;widows:0"> 1,    2 <span style="font-family:'Nirmala UI'"><span>और </span></span>4</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_5" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following’    statements relating to the historic Objectives Resolution, which    was adopted by the Constituent Assembly, is/are correct?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>1. The Objectives    Resolution inspired the shaping of the Constitution through all    its subsequent stages.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>2. It was not just a    resolution, but a declaration, a firm resolve and a pledge.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>3. It provided the    underlying philosophy of our Constitution.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Select the correct    answer using the code given below.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>ऐतिहासिक    उद्देश्य प्रस्ताव से संबंधित    संविधान सभा द्वारा अपनाया    गया निम्नलिखित में कौन सा    कथन सत्य है</span></span><b>/    </b><span style="font-family:'Nirmala UI'"><span>हैं</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>1. </b><span style="font-family:'Nirmala UI'"><span>उद्देश्य    प्रस्ताव ने संविधान को उसके    अगले सभी चरणों के माध्यम    से इसे आकार देने के लिए    प्रेरित किया है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>2. </b><span style="font-family:'Nirmala UI'"><span>यह    केवल एक संकल्प नहीं</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>बल्कि    एक घोषणा</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>एक    दृढ़ संकल्प और प्रतिज्ञा    थी।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>3. </b><span style="font-family:'Nirmala UI'"><span>यह    हमारे संविधान को अंतर्निहित    दर्शन प्रदान करता है।</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नीचे    दिए गए कूट का उपयोग करके सही    उत्तर चुनिये।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 and 2 only     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1 <span style="font-family:'Nirmala UI'"><span>और    </span></span>2</p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 only     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1</p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 2 and 3     </p>    <p style="orphans:0;widows:0"> 1,    2 <span style="font-family:'Nirmala UI'"><span>और </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 and 3 only     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>2 <span style="font-family:'Nirmala UI'"><span>और    </span></span>3</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_6" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    statements regarding the Constituent Assembly of India is/are    correct?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>1. The Assembly was    elected indirectly by the members of the Provincial Legislative    Assemblies.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>2. The elections were    held on the basis of Universal Adult Franchise.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>3. The scheme of the    election was laid down by the Cabinet Delegation.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>4. The distribution of    seats was done on the basis of the Mountbatten Plan.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">     <b>Select the correct    answer using the code given below.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>भारत    की संविधान सभा के बारे में    निम्नलिखित में से कौन सा</span></span><b>/</b><span style="font-family:'Nirmala UI'"><span>से    कथन सही है</span></span><b>/</b><span style="font-family:'Nirmala UI'"><span>हैं</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>1. </b><span style="font-family:'Nirmala UI'"><span>प्रांतीय    विधान सभाओं के सदस्यों    द्वारा अप्रत्यक्ष रूप से    सभा का चयन किया गया था।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>2. </b><span style="font-family:'Nirmala UI'"><span>सार्वभौमिक    वयस्क मताधिकार के आधार पर    चुनाव किए गए थे।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>3. </b><span style="font-family:'Nirmala UI'"><span>चुनाव    की स्कीम का निर्धारण कैबिनेट    डेलिगेशन द्वारा किया गया    था।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>4. </b><span style="font-family:'Nirmala UI'"><span>सीटों    का वर्गीकरण माउंटबैटन योजना    के आधार पर किया गया था।</span></span></p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नीचे    दिए गए कूट का प्रयोग कर सही    उत्तर चुनिए</span></span><b>:</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 only     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1</p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 2 and 3     </p>    <p style="orphans:0;widows:0"> 1,    2 <span style="font-family:'Nirmala UI'"><span>और </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 and 3 only     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1 <span style="font-family:'Nirmala UI'"><span>और    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 and 4     </p>    <p style="orphans:0;widows:0"> 2    <span style="font-family:'Nirmala UI'"><span>और </span></span>4</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_7" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>On 26th November 1949,    which of the following provisions of the Constitution of India    came into effect?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>1. Citizenship</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>2. Elections</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>3. Provisional    Parliament</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>4. Fundamental Rights</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">     <b>Select the correct    answer using the code given below.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>26 </b><span style="font-family:'Nirmala UI'"><span>नवम्बर</span></span><b>,    1949 </b><span style="font-family:'Nirmala UI'"><span>को    भारत के संविधान के निम्नलिखित    में से कौन से प्रावधान लागू    हुए</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>1. </b><span style="font-family:'Nirmala UI'"><span>नागरिकता</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>2. </b><span style="font-family:'Nirmala UI'"><span>निर्वाचन</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>3. </b><span style="font-family:'Nirmala UI'"><span>अस्थायी    संसद</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <b>4. </b><span style="font-family:'Nirmala UI'"><span>मौलिक    अधिकार</span></span></p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नीचे    दिए गए कूट का प्रयोग कर सही    उत्तर चुनिए</span></span><b>:</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2, 3 and 4     </p>    <p style="orphans:0;widows:0"> 2,    3 <span style="font-family:'Nirmala UI'"><span>और </span></span>4</p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1, 2 and 3     </p>    <p style="orphans:0;widows:0"> 1,    2 <span style="font-family:'Nirmala UI'"><span>और </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 and 3 only     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1 <span style="font-family:'Nirmala UI'"><span>और    </span></span>3</p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 and 2 only     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>1 <span style="font-family:'Nirmala UI'"><span>और    </span></span>2</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_8" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who    among the following played a critical role in drafting India's    Constitution, was a social reformer, and is celebrated for his    work toward the upliftment of Dalits?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किसने भारत के संविधान    के निर्माण में महत्वपूर्ण    भूमिका निभाई</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>वे    एक समाज सुधारक थे</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>और    दलितों के उत्थान हेतु उनके    कार्य का व्यापक स्मरण किया    जाता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Mahatma Gandhi     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>महात्मा    गांधी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rajendra Prasad        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राजेन्द्र    प्रसाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    B.R. Ambedkar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बी</span></span>.    <span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>अंबेडकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sardar Vallabhbhai Patel        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सरदार    वल्लभभाई पटेल</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_9" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Republic Day in India is    celebrated to commemorate:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में गणतंत्र दिवस निम्नलिखित    के उपलक्ष्य में मनाया जाता    है</span></span><b>:</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    India’s independence.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारत    की आजादी</span></span>.</p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    the day when the Constituent Assembly was formed.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वह    दिन जब संविधान सभा का गठन    हुआ।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    the date on which the Constitution of India came into effect.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वह    तारीख जिस दिन भारत का संविधान    लागू हुआ।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    the day when the first meeting of the Constituent Assembly was    held.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वह    दिन जब संविधान सभा की पहली    बैठक हुई थी।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_10" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    is called 'father of Indian constitution'?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किसे </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान का जनक</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>कहा    जाता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Bhim Rao Ambedkar      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भीमराव    अंबेडकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    P Subbarayan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पी    सुब्बारायान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Gopinath Bordoloi     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>गोपीनाथ    बोरदोलोई</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rajendra Prasad     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राजेंद्र    प्रसाद</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_11" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who was the first and    temporary president of the Constitutional Assembly formed to draft    the Constitution of India? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान का मसौदा तैयार    करने के लिए गठित संविधान    सभा के पहले और अस्थायी अध्यक्ष    कौन थे</span></span><b>?    </b>    </p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    B N Rau      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बी    एन राऊ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    BR Ambedkar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बीआर    अंबेडकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr. Sachchidananda Sinha     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ</span></span>.    <span style="font-family:'Nirmala UI'"><span>सच्चिदानंद    सिन्हा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    HVR Iyengar      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एच</span></span>.<span style="font-family:'Nirmala UI'"><span>वी</span></span>.<span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>आयंगर</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_12" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>How many members    initially constituted the Indian Constituent Assembly formed to    draft the Constitution before membership reduced after the    partition? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    का मसौदा तैयार करने के लिए    गठित भारतीय संविधान सभा    में प्रारंभ में कितने सदस्य    शामिल थे</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जिनकी    सदस्यता विभाजन के बाद कम    हो गई</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    389</p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    390</p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    391</p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    392</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_13" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>On which date did the    Constituent Assembly formally give its final approval to the    Constitution of India before it came into full effect on 26    January 1950?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    तारीख को संविधान सभा ने भारत    के संविधान को औपचारिक रूप    से अपनी अंतिम स्वीकृति दी</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>इससे    पहले कि यह </span></span><b>26    </b><span style="font-family:'Nirmala UI'"><span>जनवरी    </span></span><b>1950    </b><span style="font-family:'Nirmala UI'"><span>को    पूर्ण रूप से लागू हुआ था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    26th Dec 1949     </p>    <p style="orphans:0;widows:0"> 26    <span style="font-family:'Nirmala UI'"><span>दिसंबर </span></span>1949</p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    26th Dec 1950     </p>    <p style="orphans:0;widows:0"> 26    <span style="font-family:'Nirmala UI'"><span>दिसंबर </span></span>1950</p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    26th Jan 1949     </p>    <p style="orphans:0;widows:0"> 26    <span style="font-family:'Nirmala UI'"><span>जनवरी </span></span>1949</p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    26th Nov 1949     </p>    <p style="orphans:0;widows:0"> 26    <span style="font-family:'Nirmala UI'"><span>नवंबर </span></span>1949</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_14" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    is the chairman of Steering Committee in constituent assembly?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से संविधान सभा की स्टीयरिंग    समिति के अध्यक्ष कौन हैं</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Pt. Jawahar lal Nehru        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पंडित    जवाहरलाल नेहरू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sardar Vallabhbhai Patel        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सरदार    वल्लभभाई पटेल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    K.M Munshi     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केएम    मुंशी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr. Rajendra Prassad        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ</span></span>.    <span style="font-family:'Nirmala UI'"><span>राजेंद्र    प्रसाद</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_15" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which year did the    Indian Constitution come into effect?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान किस वर्ष लागू हुआ    था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1947</p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1950</p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1949</p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1952</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_16" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which year did the    members of the Indian Constituent Assembly first meet to draft a    constitution for the country ? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान सभा के सदस्य देश    के लिए संविधान का मसौदा    तैयार करने हेतु पहली बार    किस वर्ष मिले थे</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1946     </p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1948</p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1947     </p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1949</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_17" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The original    Constitution contained 395 Articles divided into ________ parts. </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मूल    संविधान में </span></span><b>395    </b><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    थे जो </span></span><b>________    </b><span style="font-family:'Nirmala UI'"><span>भागों    में विभाजित थे।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    22</p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    19</p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    21</p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    24</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_18" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>When was the fifth    session of the Constituent Assembly held?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    सभा का पाँचवा सत्र कब आयोजित    किया गया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    27–30 January 1948     </p>    <p style="orphans:0;widows:0"> 27-30    <span style="font-family:'Nirmala UI'"><span>जनवरी </span></span>1948</p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    14-30 August 1947     </p>    <p style="orphans:0;widows:0"> 14-30    <span style="font-family:'Nirmala UI'"><span>अगस्त </span></span>1947</p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    9-23 December 1946     </p>    <p style="orphans:0;widows:0"> 9-23    <span style="font-family:'Nirmala UI'"><span>दिसंबर </span></span>1946</p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    14-31 July 194     </p>    <p style="orphans:0;widows:0"> 14-31    <span style="font-family:'Nirmala UI'"><span>जुलाई </span></span>194</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_19" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>When was the Objectives    Resolution unanimously adopted by the Constituent Assembly?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    सभा द्वारा सर्वसम्मति से    उद्देश्य संकल्प को कब अंगीकृत    किया गया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    15 August 1949     </p>    <p style="orphans:0;widows:0"> 15    <span style="font-family:'Nirmala UI'"><span>अगस्त </span></span>1949</p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    22 January 1947     </p>    <p style="orphans:0;widows:0"> 22    <span style="font-family:'Nirmala UI'"><span>जनवरी </span></span>1947</p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    31 August 1950     </p>    <p style="orphans:0;widows:0"> 31    <span style="font-family:'Nirmala UI'"><span>अगस्त </span></span>1950</p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    26 January 1948     </p>    <p style="orphans:0;widows:0"> 26    <span style="font-family:'Nirmala UI'"><span>जनवरी </span></span>1948</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_20" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Gopinath Bordoloi, who    was a part of the Constituent Assembly, belonged to which state?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>गोपीनाथ    बोरदोलोई</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जो    संविधान सभा का हिस्सा थे</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>किस    राज्य से संबंधित थे</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Gujarat     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>गुजरात</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     Assam     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>असम</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Kerala     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केरल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     Andhra Pradesh        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आंध्र    प्रदेश</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_21" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    was the Chairman of the Central Constitution Committee?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>केंद्रीय    संविधान समिति के अध्यक्ष    निम्नलिखित में से कौन थे</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rajendra Prasad     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राजेन्द्र    प्रसाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawaharlal Nehru     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जवाहरलाल    नेहरू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Vallabhbhai Patel     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वल्लभभाई    पटेल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    B.P. Sitaramayya     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बी</span></span>.<span style="font-family:'Nirmala UI'"><span>पी</span></span>.    <span style="font-family:'Nirmala UI'"><span>सीतारमैया</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_22" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    was the Chairman of the Sub-Committee on Fundamental Rights in the    Constituent Assembly of India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन भारत की संविधान    सभा में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>मौलिक    अधिकारों की उपसमिति के    अध्यक्ष थे</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    J.B. Kripalani     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जे</span></span>.<span style="font-family:'Nirmala UI'"><span>बी</span></span>.    <span style="font-family:'Nirmala UI'"><span>कृपलानी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    K. M. Munshi     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>के</span></span>.    <span style="font-family:'Nirmala UI'"><span>एम</span></span>.    <span style="font-family:'Nirmala UI'"><span>मुंशी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Abul Kalam Azad     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अबुल    कलाम आज़ाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Vallabhbhai Patel     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वल्लभभाई    पटेल</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_23" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Objective Resolution    in the Constituent Assembly was moved by:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    सभा में उद्देश्य प्रस्ताव    किसके द्वारा पेश किया गया    था</span></span><b>:</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr. BR Ambedkar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ</span></span>.    <span style="font-family:'Nirmala UI'"><span>बी</span></span>.    <span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>अम्बेडकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawaharlal Nehru      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जवाहरलाल    नेहरू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     Dr. Rajendra Prasad     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ</span></span>.    <span style="font-family:'Nirmala UI'"><span>राजेंद्र    प्रसाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">     Sardar Vallabhbhai Patel     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सरदार    वल्लभभाई पटेल</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_24" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>How many years did    Constitutional Assembly approximately take to draft the    Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    सभा को संविधान का मसौदा    तैयार करने में लगभग कितने    वर्ष लगे</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Three     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तीन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Five     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पांच</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Two     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दो</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    One     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एक</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_25" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>After the Constitution    of India came into force in 1950 the Constituent Assembly ceased    to exist, transforming itself into the ______ till 1952.</b></p>    <p style="orphans:0;widows:0"><b>1950    </b><span style="font-family:'Nirmala UI'"><span>में    भारत का संविधान लागू होने    के बाद संविधान सभा का अस्तित्व    समाप्त हो गया</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जो    </span></span><b>1952    </b><span style="font-family:'Nirmala UI'"><span>तक    के लिए </span></span><b>______    </b><span style="font-family:'Nirmala UI'"><span>में    बदल गई।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Supreme Court of India     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारत    का सर्वोच्च न्यायालय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Finance Commission of India     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारत    का वित्त आयोग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Provisional Parliament of India     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारत    की अनंतिम संसद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Election Commission of India     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारत    चुनाव आयोग</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_26" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q27.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which year did the    Constituent Assembly set up a Drafting Committee under the    Chairmanship of Dr. BR Ambedkar to prepare a Draft Constitution    for India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    वर्ष संविधान सभा ने भारत    के लिए एक प्रारूप संविधान    तैयार करने के लिए डॉ</span></span><b>.    </b><span style="font-family:'Nirmala UI'"><span>बी    आर अंबेडकर की अध्यक्षता    में एक प्रारूप समिति का गठन    किया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_26" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1948     </p>    <p style="orphans:0;widows:0"> 1948    <span style="font-family:'Nirmala UI'"><span>में </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_26" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1946     </p>    <p style="orphans:0;widows:0"> 1946    <span style="font-family:'Nirmala UI'"><span>में </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_26" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1949     </p>    <p style="orphans:0;widows:0"> 1949    <span style="font-family:'Nirmala UI'"><span>में </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_26" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1947     </p>    <p style="orphans:0;widows:0"> 1947    <span style="font-family:'Nirmala UI'"><span>में </span></span>    </p></span></label></div>
           
         </section>
 
         <section class="q" id="q_27" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q28.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    was appointed as the first Law Minister of Independent India in    1947?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किसे </span></span><b>1947    </b><span style="font-family:'Nirmala UI'"><span>में    स्वतंत्र भारत के पहले कानून    मंत्री के रूप में नियुक्त    किया गया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_27" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr. BR Ambedkar      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ    बी आर अम्बेडकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Lokmanya Tilak      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लोकमान्य    तिलक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sardar Vallabhbhai Patel      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सरदार    वल्लभभाई पटेल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Lal Bahadur Shastri      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लाल    बहादुर शास्त्री</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_28" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q29.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    was the Secretary of the Constituent Assembly?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन संविधान सभा के    सचिव थे</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_28" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Hussain Imam     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>हुसैन    इमाम</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr. Rajendra Prasad     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ    राजेन्द्र प्रसाद </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_28" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    HVR Iyengar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एचवीआर    अयंगर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    HC Mookherjee     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एचसी    मुकर्जी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_29" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q30.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>How many committees were    set up by the Constituent Assembly for framing the Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    सभा द्वारा संविधान के निर्माण    के लिए कितनी समितियाँ बनाई    गई थीं</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_29" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    22</p></span></label><label class="opt"><input type="radio" name="opt_29" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    9</p></span></label><label class="opt"><input type="radio" name="opt_29" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    11</p></span></label><label class="opt"><input type="radio" name="opt_29" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    20</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_30" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q31.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    committees of the Constituent Assembly was NOT chaired by Rajendra    Prasad?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    सभा की इनमें से कौन सी समिति    के अध्यक्ष राजेंद्र प्रसाद    नहीं थें</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_30" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Union Powers Committee     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यूनियन    पावर्स कमेटी </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_30" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Committee on the Rules of Procedure     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रक्रिया    के नियमों पर समिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ad hoc Committee on the National Flag     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    ध्वज पर तदर्थ समिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Finance and Staff Committee     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वित्त    और कर्मचारी समिति</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_31" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q32.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which state among the    following had the highest membership in the Constituent Assembly    of India as on 31 December 1947?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किस राज्य की </span></span><b>31    </b><span style="font-family:'Nirmala UI'"><span>दिसंबर    </span></span><b>1947    </b><span style="font-family:'Nirmala UI'"><span>को    भारत की संविधान सभा में सबसे    अधिक सदस्यता थी</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_31" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    East Punjab     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पूर्वी    पंजाब</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Madras     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मद्रास</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    United Provinces     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संयुक्त    प्रांत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Bombay     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बॉम्बे</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_32" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q33.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>How many members    represented the Indian Princely States in the Constituent Assembly    in 1946?</b></p>    <p style="orphans:0;widows:0"><b>1946    </b><span style="font-family:'Nirmala UI'"><span>में    संविधान सभा में भारतीय    रियासतों के कितने सदस्य    थे</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_32" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    81</p></span></label><label class="opt"><input type="radio" name="opt_32" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    93</p></span></label><label class="opt"><input type="radio" name="opt_32" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    75</p></span></label><label class="opt"><input type="radio" name="opt_32" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    62</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_33" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q34.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which of the    following years was Sir Richard Stafford Cripps sent to India to    win the co- operation of Indian political groups?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किस वर्ष में सर रिचर्ड    स्टैफ़ोर्ड क्रिप्स को भारतीय    राजनीतिक समूहों का सहयोग    हासिल करने के लिए भारत भेजा    गया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_33" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1909</p></span></label><label class="opt"><input type="radio" name="opt_33" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1917</p></span></label><label class="opt"><input type="radio" name="opt_33" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1942</p></span></label><label class="opt"><input type="radio" name="opt_33" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1929</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_34" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q35.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    was appointed as the Defence Minister in the Interim Government in    1946?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किसे </span></span><b>1946    </b><span style="font-family:'Nirmala UI'"><span>में    अंतरिम सरकार में रक्षा    मंत्री के रूप में नियुक्त    किया गया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_34" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    C Rajagopalachari     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सी    राजगोपालाचारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Baldev Singh     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बलदेव    सिंह</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Vallabhbhai Patel     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वल्लभभाई    पटेल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Asaf Ali     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आसफ    अली</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_35" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q36.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who headed the    Credentials Committee in the Constituent Assembly?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    सभा में क्रेडेंशियल्स समिति    का नेतृत्व किसने किया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_35" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Alladi Krishnaswamy Aiyar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अल्लादी    कृष्णस्वामी अय्यर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    T.T. Krishnamachari      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>टी</span></span>.<span style="font-family:'Nirmala UI'"><span>टी</span></span>.    <span style="font-family:'Nirmala UI'"><span>कृष्णमाचारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawaharlal Nehru     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जवाहरलाल    नेहरू </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_35" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    K.M. Munshi     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>के</span></span>.    <span style="font-family:'Nirmala UI'"><span>एम</span></span>.    <span style="font-family:'Nirmala UI'"><span>मुंशी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_36" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q37.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is correctly matched with their leadership role in the Constituent    Assembly (During the making of the Indian constitution)?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन संविधान सभा </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के निर्माण के दौरान</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>में    उनकी नेतृत्वकारी भूमिका    से सही सुमेलित है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_36" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    G.V. Mavalankar - Chairman of the Committee on the Functions of    the Constituent Assembly     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जी</span></span>.    <span style="font-family:'Nirmala UI'"><span>वी</span></span>.    <span style="font-family:'Nirmala UI'"><span>मावलंकर </span></span>-    <span style="font-family:'Nirmala UI'"><span>संविधान    सभा के कार्यों संबंधी समिति    के अध्यक्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr. B.R. Ambedkar - Head of the Committee on the Functions of the    Assembly     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ</span></span>.    <span style="font-family:'Nirmala UI'"><span>बी</span></span>.    <span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>अम्बेडकर    </span></span>- <span style="font-family:'Nirmala UI'"><span>विधानसभा    के कार्यों संबंधी समिति के    प्रमुख</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    N. Gopalaswami Ayyangar - Chairman of the Order of Business    Committee     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एन</span></span>.    <span style="font-family:'Nirmala UI'"><span>गोपालस्वामी    अयंगर </span></span>- <span style="font-family:'Nirmala UI'"><span>ऑर्डर    ऑफ बिजनेस कमेटी के अध्यक्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    K.M. Munshi-Leader of the Committee on Fundamental Rights        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>के</span></span>.    <span style="font-family:'Nirmala UI'"><span>एम</span></span>.    <span style="font-family:'Nirmala UI'"><span>मुंशी </span></span>-    <span style="font-family:'Nirmala UI'"><span>मौलिक    अधिकारों पर समिति के नेता</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_37" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q38.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>How many independent    princely states were integrated in India after independence?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्वतंत्रता    के बाद भारत में कितनी स्वतंत्र    रियासतों को एकीकृत किया    गया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_37" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    535</p></span></label><label class="opt"><input type="radio" name="opt_37" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    575</p></span></label><label class="opt"><input type="radio" name="opt_37" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    545</p></span></label><label class="opt"><input type="radio" name="opt_37" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    562</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_38" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q39.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>During the framing of    the Indian Constitution, the Constituent Assembly held a total of    eleven sessions, with sittings spread over for how many days?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान के निर्माण के दौरान</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>संविधान    सभा ने कुल ग्यारह सत्र आयोजित    किए</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जिनकी    बैठकें कितने दिनों तक चलीं</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_38" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    180</p></span></label><label class="opt"><input type="radio" name="opt_38" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    165</p></span></label><label class="opt"><input type="radio" name="opt_38" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    115</p></span></label><label class="opt"><input type="radio" name="opt_38" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    132</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_39" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q40.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>At the time of its    adoption, the Constitution contained 395 Articles and _______    Schedules.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अपनाए    जाने के समय</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>संविधान    में </span></span><b>395    </b><span style="font-family:'Nirmala UI'"><span>अनुच्छेद    और </span></span><b>_______    </b><span style="font-family:'Nirmala UI'"><span>अनुसूचियाँ    थीं।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_39" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    11</p></span></label><label class="opt"><input type="radio" name="opt_39" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    9</p></span></label><label class="opt"><input type="radio" name="opt_39" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    8</p></span></label><label class="opt"><input type="radio" name="opt_39" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    7</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_40" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q41.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>When did India declare    itself a Sovereign, Democratic and Republic state with the    adoption of the Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    को अपनाने के साथ ही भारत ने    किस दिन खुद को एक संप्रभु</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>लोकतांत्रिक    और गणराज्य राज्य घोषित किया</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_40" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    14 November 1929     </p>    <p style="orphans:0;widows:0"> 14    <span style="font-family:'Nirmala UI'"><span>नवंबर </span></span>1929</p></span></label><label class="opt"><input type="radio" name="opt_40" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 October 1949     </p>    <p style="orphans:0;widows:0"> 2    <span style="font-family:'Nirmala UI'"><span>अक्टूबर    </span></span>1949</p></span></label><label class="opt"><input type="radio" name="opt_40" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    15 August 1947     </p>    <p style="orphans:0;widows:0"> 15    <span style="font-family:'Nirmala UI'"><span>अगस्त </span></span>1947</p></span></label><label class="opt"><input type="radio" name="opt_40" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    26 January 1950     </p>    <p style="orphans:0;widows:0"> 26    <span style="font-family:'Nirmala UI'"><span>जनवरी </span></span>1950</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_41" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q42.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who moved the resolution    proposing that the National Flag of India be a ‘horizontal    tricolour of saffron, white and dark green in equal proportion’?    </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किसने    प्रस्ताव पेश किया कि भारत    का राष्ट्रीय ध्वज </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>केसरिया</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>सफेद    और गहरे हरे रंग का समान अनुपात    वाला क्षैतिज तिरंगा</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>होगा</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_41" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sardar Vallabhbhai Patel      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सरदार    वल्लभभाई पटेल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawaharlal Nehru      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जवाहर    लाल नेहरू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Mahatma Gandhi      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>महात्मा    गांधी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr Rajendra Prasad     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ    राजेंद्र प्रसाद</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_42" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q43.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>On 15 August 1947, the    first prime minister of India, Jawaharlal Nehru, raised the Indian    National Flag above the _________of Red Fort in Delhi. </b>    </p>    <p style="orphans:0;widows:0"><b>15    </b><span style="font-family:'Nirmala UI'"><span>अगस्त    </span></span><b>1947    </b><span style="font-family:'Nirmala UI'"><span>को    भारत के प्रथम प्रधानमंत्री    जवाहरलाल नेहरू ने दिल्ली    में लाल किले की </span></span><b>_________    </b><span style="font-family:'Nirmala UI'"><span>प्राचीर    से ऊपर भारतीय राष्ट्रीय    ध्वज फहराया।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_42" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Delhi Gate      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दिल्ली    गेट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Kashmiri Gate     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कश्मीरी    गेट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ajmeri Gate     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अजमेरी    गेट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Lahori Gate      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लाहौरी    गेट</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_43" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q44.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>When the Constitution of    India was being drafted, the Constituent Assembly had to take into    account the unrest that India was going through. Which of the    following was not relevant in that scenario?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>जब    भारत के संविधान का मसौदा    तैयार किया जा रहा था</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>संविधान    सभा को उस अशांति को ध्यान    में रखना था जिससे भारत गुजर    रहा था। उस परिदृश्य में    निम्नलिखित से कौन सा मुद्दा    प्रासंगिक नहीं था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_43" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The socio-economic condition of the people was very favorable.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लोगों    की सामाजिक</span></span>-<span style="font-family:'Nirmala UI'"><span>आर्थिक    स्ठिति बहुत अनुकूल थी।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The princely state was uncertain about its future.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>रियासतें    अपने भविष्य के बारे में    अनिश्चित थीं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The country was made up of many different communities.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>देश    कई अलग</span></span>-<span style="font-family:'Nirmala UI'"><span>अलग    समुदायों से बना था।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The partition of India and Pakistan was confirmed.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारत    और पाकिस्तान के विभाजन की    पुष्टि हो चुकी थी।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_44" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q45.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which year did the    Constituent Assembly of India adopt the National Anthem?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    की संविधान सभा ने किस वर्ष    राष्ट्रगान को अपनाया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_44" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1950</p></span></label><label class="opt"><input type="radio" name="opt_44" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1947</p></span></label><label class="opt"><input type="radio" name="opt_44" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1952</p></span></label><label class="opt"><input type="radio" name="opt_44" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1949</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_45" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q46.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The elections to the    Constituent Assembly in India were held in _________.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में संविधान सभा के चुनाव    </span></span><b>_________</b><span style="font-family:'Nirmala UI'"><span>में    हुए थे।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_45" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    July 1946     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जुलाई    </span></span>1946</p></span></label><label class="opt"><input type="radio" name="opt_45" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    August 1945     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अगस्त    </span></span>1945</p></span></label><label class="opt"><input type="radio" name="opt_45" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    November 1946     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नवंबर    </span></span>1946</p></span></label><label class="opt"><input type="radio" name="opt_45" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    January 1945     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जनवरी    </span></span>1945</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_46" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q47.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which year did    Motilal Nehru chair the committee to prepare the Constitution of    India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मोतीलाल    नेहरू ने भारत के संविधान    को तैयार करने के लिए समिति    की अध्यक्षता किस वर्ष की    थी</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_46" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1944</p></span></label><label class="opt"><input type="radio" name="opt_46" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1928</p></span></label><label class="opt"><input type="radio" name="opt_46" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1934</p></span></label><label class="opt"><input type="radio" name="opt_46" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1939</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_47" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q48.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who had handwritten the    original Constitution of India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के मूल संविधान को किसने    हस्तलिखित किया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_47" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Nandalal Bose     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नंदलाल    बोस</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dr Sachchidananda Sinha     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डॉ</span></span>.    <span style="font-family:'Nirmala UI'"><span>सच्चिदानंद    सिंहा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Beohar Rammanohar Sinha     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>व्यौहार    राममनोहर सिंहा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Prem Behari Narain Raizada     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रेम    बिहारी नारायण रायज़ादा</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_48" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q49.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which year the    Constituent Assembly was converted into a Provisional Parliament?</b></p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संविधान    सभा को अस्थायी संसद के रूप    में किस वर्ष परिवर्तित किया    गया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_48" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1949</p></span></label><label class="opt"><input type="radio" name="opt_48" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1953</p></span></label><label class="opt"><input type="radio" name="opt_48" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1947</p></span></label><label class="opt"><input type="radio" name="opt_48" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1950</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_49" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q50.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>About 300 members of the    Constituent Assembly met periodically for ______ to write the    Constitution of India.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान को लिखने के लिए    संविधान सभा के लगभग </span></span><b>300    </b><span style="font-family:'Nirmala UI'"><span>सदस्य    समय</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>समय    पर </span></span><b>_________    </b><span style="font-family:'Nirmala UI'"><span>के    लिए मिलते थे।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_49" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    4 years     </p>    <p style="orphans:0;widows:0"> 4    <span style="font-family:'Nirmala UI'"><span>वर्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_49" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    3 years     </p>    <p style="orphans:0;widows:0"> 3    <span style="font-family:'Nirmala UI'"><span>वर्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_49" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    5 years      </p>    <p style="orphans:0;widows:0"> 5    <span style="font-family:'Nirmala UI'"><span>वर्ष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_49" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    2 years     </p>    <p style="orphans:0;widows:0"> 2    <span style="font-family:'Nirmala UI'"><span>वर्ष</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_50" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q51.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>On November 26, 1949,    Dr. Rajendra Prasad signed the document as president of the    assembly. Which document is being referred to here? </b>    </p>    <p style="orphans:0;widows:0"><b>26    </b><span style="font-family:'Nirmala UI'"><span>नवंबर</span></span><b>,    1949 </b><span style="font-family:'Nirmala UI'"><span>को    डॉ</span></span><b>.    </b><span style="font-family:'Nirmala UI'"><span>राजेंद्र    प्रसाद ने विधानसभा के अध्यक्ष    के रूप में दस्तावेज़ पर    हस्ताक्षर किए। यहाँ किस    दस्तावेज़ का उल्लेख किया    जा रहा है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_50" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Instrument of Accession     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>विलय    पत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The first Constitution draft      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पहला    संविधान प्रारूप</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Constitution of India     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारतीय    संविधान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Preamble     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रस्तावना</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_51" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q52.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    had termed the Right to Constitutional Remedy as a ‘soul of the    constitution’?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किसने संवैधानिक उपचार    के अधिकार को </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>संविधान    की आत्मा</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>कहा    था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_51" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Vallabhbhai Patel     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वल्लभभाई    पटेल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    B.R. Ambedkar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बी</span></span>.    <span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>अम्बेडकर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawaharlal Nehru      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जवाहर    लाल नेहरू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rajendra Prasad     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राजेन्द्र    प्रसाद</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_52" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q53.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>According to the    Constitution, India is a _____________.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    के अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भारत    एक </span></span><b>____________    </b><span style="font-family:'Nirmala UI'"><span>है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_52" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Commonwealth of States     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राज्यों    का राष्ट्रमंडल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Union of States     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राज्यों    का संघ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Federation of States     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राज्यों    का महासंघ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Confederation of States     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राज्यों    का परिसंघ</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_53" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q54.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>How many members were    there in the Constituent Assembly on 31st December 1947?</b></p>    <p style="orphans:0;widows:0"><b>31    </b><span style="font-family:'Nirmala UI'"><span>दिसंबर    </span></span><b>1947    </b><span style="font-family:'Nirmala UI'"><span>को    संविधान सभा में कितने सदस्य    थे</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_53" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    334</p></span></label><label class="opt"><input type="radio" name="opt_53" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    299</p></span></label><label class="opt"><input type="radio" name="opt_53" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    200</p></span></label><label class="opt"><input type="radio" name="opt_53" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    195</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_54" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q55.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The 'August Offer' of    1940 was made by which British government official?</b></p>    <p style="orphans:0;widows:0"><b>1940    </b><span style="font-family:'Nirmala UI'"><span>के    </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>अगस्त    प्रस्ताव</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>को    किस ब्रिटिश सरकार के अधिकारी    ने दिया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_54" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Neville Chamberlain      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नेविल    चैंबरलेन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Lord Linlithgow     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लॉर्ड    लिनलिथगो</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Clement Attlee      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>क्लेमेंट    एटली</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Winston Churchill      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>विनस्टन    चर्चिल</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_55" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q56.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Constituent Assembly    met for the first time on:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    सभा की पहली बैठक कब हुई थी</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_55" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    12th December 1946     </p>    <p style="orphans:0;widows:0"> 12    <span style="font-family:'Nirmala UI'"><span>दिसंबर </span></span>1946</p></span></label><label class="opt"><input type="radio" name="opt_55" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    9th December 1946     </p>    <p style="orphans:0;widows:0"> 9    <span style="font-family:'Nirmala UI'"><span>दिसंबर </span></span>1946</p></span></label><label class="opt"><input type="radio" name="opt_55" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    7th December 1946     </p>    <p style="orphans:0;widows:0"> 7    <span style="font-family:'Nirmala UI'"><span>दिसंबर </span></span>1946</p></span></label><label class="opt"><input type="radio" name="opt_55" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    15th December 1946     </p>    <p style="orphans:0;widows:0"> 15    <span style="font-family:'Nirmala UI'"><span>दिसंबर </span></span>1946</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_56" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q57.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which of the    following years was the National Anthem adopted in its Hindi    version by the Constituent Assembly?  </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किस वर्ष में संविधान    सभा द्वारा राष्ट्रगान को    उसके हिंदी संस्करण में    अपनाया गया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_56" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1954     </p></span></label><label class="opt"><input type="radio" name="opt_56" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1942     </p></span></label><label class="opt"><input type="radio" name="opt_56" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1950     </p></span></label><label class="opt"><input type="radio" name="opt_56" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1947</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_57" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q58.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which type of system did    the leaders of independent India decide to adopt?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्वतंत्र    भारत के नेताओं ने किस प्रकार    की व्यवस्था अपनाने का निर्णय    लिया</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_57" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A system that would promote the welfare of all rather than a few        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एक    ऐसी व्यवस्था जो कुछ लोगों    के बजाय सभी के कल्याण को    बढ़ावा देती हो।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_57" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A system that would promote the welfare of the government        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एक    ऐसी व्यवस्था जो सरकार के    कल्याण को बढ़ावा देती हो।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_57" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A system that would promote the welfare of private enterprises        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एक    ऐसी व्यवस्था जो निजी उद्यमों    के कल्याण को बढ़ावा देती    हो।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_57" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A system that would promote the welfare of few rather than all        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एक    ऐसी व्यवस्था जो सभी के बजाय    कुछ लोगों के कल्याण को बढ़ावा    देती हो।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_58" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q59.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    wrote in calligraphic style the Hindi version of the original    Indian Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किसने मूल भारतीय    संविधान का हिंदी संस्करण    सुलेख शैली में लिखा था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_58" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    SN Mukherjee     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एस    एन मुखर्जी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Prem Behari Narain Raizada     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>प्रेमबिहारी    नारायण रायजादा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Vasant Krishan Vaidya     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वसंत    कृष्ण वैद्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Nand Lal Bose     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नंद    लाल बोस</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_59" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q60.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    personalities was the chief draftsman of the constituent assembly    that drafted the document of the Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    व्यक्तित्वों में से कौन    संविधान के दस्तावेज़ का    मसौदा तैयार करने वाली संविधान    सभा का मुख्य प्रारूपकार    था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_59" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    KM Munshi     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केएम    मुंशी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Vasant Krishan Vaidya     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वसंत    कृष्ण वैद्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    SN Mukherjee     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एसएन    मुखर्जी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    HVR Iyenger     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एचवीआर    अयंगर</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_60" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q61.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The original    Constitution of India was hand written in English by:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    का मूल संविधान अंग्रेजी    में हाथ से लिखा गया था</span></span><b>:</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_60" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    HVR Iyenger     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एच</span></span>.    <span style="font-family:'Nirmala UI'"><span>वी</span></span>.    <span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>आयंगर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_60" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Prem Behari Narain Raizada     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>प्रेमबिहारी    नारायण रायजादा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_60" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Vasant Krishan Vaidya     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वसंत    कृष्ण वैद्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_60" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    SN Mukherjee     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एस</span></span>.    <span style="font-family:'Nirmala UI'"><span>एन मुखर्जी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_61" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q62.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is NOT a political philosophy of the Indian Constitution?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    भारतीय संविधान का राजनीतिक    दर्शन नहीं है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_61" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sensitive for the historically disadvantaged groups        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ऐतिहासिक    रूप से वंचित समूहों के प्रति    संवेदनशील</span></span></p></span></label><label class="opt"><input type="radio" name="opt_61" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Open to community values     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सामुदायिक    मूल्यों के प्रति खुला</span></span></p></span></label><label class="opt"><input type="radio" name="opt_61" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sensitive to the needs of religious and linguistic minorities        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>धार्मिक    और भाषाई अल्पसंख्यकों की    जरूरतों के प्रति संवेदनशील</span></span></p></span></label><label class="opt"><input type="radio" name="opt_61" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Non-committal to building a common national identity        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एक    समान राष्ट्रीय पहचान के    निर्माण के प्रति प्रतिबद्धता    न होना</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_62" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q63.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>All the __________    countries likely to have Constitution.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सभी    </span></span><b>_________    </b><span style="font-family:'Nirmala UI'"><span>देशों    में संविधान होने की संभावना    है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_62" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    communist     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>साम्यवादी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_62" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    democratic     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>लोकतांत्रिक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_62" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    oligarchic     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कुलीनतंत्र    का</span></span></p></span></label><label class="opt"><input type="radio" name="opt_62" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    totalitarian     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अधिनायकवादी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_63" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q64.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>How many female members    were part of the Constituent Assembly that framed the Constitution    of India? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    के संविधान को बनाने वाली    संविधान सभा में कितनी महिला    सदस्य थीं</span></span><b>?    </b>    </p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_63" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    10</p></span></label><label class="opt"><input type="radio" name="opt_63" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    12</p></span></label><label class="opt"><input type="radio" name="opt_63" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    15</p></span></label><label class="opt"><input type="radio" name="opt_63" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    14</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_64" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q65.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Constituent Assembly    was recognised by Section ______ of the Indian Independence Act,    1947. </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    सभा को भारतीय स्वतंत्रता    अधिनियम </span></span><b>1947    </b><span style="font-family:'Nirmala UI'"><span>की    धारा </span></span><b>______    </b><span style="font-family:'Nirmala UI'"><span>द्वारा    मान्यता दी गई थी।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_64" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    6(2)</p></span></label><label class="opt"><input type="radio" name="opt_64" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    10(1)</p></span></label><label class="opt"><input type="radio" name="opt_64" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    12(2)</p></span></label><label class="opt"><input type="radio" name="opt_64" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    8(1)     </p></span></label></div>
           
         </section>
 
         <section class="q" id="q_65" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q66.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>GV Mavalankar was the    Chairman of the ______ of the Constituent Assembly of India.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>जीवी    मावलंकर भारत की संविधान    सभा के </span></span><b>_________    </b><span style="font-family:'Nirmala UI'"><span>के    अध्यक्ष थे।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_65" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ad hoc Committee on the National Flag      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    ध्वज तदर्थ समिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_65" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Committee on the Functions     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कार्य    समिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_65" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Advisory Committee on Fundamental Rights, Minorities and Tribal    and Excluded Areas     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौलिक    अधिकारों</span></span>, <span style="font-family:'Nirmala UI'"><span>अल्पसंख्यकों    और जनजातीय और बहिष्कृत    क्षेत्र सलाहकार समिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_65" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Order of Business Committee      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>व्यापार    समिति आदेश</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_66" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q67.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>When was the Tenth    Session of the Constituent Assembly held?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    सभा का दसवां सत्र कब आयोजित    किया गया था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_66" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    16 May - 16 June 1949     </p>    <p style="orphans:0;widows:0"> 16    <span style="font-family:'Nirmala UI'"><span>मई </span></span>-    16 <span style="font-family:'Nirmala UI'"><span>जून </span></span>1949</p></span></label><label class="opt"><input type="radio" name="opt_66" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    14-31 July 1947     </p>    <p style="orphans:0;widows:0"> 14-31    <span style="font-family:'Nirmala UI'"><span>जुलाई </span></span>1947</p></span></label><label class="opt"><input type="radio" name="opt_66" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    4 November 1948 - 8 January 1949     </p>    <p style="orphans:0;widows:0"> 4    <span style="font-family:'Nirmala UI'"><span>नवंबर </span></span>1948    - 8 <span style="font-family:'Nirmala UI'"><span>जनवरी    </span></span>1949</p></span></label><label class="opt"><input type="radio" name="opt_66" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    6-17 October 1949     </p>    <p style="orphans:0;widows:0"> 6-17    <span style="font-family:'Nirmala UI'"><span>अक्टूबर    </span></span>1949</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_67" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q68.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    became a part of the Constituent Assembly from Madras Constituency    in 1946?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन </span></span><b>1946    </b><span style="font-family:'Nirmala UI'"><span>में    मद्रास निर्वाचन क्षेत्र    से संविधान सभा की हिस्सा    बनी</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_67" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ammu Swaminathan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अम्मू    स्वामीनाथन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_67" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Kamla Chaudhry     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कमला    चौधरी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_67" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Hansa Jivraj Mehta     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>हंसा    जीवराज मेहता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_67" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Begum Aizaz Rasul     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बेगम    ऐजाज रसूल</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_68" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q69.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Drafting Committee    of the Constituent Assembly was consisted of ______ members.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संविधान    सभा की प्रारूप समिति में    </span></span><b>________    </b><span style="font-family:'Nirmala UI'"><span>सदस्य    थे।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_68" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    9</p></span></label><label class="opt"><input type="radio" name="opt_68" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    7</p></span></label><label class="opt"><input type="radio" name="opt_68" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    14</p></span></label><label class="opt"><input type="radio" name="opt_68" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    8</p></span></label></div>
           
         </section>
   </div>
 
-  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+  <button id="submit-btn" type="button">SUBMIT QUIZ ✓</button>
 
   <div id="result-box">
     <div class="res-title" id="res-title">Quiz Completed!</div>
@@ -615,111 +772,94 @@
     <div class="res-msg" id="res-msg"></div>
   </div>
 
-  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
-</div>
-
-<!-- Custom Confirmation Modal -->
-<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
-  <div class="modal-card">
-    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
-    <p class="modal-text" id="modal-text"></p>
-    <div class="modal-actions">
-      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
-      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a> • RoyalWorld Premium Learning</footer>
+  <div id="rw-confirm-modal" class="rw-modal-bg" role="dialog" aria-modal="true">
+    <div class="rw-modal-card">
+      <h3 id="rw-m-title" style="margin:0 0 8px; font-size:1.1rem; color:var(--gold2);">Confirm</h3>
+      <p id="rw-m-text" style="margin:0 0 18px; font-size:0.92rem; color:var(--muted);"></p>
+      <div style="display:flex; gap:10px;">
+        <button type="button" id="rw-m-cancel" style="flex:1; padding:10px; border-radius:999px; border:1px solid var(--line-strong); background:transparent; color:var(--muted); font-weight:700; cursor:pointer;">Cancel</button>
+        <button type="button" id="rw-m-ok" style="flex:1; padding:10px; border-radius:999px; border:none; background:linear-gradient(135deg,#f8df95,#f0c45c); color:#0a0d14; font-weight:800; cursor:pointer;">Confirm</button>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
 (function() {
-  const TOTAL = 69;
-  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
 
-  const topStatus = document.getElementById('top-status');
-  const resetBtn = document.getElementById('reset-btn');
+  const themeBtn = document.getElementById('quizThemeBtn');
+  function applyRwTheme(isLight) {
+    document.documentElement.classList.toggle('light', !!isLight);
+    if (themeBtn) themeBtn.innerHTML = isLight ? SUN_SVG : MOON_SVG;
+  }
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      applyRwTheme(window.parent.document.documentElement.classList.contains('light'));
+    } else if (localStorage.getItem('rw_theme') === 'light') {
+      applyRwTheme(true);
+    } else {
+      applyRwTheme(false);
+    }
+  } catch (e) { applyRwTheme(false); }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function() {
+      const nextLight = !document.documentElement.classList.contains('light');
+      applyRwTheme(nextLight);
+      try { localStorage.setItem('rw_theme', nextLight ? 'light' : 'dark'); } catch (e) {}
+    });
+  }
+
+  window.addEventListener('message', function(ev) {
+    if (ev.data && ev.data.type === 'RW_SET_THEME') {
+      applyRwTheme(ev.data.theme === 'light');
+    }
+  });
+
+  const backBtn = document.getElementById('quizBackBtn');
+  if (backBtn) {
+    backBtn.addEventListener('click', function() {
+      try {
+        if (window.parent && window.parent !== window) {
+          if (typeof window.parent.closeTestRunner === 'function') {
+            window.parent.closeTestRunner();
+            return;
+          }
+          window.parent.postMessage({ type: 'RW_CLOSE_TEST' }, '*');
+          return;
+        }
+      } catch (e) {}
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = '/';
+    });
+  }
+
+  const TOTAL = 69;
+  const quizId = 'rw_quiz_' + encodeURIComponent(document.title || 'quiz').substring(0, 40);
+
   const submitBtn = document.getElementById('submit-btn');
+  const resetBtn = document.getElementById('reset-btn');
+  const topStatus = document.getElementById('top-status');
   const resultBox = document.getElementById('result-box');
   const resTitle = document.getElementById('res-title');
   const resScore = document.getElementById('res-score');
   const resMsg = document.getElementById('res-msg');
 
-  const confirmModal = document.getElementById('confirm-modal');
-  const modalTitle = document.getElementById('modal-title');
-  const modalText = document.getElementById('modal-text');
-  const modalCancel = document.getElementById('modal-cancel');
-  const modalOk = document.getElementById('modal-ok');
-
-  let pendingAction = null;
-
-  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
-    modalTitle.textContent = title;
-    modalText.textContent = text;
-    modalOk.textContent = okLabel;
-    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
-    pendingAction = onConfirm;
-    confirmModal.classList.add('open');
-  }
-
-  function closeConfirm() {
-    confirmModal.classList.remove('open');
-    pendingAction = null;
-  }
-
-  modalCancel.addEventListener('click', closeConfirm);
-  confirmModal.addEventListener('click', function(e) {
-    if (e.target === confirmModal) closeConfirm();
-  });
-  modalOk.addEventListener('click', function() {
-    const fn = pendingAction;
-    closeConfirm();
-    if (typeof fn === 'function') fn();
-  });
-
-  function clearAllInputs() {
-    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
-      input.checked = false;
-      input.disabled = false;
-    });
-  }
-
-  function resetQuiz() {
-    try {
-      localStorage.removeItem(quizId);
-    } catch (e) {
-      console.error("Could not clear localStorage:", e);
-    }
-
-    document.querySelectorAll('.q').forEach(function(q) {
-      q.classList.remove('locked');
-      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
-        input.checked = false;
-        input.disabled = false;
-      });
-      q.querySelectorAll('.opt').forEach(function(opt) {
-        opt.classList.remove('correct', 'wrong');
-      });
-      const sol = q.querySelector('.sol');
-      if (sol) sol.classList.remove('show');
-    });
-
-    if (resultBox) resultBox.style.display = 'none';
-    if (submitBtn) submitBtn.style.display = 'block';
-    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  document.querySelectorAll('.q input[type="radio"]').forEach(inp => { inp.checked = false; });
 
   function lockQuiz(scoreData) {
-    document.querySelectorAll('.q').forEach(function(q) {
+    document.querySelectorAll('.q').forEach(q => {
       q.classList.add('locked');
-      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
 
-      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
-        input.disabled = true;
-      });
+      q.querySelectorAll('input').forEach(input => { input.disabled = true; });
 
-      q.querySelectorAll('.opt').forEach(function(opt) {
-        const inputEl = opt.querySelector('input[type="radio"]');
-        const inputVal = inputEl.value;
+      q.querySelectorAll('.opt').forEach(opt => {
+        const input = opt.querySelector('input');
+        const inputVal = input.value;
         const isCorrectOption = correctVals.includes(inputVal);
 
         if (isCorrectOption) {
@@ -729,7 +869,7 @@
         }
 
         if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
-          inputEl.checked = true;
+          input.checked = true;
         }
       });
 
@@ -740,104 +880,110 @@
     if (submitBtn) submitBtn.style.display = 'none';
     if (resultBox) resultBox.style.display = 'block';
     if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
-    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = scoreData.score + ' / ' + TOTAL;
 
     if (scoreData.isPrevious) {
       if (resTitle) {
-        resTitle.textContent = 'Previous Attempt Loaded';
-        resTitle.style.color = '#1a73e8';
+        resTitle.textContent = 'Already Attempted!';
+        resTitle.style.color = 'var(--gold2)';
       }
-      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top if you want to attempt again.';
     } else {
       if (resTitle) {
         resTitle.textContent = 'Quiz Submitted Successfully!';
-        resTitle.style.color = '#10b981';
+        resTitle.style.color = '#2ecc71';
       }
-      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top anytime to re-attempt.';
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
     }
   }
 
-  function performSubmit() {
-    let finalScore = 0;
-    let userChoices = {};
+  let rwPendingFn = null;
+  const rwModal = document.getElementById('rw-confirm-modal');
+  function rwConfirm(title, text, onOk) {
+    document.getElementById('rw-m-title').textContent = title;
+    document.getElementById('rw-m-text').textContent = text;
+    rwPendingFn = onOk;
+    rwModal.classList.add('open');
+  }
+  document.getElementById('rw-m-cancel').addEventListener('click', () => { rwModal.classList.remove('open'); rwPendingFn = null; });
+  document.getElementById('rw-m-ok').addEventListener('click', () => { const fn = rwPendingFn; rwModal.classList.remove('open'); rwPendingFn = null; if (fn) fn(); });
 
-    document.querySelectorAll('.q').forEach(function(q) {
-      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
-      const selectedInput = q.querySelector('input[type="radio"]:checked');
+  function doResetQuiz() {
+    try { localStorage.removeItem(quizId); } catch (e) {}
 
-      if (selectedInput) {
-        const selectedVal = selectedInput.value;
-        userChoices[q.id] = selectedVal;
-        if (correctVals.includes(selectedVal)) {
-          finalScore++;
-        }
-      }
+    document.querySelectorAll('.q').forEach(q => {
+      q.classList.remove('locked');
+      q.querySelectorAll('input').forEach(input => {
+        input.disabled = false;
+        input.checked = false;
+      });
+      q.querySelectorAll('.opt').forEach(opt => {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
     });
 
-    const scoreData = {
-      score: finalScore,
-      total: TOTAL,
-      choices: userChoices,
-      timestamp: new Date().toISOString()
-    };
-
-    try {
-      localStorage.setItem(quizId, JSON.stringify(scoreData));
-    } catch (e) {
-      console.error("Could not save to localStorage:", e);
-    }
-
-    scoreData.isPrevious = false;
-    lockQuiz(scoreData);
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Q: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
-  let hasSavedAttempt = false;
+  if (resetBtn) resetBtn.addEventListener('click', () => rwConfirm('Reset Quiz?', 'Are you sure you want to reset this quiz and attempt again?', doResetQuiz));
+
   try {
     const savedData = localStorage.getItem(quizId);
     if (savedData) {
       const parsed = JSON.parse(savedData);
-      if (parsed && typeof parsed.score === 'number') {
-        parsed.isPrevious = true;
-        lockQuiz(parsed);
-        hasSavedAttempt = true;
-      }
+      parsed.isPrevious = true;
+      lockQuiz(parsed);
     }
-  } catch (e) {
-    console.error("Local storage error:", e);
-  }
+  } catch (e) {}
 
-  if (!hasSavedAttempt) {
-    clearAllInputs();
-  }
-
-  // 2. Handle Reset Button Click
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function() {
-      openConfirm(
-        'Reset Quiz?',
-        'This will clear all your answers and score so you can attempt the quiz again.',
-        'Yes, Reset',
-        true,
-        resetQuiz
-      );
-    });
-  }
-
-  // 3. Handle Submit Button Click (supports partial attempts)
   if (submitBtn) {
     submitBtn.addEventListener('click', function() {
       let attempted = 0;
-      document.querySelectorAll('.q').forEach(function(q) {
-        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      document.querySelectorAll('.q').forEach(q => {
+        if (q.querySelector('input:checked')) attempted++;
       });
 
       const msg = attempted < TOTAL
-        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
-        : 'Are you sure you want to submit your answers?';
+        ? 'You have only answered ' + attempted + ' out of ' + TOTAL + ' questions. Are you sure you want to submit?'
+        : 'Are you sure you want to submit your quiz?';
+      rwConfirm('Submit Quiz?', msg, function() {
+        let finalScore = 0;
+        let userChoices = {};
 
-      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+        document.querySelectorAll('.q').forEach(q => {
+          const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
+          const selectedInput = q.querySelector('input:checked');
+
+          if (selectedInput) {
+            const selectedVal = selectedInput.value;
+            userChoices[q.id] = selectedVal;
+            if (correctVals.includes(selectedVal)) finalScore++;
+          }
+        });
+
+        const scoreData = {
+          score: finalScore,
+          total: TOTAL,
+          choices: userChoices,
+          timestamp: new Date().toISOString()
+        };
+
+        try { localStorage.setItem(quizId, JSON.stringify(scoreData)); } catch (e) {}
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'RW_TEST_SCORE', score: finalScore, total: TOTAL }, '*');
+          }
+        } catch (e) {}
+
+        scoreData.isPrevious = false;
+        lockQuiz(scoreData);
+      });
     });
   }
 })();

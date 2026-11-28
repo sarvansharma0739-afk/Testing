@@ -2,227 +2,384 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LECTURE-3 MICROECONOMY PART-2 — Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#070a12">
+<meta name="rw-theme-support" content="true">
+<title>LECTURE-3 MICROECONOMY PART-2 — Quiz | RoyalWorld</title>
 <style>
-  * { box-sizing: border-box; overflow-wrap: break-word; }
+  :root {
+    --bg: #060811;
+    --panel: rgba(20, 26, 44, 0.56);
+    --panel2: rgba(15, 20, 35, 0.72);
+    --gold: #f0c45c;
+    --gold2: #f8df95;
+    --text: #f4f6fa;
+    --muted: #9aa8bd;
+    --line: rgba(255, 255, 255, 0.085);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --lg-blur: blur(24px) saturate(165%);
+    --blue: #6ea8ff;
+    --red: #ff5a5f;
+    --green: #2ecc71;
+  }
+  html.light {
+    --bg: #f2f5fb;
+    --panel: rgba(255, 255, 255, 0.78);
+    --panel2: rgba(255, 255, 255, 0.92);
+    --line: rgba(15, 23, 42, 0.085);
+    --line-strong: rgba(15, 23, 42, 0.16);
+  }
+  * { box-sizing: border-box; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; padding: 24px 16px 80px;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    background: #f4f5f7; color: #1c1e21;
+    margin: 0;
+    padding: 0 0 80px;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(232,185,72,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(56,189,248,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(99,102,241,0.10), transparent 70%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
   }
-  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
-  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
-  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+  html.light body {
+    color: #0f172a;
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(245,158,11,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(59,130,246,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(139,92,246,0.08), transparent 70%);
+  }
 
-  /* Sticky Top Bar */
+  /* Full-Width Sticky Liquid Glass Top Bar */
   #top-bar {
-    position: sticky; top: 10px; z-index: 30;
-    background: #0f172a; color: #fff; border-radius: 12px;
-    padding: 12px 16px; margin-bottom: 20px;
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    position: sticky; top: 0; z-index: 900; width: 100%;
+    background: rgba(10, 14, 26, 0.90);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    margin-bottom: 18px;
   }
-  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  html.light #top-bar {
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  .hdr-inner {
+    width: 100%; max-width: 860px; margin: 0 auto; padding: 10px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .rw-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .back-btn {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+    background: rgba(240,196,92,0.10); color: var(--gold2);
+    border: 1px solid rgba(240,196,92,0.38);
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease; padding: 0;
+  }
+  .back-btn:hover { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #0a0d14; border-color: transparent; }
+  html.light .back-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .rw-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #f8df95, #b88326);
+    color: #0a0d14; display: grid; place-items: center;
+    font-weight: 900; font-size: 15px;
+    box-shadow: 0 6px 18px rgba(240,196,92,0.25);
+    flex-shrink: 0;
+  }
+  .rw-brand-title { font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.15; white-space: nowrap; }
+  .rw-brand-sub { font-size: 10px; color: var(--gold2); opacity: 0.8; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+  html.light .rw-brand-title { color: #0f172a; }
+  html.light .rw-brand-sub { color: #b45309; }
+
+  .top-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .icon-pill-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(240,196,92,0.35); background: rgba(240,196,92,0.08);
+    color: var(--gold2); display: grid; place-items: center; cursor: pointer; transition: 0.2s;
+  }
+  html.light .icon-pill-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .top-pill {
+    border: 1px solid rgba(240,196,92,0.35); color: var(--gold2); background: rgba(240,196,92,0.08);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    white-space: nowrap;
+  }
+  html.light .top-pill { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
   #reset-btn {
-    background: #ef4444; color: #fff; border: none; border-radius: 8px;
-    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
-    transition: background .15s, transform .1s; white-space: nowrap;
+    background: rgba(255, 90, 95, 0.14); color: #ff8a8e;
+    border: 1px solid rgba(255, 90, 95, 0.45); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap; font-family: inherit;
   }
-  #reset-btn:hover { background: #dc2626; }
-  #reset-btn:active { transform: scale(0.97); }
+  #reset-btn:hover { background: #ff5a5f; color: #fff; border-color: #ff5a5f; }
+  html.light #reset-btn { color: #dc2626; border-color: rgba(220,38,38,0.35); background: rgba(239,68,68,0.10); }
 
-  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
-  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
-  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 10; }
 
+  /* Title Hero Card */
+  .hero-header {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 22px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+  }
+  html.light .hero-header { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  h1 { font-size: 1.3rem; margin: 0 0 6px; font-weight: 800; color: var(--gold2); line-height: 1.35; }
+  html.light h1 { color: #b45309; }
+  .meta { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+  html.light .meta { color: #475569; }
+
+  /* Branding */
+  .credit { color: var(--text); font-size: 0.88rem; font-weight: 700; margin-top: 10px; }
+  html.light .credit { color: #0f172a; }
+  .credit-foot { text-align: center; margin-top: 32px; color: var(--muted); font-size: 0.84rem; font-weight: 700; }
+  .credit a, .credit-foot a, .q-link a, .brand-gold { color: var(--gold2); font-weight: 700; text-decoration: none; }
+  html.light .credit a, html.light .credit-foot a, html.light .q-link a, html.light .brand-gold { color: #b45309; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.78rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* Question Cards */
+  .q {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s;
+  }
+  html.light .q { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  .q:hover { border-color: var(--line-strong); }
+  .q-head { font-size: 1.02rem; margin-bottom: 16px; line-height: 1.65; font-weight: 600; color: var(--text); }
+  html.light .q-head { color: #0f172a; }
+  .q-head p { margin: 0 0 6px; }
+  .q-num {
+    display: inline-block;
+    background: rgba(240, 196, 92, 0.14);
+    color: var(--gold2);
+    border: 1px solid rgba(240, 196, 92, 0.35);
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    margin-right: 8px;
+  }
+  html.light .q-num { color: #b45309; background: rgba(245,158,11,0.12); border-color: rgba(180,83,9,0.3); }
+
+  /* Options */
   .opts { display: flex; flex-direction: column; gap: 10px; }
   .opt {
     display: flex; align-items: flex-start; gap: 12px;
-    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
-    cursor: pointer; transition: all .2s ease; background: #fff;
+    border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    cursor: pointer; transition: all 0.2s ease; background: var(--panel2); color: var(--text);
   }
-  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
-  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
-  .opt-body p { margin: 0; }
+  html.light .opt { color: #0f172a; border-color: #cbd5e1; background: #f8fafc; }
+  .opt:hover { border-color: var(--gold); background: rgba(240,196,92,0.08); }
+  html.light .opt:hover { background: #f1f5f9; border-color: #d97706; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.15); cursor: pointer; accent-color: var(--gold); }
+  .opt-body p { margin: 0; line-height: 1.5; }
 
-  /* Post-Submit / Locked State Styles */
+  /* Post-Submit / Locked State */
   .q.locked .opt { cursor: default; }
-  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
-  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
-  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+  .q.locked .opt:hover { background: var(--panel2); border-color: var(--line); }
+  html.light .q.locked .opt:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: rgba(46, 204, 113, 0.16) !important; border-color: var(--green) !important; box-shadow: 0 0 0 1px var(--green); }
+  .q.locked .opt.wrong { background: rgba(255, 90, 95, 0.16) !important; border-color: var(--red) !important; }
 
-  /* Solutions initially hidden */
-  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
-  .sol.show { display: block; animation: fadeIn 0.4s ease; }
-  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
-  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
-
-  /* Branding */
-  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
-  .credit-foot { text-align: center; margin-top: 30px; }
-  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
-  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
-  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
-
-  /* UI Elements */
-  #submit-btn {
-    display: block; width: 100%; max-width: 400px; margin: 30px auto;
-    background: #1a73e8; color: white; border: none; border-radius: 12px;
-    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
-    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  /* Solutions */
+  .sol {
+    display: none; margin-top: 16px; padding: 16px;
+    border-top: 1px dashed var(--line);
+    border-left: 4px solid var(--gold);
+    background: rgba(8, 11, 18, 0.55);
+    border-radius: 12px;
   }
-  #submit-btn:hover { background: #1557b0; }
+  html.light .sol { background: #f8fafc; border-top-color: #e2e8f0; }
+  .sol.show { display: block; animation: fadeIn 0.35s ease; }
+  .sol-tag { font-weight: 800; color: var(--gold2); margin-bottom: 8px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.6px; }
+  html.light .sol-tag { color: #b45309; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.94rem; line-height: 1.55; color: #dbe4f0; }
+  html.light .sol-body p { color: #334155; }
+
+  /* Pill CTA Submit Button */
+  #submit-btn {
+    display: block; width: 100%; max-width: 420px; margin: 28px auto;
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #0a0d14; border: none; border-radius: 999px;
+    padding: 15px 24px; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(240, 196, 92, 0.32);
+    transition: filter 0.2s, transform 0.15s; font-family: inherit;
+  }
+  #submit-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
   #submit-btn:active { transform: scale(0.98); }
 
+  /* Result Card */
   #result-box {
-    display: none; background: #fff; border-radius: 12px; padding: 24px;
-    text-align: center; margin: 30px auto; max-width: 500px;
-    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: none;
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px; padding: 26px;
+    text-align: center; margin: 28px auto; max-width: 500px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
   }
-  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
-  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
-  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+  .res-title { font-size: 1.25rem; font-weight: 800; color: var(--gold2); margin-bottom: 8px; }
+  html.light .res-title { color: #b45309; }
+  .res-score { font-size: 2.6rem; font-weight: 900; color: var(--green); }
+  .res-msg { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-top: 10px; }
 
-  /* Custom Confirmation Modal */
-  .modal-backdrop {
-    display: none; position: fixed; inset: 0; z-index: 100;
-    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-card {
-    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
-    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-  }
-  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
-  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
-  .modal-actions { display: flex; gap: 10px; justify-content: center; }
-  .modal-btn {
-    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
-    border: none; cursor: pointer; transition: opacity .15s;
-  }
-  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
-  .modal-btn.confirm { background: #1a73e8; color: #fff; }
-  .modal-btn.danger { background: #ef4444; color: #fff; }
+  .rw-modal-bg { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.68); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 16px; }
+  .rw-modal-bg.open { display: flex; }
+  .rw-modal-card { background: var(--panel); backdrop-filter: var(--lg-blur); border: 1px solid var(--line); border-radius: 22px; max-width: 380px; width: 100%; padding: 22px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
+  html.light .rw-modal-card { background: #ffffff; border-color: #e2e8f0; color: #0f172a; }
 
+  @media (max-width: 600px) {
+    .hdr-inner { padding: 9px 12px; gap: 6px; }
+    .rw-brand-sub { display: none; }
+    .rw-brand-title { font-size: 14.5px; }
+    .top-pill { padding: 5px 9px; font-size: 11px; }
+    #reset-btn { padding: 5px 10px; font-size: 11px; }
+  }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+  .watermark { position: fixed; inset: 0; z-index: 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%23f0c45c%22%20fill-opacity%3D%220.07%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalWorld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
 </style>
 </head>
 <body>
 <div class="watermark" aria-hidden="true"></div>
-<div class="wrap">
-  <h1>LECTURE-3 MICROECONOMY PART-2 — Quiz</h1>
-  <div class="meta">Total Questions: 51</div>
-  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
-
   <div id="top-bar">
-    <span id="top-status">Questions: 51</span>
-    <button id="reset-btn" type="button">Reset Quiz</button>
+    <div class="hdr-inner">
+      <div class="rw-brand">
+        <button type="button" class="back-btn" id="quizBackBtn" title="Go Back" aria-label="Go Back">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="rw-logo">RW</div>
+        <div>
+          <div class="rw-brand-title">RoyalWorld</div>
+          <div class="rw-brand-sub">Premium Learning</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <button type="button" id="quizThemeBtn" class="icon-pill-btn" title="Dark / Light Mode" aria-label="Toggle Theme"></button>
+        <span class="top-pill" id="top-status">Q: 51</span>
+        <button id="reset-btn" type="button">↻ Reset</button>
+      </div>
+    </div>
+  </div>
+
+<div class="wrap">
+  <div class="hero-header">
+    <h1>LECTURE-3 MICROECONOMY PART-2 — Quiz</h1>
+    <div class="meta">Total Questions: 51 • Attempt &amp; Submit to View Score &amp; Solutions</div>
+    <div class="credit"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a></div>
   </div>
 
   <div id="quiz-container">
     
         <section class="q" id="q_0" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    What is a capital goods    industry?<br> <br>     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पूंजीगत    वस्तु उद्योग क्या होता है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Industry that deals in external commercial borrowings.<br>      /  <span style="font-family:'Nirmala UI'"><span>वह    उद्योग जो बाहरी वाणिज्यिक    उधारी में काम करता हो।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Industry  that exports food products.<br>      /  <span style="font-family:'Nirmala UI'"><span>वह उद्योग    जो खाद्य उत्पादों का निर्यात    करता हो।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Industry that process raw agricultural product.<br>      /  <span style="font-family:'Nirmala UI'"><span>वह    उद्योग जो कच्चे कृषि उत्पादों    का प्रसंस्करण करता हो।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Industry producing machines and tools.<br>      /  <span style="font-family:'Nirmala UI'"><span>वह    उद्योग जो मशीनें और उपकरण    बनाता है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_1" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    statement is correct regarding Public Goods?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सार्वजनिक    वस्तुओं के संदर्भ में    निम्नलिखित में से कौन सा    कथन सही है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Clothes are an example of Public good.  /     <span style="font-family:'Nirmala UI'"><span>कपड़े    सार्वजनिक वस्तु का एक उदाहरण    हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It can be provided through the market mechanism.     /  <span style="font-family:'Nirmala UI'"><span>इसे    बाजार तंत्र के माध्यम से    प्रदान किया जा सकता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It can be provided by the transactions between individual    consumers and producers.  /  <span style="font-family:'Nirmala UI'"><span>इसे    व्यक्तिगत उपभोक्ताओं और    उत्पादकों के बीच लेनदेन    द्वारा प्रदान किया जा सकता    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Generally, the benefits of public goods are available to all.     /  <span style="font-family:'Nirmala UI'"><span>आम तौर    पर</span></span>, <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    वस्तुओं का लाभ सभी को मिलता    है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_2" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    In the context of    Microeconomics, the graphical representation of the demand    function is called the _______.</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>व्यक्ति    अर्थ शास्त्र के संदर्भ में</span></span>,    <span style="font-family:'Nirmala UI'"><span>मांग    फलन के आलेखीय निरूपण को    </span></span>_______    <span style="font-family:'Nirmala UI'"><span>कहा    जाता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    demand curve  /  <span style="font-family:'Nirmala UI'"><span>मांग    वक्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    goods curve  /  <span style="font-family:'Nirmala UI'"><span>माल    वक्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    supply curve  /  <span style="font-family:'Nirmala UI'"><span>आपूर्ति    वक्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    seller curve  /  <span style="font-family:'Nirmala UI'"><span>विक्रेता    वक्र</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_3" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    refers to the extent to which demand for a particular commodity    decreases because others are also consuming the same commodity?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span>-<span style="font-family:'Nirmala UI'"><span>सा    उस सीमा को संदर्भित करता    है जिस तक किसी विशेष वस्तु    की मांग कम हो जाती है क्योंकि    अन्य लोग भी उसी वस्तु का    उपभोग कर रहे हैं</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Snob effect  /  <span style="font-family:'Nirmala UI'"><span>स्नोब    प्रभाव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Demonstration effect  /  <span style="font-family:'Nirmala UI'"><span>डेमोंस्ट्रेशन    प्रभाव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Bandwagon effect  /  <span style="font-family:'Nirmala UI'"><span>बैंडवैगन    प्रभाव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Veblen effect  /  <span style="font-family:'Nirmala UI'"><span>वेब्लेन    प्रभाव</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_4" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    statements accurately describes the law of demand in    microeconomics?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा कथन सूक्ष्मअर्थशास्त्र    में मांग के नियम का सटीक    वर्णन करता है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    As price increases, demand increases.  /     <span style="font-family:'Nirmala UI'"><span>जैसे</span></span>-<span style="font-family:'Nirmala UI'"><span>जैसे    कीमत बढ़ती है</span></span>, <span style="font-family:'Nirmala UI'"><span>मांग    भी बढ़ती है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    As price decreases, demand decreases.  /     <span style="font-family:'Nirmala UI'"><span>जैसे</span></span>-<span style="font-family:'Nirmala UI'"><span>जैसे    कीमत घटती है</span></span>, <span style="font-family:'Nirmala UI'"><span>मांग    भी घटती है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    As price increases, demand decreases, ceteris paribus.     /  <span style="font-family:'Nirmala UI'"><span>जैसे</span></span>-<span style="font-family:'Nirmala UI'"><span>जैसे    कीमत बढ़ती है</span></span>, <span style="font-family:'Nirmala UI'"><span>मांग    घटती जाती है</span></span>, <span style="font-family:'Nirmala UI'"><span>अन्य    बातें समान रहने पर।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Price has no effect on demand.  /  <span style="font-family:'Nirmala UI'"><span>कीमत    का मांग पर कोई प्रभाव नहीं    पड़ता।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_5" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which curve shows all    combinations of two goods that give a consumer equal satisfaction?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कौन    सा वक्र दो वस्तुओं के उन सभी    संयोजनों को दर्शाता है जो    उपभोक्ता को समान संतुष्टि    देते हैं</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Indifference curve  /  <span style="font-family:'Nirmala UI'"><span>इनडीफरन्स    कर्व</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Budget constraint  /  <span style="font-family:'Nirmala UI'"><span>बजट    बाध्यता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Isoquant curve  /  <span style="font-family:'Nirmala UI'"><span>आइसोक्वेट    वक्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Marginal cost curve  /  <span style="font-family:'Nirmala UI'"><span>सीमांत    लागत वक्र</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_6" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    If the price of a product    goes up by 10% and, as a result, the quantity demanded falls by    20%, how would you classify the demand?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि    किसी उत्पाद की कीमत </span></span>10%    <span style="font-family:'Nirmala UI'"><span>बढ़    जाती है और परिणामस्वरूप</span></span>,    <span style="font-family:'Nirmala UI'"><span>मात्रा    की मांग </span></span>20%    <span style="font-family:'Nirmala UI'"><span>कम    हो जाती है</span></span>,    <span style="font-family:'Nirmala UI'"><span>तो    आप मांग को कैसे वर्गीकृत    करेंगे</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Demand is elastic (elasticity greater than 1)     /  <span style="font-family:'Nirmala UI'"><span>मांग    लोचदार है </span></span>(<span style="font-family:'Nirmala UI'"><span>लोच    </span></span>1 <span style="font-family:'Nirmala UI'"><span>से    अधिक</span></span>)</p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Demand is inelastic (elasticity less than 1)     /  <span style="font-family:'Nirmala UI'"><span>मांग    बेलोचदार है </span></span>(<span style="font-family:'Nirmala UI'"><span>लोच    </span></span>1 <span style="font-family:'Nirmala UI'"><span>से    कम</span></span>)</p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Demand is unitary elastic (elasticity equals 1)     /  <span style="font-family:'Nirmala UI'"><span>मांग    एकात्मक लोचदार है </span></span>(<span style="font-family:'Nirmala UI'"><span>लोच    </span></span>1 <span style="font-family:'Nirmala UI'"><span>के    बराबर है</span></span>)</p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Demand is perfectly elastic (elasticity is infinite)     /  <span style="font-family:'Nirmala UI'"><span>मांग    पूर्णतः लोचदार है </span></span>(<span style="font-family:'Nirmala UI'"><span>लोच    अनंत है</span></span>)</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_7" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Total factor productivity    is the _______ of the weighted average of output and inputs.</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कुल    साधन उत्पादकता </span></span>(<span style="font-family:'Nirmala UI'"><span>फैक्टर    प्रोडक्टिविटी</span></span>)    <span style="font-family:'Nirmala UI'"><span>उत्पादन    </span></span>(<span style="font-family:'Nirmala UI'"><span>आउटपुट</span></span>)    <span style="font-family:'Nirmala UI'"><span>और    निविष्टियों </span></span>(<span style="font-family:'Nirmala UI'"><span>इनपुट्स</span></span>)    <span style="font-family:'Nirmala UI'"><span>के    भारित औसत का</span></span>______    <span style="font-family:'Nirmala UI'"><span>होती    है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    ratio  /  <span style="font-family:'Nirmala UI'"><span>अनुपात</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    product  /  <span style="font-family:'Nirmala UI'"><span>गुणनफल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    difference  /  <span style="font-family:'Nirmala UI'"><span>अंतर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    sum  /  <span style="font-family:'Nirmala UI'"><span>योग</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_8" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    reflects the 'what to produce' decision in economics?      </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा अर्थशास्त्र    में </span></span>'<span style="font-family:'Nirmala UI'"><span>क्या    उत्पादन किया जाए</span></span>'    <span style="font-family:'Nirmala UI'"><span>निर्णय    को दर्शाता है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Choosing between capital and consumer goods     /  <span style="font-family:'Nirmala UI'"><span>पूंजी    और उपभोक्ता वस्तुओं के बीच    चयन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Increasing taxes to raise government revenue     /  <span style="font-family:'Nirmala UI'"><span>सरकारी    राजस्व बढ़ाने के लिए करों    में वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Deciding on distribution of output  /     <span style="font-family:'Nirmala UI'"><span>आउटपुट    के वितरण पर निर्णयन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Choosing method of production  /  <span style="font-family:'Nirmala UI'"><span>उत्पादन    की विधि का चयन</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_9" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    What does the "invisible    hand' concept, as proposed by Adam Smith, primarily signify?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एडम    स्मिथ द्वारा प्रस्तावित    </span></span>'<span style="font-family:'Nirmala UI'"><span>अदृश्य    हाथ</span></span>'    <span style="font-family:'Nirmala UI'"><span>अवधारणा    मुख्यतः क्या दर्शाती है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Control of monopolies  /  <span style="font-family:'Nirmala UI'"><span>एकाधिकार    पर नियंत्रण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Government control in markets  /  <span style="font-family:'Nirmala UI'"><span>बाजारों    में सरकारी नियंत्रण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Market equilibrium achieved via self-interest     /  <span style="font-family:'Nirmala UI'"><span>स्वार्थ    के माध्यम से प्राप्त बाजार    संतुलन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    International trade regulation   /     <span style="font-family:'Nirmala UI'"><span>अंतर्राष्ट्रीय    व्यापार विनियमन</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_10" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which curve is typically    U-shaped due to the law of variable proportions?      </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>परिवर्तनशील    अनुपात के नियम के कारण कौन    सा वक्र सामान्यतः </span></span>U    <span style="font-family:'Nirmala UI'"><span>आकार    का होता है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Average Fixed Cost Curve  /  <span style="font-family:'Nirmala UI'"><span>औसत    निश्चित लागत वक्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Average Variable Cost Curve  /  <span style="font-family:'Nirmala UI'"><span>औसत    परिवर्तनीय लागत वक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Total Fixed Cost Curve  /  <span style="font-family:'Nirmala UI'"><span>कुल    निश्चित लागत वक्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Marginal Revenue Curve  /  <span style="font-family:'Nirmala UI'"><span>सीमांत    राजस्व वक्र</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_11" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    According to Keynesian    theory, during recession, what should the government ideally do?     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कीन्सियन    सिद्धांत के अनुसार</span></span>,    <span style="font-family:'Nirmala UI'"><span>मंदी    के दौरान सरकार को आदर्श रूप    से क्या करना चाहिए</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Increase interest rates  /  <span style="font-family:'Nirmala UI'"><span>ब्याज    दरें बढ़ाएँ।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Increasing spending and out taxes  /  <span style="font-family:'Nirmala UI'"><span>खर्चे    बढ़ाएँ और करों में कटौती    करे।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Promote Imports  /  <span style="font-family:'Nirmala UI'"><span>आयात    को बढ़ावा देना।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Reduce Spending  /  <span style="font-family:'Nirmala UI'"><span>खर्च    कम करें।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_12" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    The concept of "opportunity    cost" in economics refers to:</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अर्थशास्त्र    में </span></span>"<span style="font-family:'Nirmala UI'"><span>अवसर    लागत</span></span>"    <span style="font-family:'Nirmala UI'"><span>की    अवधारणा से तात्पर्य है</span></span>:</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    The value of the next best alternative forgone when a choice is    made.  /  <span style="font-family:'Nirmala UI'"><span>जब    कोई चुनाव किया जाता है तो    अगले सर्वोत्तम विकल्प का    मूल्य त्याग दिया जाता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    The cost incurred in the past that cannot be recovered     /  <span style="font-family:'Nirmala UI'"><span>अतीत    में हुई वह लागत जिसकी भरपाई    नहीं की जा सकती।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    The cost of all alternatives that are not chosen.     /  <span style="font-family:'Nirmala UI'"><span>उन सभी    विकल्पों की लागत जिन्हें    नहीं चुना गया है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    The monetary cost of the most expensive alternative.     /  <span style="font-family:'Nirmala UI'"><span>सबसे    महंगे विकल्प की मौद्रिक    लागत।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_13" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    The Law of Diminishing    Marginal Utility states that as a consumer consumes more and more    units of a commodity:</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>घटती    सीमांत उपयोगिता का नियम    कहता है कि जैसे</span></span>-<span style="font-family:'Nirmala UI'"><span>जैसे    उपभोक्ता किसी वस्तु के    ज्यादा से ज्यादा इकाइयों    का उपभोग करता है</span></span>:</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Marginal utility derived from each additional unit decreases.     /  <span style="font-family:'Nirmala UI'"><span>प्रत्येक    अतिरिक्त इकाई से प्राप्त    सीमांत उपयोगिता घटती है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Total utility increases at an increasing    rate.  /  <span style="font-family:'Nirmala UI'"><span>कुल    उपयोगिता बढ़ती दर से बढ़ती    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Total utility decreases.     /  <span style="font-family:'Nirmala UI'"><span>कुल    उपयोगिता घटती है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Marginal utility remains constant.     /  <span style="font-family:'Nirmala UI'"><span>सीमांत    उपयोगिता स्थिर रहती है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_14" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Match the column with their    descriptions:</p>    <table cellpadding="4" cellspacing="0">     <colgroup><col>      <col>      </colgroup><tbody><tr>      <td style="border: 1px solid black;">
 <p style="orphans:0;widows:0">       Column A (Laws)</p>      </td>      <td style="border: 1px solid black;">
 <p style="orphans:0;widows:0">       Column B (Descriptions)</p>      </td>     </tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr>      <td style="border: 1px solid black;">
@@ -245,259 +402,259 @@
         </section>
 
         <section class="q" id="q_15" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    If the MPC = 0.8, what is    the likely value of the Government expenditure multiplier for a    standard national output (aggregate demand) function Y = C + I +    G?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि    </span></span>MPC =    0.8 <span style="font-family:'Nirmala UI'"><span>है</span></span>,    <span style="font-family:'Nirmala UI'"><span>तो    मानक राष्ट्रीय उत्पाद    </span></span>(<span style="font-family:'Nirmala UI'"><span>समाग्र    मांग</span></span>)    <span style="font-family:'Nirmala UI'"><span>फलन    </span></span>Y = C    + I + G <span style="font-family:'Nirmala UI'"><span>के    लिए सरकारी व्यय गुणक का    संभावित मान क्या है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    5</p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    8</p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    0.2</p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2.25</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_16" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Recreation services are an    example of ______.</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मनोरंजन    सेवाएँ </span></span>______    <span style="font-family:'Nirmala UI'"><span>का    एक उदाहरण हैं।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    consumer goods  /  <span style="font-family:'Nirmala UI'"><span>उपभोक्ता    वस्तुएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    capital goods  /  <span style="font-family:'Nirmala UI'"><span>पूँजीगत    वस्तुएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    intermediate goods  /  <span style="font-family:'Nirmala UI'"><span>मध्यवर्ती    वस्तुएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    inferior good  /  <span style="font-family:'Nirmala UI'"><span>हीन    वस्तु</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_17" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Public goods possess which    of the following features in the economy?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. They are non-rivalrous.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    II. They are    non-excludable.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    वस्तुओं में अर्थव्यवस्था    में निम्नलिखित में से कौन    सी विशेषताएँ होती हैं</span></span>?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. <span style="font-family:'Nirmala UI'"><span>वे    गैर</span></span>-<span style="font-family:'Nirmala UI'"><span>प्रतिद्वंद्वी    हैं।</span></span></p>    <p style="orphans:0;widows:0">II.    <span style="font-family:'Nirmala UI'"><span>वे    गैर</span></span>-<span style="font-family:'Nirmala UI'"><span>बहिष्कृत    हैं</span></span>.</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only II  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only I  /  <span style="font-family:'Nirmala UI'"><span>केवल</span></span>I</p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Neither I nor II  /  <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>I <span style="font-family:'Nirmala UI'"><span>और    न ही </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Both I and II  /  I <span style="font-family:'Nirmala UI'"><span>और    </span></span>II <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_18" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    In the situation of    liquidity trap, the speculative money demand function becomes    __________.</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>तरलता    जाल की स्थिति में</span></span>,    <span style="font-family:'Nirmala UI'"><span>सट्टा    धन मांग फलन </span></span>__________    <span style="font-family:'Nirmala UI'"><span>हो    जाता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    unitary elastic  /  <span style="font-family:'Nirmala UI'"><span>एकात्मक    लोचदार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    infinitely elastic  /  <span style="font-family:'Nirmala UI'"><span>अनंत    लोचदार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Inelastic  /  <span style="font-family:'Nirmala UI'"><span>अलचकदार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Zero  /  <span style="font-family:'Nirmala UI'"><span>शून्य</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_19" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    types of goods is defined as ’the goods that are identical,    similar or comparable to another product, in the eyes of the    consumer, such that they can either fully or partly satisfy the    same needs of the consumer’?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किस प्रकार के माल को    उपभोक्ता की दृष्टि में किसी    अन्य उत्पाद के सदृश</span></span>,    <span style="font-family:'Nirmala UI'"><span>समरूप    या तुलनीय माल के रूप में    परिभाषित किया जाता है</span></span>,    <span style="font-family:'Nirmala UI'"><span>जो    उपभोक्ता की समान आवश्यकताओं    को पूर्णतया या आंशिक रूप    से पूर्ण कर सकते हैं</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Capital goods  /  <span style="font-family:'Nirmala UI'"><span>पूंजीगत    माल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Intermediate goods  /  <span style="font-family:'Nirmala UI'"><span>मध्यवर्ती    माल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Substitute goods  /  <span style="font-family:'Nirmala UI'"><span>स्थानापन्न    माल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Consumer goods  /  <span style="font-family:'Nirmala UI'"><span>उपभोक्ता    माल</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_20" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Who is known as the 'Father    of Microeconomics'?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्न    में से किसे </span></span>'<span style="font-family:'Nirmala UI'"><span>व्यष्टि    अर्थशास्त्र </span></span>(Microeconomics)    <span style="font-family:'Nirmala UI'"><span>के    जनक</span></span>'    <span style="font-family:'Nirmala UI'"><span>के    रूप में जाना जाता है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Paul Krugman  /  <span style="font-family:'Nirmala UI'"><span>पॉल    क्रुगमैन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Milton Friedman  /  <span style="font-family:'Nirmala UI'"><span>मिल्टन    फ्राइडमैन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    James J Heckman  /  <span style="font-family:'Nirmala UI'"><span>जेम्स    जे हेकमैन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Alfred Marshall  /  <span style="font-family:'Nirmala UI'"><span>अल्फ्रेड    मार्शल</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_21" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following is    defined as 'the point where supply equals demand for a product    with equilibrium price'?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किसे उस बिंदु के रूप    में परिभाषित किया जाता है</span></span>,    <span style="font-family:'Nirmala UI'"><span>जहाँ    </span></span>'<span style="font-family:'Nirmala UI'"><span>आपूर्ति    संतुलन कीमत वाले उत्पाद की    मांग के बराबर</span></span>'    <span style="font-family:'Nirmala UI'"><span>होती    है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Market Equilibrium  /  <span style="font-family:'Nirmala UI'"><span>बाजार    संतुलन </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Demand Curve  /  <span style="font-family:'Nirmala UI'"><span>मांग    वक्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Supply Curve  /  <span style="font-family:'Nirmala UI'"><span>आपूर्ति    वक्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Demand Elasticity  /  <span style="font-family:'Nirmala UI'"><span>मांग    प्रत्यास्थता</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_22" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    The velocity of circulation    of money will be higher when the ________ is less than the    requirements of the economy.</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मुद्रा    के प्रचलन का वेग अधिक होगा    जब </span></span>________    <span style="font-family:'Nirmala UI'"><span>अर्थव्यवस्था    की आवश्यकताओं से कम होगा।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    velocity of money  /  <span style="font-family:'Nirmala UI'"><span>मुद्रा    का वेग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    supply of money  /  <span style="font-family:'Nirmala UI'"><span>मुद्रा    की आपूर्ति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    demand for money  /  <span style="font-family:'Nirmala UI'"><span>मुद्रा    की मांग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    elasticity of money  /  <span style="font-family:'Nirmala UI'"><span>मुद्रा    की लोच</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_23" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    is/are an example of public goods?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    a) Defense</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    b) House      </p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा</span></span>/<span style="font-family:'Nirmala UI'"><span>से    सार्वजनिक वस्तु का उदाहरण    है</span></span>?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    a) <span style="font-family:'Nirmala UI'"><span>रक्षा</span></span></p>    <p style="orphans:0;widows:0">b)    <span style="font-family:'Nirmala UI'"><span>घर</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only b   /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>b</p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Neither a nor b  /  <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>a <span style="font-family:'Nirmala UI'"><span>और    न ही </span></span>b</p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Both a and b  /  a <span style="font-family:'Nirmala UI'"><span>और    </span></span>b <span style="font-family:'Nirmala UI'"><span>दोनों    </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only a  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>a</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_24" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    What happens in case of    market equilibrium:</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    (a) Market demand = market    supply</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    (b) There is no excess    supply in the market     </p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>बाजार    संतुलन की स्थिति में क्या    होता है</span></span>?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    (a) <span style="font-family:'Nirmala UI'"><span>बाजार    मांग </span></span>=    <span style="font-family:'Nirmala UI'"><span>बाजार    आपूर्ति</span></span></p>    <p style="orphans:0;widows:0">(b)    <span style="font-family:'Nirmala UI'"><span>बाजार    में कोई अतिरिक्त आपूर्ति    नहीं है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only (b)   /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>(b)</p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only (a)   /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>(a)</p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Neither (a) nor (b)  /  <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>(a) <span style="font-family:'Nirmala UI'"><span>और    न ही </span></span>(b)</p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Both (a) and (b)  /  (a) <span style="font-family:'Nirmala UI'"><span>और    </span></span>(b) <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_25" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    exchange rates is determined by the market forces of demand and    supply?     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सी विनिमय दर मांग    और आपूर्ति के बाजार बलों    द्वारा निर्धारित होती है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Floating exchange rate   /  <span style="font-family:'Nirmala UI'"><span>फ्लोटिंग    विनिमय दर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Fixed exchange rate  /  <span style="font-family:'Nirmala UI'"><span>स्थिर    विनिमय दर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Soft pegged exchange rate  /  <span style="font-family:'Nirmala UI'"><span>नरम    आंकी गई विनिमय दर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Hard pegged exchange rate  /  <span style="font-family:'Nirmala UI'"><span>कठोर    आंकी गई विनिमय दर</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_26" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q27.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following is    NOT a feature of a monopoly?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा एकाधिकार की    विशेषता नहीं है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_26" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    One buyer and many sellers  /  <span style="font-family:'Nirmala UI'"><span>एक    खरीदार और कई विक्रेता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    No close substitutes  /  <span style="font-family:'Nirmala UI'"><span>कोई    करीबी विकल्प नहीं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    One seller and many buyers  /  <span style="font-family:'Nirmala UI'"><span>एक    विक्रेता और कई खरीदार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Full control over the price by the seller  /     <span style="font-family:'Nirmala UI'"><span>विक्रेता    द्वारा कीमत पर पूर्ण नियंत्रण</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_27" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q28.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    If there is a fall in the    demand of a good, the equilibrium price is expected to:</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि    किसी वस्तु की मांग में गिरावट    होती है</span></span>,    <span style="font-family:'Nirmala UI'"><span>तो    संतुलन कीमत में </span></span>_______    <span style="font-family:'Nirmala UI'"><span>होने    की उम्मीद है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_27" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    fall  /  <span style="font-family:'Nirmala UI'"><span>गिरावट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    neither fall nor rise  /  <span style="font-family:'Nirmala UI'"><span>न    गिरावट</span></span>, <span style="font-family:'Nirmala UI'"><span>न    वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    first rise, and then fall sharply  /  <span style="font-family:'Nirmala UI'"><span>पहले    तेजी से वृद्धि और फिर तेजी    से गिरावट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Rise  /  <span style="font-family:'Nirmala UI'"><span>वृद्धि</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_28" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q29.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    As compared to monopolistic    competition, the demand curve in a monopoly is:</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एकाधिकार    प्रतिस्पर्धा की तुलना में</span></span>,    <span style="font-family:'Nirmala UI'"><span>एकाधिकार    में मांग वक्र है</span></span>:</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_28" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    equally elastic  /  <span style="font-family:'Nirmala UI'"><span>समान    रूप से लोचदार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    less elastic  /  <span style="font-family:'Nirmala UI'"><span>कम    लोचदार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    infinitely elastic  /  <span style="font-family:'Nirmala UI'"><span>असीम    रूप से लोचदार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    more elastic  /  <span style="font-family:'Nirmala UI'"><span>अधिक    लोचदार</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_29" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q30.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    statements is/are correct with respect to the demand for money?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    i. When the interest rate    is high, the demand for money is low.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    ii. When the interest rate    is low, demand for money is also low.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    iii. When the interest rate    is high, demand for money is also high.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    iv. When the interest rate    is low, demand for money is high.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>मुद्रा    की मांग के संबंध में निम्नलिखित    में से कौन सा</span></span>/<span style="font-family:'Nirmala UI'"><span>से    कथन सही है</span></span>/<span style="font-family:'Nirmala UI'"><span>हैं</span></span>?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    i. <span style="font-family:'Nirmala UI'"><span>जब    ब्याज दर अधिक होती है</span></span>,    <span style="font-family:'Nirmala UI'"><span>तो    मुद्रा की मांग कम होती है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    ii. <span style="font-family:'Nirmala UI'"><span>जब    ब्याज दर कम होती है तो मुद्रा    की मांग भी कम होती है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    iii. <span style="font-family:'Nirmala UI'"><span>जब    ब्याज दर अधिक होती है तो    मुद्रा की मांग भी अधिक होती    है।</span></span></p>    <p style="orphans:0;widows:0">iv.    <span style="font-family:'Nirmala UI'"><span>जब    ब्याज दर कम होती है तो मुद्रा    की मांग अधिक होती है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_29" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only ii and iv  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>ii <span style="font-family:'Nirmala UI'"><span>और    </span></span>iv</p></span></label><label class="opt"><input type="radio" name="opt_29" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only i and iv  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>i <span style="font-family:'Nirmala UI'"><span>और    </span></span>iv</p></span></label><label class="opt"><input type="radio" name="opt_29" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only ii and iii  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>ii <span style="font-family:'Nirmala UI'"><span>और    </span></span>iii</p></span></label><label class="opt"><input type="radio" name="opt_29" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only i and ii  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>i <span style="font-family:'Nirmala UI'"><span>और    </span></span>ii</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_30" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q31.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following is    an advantage of foreign competition?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span>-<span style="font-family:'Nirmala UI'"><span>सा    विदेशी प्रतिस्पर्धा का लाभ    है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_30" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    No requirement to develop new products  /     <span style="font-family:'Nirmala UI'"><span>नए उत्पाद    विकसित करने की कोई आवश्यकता    नहीं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Incentive to produce efficiently  /     <span style="font-family:'Nirmala UI'"><span>कुशलतापूर्वक    उत्पादन करने के लिए प्रोत्साहन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Expansion of foreign market  /  <span style="font-family:'Nirmala UI'"><span>विदेशी    बाज़ार का विस्तार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Saving of foreign exchange reserves  /     <span style="font-family:'Nirmala UI'"><span>विदेशी    मुद्रा भंडार की बचत</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_31" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q32.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of these is NOT a    characteristic of durable goods?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>इनमें    से कौन टिकाऊ वस्तुओं की    विशेषता नहीं है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_31" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    They are capable of repetitive use.  /  <span style="font-family:'Nirmala UI'"><span>वे    बार</span></span>-<span style="font-family:'Nirmala UI'"><span>बार    उपयोग करने में सक्षम हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    They are not extinguished by immediate consumption.     /  <span style="font-family:'Nirmala UI'"><span>वे    तत्काल उपभोग से समाप्त नहीं    होते हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    They are meant for repetitive purchases.  /     <span style="font-family:'Nirmala UI'"><span>वे बार</span></span>-<span style="font-family:'Nirmala UI'"><span>बार    खरीदारी के लिए हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    They have a relatively long life.  /  <span style="font-family:'Nirmala UI'"><span>इनका    जीवन अपेक्षाकृत लंबा होता    है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_32" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q33.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of these statements    is true?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>इनमें    से कौन</span></span>-<span style="font-family:'Nirmala UI'"><span>सा    कथन सत्य है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_32" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    At lower rates of interest, people will have a lower preference    for liquidity.   /  <span style="font-family:'Nirmala UI'"><span>कम    ब्याज दरों पर</span></span>, <span style="font-family:'Nirmala UI'"><span>लोगों    की तरलता के प्रति कम प्राथमिकता    होगी।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    At higher rates of interest transactions demand for money will be    higher.  /  <span style="font-family:'Nirmala UI'"><span>ब्याज    की ऊंची दरों पर लेनदेन में    पैसे की मांग अधिक होगी।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    At lower rates of interest, speculative demand for money will be    higher.  /  <span style="font-family:'Nirmala UI'"><span>ब्याज    की कम दरों पर</span></span>, <span style="font-family:'Nirmala UI'"><span>पैसे    की सट्टा मांग अधिक होगी।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    At higher rates of interest liquidity preference of people will    increase  /  <span style="font-family:'Nirmala UI'"><span>ऊंची    ब्याज दरों पर लोगों की तरलता    प्राथमिकता बढ़ेगी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_33" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q34.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following is    an INCORRECT statement concerning public goods?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सार्वजनिक    वस्तुओं के संबंध में निम्नलिखित    में से कौन</span></span>-<span style="font-family:'Nirmala UI'"><span>सा    गलत कथन है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_33" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Usually, public goods are provided by the government.     /  <span style="font-family:'Nirmala UI'"><span>सामान्यतः    सार्वजनिक वस्तुएं सरकार    द्वारा प्रदान की जाती हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Consumption of public goods by people is rivalrous in nature.     /  <span style="font-family:'Nirmala UI'"><span>लोगों    द्वारा सार्वजनिक वस्तुओं    का उपभोग स्वभाव से    प्रतिद्वंद्वितापूर्ण है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    It is not easy to collect fees for public goods from every    individual.  /  <span style="font-family:'Nirmala UI'"><span>प्रत्येक    व्यक्ति से सार्वजनिक वस्तुओं    के लिए शुल्क वसूल करना आसान    नहीं है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Public goods are non-excludable in nature.     /  <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    वस्तुएँ प्रकृति में    गैर</span></span>-<span style="font-family:'Nirmala UI'"><span>बहिष्करणीय    हैं।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_34" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q35.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    statements is/are correct regarding liquidity trap?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    i. It is the point where    speculative demand for money is infinitely inelastic and the    liquidity preference curve becomes perfectly elastic.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    ii. It is the point where    speculative demand for money is infinitely elastic and the    liquidity preference curve becomes perfectly inelastic.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    iii. It is the point where    speculative demand for money is infinitely elastic and the    liquidity preference curve becomes perfectly elastic.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    iv. It is the point where    speculative demand for money and the liquidity preference curves    are not related.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>तरलता    जाल के संबंध में निम्नलिखित    में से कौन सा कथन सही है </span></span>/    <span style="font-family:'Nirmala UI'"><span>हैं</span></span>?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    i. <span style="font-family:'Nirmala UI'"><span>यह    वह बिंदु है जहां धन की सट्टा    मांग असीम रूप से अलोचदार    होती है और तरलता वरीयता वक्र    पूर्णतः लोचदार हो जाता है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    ii. <span style="font-family:'Nirmala UI'"><span>यह    वह बिंदु है जहां धन की सट्टा    मांग असीम रूप से लोचदार होती    है और तरलता वरीयता वक्र पूरी    तरह से अलोचदार हो जाता है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    iii. <span style="font-family:'Nirmala UI'"><span>यह    वह बिंदु है जहां धन की सट्टा    मांग असीम रूप से लोचदार होती    है और तरलता वरीयता वक्र पूरी    तरह से लोचदार हो जाता है।</span></span></p>    <p style="orphans:0;widows:0">iv.    <span style="font-family:'Nirmala UI'"><span>यह    वह बिंदु है जहां मुद्रा की    सट्टा मांग और तरलता वरीयता    वक्र संबंधित नहीं होते हैं।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_34" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only statement i is correct  /  <span style="font-family:'Nirmala UI'"><span>केवल    कथन </span></span>i <span style="font-family:'Nirmala UI'"><span>सही    है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only Statement iii is correct  /  <span style="font-family:'Nirmala UI'"><span>केवल    कथन </span></span>iii <span style="font-family:'Nirmala UI'"><span>सही    है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only Statement iv is correct  /  <span style="font-family:'Nirmala UI'"><span>केवल    कथन </span></span>iv <span style="font-family:'Nirmala UI'"><span>सही    है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only Statements i and ii are correct  /     <span style="font-family:'Nirmala UI'"><span>केवल कथन    </span></span>i <span style="font-family:'Nirmala UI'"><span>और    </span></span>ii <span style="font-family:'Nirmala UI'"><span>सही    हैं</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_35" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q36.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of these is NOT the    reason why 'final' goods are called so?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>इनमें    से कौन सा कारण नहीं है कि    </span></span>'<span style="font-family:'Nirmala UI'"><span>अंतिम</span></span>'    <span style="font-family:'Nirmala UI'"><span>वस्तुओं    को ऐसा क्यों कहा जाता है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_35" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    They are meant for final use.  /  <span style="font-family:'Nirmala UI'"><span>वे    अंतिम उपयोग के लिए हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    They are the last to be consumed.  /  <span style="font-family:'Nirmala UI'"><span>वे    उपभोग किए जाने वाले अंतिम    हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    They will not pass through any more stages of production.     /  <span style="font-family:'Nirmala UI'"><span>वे    उत्पादन के किसी और चरण से    नहीं गुजरेंगे।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    They are not processed or transformed further:     /  <span style="font-family:'Nirmala UI'"><span>उन्हें    संसाधित या आगे रूपांतरित    नहीं किया जाता है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_36" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q37.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of these is NOT a    flow concept?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>इनमें    से कौन सी एक प्रवाह अवधारणा    <b>नहीं</b>    है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_36" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Profit of a corporation  /  <span style="font-family:'Nirmala UI'"><span>एक    निगम का लाभ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Output produced by a firm  /  <span style="font-family:'Nirmala UI'"><span>किसी    फर्म द्वारा उत्पादित निर्गत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Interest expense on loan  /  <span style="font-family:'Nirmala UI'"><span>ऋण    पर ब्याज व्यय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Number of machines used in a factory  /     <span style="font-family:'Nirmala UI'"><span>किसी    कारखाने में प्रयुक्त मशीनों    की संख्या</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_37" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q38.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    statements is/are correct about speculative demand for money?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    i. It is Perfectly interest    elastic</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    ii. It is Relatively    interest elastic</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    iii. It is Perfectly    interest inelastic</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    iv. It is Relatively    interest inelastic</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>मुद्रा    की सट्टा मांग के बारे में    निम्नलिखित में से कौन सा</span></span>/<span style="font-family:'Nirmala UI'"><span>से    कथन सही है</span></span>/<span style="font-family:'Nirmala UI'"><span>हैं</span></span>?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    i. <span style="font-family:'Nirmala UI'"><span>यह    पूरी तरह से ब्याज लोचदार    होती है। </span></span>    </p>    <p style="orphans:0;widows:0;margin-bottom:0in">    ii. <span style="font-family:'Nirmala UI'"><span>यह    अपेक्षाकृत ब्याज लोचदार    होती है। </span></span>    </p>    <p style="orphans:0;widows:0;margin-bottom:0in">    iii. <span style="font-family:'Nirmala UI'"><span>यह    पूरी तरह से ब्याज लोचहीन    होती है। </span></span>    </p>    <p style="orphans:0;widows:0">iv.    <span style="font-family:'Nirmala UI'"><span>यह    अपेक्षाकृत ब्याज लोचहीन    होती है। </span></span>    </p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_37" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only iii and iv  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>iii <span style="font-family:'Nirmala UI'"><span>और    </span></span>iv</p></span></label><label class="opt"><input type="radio" name="opt_37" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only iii  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>iii</p></span></label><label class="opt"><input type="radio" name="opt_37" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only i and ii  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>i <span style="font-family:'Nirmala UI'"><span>और    </span></span>ii</p></span></label><label class="opt"><input type="radio" name="opt_37" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only ii  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>ii</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_38" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q39.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    statements is correct regarding the production possibility    frontier?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. It gives the    combinations between two goods that can be produced when the    resources of the economy are fully utilised.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    II. It illustrates the    production possibilities of the economy.     </p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>उत्पादन    संभावना सीमा के संबंध में    निम्नलिखित में से कौन सा    कथन सही है</span></span>?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. <span style="font-family:'Nirmala UI'"><span>यह    दो वस्तुओं के बीच संयोजन    देता है जिनका उत्पादन तब    किया जा सकता है जब अर्थव्यवस्था    के संसाधनों का पूरी तरह से    उपयोग किया जाता है।</span></span></p>    <p style="orphans:0;widows:0">II.    <span style="font-family:'Nirmala UI'"><span>यह    अर्थव्यवस्था की उत्पादन    संभावनाओं को दर्शाता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_38" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only I  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>I</p></span></label><label class="opt"><input type="radio" name="opt_38" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only II  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_38" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Both I and II  /  I <span style="font-family:'Nirmala UI'"><span>और    </span></span>II <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Neither I nor II  /  <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>I <span style="font-family:'Nirmala UI'"><span>और    न ही </span></span>II</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_39" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q40.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    statements is correct regarding the marginal utility of a    commodity?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. It is the change in    total utility due to consumption of one additional unit of a    commodity.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    II. It diminishes with    increase in consumption of the commodity.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>किसी    वस्तु की सीमांत उपयोगिता    के संबंध में निम्नलिखित    में से कौन</span></span>-<span style="font-family:'Nirmala UI'"><span>सा</span></span>/<span style="font-family:'Nirmala UI'"><span>से    कथन सही है</span></span>/<span style="font-family:'Nirmala UI'"><span>हैं</span></span>?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. <span style="font-family:'Nirmala UI'"><span>यह    किसी वस्तु की एक अतिरिक्त    इकाई के उपभोग के कारण कुल    उपयोगिता में परिवर्तन है।</span></span></p>    <p style="orphans:0;widows:0"> II.    <span style="font-family:'Nirmala UI'"><span>वस्तु    की खपत में वृद्धि के साथ यह    कम हो जाता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_39" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Both I and II  /  I <span style="font-family:'Nirmala UI'"><span>और    </span></span>II <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only II  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_39" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only I  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>I</p></span></label><label class="opt"><input type="radio" name="opt_39" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Neither I nor II  /  <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>I <span style="font-family:'Nirmala UI'"><span>न    ही </span></span>II</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_40" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q41.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    The simultaneous shifts of    both the demand curve and the supply curve can happen in which of    the following ways?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. Supply curve shifts    leftward and demand curve shifts rightward.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    II. Both supply and demand    curves shift leftwards.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    III. Supply curve shifts    rightward and demand curve shifts leftward.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>मांग    वक्र और आपूर्ति वक्र दोनों    का एक साथ बदलाव निम्नलिखित    में से किस तरीके से हो सकता    है</span></span>?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. <span style="font-family:'Nirmala UI'"><span>आपूर्ति    वक्र बाईं ओर शिफ्ट होता है    और मांग वक्र दाईं ओर शिफ्ट    होता है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in">    II. <span style="font-family:'Nirmala UI'"><span>आपूर्ति    और मांग दोनों वक्र बाईं ओर    शिफ्ट होते हैं।</span></span></p>    <p style="orphans:0;widows:0">III.    <span style="font-family:'Nirmala UI'"><span>पूर्ति    वक्र दायीं ओर शिफ्ट होता    है और माँग वक्र बायीं ओर    शिफ्ट होता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_40" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only I  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>I</p></span></label><label class="opt"><input type="radio" name="opt_40" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    II and III  /  II    <span style="font-family:'Nirmala UI'"><span>और </span></span>III        </p></span></label><label class="opt"><input type="radio" name="opt_40" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    I and II  /  I    <span style="font-family:'Nirmala UI'"><span>और </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_40" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    I, II and III  /  I,    II <span style="font-family:'Nirmala UI'"><span>और </span></span>III</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_41" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q42.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    statements is correct regarding the demand curve?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. It is a graphical    representation of the demand function.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    II. It gives the quantity    demanded by the consumer at each price.     </p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>मांग    वक्र के संबंध में निम्नलिखित    में से कौन सा कथन सही है</span></span>?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. <span style="font-family:'Nirmala UI'"><span>यह    मांग फलन का आलेखी चित्रण    है।</span></span></p>    <p style="orphans:0;widows:0">I<span style="font-family:'Nirmala UI'"><span>।</span></span>.    <span style="font-family:'Nirmala UI'"><span>यह    प्रत्येक कीमत पर उपभोक्ता    द्वारा मांगी गई मात्रा देता    है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_41" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Both I and II  /  I <span style="font-family:'Nirmala UI'"><span>और    </span></span>II <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only II   /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_41" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Neither I nor II  /  <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>I <span style="font-family:'Nirmala UI'"><span>और    न ही </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_41" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only I  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>I</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_42" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q43.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    statements is correct regarding the features of a perfectly    competitive market?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. The market consists of a    large number of buyers and sellers.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    II. Information is perfect.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>पूर्ण    प्रतिस्पर्धी बाजार की    विशेषताओं के संबंध में    निम्नलिखित में से कौन</span></span>-<span style="font-family:'Nirmala UI'"><span>सा    कथन सही है</span></span>?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. <span style="font-family:'Nirmala UI'"><span>बाजार    में बड़ी संख्या में खरीदार    और विक्रेता होते हैं।</span></span></p>    <p style="orphans:0;widows:0">II.    <span style="font-family:'Nirmala UI'"><span>जानकारी    एकदम सही है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_42" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only I  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>I</p></span></label><label class="opt"><input type="radio" name="opt_42" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Neither I nor II  /  <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>I <span style="font-family:'Nirmala UI'"><span>और    न ही </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_42" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">     Both I and II  /  I <span style="font-family:'Nirmala UI'"><span>और    </span></span>II <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only II  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>II</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_43" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q44.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    If ex ante aggregate demand    and ex ante aggregate supply are plotted together in a graphical    diagram, then at which point equilibrium will be reached?     </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि    प्रत्याशित कुल मांग और    प्रत्याशित समग्र आपूर्ति    को एक ग्राफिकल आरेख में एक    साथ प्लॉट किया जाता है</span></span>,    <span style="font-family:'Nirmala UI'"><span>तो    किस बिंदु पर संतुलन होगा</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_43" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Where ex ante aggregate demand is less than ex ante aggregate    supply   /  <span style="font-family:'Nirmala UI'"><span>जहां    प्रत्याशित कुल मांग प्रत्याशित    कुल आपूर्ति से कम है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Where ex ante aggregate demand is equal to ex ante aggregate    supply  /  <span style="font-family:'Nirmala UI'"><span>जहां    प्रत्याशित कुल मांग प्रत्याशित    कुल आपूर्ति के बराबर है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Where ex ante aggregate demand is more than ex ante aggregate    supply  /  <span style="font-family:'Nirmala UI'"><span>जहां    प्रत्याशित कुल मांग प्रत्याशित    कुल आपूर्ति से अधिक है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Where ex ante aggregate demand is zero  /     <span style="font-family:'Nirmala UI'"><span>जहां    प्रत्याशित कुल मांग शून्य    है</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_44" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q45.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    In which of the following    ways, aggregate demand function is related to consumption    function?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. They have the same slope    C.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    II. The aggregate demand    function is parallel to the consumption function.</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किस प्रकार कुल मांग    फलन उपभोग फलन से संबंधित    है</span></span>?</p>    <p style="orphans:0;widows:0;margin-bottom:0in">    I. <span style="font-family:'Nirmala UI'"><span>उनका    ढलान </span></span>C    <span style="font-family:'Nirmala UI'"><span>के    समान है।</span></span></p>    <p style="orphans:0;widows:0"> II.    <span style="font-family:'Nirmala UI'"><span>समग्र    मांग फलन उपभोग फलन के समानांतर    होता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_44" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Neither I nor Il  /  <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>I <span style="font-family:'Nirmala UI'"><span>न    ही </span></span>Il</p></span></label><label class="opt"><input type="radio" name="opt_44" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only II  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_44" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only I  /  <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>I</p></span></label><label class="opt"><input type="radio" name="opt_44" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Both I and II  /  I <span style="font-family:'Nirmala UI'"><span>और    </span></span>II <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_45" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q46.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following    indicates the correct limit of marginal propensity to consume    (MPC) ?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा सीमान्त उपभोग    प्रवृत्ति </span></span>(MPC)    <span style="font-family:'Nirmala UI'"><span>की    सही सीमा को इंगित करता है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_45" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    0 &lt; MPC &lt; ∞</p></span></label><label class="opt"><input type="radio" name="opt_45" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">     0 &lt; MPC &lt; 1</p></span></label><label class="opt"><input type="radio" name="opt_45" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    -1 &lt; MPC &lt; 1</p></span></label><label class="opt"><input type="radio" name="opt_45" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    -1 &lt; MPC &lt; 0</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_46" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q47.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    When a person is NOT paying    anything for public goods, it is known as ________.</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>जब    कोई व्यक्ति सार्वजनिक    वस्तुओं के लिए कुछ भी भुगतान    नहीं कर रहा होता है</span></span>,    <span style="font-family:'Nirmala UI'"><span>तो    इसे </span></span>________    <span style="font-family:'Nirmala UI'"><span>कहा    जाता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_46" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    non-excludable  /  <span style="font-family:'Nirmala UI'"><span>अनन्य</span></span>-<span style="font-family:'Nirmala UI'"><span>अपवर्जनीय    </span></span>(non-excludable)</p></span></label><label class="opt"><input type="radio" name="opt_46" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    rivalrous  /  <span style="font-family:'Nirmala UI'"><span>प्रतिस्पर्धी    </span></span>(rivalrous)</p></span></label><label class="opt"><input type="radio" name="opt_46" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    free rider  /  <span style="font-family:'Nirmala UI'"><span>मुक्त    सवारी करने वाला </span></span>(free    rider)</p></span></label><label class="opt"><input type="radio" name="opt_46" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    private good  /  <span style="font-family:'Nirmala UI'"><span>निजी    वस्तु </span></span>(private good)</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_47" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q48.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    In which form of exchange    are goods used as medium of exchange?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>विनिमय    के किस रूप में वस्तुओं को    विनिमय के माध्यम के रूप में    प्रयोग किया जाता है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_47" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Online exchange  /  <span style="font-family:'Nirmala UI'"><span>ऑनलाइन    विनिमय </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_47" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Credit exchange  /  <span style="font-family:'Nirmala UI'"><span>ऋण    विनिमय </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_47" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Currency exchange  /  <span style="font-family:'Nirmala UI'"><span>मुद्रा    विनिमय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Barter exchange  /  <span style="font-family:'Nirmala UI'"><span>वस्तु    विनिमय</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_48" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q49.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following is a    feature of public goods?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सार्वजनिक    वस्तुओं की निम्नलिखित में    से कौन सी विशेषता है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_48" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    These goods are more competitive.  /  <span style="font-family:'Nirmala UI'"><span>ये    वस्तुएं अधिक प्रतिस्पर्धी    हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    These goods are limited in supply.  /  <span style="font-family:'Nirmala UI'"><span>इन    सामानों की आपूर्ति सीमित    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Consumption of one person does not affect the consumption of    another person.  /  <span style="font-family:'Nirmala UI'"><span>एक    व्यक्ति की खपत किसी अन्य    व्यक्ति की खपत को प्रभावित    नहीं करती है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Only tax payers can get the benefit of public goods.     /  <span style="font-family:'Nirmala UI'"><span>केवल    करदाताओं को ही सार्वजनिक    वस्तुओं का लाभ मिल सकता है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_49" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q50.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    The concept of a socialist    economy was propounded by:</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>समाजवादी    अर्थव्यवस्था की अवधारणा    निम्नलिखित के द्वारा    प्रतिपादित की गई थी</span></span>:</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_49" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Adam Smith  /  <span style="font-family:'Nirmala UI'"><span>एडम    स्मिथ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_49" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Alfred Marshall  /  <span style="font-family:'Nirmala UI'"><span>अल्फ्रेड    मार्शल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_49" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Karl Marx  /  <span style="font-family:'Nirmala UI'"><span>कार्ल    मार्क्स</span></span></p></span></label><label class="opt"><input type="radio" name="opt_49" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    David Ricardo  /  <span style="font-family:'Nirmala UI'"><span>डेविड    रिकार्डो</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_50" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q51.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    Which of the following is    not a macroeconomic aggregate?</p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा एक समष्टि आर्थिक    समुच्चय नहीं है</span></span>?</p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_50" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Aggregate demand  /  <span style="font-family:'Nirmala UI'"><span>समग्र    मांग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    GDP  /  <span style="font-family:'Nirmala UI'"><span>सकल    घरेलू उत्पाद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Price level  /  <span style="font-family:'Nirmala UI'"><span>मूल्य    स्तर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    Market supply of rice  /  <span style="font-family:'Nirmala UI'"><span>चावल    की बाजार आपूर्ति</span></span></p></span></label></div>
           
         </section>
   </div>
 
-  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+  <button id="submit-btn" type="button">SUBMIT QUIZ ✓</button>
 
   <div id="result-box">
     <div class="res-title" id="res-title">Quiz Completed!</div>
@@ -505,111 +662,94 @@
     <div class="res-msg" id="res-msg"></div>
   </div>
 
-  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
-</div>
-
-<!-- Custom Confirmation Modal -->
-<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
-  <div class="modal-card">
-    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
-    <p class="modal-text" id="modal-text"></p>
-    <div class="modal-actions">
-      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
-      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a> • RoyalWorld Premium Learning</footer>
+  <div id="rw-confirm-modal" class="rw-modal-bg" role="dialog" aria-modal="true">
+    <div class="rw-modal-card">
+      <h3 id="rw-m-title" style="margin:0 0 8px; font-size:1.1rem; color:var(--gold2);">Confirm</h3>
+      <p id="rw-m-text" style="margin:0 0 18px; font-size:0.92rem; color:var(--muted);"></p>
+      <div style="display:flex; gap:10px;">
+        <button type="button" id="rw-m-cancel" style="flex:1; padding:10px; border-radius:999px; border:1px solid var(--line-strong); background:transparent; color:var(--muted); font-weight:700; cursor:pointer;">Cancel</button>
+        <button type="button" id="rw-m-ok" style="flex:1; padding:10px; border-radius:999px; border:none; background:linear-gradient(135deg,#f8df95,#f0c45c); color:#0a0d14; font-weight:800; cursor:pointer;">Confirm</button>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
 (function() {
-  const TOTAL = 51;
-  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
 
-  const topStatus = document.getElementById('top-status');
-  const resetBtn = document.getElementById('reset-btn');
+  const themeBtn = document.getElementById('quizThemeBtn');
+  function applyRwTheme(isLight) {
+    document.documentElement.classList.toggle('light', !!isLight);
+    if (themeBtn) themeBtn.innerHTML = isLight ? SUN_SVG : MOON_SVG;
+  }
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      applyRwTheme(window.parent.document.documentElement.classList.contains('light'));
+    } else if (localStorage.getItem('rw_theme') === 'light') {
+      applyRwTheme(true);
+    } else {
+      applyRwTheme(false);
+    }
+  } catch (e) { applyRwTheme(false); }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function() {
+      const nextLight = !document.documentElement.classList.contains('light');
+      applyRwTheme(nextLight);
+      try { localStorage.setItem('rw_theme', nextLight ? 'light' : 'dark'); } catch (e) {}
+    });
+  }
+
+  window.addEventListener('message', function(ev) {
+    if (ev.data && ev.data.type === 'RW_SET_THEME') {
+      applyRwTheme(ev.data.theme === 'light');
+    }
+  });
+
+  const backBtn = document.getElementById('quizBackBtn');
+  if (backBtn) {
+    backBtn.addEventListener('click', function() {
+      try {
+        if (window.parent && window.parent !== window) {
+          if (typeof window.parent.closeTestRunner === 'function') {
+            window.parent.closeTestRunner();
+            return;
+          }
+          window.parent.postMessage({ type: 'RW_CLOSE_TEST' }, '*');
+          return;
+        }
+      } catch (e) {}
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = '/';
+    });
+  }
+
+  const TOTAL = 51;
+  const quizId = 'rw_quiz_' + encodeURIComponent(document.title || 'quiz').substring(0, 40);
+
   const submitBtn = document.getElementById('submit-btn');
+  const resetBtn = document.getElementById('reset-btn');
+  const topStatus = document.getElementById('top-status');
   const resultBox = document.getElementById('result-box');
   const resTitle = document.getElementById('res-title');
   const resScore = document.getElementById('res-score');
   const resMsg = document.getElementById('res-msg');
 
-  const confirmModal = document.getElementById('confirm-modal');
-  const modalTitle = document.getElementById('modal-title');
-  const modalText = document.getElementById('modal-text');
-  const modalCancel = document.getElementById('modal-cancel');
-  const modalOk = document.getElementById('modal-ok');
-
-  let pendingAction = null;
-
-  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
-    modalTitle.textContent = title;
-    modalText.textContent = text;
-    modalOk.textContent = okLabel;
-    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
-    pendingAction = onConfirm;
-    confirmModal.classList.add('open');
-  }
-
-  function closeConfirm() {
-    confirmModal.classList.remove('open');
-    pendingAction = null;
-  }
-
-  modalCancel.addEventListener('click', closeConfirm);
-  confirmModal.addEventListener('click', function(e) {
-    if (e.target === confirmModal) closeConfirm();
-  });
-  modalOk.addEventListener('click', function() {
-    const fn = pendingAction;
-    closeConfirm();
-    if (typeof fn === 'function') fn();
-  });
-
-  function clearAllInputs() {
-    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
-      input.checked = false;
-      input.disabled = false;
-    });
-  }
-
-  function resetQuiz() {
-    try {
-      localStorage.removeItem(quizId);
-    } catch (e) {
-      console.error("Could not clear localStorage:", e);
-    }
-
-    document.querySelectorAll('.q').forEach(function(q) {
-      q.classList.remove('locked');
-      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
-        input.checked = false;
-        input.disabled = false;
-      });
-      q.querySelectorAll('.opt').forEach(function(opt) {
-        opt.classList.remove('correct', 'wrong');
-      });
-      const sol = q.querySelector('.sol');
-      if (sol) sol.classList.remove('show');
-    });
-
-    if (resultBox) resultBox.style.display = 'none';
-    if (submitBtn) submitBtn.style.display = 'block';
-    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  document.querySelectorAll('.q input[type="radio"]').forEach(inp => { inp.checked = false; });
 
   function lockQuiz(scoreData) {
-    document.querySelectorAll('.q').forEach(function(q) {
+    document.querySelectorAll('.q').forEach(q => {
       q.classList.add('locked');
-      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
 
-      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
-        input.disabled = true;
-      });
+      q.querySelectorAll('input').forEach(input => { input.disabled = true; });
 
-      q.querySelectorAll('.opt').forEach(function(opt) {
-        const inputEl = opt.querySelector('input[type="radio"]');
-        const inputVal = inputEl.value;
+      q.querySelectorAll('.opt').forEach(opt => {
+        const input = opt.querySelector('input');
+        const inputVal = input.value;
         const isCorrectOption = correctVals.includes(inputVal);
 
         if (isCorrectOption) {
@@ -619,7 +759,7 @@
         }
 
         if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
-          inputEl.checked = true;
+          input.checked = true;
         }
       });
 
@@ -630,104 +770,110 @@
     if (submitBtn) submitBtn.style.display = 'none';
     if (resultBox) resultBox.style.display = 'block';
     if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
-    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = scoreData.score + ' / ' + TOTAL;
 
     if (scoreData.isPrevious) {
       if (resTitle) {
-        resTitle.textContent = 'Previous Attempt Loaded';
-        resTitle.style.color = '#1a73e8';
+        resTitle.textContent = 'Already Attempted!';
+        resTitle.style.color = 'var(--gold2)';
       }
-      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top if you want to attempt again.';
     } else {
       if (resTitle) {
         resTitle.textContent = 'Quiz Submitted Successfully!';
-        resTitle.style.color = '#10b981';
+        resTitle.style.color = '#2ecc71';
       }
-      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top anytime to re-attempt.';
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
     }
   }
 
-  function performSubmit() {
-    let finalScore = 0;
-    let userChoices = {};
+  let rwPendingFn = null;
+  const rwModal = document.getElementById('rw-confirm-modal');
+  function rwConfirm(title, text, onOk) {
+    document.getElementById('rw-m-title').textContent = title;
+    document.getElementById('rw-m-text').textContent = text;
+    rwPendingFn = onOk;
+    rwModal.classList.add('open');
+  }
+  document.getElementById('rw-m-cancel').addEventListener('click', () => { rwModal.classList.remove('open'); rwPendingFn = null; });
+  document.getElementById('rw-m-ok').addEventListener('click', () => { const fn = rwPendingFn; rwModal.classList.remove('open'); rwPendingFn = null; if (fn) fn(); });
 
-    document.querySelectorAll('.q').forEach(function(q) {
-      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
-      const selectedInput = q.querySelector('input[type="radio"]:checked');
+  function doResetQuiz() {
+    try { localStorage.removeItem(quizId); } catch (e) {}
 
-      if (selectedInput) {
-        const selectedVal = selectedInput.value;
-        userChoices[q.id] = selectedVal;
-        if (correctVals.includes(selectedVal)) {
-          finalScore++;
-        }
-      }
+    document.querySelectorAll('.q').forEach(q => {
+      q.classList.remove('locked');
+      q.querySelectorAll('input').forEach(input => {
+        input.disabled = false;
+        input.checked = false;
+      });
+      q.querySelectorAll('.opt').forEach(opt => {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
     });
 
-    const scoreData = {
-      score: finalScore,
-      total: TOTAL,
-      choices: userChoices,
-      timestamp: new Date().toISOString()
-    };
-
-    try {
-      localStorage.setItem(quizId, JSON.stringify(scoreData));
-    } catch (e) {
-      console.error("Could not save to localStorage:", e);
-    }
-
-    scoreData.isPrevious = false;
-    lockQuiz(scoreData);
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Q: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
-  let hasSavedAttempt = false;
+  if (resetBtn) resetBtn.addEventListener('click', () => rwConfirm('Reset Quiz?', 'Are you sure you want to reset this quiz and attempt again?', doResetQuiz));
+
   try {
     const savedData = localStorage.getItem(quizId);
     if (savedData) {
       const parsed = JSON.parse(savedData);
-      if (parsed && typeof parsed.score === 'number') {
-        parsed.isPrevious = true;
-        lockQuiz(parsed);
-        hasSavedAttempt = true;
-      }
+      parsed.isPrevious = true;
+      lockQuiz(parsed);
     }
-  } catch (e) {
-    console.error("Local storage error:", e);
-  }
+  } catch (e) {}
 
-  if (!hasSavedAttempt) {
-    clearAllInputs();
-  }
-
-  // 2. Handle Reset Button Click
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function() {
-      openConfirm(
-        'Reset Quiz?',
-        'This will clear all your answers and score so you can attempt the quiz again.',
-        'Yes, Reset',
-        true,
-        resetQuiz
-      );
-    });
-  }
-
-  // 3. Handle Submit Button Click (supports partial attempts)
   if (submitBtn) {
     submitBtn.addEventListener('click', function() {
       let attempted = 0;
-      document.querySelectorAll('.q').forEach(function(q) {
-        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      document.querySelectorAll('.q').forEach(q => {
+        if (q.querySelector('input:checked')) attempted++;
       });
 
       const msg = attempted < TOTAL
-        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
-        : 'Are you sure you want to submit your answers?';
+        ? 'You have only answered ' + attempted + ' out of ' + TOTAL + ' questions. Are you sure you want to submit?'
+        : 'Are you sure you want to submit your quiz?';
+      rwConfirm('Submit Quiz?', msg, function() {
+        let finalScore = 0;
+        let userChoices = {};
 
-      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+        document.querySelectorAll('.q').forEach(q => {
+          const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
+          const selectedInput = q.querySelector('input:checked');
+
+          if (selectedInput) {
+            const selectedVal = selectedInput.value;
+            userChoices[q.id] = selectedVal;
+            if (correctVals.includes(selectedVal)) finalScore++;
+          }
+        });
+
+        const scoreData = {
+          score: finalScore,
+          total: TOTAL,
+          choices: userChoices,
+          timestamp: new Date().toISOString()
+        };
+
+        try { localStorage.setItem(quizId, JSON.stringify(scoreData)); } catch (e) {}
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'RW_TEST_SCORE', score: finalScore, total: TOTAL }, '*');
+          }
+        } catch (e) {}
+
+        scoreData.isPrevious = false;
+        lockQuiz(scoreData);
+      });
     });
   }
 })();

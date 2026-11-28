@@ -2,429 +2,586 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MATH SSC SI-4</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#070a12">
+<meta name="rw-theme-support" content="true">
+<title>MATH SSC SI-4 | RoyalWorld</title>
 <style>
-  * { box-sizing: border-box; overflow-wrap: break-word; }
+  :root {
+    --bg: #060811;
+    --panel: rgba(20, 26, 44, 0.56);
+    --panel2: rgba(15, 20, 35, 0.72);
+    --gold: #f0c45c;
+    --gold2: #f8df95;
+    --text: #f4f6fa;
+    --muted: #9aa8bd;
+    --line: rgba(255, 255, 255, 0.085);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --lg-blur: blur(24px) saturate(165%);
+    --blue: #6ea8ff;
+    --red: #ff5a5f;
+    --green: #2ecc71;
+  }
+  html.light {
+    --bg: #f2f5fb;
+    --panel: rgba(255, 255, 255, 0.78);
+    --panel2: rgba(255, 255, 255, 0.92);
+    --line: rgba(15, 23, 42, 0.085);
+    --line-strong: rgba(15, 23, 42, 0.16);
+  }
+  * { box-sizing: border-box; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; padding: 24px 16px 80px;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    background: #f4f5f7; color: #1c1e21;
+    margin: 0;
+    padding: 0 0 80px;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(232,185,72,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(56,189,248,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(99,102,241,0.10), transparent 70%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
   }
-  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
-  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
-  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+  html.light body {
+    color: #0f172a;
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(245,158,11,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(59,130,246,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(139,92,246,0.08), transparent 70%);
+  }
 
-  /* Sticky Top Bar */
+  /* Full-Width Sticky Liquid Glass Top Bar */
   #top-bar {
-    position: sticky; top: 10px; z-index: 30;
-    background: #0f172a; color: #fff; border-radius: 12px;
-    padding: 12px 16px; margin-bottom: 20px;
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    position: sticky; top: 0; z-index: 900; width: 100%;
+    background: rgba(10, 14, 26, 0.90);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    margin-bottom: 18px;
   }
-  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  html.light #top-bar {
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  .hdr-inner {
+    width: 100%; max-width: 860px; margin: 0 auto; padding: 10px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .rw-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .back-btn {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+    background: rgba(240,196,92,0.10); color: var(--gold2);
+    border: 1px solid rgba(240,196,92,0.38);
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease; padding: 0;
+  }
+  .back-btn:hover { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #0a0d14; border-color: transparent; }
+  html.light .back-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .rw-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #f8df95, #b88326);
+    color: #0a0d14; display: grid; place-items: center;
+    font-weight: 900; font-size: 15px;
+    box-shadow: 0 6px 18px rgba(240,196,92,0.25);
+    flex-shrink: 0;
+  }
+  .rw-brand-title { font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.15; white-space: nowrap; }
+  .rw-brand-sub { font-size: 10px; color: var(--gold2); opacity: 0.8; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+  html.light .rw-brand-title { color: #0f172a; }
+  html.light .rw-brand-sub { color: #b45309; }
+
+  .top-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .icon-pill-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(240,196,92,0.35); background: rgba(240,196,92,0.08);
+    color: var(--gold2); display: grid; place-items: center; cursor: pointer; transition: 0.2s;
+  }
+  html.light .icon-pill-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .top-pill {
+    border: 1px solid rgba(240,196,92,0.35); color: var(--gold2); background: rgba(240,196,92,0.08);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    white-space: nowrap;
+  }
+  html.light .top-pill { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
   #reset-btn {
-    background: #ef4444; color: #fff; border: none; border-radius: 8px;
-    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
-    transition: background .15s, transform .1s; white-space: nowrap;
+    background: rgba(255, 90, 95, 0.14); color: #ff8a8e;
+    border: 1px solid rgba(255, 90, 95, 0.45); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap; font-family: inherit;
   }
-  #reset-btn:hover { background: #dc2626; }
-  #reset-btn:active { transform: scale(0.97); }
+  #reset-btn:hover { background: #ff5a5f; color: #fff; border-color: #ff5a5f; }
+  html.light #reset-btn { color: #dc2626; border-color: rgba(220,38,38,0.35); background: rgba(239,68,68,0.10); }
 
-  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
-  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
-  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 10; }
 
+  /* Title Hero Card */
+  .hero-header {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 22px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+  }
+  html.light .hero-header { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  h1 { font-size: 1.3rem; margin: 0 0 6px; font-weight: 800; color: var(--gold2); line-height: 1.35; }
+  html.light h1 { color: #b45309; }
+  .meta { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+  html.light .meta { color: #475569; }
+
+  /* Branding */
+  .credit { color: var(--text); font-size: 0.88rem; font-weight: 700; margin-top: 10px; }
+  html.light .credit { color: #0f172a; }
+  .credit-foot { text-align: center; margin-top: 32px; color: var(--muted); font-size: 0.84rem; font-weight: 700; }
+  .credit a, .credit-foot a, .q-link a, .brand-gold { color: var(--gold2); font-weight: 700; text-decoration: none; }
+  html.light .credit a, html.light .credit-foot a, html.light .q-link a, html.light .brand-gold { color: #b45309; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.78rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* Question Cards */
+  .q {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s;
+  }
+  html.light .q { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  .q:hover { border-color: var(--line-strong); }
+  .q-head { font-size: 1.02rem; margin-bottom: 16px; line-height: 1.65; font-weight: 600; color: var(--text); }
+  html.light .q-head { color: #0f172a; }
+  .q-head p { margin: 0 0 6px; }
+  .q-num {
+    display: inline-block;
+    background: rgba(240, 196, 92, 0.14);
+    color: var(--gold2);
+    border: 1px solid rgba(240, 196, 92, 0.35);
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    margin-right: 8px;
+  }
+  html.light .q-num { color: #b45309; background: rgba(245,158,11,0.12); border-color: rgba(180,83,9,0.3); }
+
+  /* Options */
   .opts { display: flex; flex-direction: column; gap: 10px; }
   .opt {
     display: flex; align-items: flex-start; gap: 12px;
-    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
-    cursor: pointer; transition: all .2s ease; background: #fff;
+    border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    cursor: pointer; transition: all 0.2s ease; background: var(--panel2); color: var(--text);
   }
-  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
-  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
-  .opt-body p { margin: 0; }
+  html.light .opt { color: #0f172a; border-color: #cbd5e1; background: #f8fafc; }
+  .opt:hover { border-color: var(--gold); background: rgba(240,196,92,0.08); }
+  html.light .opt:hover { background: #f1f5f9; border-color: #d97706; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.15); cursor: pointer; accent-color: var(--gold); }
+  .opt-body p { margin: 0; line-height: 1.5; }
 
-  /* Post-Submit / Locked State Styles */
+  /* Post-Submit / Locked State */
   .q.locked .opt { cursor: default; }
-  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
-  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
-  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+  .q.locked .opt:hover { background: var(--panel2); border-color: var(--line); }
+  html.light .q.locked .opt:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: rgba(46, 204, 113, 0.16) !important; border-color: var(--green) !important; box-shadow: 0 0 0 1px var(--green); }
+  .q.locked .opt.wrong { background: rgba(255, 90, 95, 0.16) !important; border-color: var(--red) !important; }
 
-  /* Solutions initially hidden */
-  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
-  .sol.show { display: block; animation: fadeIn 0.4s ease; }
-  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
-  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
-
-  /* Branding */
-  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
-  .credit-foot { text-align: center; margin-top: 30px; }
-  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
-  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
-  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
-
-  /* UI Elements */
-  #submit-btn {
-    display: block; width: 100%; max-width: 400px; margin: 30px auto;
-    background: #1a73e8; color: white; border: none; border-radius: 12px;
-    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
-    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  /* Solutions */
+  .sol {
+    display: none; margin-top: 16px; padding: 16px;
+    border-top: 1px dashed var(--line);
+    border-left: 4px solid var(--gold);
+    background: rgba(8, 11, 18, 0.55);
+    border-radius: 12px;
   }
-  #submit-btn:hover { background: #1557b0; }
+  html.light .sol { background: #f8fafc; border-top-color: #e2e8f0; }
+  .sol.show { display: block; animation: fadeIn 0.35s ease; }
+  .sol-tag { font-weight: 800; color: var(--gold2); margin-bottom: 8px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.6px; }
+  html.light .sol-tag { color: #b45309; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.94rem; line-height: 1.55; color: #dbe4f0; }
+  html.light .sol-body p { color: #334155; }
+
+  /* Pill CTA Submit Button */
+  #submit-btn {
+    display: block; width: 100%; max-width: 420px; margin: 28px auto;
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #0a0d14; border: none; border-radius: 999px;
+    padding: 15px 24px; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(240, 196, 92, 0.32);
+    transition: filter 0.2s, transform 0.15s; font-family: inherit;
+  }
+  #submit-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
   #submit-btn:active { transform: scale(0.98); }
 
+  /* Result Card */
   #result-box {
-    display: none; background: #fff; border-radius: 12px; padding: 24px;
-    text-align: center; margin: 30px auto; max-width: 500px;
-    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: none;
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px; padding: 26px;
+    text-align: center; margin: 28px auto; max-width: 500px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
   }
-  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
-  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
-  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+  .res-title { font-size: 1.25rem; font-weight: 800; color: var(--gold2); margin-bottom: 8px; }
+  html.light .res-title { color: #b45309; }
+  .res-score { font-size: 2.6rem; font-weight: 900; color: var(--green); }
+  .res-msg { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-top: 10px; }
 
-  /* Custom Confirmation Modal */
-  .modal-backdrop {
-    display: none; position: fixed; inset: 0; z-index: 100;
-    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-card {
-    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
-    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-  }
-  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
-  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
-  .modal-actions { display: flex; gap: 10px; justify-content: center; }
-  .modal-btn {
-    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
-    border: none; cursor: pointer; transition: opacity .15s;
-  }
-  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
-  .modal-btn.confirm { background: #1a73e8; color: #fff; }
-  .modal-btn.danger { background: #ef4444; color: #fff; }
+  .rw-modal-bg { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.68); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 16px; }
+  .rw-modal-bg.open { display: flex; }
+  .rw-modal-card { background: var(--panel); backdrop-filter: var(--lg-blur); border: 1px solid var(--line); border-radius: 22px; max-width: 380px; width: 100%; padding: 22px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
+  html.light .rw-modal-card { background: #ffffff; border-color: #e2e8f0; color: #0f172a; }
 
+  @media (max-width: 600px) {
+    .hdr-inner { padding: 9px 12px; gap: 6px; }
+    .rw-brand-sub { display: none; }
+    .rw-brand-title { font-size: 14.5px; }
+    .top-pill { padding: 5px 9px; font-size: 11px; }
+    #reset-btn { padding: 5px 10px; font-size: 11px; }
+  }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+  .watermark { position: fixed; inset: 0; z-index: 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%23f0c45c%22%20fill-opacity%3D%220.07%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalWorld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
 </style>
 </head>
 <body>
 <div class="watermark" aria-hidden="true"></div>
-<div class="wrap">
-  <h1>MATH SSC SI-4</h1>
-  <div class="meta">Total Questions: 25</div>
-  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
-
   <div id="top-bar">
-    <span id="top-status">Questions: 25</span>
-    <button id="reset-btn" type="button">Reset Quiz</button>
+    <div class="hdr-inner">
+      <div class="rw-brand">
+        <button type="button" class="back-btn" id="quizBackBtn" title="Go Back" aria-label="Go Back">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="rw-logo">RW</div>
+        <div>
+          <div class="rw-brand-title">RoyalWorld</div>
+          <div class="rw-brand-sub">Premium Learning</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <button type="button" id="quizThemeBtn" class="icon-pill-btn" title="Dark / Light Mode" aria-label="Toggle Theme"></button>
+        <span class="top-pill" id="top-status">Q: 25</span>
+        <button id="reset-btn" type="button">↻ Reset</button>
+      </div>
+    </div>
+  </div>
+
+<div class="wrap">
+  <div class="hero-header">
+    <h1>MATH SSC SI-4</h1>
+    <div class="meta">Total Questions: 25 • Attempt &amp; Submit to View Score &amp; Solutions</div>
+    <div class="credit"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a></div>
   </div>
 
   <div id="quiz-container">
     
         <section class="q" id="q_0" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.1<br>A sum of ₹5,000 amounts to ₹6,500 in 3 years at simple interest. If the rate of interest is doubled, what will be the amount of the same sum in 5 years?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>₹5,000 की एक धनराशि 3 वर्षों में साधारण ब्याज पर ₹6,500 हो जाती है। यदि ब्याज की दर दोगुनी कर दी जाए, तो उसी धनराशि की 5 वर्षों में राशि क्या होगी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹9,000</p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹10,000</p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹8,500</p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹11,000</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) ₹10,000</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) ₹10,000</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_1" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.2<br>A sum of ₹10,500 amounts to ₹13,825 in 3 4/5 years at a certain rate per cent per annum simple interest. What will be the simple interest on the same sum for 5 years at double the earlier rate?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>₹10,500 की राशि प्रति वर्ष साधारण ब्याज की किसी निश्चित दर पर 3 4/5 वर्षों में बढ़कर ₹13,825 हो जाती है। यदि ब्याज की पूर्व दर को दोगुना कर दिया जाये तो उसी राशि का 5 वर्षों के लिए साधारण ब्याज कितना होगा?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹8,470</p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹8,750</p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹8,650</p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹8,560</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) ₹8,750</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) ₹8,750</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_2" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.3<br>Raghav lent ₹7,500 to Gopal for three years and ₹5,000 to Sachin for four years on simple interest at the same rate of interest, and received ₹3,570 in all from both as interest. Interest paid by sachin is:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>साधारण ब्याज की समान दर पर राघव, गोपाल को तीन वर्ष के लिए ₹7,500 और सचिन को चार वर्ष के लिए ₹5,000 उधार देता है और दोनों से ब्याज के रूप में कुल ₹3,570 प्राप्त करता है। सचिन द्वारा दिया गया ब्याज ज्ञात करें।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹ 1,580</p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹ 1,500</p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹ 1,680</p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹ 1,600</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) ₹ 1,680</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) ₹ 1,680</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_3" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.4<br>If ₹1,875 becomes ₹2,625 in 4 years, what will ₹24,000 become at the end of 9 years at the same rate of interest, under simple interest?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि ₹1,875 की राशि 4 वर्षों में ₹2,625 हो जाती है, तो उसी ब्याज दर पर साधारण ब्याज पर 9 वर्षों में ₹24,000 की राशि कितनी हो जाएगी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹45,600</p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹21,600</p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹34,800</p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹43,200</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) ₹45,600</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) ₹45,600</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_4" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.5<br>A sum of ₹8,400 amounts to ₹11,046 at 8.75% p.a. simple interest in certain time. What is the simple interest on the sum of ₹9,600 at the same rate for the same time?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>8.75% प्रति वर्ष के साधारण ब्याज पर ₹8,400 की राशि एक निश्चित समय में ₹11,046 हो जाती है। उसी ब्याज दर और उसी समय में ₹9,600 की राशि पर साधारण ब्याज क्या है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹2,900</p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹2,686</p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹3,012</p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹3,024</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) ₹3,024</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) ₹3,024</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_5" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.6<br>In how much time will Rs.5,000 at 4% per annum simple interest produce the same interest as Rs.8,000 in 2(1/2) years at 8% per annum simple interest?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>4% प्रति वर्ष साधारण ब्याज दर पर 5,000 रुपये कितने समय में उतना ही ब्याज अर्जित करेंगे जितना 8% प्रति वर्ष साधारण ब्याज दर पर 2(1/2) वर्ष में 8,000 रुपये अर्जित करेंगे?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 8 years</p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 5 years</p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 4 years</p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 2 years</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 8 years</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 8 years</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_6" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.7<br>If the simple interest on ₹7,200 in 3 years at the rate of 16% per annum equals the simple interest on ₹9,600 at the rate of x% per annum in 4 years. The value of x is equal to:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि ₹7,200 पर 16% प्रति वर्ष की दर से 3 वर्षों का साधारण ब्याज, ₹9,600 पर x% प्रति वर्ष की दर से 4 वर्षों के साधारण ब्याज के बराबर है। तो x का मान किसके बराबर होगा?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 9</p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 11</p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 8</p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 10</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 9</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 9</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_7" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.8<br>A bank charges simple interest for ₹K at the rate of r^(1/2) for n² years. Another bank charges simple interest for ₹L at the rate of r^(3/2) for n³ years and gives the same interest. The ratio between K and L is:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक बैंक ₹K पर r^(1<br>2) की दर से n² वर्ष के लिए साधारण ब्याज लेता है। दूसरा बैंक ₹L पर r^(3<br>2) की दर से n³ वर्ष के लिए साधारण ब्याज लेता है और दोनों समान ब्याज देता है। K और L के बीच अनुपात है</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 1/r : 1/n</p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) r · n : 1</p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) r² : n²</p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) r^(1/2) : n^(1/2)</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) r · n : 1</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) r · n : 1</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_8" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.9<br>C borrowed ₹6000 from D on 15 March 2023 at a simple interest rate of 10% per annum. C decided to repay the loan on 15 September 2023. How much total amount must C return to D?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>C ने 15 मार्च 2023 को D से 10% प्रति वर्ष की साधारण ब्याज दर पर ₹6000 उधार लिए। C ने 15 सितंबर 2023 को ऋण चुकाने का फैसला किया। C ने D को कुल कितनी राशि वापस की होगी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹6300</p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹6500</p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹5400</p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹5800</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) ₹6300</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) ₹6300</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_9" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.10<br>A shopkeeper took a loan of ₹7500 from a bank on 1 April 2025 with simple interest at 9% per annum. He decided to clear the loan on 1 September 2025. How much amount did he pay back to the bank?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक दुकानदार ने 1 अप्रैल 2025 को 9% प्रति वर्ष की दर से साधारण ब्याज पर बैंक से ₹7500 का ऋण लिया। उसने 1 सितंबर 2025 को ऋण चुकाने का निर्णय लिया। उसने बैंक को कुल कितना भुगतान किया?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹7775.00</p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹7781.25</p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹7784.79</p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹7790.00</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) ₹7781.25</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) ₹7781.25</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_10" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.11<br>On 20 January 2023, Preeti borrowed Rs. 22,400 at 16% p.a. simple interest. She repaid the loan on 20 May 2023. What amount did she repay?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>20 जनवरी 2023 को, प्रीति ने 16% वार्षिक साधारण ब्याज पर 22,400 रुपये ऋण लिया। उसने 20 मई 2023 को ऋण चुकता किया। उसने कितनी राशि चुकाई?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) Rs. 26,580</p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) Rs. 23,594.67</p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) Rs. 20,480.45</p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) Rs. 30,555.67</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) Rs. 23,594.67</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) Rs. 23,594.67</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_11" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.12<br>Find the simple interest (in ₹) on ₹2000 at 6.5% per annum rate of interest for the period from 13 February 2023 to 27 April 2023</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>₹2000 पर, 6.5% वार्षिक ब्याज दर पर, 13 फरवरी 2023 से 27 अप्रैल 2023 की अवधि के लिए साधारण ब्याज (₹ में) की गणना कीजिए।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 25</p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 27</p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 24</p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 26</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 26</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 26</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_12" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.13<br>Archana took a loan of ₹78,000 from a bank on 24th January 2012 at 8 3/4% per annum simple interest and paid it back on 18th June 2012. Find the total amount paid by Archana. (Approximated to nearest integer)</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अर्चना ने 24 जनवरी 2012 को एक बैंक से 8 3/4% वार्षिक साधारण ब्याज पर ₹78,000 का ऋण लिया और इसे 18 जून 2012 को वापस चुका दिया। अर्चना द्वारा भुगतान की गई कुल राशि ज्ञात कीजिए। (निकटतम पूर्णांक में सन्निकटन)</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹80,723</p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹90,730</p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹85,733</p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹88,730</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) ₹80,723</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) ₹80,723</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_13" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.14<br>The simple interest on Rs.7300 from 11 May,1987 to 10 September,1987 (both days included) at 5% per annum is</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>11 मई, 1987 से 10 सितंबर, 1987 तक (दोनों दिनों को शामिल) प्रति वर्ष 5% की दर से Rs. 7300 का साधारण ब्याज क्या है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 123</p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 103</p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 200</p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 223</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 123</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 123</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_14" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.15<br>A lent Rs. 5000 to B for a duration of 2 years and Rs. 3000 to C for a period of 4 years both at the same simple interest rate. In total, he received Rs. 2200 as interest from both borrowers. What is the rate of interest per annum?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>A ने B को 2 वर्ष की अवधि के लिए 5000 रुपये और C को 4 वर्ष की अवधि के लिए 3000 रुपये समान साधारण ब्याज दर पर उधार दिए। कुल मिलाकर, उसे दोनों उधारकर्ताओं से ब्याज के रूप में 2200 रुपये मिले। प्रति वर्ष ब्याज की दर क्या है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 10%</p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 12%</p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 15%</p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 17%</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 10%</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 10%</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_15" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.16<br>A man borrowed ₹29,000 for 3 years and ₹45,000 for 5 years at the same rate of simple interest. If he paid a total interest of ₹62,400, then what was the rate of interest?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक व्यक्ति ने साधारण ब्याज की समान दर पर 3 वर्ष के लिए ₹29,000 और 5 वर्ष के लिए ₹45,000 उधार लिए। यदि उसने ब्याज के रूप में कुल ₹62,400 का भुगतान किया, तो ब्याज दर कितनी थी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 27%</p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 18%</p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 25%</p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 20%</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 20%</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 20%</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_16" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.17<br>A person deposited ₹500 for 3 years, ₹650 for 5 years, and ₹1,250 for 7 years. He received a total simple interest of ₹1,620. The rate of interest per annum is:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक व्यक्ति ने 3 साल के लिए ₹500, 5 साल के लिए ₹650 और 7 साल के लिए ₹1,250 जमा किए। उसे कुल ₹1,620 का साधारण ब्याज प्राप्त हुआ। वार्षिक ब्याज दर ज्ञात करें।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 12%</p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 13%</p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 10.8%</p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 11%</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) 12%</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) 12%</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_17" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.18<br>A sum of money was lent in two parts in the ratio 4 : 5 for 4 years and 5 years respectively, both at the rate of 8% per annum simple interest. If the difference between the interests earned from the two parts is ₹4680, then what was the total sum lent (in ₹)?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>4 : 5 के अनुपात में कोई धन राशि दो भागों में क्रमशः 4 वर्ष और 5 वर्ष के लिए उधार दी गई, दोनों भाग को 8% वार्षिक साधारण ब्याज की दर पर दिया गया है। यदि दोनों भागों से प्राप्त ब्याज के बीच अंतर ₹4680 था, तो उधार दी गई कुल राशि (₹ में) ज्ञात करें।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 42120</p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 46800</p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 65000</p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 58500</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 58500</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 58500</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_18" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.19<br>Aman distributed 80% of his total money between Kavya and Aryan in the ratio 3 : 5. kavya invested her share at 9% p.a. and Aryan at 6% p.a. simple interest for 6 years. If the difference in the interest earned by Aryan and Kavya is Rs. 2,592, then what is the total amount Aman had?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अमन ने अपनी कुल धनराशि का 80% काव्या और आर्यन के बीच 3:5 के अनुपात में बाँट दिया। काव्या ने अपना हिस्सा 9% वार्षिक और आर्यन ने 6% वार्षिक साधारण ब्याज पर 6 वर्षों के लिए निवेश किया। यदि आर्यन और काव्या द्वारा अर्जित ब्याज में अंतर 2,592 रुपये है, तो अमन के पास कुल कितनी राशि थी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) Rs. 1,44,000</p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) Rs. 1,12,000</p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) Rs. 1,80,000</p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) Rs. 1,21,000</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>A) a) Rs. 1,44,000</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>A) a) Rs. 1,44,000</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_19" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.20<br>Rohit distributed 70% of the total money he had between Priya and Meena in the ratio 5 : 9, respectively. Priya and Meena deposited their respective shares at 6% and 10% simple interest per annum for 4 years. If the difference in the interest earned by Meena and Priya is ₹2,304, find the total amount Rohit had.</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>रोहित ने अपनी कुल धनराशि का 70% प्रिया और मीना के बीच क्रमशः 5 : 9 के अनुपात में बाँटा। प्रिया और मीना ने अपने-अपने हिस्से 6% और 10% वार्षिक साधारण ब्याज की दर से 4 वर्षों के लिए जमा किए। यदि मीना और प्रिया द्वारा अर्जित ब्याज का अंतर ₹2,304 है, तो रोहित के पास कुल कितनी धनराशि थी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹23,400</p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹33,400</p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹16,900</p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹19,200</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) ₹19,200</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) ₹19,200</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_20" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.21<br>Aman invested a sum of money in scheme A at the rate of 8% p.a. for a period of 5 years on simple interest. He invested four times of the sum of scheme A in scheme B at the rate of 5% p.a. for 7 years on simple interest. He received a total interest amount of ₹1,620. How much (in ₹) did he invest in scheme B?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अमन ने योजना A में साधारण ब्याज पर 5 वर्ष की अवधि के लिए 8% वार्षिक दर से एक धनराशि निवेश की। उसने साधारण ब्याज पर योजना A की राशि का चार गुना 5% वार्षिक दर से 7 वर्ष के लिए योजना B में निवेश किया। उसे कुल ब्याज ₹1,620 प्राप्त हुए। उसने योजना B में कितनी राशि (₹ में) निवेश की थी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) 2,400</p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) 900</p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) 3,200</p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) 3,600</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>D) d) 3,600</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>D) d) 3,600</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_21" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.22<br>A man lends out a sum of money by putting 40% of it at 7.5% p.a. simple interest and the remaining 60% at 11.25% p.a. simple interest. After 2½ years, his total interest income is ₹6,825. What was the original sum (principal) he lent?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक व्यक्ति अपनी धनराशि का 40% भाग 7.5% वार्षिक साधारण ब्याज पर तथा शेष 60% भाग 11.25% वार्षिक साधारण ब्याज पर उधार देता है। 2½ वर्ष बाद, उसका कुल ब्याज ₹6,825 है। उसने कितना मूलधन उधार दिया था?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹25,000</p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹28,000</p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹30,000</p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹27,692.31</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>B) b) ₹28,000</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>B) b) ₹28,000</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_22" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.23<br>An individual invested certain amounts in three different schemes P, Q, and R at simple interest rates of 7% p.a., 9% p.a., and 11% p.a. respectively. If the total interest accrued in one year was ₹2520 and the amount invested in Scheme R was 250% of the amount invested in Scheme P and 300% of the amount invested in Scheme Q, what was the amount invested in Scheme P?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक व्यक्ति ने तीन अलग-अलग योजनाओं P, Q और R में क्रमशः 7% वार्षिक, 9% वार्षिक और 11% वार्षिक साधारण ब्याज पर निवेश किया। यदि एक वर्ष में कुल ब्याज ₹2520 था और योजना R में निवेश, योजना P में निवेश का 250% तथा योजना Q में निवेश का 300% था, तो योजना P में कितना निवेश किया गया था?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹5000</p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹5500</p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹6000</p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹6500</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) ₹6000</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) ₹6000</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_23" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.24<br>Sarah invested amounts in three different schemes M, N, and O at simple interest rates of 10% p.a., 12% p.a., and 15% p.a., respectively. If the total interest accrued in one year was ₹2282 and the amount invested in Scheme O was 180% of the amount invested in Scheme M and 250% of the amount invested in Scheme N, what was the amount invested in Scheme N?</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सारा ने तीन अलग-अलग योजनाओं M, N और O में क्रमशः 10% वार्षिक, 12% वार्षिक और 15% वार्षिक साधारण ब्याज की दर से धनराशि निवेश की। यदि एक वर्ष में कुल अर्जित ब्याज ₹2282 था और योजना O में निवेश की गई राशि योजना M में निवेश की गई राशि का 180% और योजना N में निवेश की गई राशि का 250% थी, तो योजना N में निवेश की गई राशि कितनी थी?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) ₹3000</p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) ₹3200</p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) ₹3600</p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) ₹4000</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) ₹3600</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) ₹3600</code></span></p></div>
           </div>
         
         </section>
 
         <section class="q" id="q_24" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in"><b>Q.25<br>Sudeep invested 1/8 of a certain sum at 5% p.a. and 3/5 of the sum at 6% p.a. and the remaining at 10% p.a. for two years. If the total interest received is Rs. 1,674, then the total sum invested is:</b></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सुदीप ने एक निश्चित राशि का 1/8 भाग 5% वार्षिक ब्याज दर पर और उसी धनराशि का 3/5 भाग 6% वार्षिक ब्याज दर पर और शेष धनराशि को 10% वार्षिक ब्याज पर 2 वर्ष के लिए निवेश किया। यदि प्राप्त होने वाला कुल ब्याज 1674 रुपये है, तो निवेश की गई कुल धनराशि कितनी है?</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">a) Rs. 10,500</p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">b) Rs. 24,000</p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">c) Rs. 12,000</p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">d) Rs. 13,000</p></span></label></div>
           
           <div class="sol">
-            <div class="sol-tag">Solution / Explanation</div>
+            <div class="sol-tag">💡 Solution / Explanation</div>
             <div class="sol-body"><p style="orphans:0;widows:0;margin-bottom:0in">✅ <strong>Correct Answer:</strong> <code>C) c) Rs. 12,000</code></p><p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'">✅ <strong>सही उत्तर:</strong> <code>C) c) Rs. 12,000</code></span></p></div>
           </div>
         
         </section>
   </div>
 
-  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+  <button id="submit-btn" type="button">SUBMIT QUIZ ✓</button>
 
   <div id="result-box">
     <div class="res-title" id="res-title">Quiz Completed!</div>
@@ -432,111 +589,94 @@
     <div class="res-msg" id="res-msg"></div>
   </div>
 
-  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
-</div>
-
-<!-- Custom Confirmation Modal -->
-<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
-  <div class="modal-card">
-    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
-    <p class="modal-text" id="modal-text"></p>
-    <div class="modal-actions">
-      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
-      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a> • RoyalWorld Premium Learning</footer>
+  <div id="rw-confirm-modal" class="rw-modal-bg" role="dialog" aria-modal="true">
+    <div class="rw-modal-card">
+      <h3 id="rw-m-title" style="margin:0 0 8px; font-size:1.1rem; color:var(--gold2);">Confirm</h3>
+      <p id="rw-m-text" style="margin:0 0 18px; font-size:0.92rem; color:var(--muted);"></p>
+      <div style="display:flex; gap:10px;">
+        <button type="button" id="rw-m-cancel" style="flex:1; padding:10px; border-radius:999px; border:1px solid var(--line-strong); background:transparent; color:var(--muted); font-weight:700; cursor:pointer;">Cancel</button>
+        <button type="button" id="rw-m-ok" style="flex:1; padding:10px; border-radius:999px; border:none; background:linear-gradient(135deg,#f8df95,#f0c45c); color:#0a0d14; font-weight:800; cursor:pointer;">Confirm</button>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
 (function() {
-  const TOTAL = 25;
-  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
 
-  const topStatus = document.getElementById('top-status');
-  const resetBtn = document.getElementById('reset-btn');
+  const themeBtn = document.getElementById('quizThemeBtn');
+  function applyRwTheme(isLight) {
+    document.documentElement.classList.toggle('light', !!isLight);
+    if (themeBtn) themeBtn.innerHTML = isLight ? SUN_SVG : MOON_SVG;
+  }
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      applyRwTheme(window.parent.document.documentElement.classList.contains('light'));
+    } else if (localStorage.getItem('rw_theme') === 'light') {
+      applyRwTheme(true);
+    } else {
+      applyRwTheme(false);
+    }
+  } catch (e) { applyRwTheme(false); }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function() {
+      const nextLight = !document.documentElement.classList.contains('light');
+      applyRwTheme(nextLight);
+      try { localStorage.setItem('rw_theme', nextLight ? 'light' : 'dark'); } catch (e) {}
+    });
+  }
+
+  window.addEventListener('message', function(ev) {
+    if (ev.data && ev.data.type === 'RW_SET_THEME') {
+      applyRwTheme(ev.data.theme === 'light');
+    }
+  });
+
+  const backBtn = document.getElementById('quizBackBtn');
+  if (backBtn) {
+    backBtn.addEventListener('click', function() {
+      try {
+        if (window.parent && window.parent !== window) {
+          if (typeof window.parent.closeTestRunner === 'function') {
+            window.parent.closeTestRunner();
+            return;
+          }
+          window.parent.postMessage({ type: 'RW_CLOSE_TEST' }, '*');
+          return;
+        }
+      } catch (e) {}
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = '/';
+    });
+  }
+
+  const TOTAL = 25;
+  const quizId = 'rw_quiz_' + encodeURIComponent(document.title || 'quiz').substring(0, 40);
+
   const submitBtn = document.getElementById('submit-btn');
+  const resetBtn = document.getElementById('reset-btn');
+  const topStatus = document.getElementById('top-status');
   const resultBox = document.getElementById('result-box');
   const resTitle = document.getElementById('res-title');
   const resScore = document.getElementById('res-score');
   const resMsg = document.getElementById('res-msg');
 
-  const confirmModal = document.getElementById('confirm-modal');
-  const modalTitle = document.getElementById('modal-title');
-  const modalText = document.getElementById('modal-text');
-  const modalCancel = document.getElementById('modal-cancel');
-  const modalOk = document.getElementById('modal-ok');
-
-  let pendingAction = null;
-
-  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
-    modalTitle.textContent = title;
-    modalText.textContent = text;
-    modalOk.textContent = okLabel;
-    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
-    pendingAction = onConfirm;
-    confirmModal.classList.add('open');
-  }
-
-  function closeConfirm() {
-    confirmModal.classList.remove('open');
-    pendingAction = null;
-  }
-
-  modalCancel.addEventListener('click', closeConfirm);
-  confirmModal.addEventListener('click', function(e) {
-    if (e.target === confirmModal) closeConfirm();
-  });
-  modalOk.addEventListener('click', function() {
-    const fn = pendingAction;
-    closeConfirm();
-    if (typeof fn === 'function') fn();
-  });
-
-  function clearAllInputs() {
-    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
-      input.checked = false;
-      input.disabled = false;
-    });
-  }
-
-  function resetQuiz() {
-    try {
-      localStorage.removeItem(quizId);
-    } catch (e) {
-      console.error("Could not clear localStorage:", e);
-    }
-
-    document.querySelectorAll('.q').forEach(function(q) {
-      q.classList.remove('locked');
-      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
-        input.checked = false;
-        input.disabled = false;
-      });
-      q.querySelectorAll('.opt').forEach(function(opt) {
-        opt.classList.remove('correct', 'wrong');
-      });
-      const sol = q.querySelector('.sol');
-      if (sol) sol.classList.remove('show');
-    });
-
-    if (resultBox) resultBox.style.display = 'none';
-    if (submitBtn) submitBtn.style.display = 'block';
-    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  document.querySelectorAll('.q input[type="radio"]').forEach(inp => { inp.checked = false; });
 
   function lockQuiz(scoreData) {
-    document.querySelectorAll('.q').forEach(function(q) {
+    document.querySelectorAll('.q').forEach(q => {
       q.classList.add('locked');
-      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
 
-      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
-        input.disabled = true;
-      });
+      q.querySelectorAll('input').forEach(input => { input.disabled = true; });
 
-      q.querySelectorAll('.opt').forEach(function(opt) {
-        const inputEl = opt.querySelector('input[type="radio"]');
-        const inputVal = inputEl.value;
+      q.querySelectorAll('.opt').forEach(opt => {
+        const input = opt.querySelector('input');
+        const inputVal = input.value;
         const isCorrectOption = correctVals.includes(inputVal);
 
         if (isCorrectOption) {
@@ -546,7 +686,7 @@
         }
 
         if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
-          inputEl.checked = true;
+          input.checked = true;
         }
       });
 
@@ -557,104 +697,110 @@
     if (submitBtn) submitBtn.style.display = 'none';
     if (resultBox) resultBox.style.display = 'block';
     if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
-    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = scoreData.score + ' / ' + TOTAL;
 
     if (scoreData.isPrevious) {
       if (resTitle) {
-        resTitle.textContent = 'Previous Attempt Loaded';
-        resTitle.style.color = '#1a73e8';
+        resTitle.textContent = 'Already Attempted!';
+        resTitle.style.color = 'var(--gold2)';
       }
-      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top if you want to attempt again.';
     } else {
       if (resTitle) {
         resTitle.textContent = 'Quiz Submitted Successfully!';
-        resTitle.style.color = '#10b981';
+        resTitle.style.color = '#2ecc71';
       }
-      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top anytime to re-attempt.';
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
     }
   }
 
-  function performSubmit() {
-    let finalScore = 0;
-    let userChoices = {};
+  let rwPendingFn = null;
+  const rwModal = document.getElementById('rw-confirm-modal');
+  function rwConfirm(title, text, onOk) {
+    document.getElementById('rw-m-title').textContent = title;
+    document.getElementById('rw-m-text').textContent = text;
+    rwPendingFn = onOk;
+    rwModal.classList.add('open');
+  }
+  document.getElementById('rw-m-cancel').addEventListener('click', () => { rwModal.classList.remove('open'); rwPendingFn = null; });
+  document.getElementById('rw-m-ok').addEventListener('click', () => { const fn = rwPendingFn; rwModal.classList.remove('open'); rwPendingFn = null; if (fn) fn(); });
 
-    document.querySelectorAll('.q').forEach(function(q) {
-      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
-      const selectedInput = q.querySelector('input[type="radio"]:checked');
+  function doResetQuiz() {
+    try { localStorage.removeItem(quizId); } catch (e) {}
 
-      if (selectedInput) {
-        const selectedVal = selectedInput.value;
-        userChoices[q.id] = selectedVal;
-        if (correctVals.includes(selectedVal)) {
-          finalScore++;
-        }
-      }
+    document.querySelectorAll('.q').forEach(q => {
+      q.classList.remove('locked');
+      q.querySelectorAll('input').forEach(input => {
+        input.disabled = false;
+        input.checked = false;
+      });
+      q.querySelectorAll('.opt').forEach(opt => {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
     });
 
-    const scoreData = {
-      score: finalScore,
-      total: TOTAL,
-      choices: userChoices,
-      timestamp: new Date().toISOString()
-    };
-
-    try {
-      localStorage.setItem(quizId, JSON.stringify(scoreData));
-    } catch (e) {
-      console.error("Could not save to localStorage:", e);
-    }
-
-    scoreData.isPrevious = false;
-    lockQuiz(scoreData);
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Q: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
-  let hasSavedAttempt = false;
+  if (resetBtn) resetBtn.addEventListener('click', () => rwConfirm('Reset Quiz?', 'Are you sure you want to reset this quiz and attempt again?', doResetQuiz));
+
   try {
     const savedData = localStorage.getItem(quizId);
     if (savedData) {
       const parsed = JSON.parse(savedData);
-      if (parsed && typeof parsed.score === 'number') {
-        parsed.isPrevious = true;
-        lockQuiz(parsed);
-        hasSavedAttempt = true;
-      }
+      parsed.isPrevious = true;
+      lockQuiz(parsed);
     }
-  } catch (e) {
-    console.error("Local storage error:", e);
-  }
+  } catch (e) {}
 
-  if (!hasSavedAttempt) {
-    clearAllInputs();
-  }
-
-  // 2. Handle Reset Button Click
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function() {
-      openConfirm(
-        'Reset Quiz?',
-        'This will clear all your answers and score so you can attempt the quiz again.',
-        'Yes, Reset',
-        true,
-        resetQuiz
-      );
-    });
-  }
-
-  // 3. Handle Submit Button Click (supports partial attempts)
   if (submitBtn) {
     submitBtn.addEventListener('click', function() {
       let attempted = 0;
-      document.querySelectorAll('.q').forEach(function(q) {
-        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      document.querySelectorAll('.q').forEach(q => {
+        if (q.querySelector('input:checked')) attempted++;
       });
 
       const msg = attempted < TOTAL
-        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
-        : 'Are you sure you want to submit your answers?';
+        ? 'You have only answered ' + attempted + ' out of ' + TOTAL + ' questions. Are you sure you want to submit?'
+        : 'Are you sure you want to submit your quiz?';
+      rwConfirm('Submit Quiz?', msg, function() {
+        let finalScore = 0;
+        let userChoices = {};
 
-      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+        document.querySelectorAll('.q').forEach(q => {
+          const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
+          const selectedInput = q.querySelector('input:checked');
+
+          if (selectedInput) {
+            const selectedVal = selectedInput.value;
+            userChoices[q.id] = selectedVal;
+            if (correctVals.includes(selectedVal)) finalScore++;
+          }
+        });
+
+        const scoreData = {
+          score: finalScore,
+          total: TOTAL,
+          choices: userChoices,
+          timestamp: new Date().toISOString()
+        };
+
+        try { localStorage.setItem(quizId, JSON.stringify(scoreData)); } catch (e) {}
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'RW_TEST_SCORE', score: finalScore, total: TOTAL }, '*');
+          }
+        } catch (e) {}
+
+        scoreData.isPrevious = false;
+        lockQuiz(scoreData);
+      });
     });
   }
 })();

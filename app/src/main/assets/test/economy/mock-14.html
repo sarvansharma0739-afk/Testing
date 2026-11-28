@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#070a12">
+<meta name="rw-theme-support" content="true">
+<title>LECTURE-14 5-YEAR PLAN — Quiz | RoyalWorld</title>
+<style>
+  :root {
+    --bg: #060811;
+    --panel: rgba(20, 26, 44, 0.56);
+    --panel2: rgba(15, 20, 35, 0.72);
+    --gold: #f0c45c;
+    --gold2: #f8df95;
+    --text: #f4f6fa;
+    --muted: #9aa8bd;
+    --line: rgba(255, 255, 255, 0.085);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --lg-blur: blur(24px) saturate(165%);
+    --blue: #6ea8ff;
+    --red: #ff5a5f;
+    --green: #2ecc71;
+  }
+  html.light {
+    --bg: #f2f5fb;
+    --panel: rgba(255, 255, 255, 0.78);
+    --panel2: rgba(255, 255, 255, 0.92);
+    --line: rgba(15, 23, 42, 0.085);
+    --line-strong: rgba(15, 23, 42, 0.16);
+  }
+  * { box-sizing: border-box; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0 0 80px;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(232,185,72,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(56,189,248,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(99,102,241,0.10), transparent 70%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+  }
+  html.light body {
+    color: #0f172a;
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(245,158,11,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(59,130,246,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(139,92,246,0.08), transparent 70%);
+  }
+
+  /* Full-Width Sticky Liquid Glass Top Bar */
+  #top-bar {
+    position: sticky; top: 0; z-index: 900; width: 100%;
+    background: rgba(10, 14, 26, 0.90);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    margin-bottom: 18px;
+  }
+  html.light #top-bar {
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  .hdr-inner {
+    width: 100%; max-width: 860px; margin: 0 auto; padding: 10px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .rw-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .back-btn {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+    background: rgba(240,196,92,0.10); color: var(--gold2);
+    border: 1px solid rgba(240,196,92,0.38);
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease; padding: 0;
+  }
+  .back-btn:hover { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #0a0d14; border-color: transparent; }
+  html.light .back-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .rw-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #f8df95, #b88326);
+    color: #0a0d14; display: grid; place-items: center;
+    font-weight: 900; font-size: 15px;
+    box-shadow: 0 6px 18px rgba(240,196,92,0.25);
+    flex-shrink: 0;
+  }
+  .rw-brand-title { font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.15; white-space: nowrap; }
+  .rw-brand-sub { font-size: 10px; color: var(--gold2); opacity: 0.8; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+  html.light .rw-brand-title { color: #0f172a; }
+  html.light .rw-brand-sub { color: #b45309; }
+
+  .top-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .icon-pill-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(240,196,92,0.35); background: rgba(240,196,92,0.08);
+    color: var(--gold2); display: grid; place-items: center; cursor: pointer; transition: 0.2s;
+  }
+  html.light .icon-pill-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .top-pill {
+    border: 1px solid rgba(240,196,92,0.35); color: var(--gold2); background: rgba(240,196,92,0.08);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    white-space: nowrap;
+  }
+  html.light .top-pill { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  #reset-btn {
+    background: rgba(255, 90, 95, 0.14); color: #ff8a8e;
+    border: 1px solid rgba(255, 90, 95, 0.45); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap; font-family: inherit;
+  }
+  #reset-btn:hover { background: #ff5a5f; color: #fff; border-color: #ff5a5f; }
+  html.light #reset-btn { color: #dc2626; border-color: rgba(220,38,38,0.35); background: rgba(239,68,68,0.10); }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 10; }
+
+  /* Title Hero Card */
+  .hero-header {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 22px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+  }
+  html.light .hero-header { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  h1 { font-size: 1.3rem; margin: 0 0 6px; font-weight: 800; color: var(--gold2); line-height: 1.35; }
+  html.light h1 { color: #b45309; }
+  .meta { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+  html.light .meta { color: #475569; }
+
+  /* Branding */
+  .credit { color: var(--text); font-size: 0.88rem; font-weight: 700; margin-top: 10px; }
+  html.light .credit { color: #0f172a; }
+  .credit-foot { text-align: center; margin-top: 32px; color: var(--muted); font-size: 0.84rem; font-weight: 700; }
+  .credit a, .credit-foot a, .q-link a, .brand-gold { color: var(--gold2); font-weight: 700; text-decoration: none; }
+  html.light .credit a, html.light .credit-foot a, html.light .q-link a, html.light .brand-gold { color: #b45309; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.78rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* Question Cards */
+  .q {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s;
+  }
+  html.light .q { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  .q:hover { border-color: var(--line-strong); }
+  .q-head { font-size: 1.02rem; margin-bottom: 16px; line-height: 1.65; font-weight: 600; color: var(--text); }
+  html.light .q-head { color: #0f172a; }
+  .q-head p { margin: 0 0 6px; }
+  .q-num {
+    display: inline-block;
+    background: rgba(240, 196, 92, 0.14);
+    color: var(--gold2);
+    border: 1px solid rgba(240, 196, 92, 0.35);
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    margin-right: 8px;
+  }
+  html.light .q-num { color: #b45309; background: rgba(245,158,11,0.12); border-color: rgba(180,83,9,0.3); }
+
+  /* Options */
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    cursor: pointer; transition: all 0.2s ease; background: var(--panel2); color: var(--text);
+  }
+  html.light .opt { color: #0f172a; border-color: #cbd5e1; background: #f8fafc; }
+  .opt:hover { border-color: var(--gold); background: rgba(240,196,92,0.08); }
+  html.light .opt:hover { background: #f1f5f9; border-color: #d97706; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.15); cursor: pointer; accent-color: var(--gold); }
+  .opt-body p { margin: 0; line-height: 1.5; }
+
+  /* Post-Submit / Locked State */
+  .q.locked .opt { cursor: default; }
+  .q.locked .opt:hover { background: var(--panel2); border-color: var(--line); }
+  html.light .q.locked .opt:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: rgba(46, 204, 113, 0.16) !important; border-color: var(--green) !important; box-shadow: 0 0 0 1px var(--green); }
+  .q.locked .opt.wrong { background: rgba(255, 90, 95, 0.16) !important; border-color: var(--red) !important; }
+
+  /* Solutions */
+  .sol {
+    display: none; margin-top: 16px; padding: 16px;
+    border-top: 1px dashed var(--line);
+    border-left: 4px solid var(--gold);
+    background: rgba(8, 11, 18, 0.55);
+    border-radius: 12px;
+  }
+  html.light .sol { background: #f8fafc; border-top-color: #e2e8f0; }
+  .sol.show { display: block; animation: fadeIn 0.35s ease; }
+  .sol-tag { font-weight: 800; color: var(--gold2); margin-bottom: 8px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.6px; }
+  html.light .sol-tag { color: #b45309; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.94rem; line-height: 1.55; color: #dbe4f0; }
+  html.light .sol-body p { color: #334155; }
+
+  /* Pill CTA Submit Button */
+  #submit-btn {
+    display: block; width: 100%; max-width: 420px; margin: 28px auto;
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #0a0d14; border: none; border-radius: 999px;
+    padding: 15px 24px; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(240, 196, 92, 0.32);
+    transition: filter 0.2s, transform 0.15s; font-family: inherit;
+  }
+  #submit-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  #submit-btn:active { transform: scale(0.98); }
+
+  /* Result Card */
+  #result-box {
+    display: none;
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px; padding: 26px;
+    text-align: center; margin: 28px auto; max-width: 500px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  }
+  .res-title { font-size: 1.25rem; font-weight: 800; color: var(--gold2); margin-bottom: 8px; }
+  html.light .res-title { color: #b45309; }
+  .res-score { font-size: 2.6rem; font-weight: 900; color: var(--green); }
+  .res-msg { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-top: 10px; }
+
+  .rw-modal-bg { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.68); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 16px; }
+  .rw-modal-bg.open { display: flex; }
+  .rw-modal-card { background: var(--panel); backdrop-filter: var(--lg-blur); border: 1px solid var(--line); border-radius: 22px; max-width: 380px; width: 100%; padding: 22px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
+  html.light .rw-modal-card { background: #ffffff; border-color: #e2e8f0; color: #0f172a; }
+
+  @media (max-width: 600px) {
+    .hdr-inner { padding: 9px 12px; gap: 6px; }
+    .rw-brand-sub { display: none; }
+    .rw-brand-title { font-size: 14.5px; }
+    .top-pill { padding: 5px 9px; font-size: 11px; }
+    #reset-btn { padding: 5px 10px; font-size: 11px; }
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .watermark { position: fixed; inset: 0; z-index: 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%23f0c45c%22%20fill-opacity%3D%220.07%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalWorld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+  <div id="top-bar">
+    <div class="hdr-inner">
+      <div class="rw-brand">
+        <button type="button" class="back-btn" id="quizBackBtn" title="Go Back" aria-label="Go Back">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="rw-logo">RW</div>
+        <div>
+          <div class="rw-brand-title">RoyalWorld</div>
+          <div class="rw-brand-sub">Premium Learning</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <button type="button" id="quizThemeBtn" class="icon-pill-btn" title="Dark / Light Mode" aria-label="Toggle Theme"></button>
+        <span class="top-pill" id="top-status">Q: 66</span>
+        <button id="reset-btn" type="button">↻ Reset</button>
+      </div>
+    </div>
+  </div>
+
+<div class="wrap">
+  <div class="hero-header">
+    <h1>LECTURE-14 5-YEAR PLAN — Quiz</h1>
+    <div class="meta">Total Questions: 66 • Attempt &amp; Submit to View Score &amp; Solutions</div>
+    <div class="credit"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a></div>
+  </div>
+
+  <div id="quiz-container">
+    
+        <section class="q" id="q_0" data-correct="1">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    industries was prioritized for capacity expansion during the Fifth    Five-Year Plan?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पांचवीं    पंचवर्षीय योजना के दौरान    क्षमता विस्तार के लिए    निम्नलिखित में से किस उद्योग    को प्राथमिकता दी गई</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Steel     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>इस्पात</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Software     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सॉफ़्टवेयर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Automobiles     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ऑटोमोबाइल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Pharmaceuticals     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दवाइयों</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_1" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The primary objective of    India's 'First Five-Year Plan' was the development of which of the    following sectors?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    की </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>प्रथम    पंचवर्षीय योजना</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>का    प्राथमिक उद्देश्य निम्नलिखित    में से किस क्षेत्र का विकास    करना था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Heavy Industry     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारी    उद्योग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Information Technology     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सूचान    प्रौद्योगिकी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Agriculture and Irrigation     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कृषि    एवं सिंचाई</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Services Sector     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सेवा    क्षेत्र</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_2" data-correct="1">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    statements is/are </b><b>correct</b><b>    regarding the "Ninth Five-Year Plan" in India?<br> </b><b>Statement    1:</b><b> Its theme    was "Growth With Social Justice &amp; Equality."<br> </b><b>Statement    2:</b><b> It aimed    to predominantly depend on the public sector for growth.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>नौवीं    पंचवर्षीय योजना</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>के    संबंध में निम्नलिखित में    से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा</span></span><b>/</b><span style="font-family:'Nirmala UI'"><span>से    कथन <b>सही</b>    है</span></span><b>/</b><span style="font-family:'Nirmala UI'"><span>हैं</span></span><b>?<br> </b><span style="font-family:'Nirmala UI'"><span><b>कथन    </b></span></span><b>1:</b><b>    </b><span style="font-family:'Nirmala UI'"><span>इसका    मुख्य विषय </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>सामाजिक    न्याय और समानता के साथ विकास</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>था।</span></span><b><br> </b><span style="font-family:'Nirmala UI'"><span><b>कथन    </b></span></span><b>2:</b><b>    </b><span style="font-family:'Nirmala UI'"><span>इसका    उद्देश्य विकास के लिए मुख्य    रूप से सार्वजनिक क्षेत्र    पर निर्भर रहना था।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only 1     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सिर्फ़    </span></span>1</p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only 2     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सिर्फ़    </span></span>2</p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both 1 and 2     </p>    <p style="orphans:0;widows:0"> 1    <span style="font-family:'Nirmala UI'"><span>और </span></span>2    <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Neither 1 nor 2     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>1 <span style="font-family:'Nirmala UI'"><span>और    न ही </span></span>2</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_3" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which year was    India's Sixth Five-Year Plan launched?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    की छठी पंचवर्षीय योजना किस    वर्ष शुरू की गई थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1978</p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1979</p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1980</p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1981</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_4" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The popular slogan of    'Garibi Hatao' (removal of poverty) was explicitly introduced as a    prime objective in which five-year plan in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    की किस पंचवर्षीय योजना में    </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>गरीबी    हटाओ</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>का    लोकप्रिय नारा मुख्य उद्देश्य    के तौर पर स्पष्ट रूप से पेश    किया गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Third Five-Year Plan framework     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तीसरी    पंचवर्षीय योजना का ढांचा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fifth Five-Year Plan framework     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पांचवीं    पंचवर्षीय योजना का ढांचा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seventh Five-Year Plan framework     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सातवीं    पंचवर्षीय योजना का ढांचा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ninth Five-Year Plan framework     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नौवीं    पंचवर्षीय योजना का ढांचा</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_5" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which year was    India's Tenth Five-Year Plan launched?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    की दसवीं पंचवर्षीय योजना    किस वर्ष शुरू की गई थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2000</p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2001</p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2002</p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    2003</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_6" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In which year did India    launch its First Five-Year Plan (FYP) after independence?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>आज़ादी    के बाद भारत ने किस वर्ष अपनी    पहली पंचवर्षीय योजना </span></span><b>(FYP)    </b><span style="font-family:'Nirmala UI'"><span>शुरू    की थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1947</p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1950</p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1951</p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    1952</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_7" data-correct="4">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    was NOT a major goal of India's Five-Year Plans during the    1950-1990 period?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौनसा </span></span><b>1950-1990    </b><span style="font-family:'Nirmala UI'"><span>की    अवधि के दौरान भारत की पंचवर्षीय    योजनाओं का प्रमुख लक्ष्य    नहीं था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Growth     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>विकास</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Modernisation     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आधुनिकीकरण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Self-reliance     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>आत्मनिर्भरता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Liberalisation     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उदारीकरण</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_8" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Fourth Five Year    Plan (1969–74) aimed to achieve which combination of objectives?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>चौथी    पंचवर्षीय योजना </span></span><b>(1969-74)    </b><span style="font-family:'Nirmala UI'"><span>का    उद्देश्य निम्नलिखित किन    उद्देश्यों का संयोजन प्राप्त    करना था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Growth and industrialization     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>विकास    और औद्योगीकरण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Stability and progressive self-reliance     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>स्थिरता    और प्रगतिशील आत्मनिर्भरता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Market liberalisation and export growth     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बाजार    उदारीकरण और निर्यात वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Technology imports and privatisation     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>प्रौद्योगिकी    आयात और निजीकरण</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_9" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Five Year Plan    emphasized providing basic minimum needs and growth with social    justice?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कौन    सी  पंचवर्षीय योजना में    सामाजिक न्याय के साथ बुनियादी    न्यूनतम आवश्यकताएं और विकास    प्रदान करने पर जोर दिया गया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fourth Plan (1969-74)     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चौथी    योजना </span></span>(1969-74)</p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seventh Plan (1985-90)     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सातवीं    योजना </span></span>(1985-90)</p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fifth Plan (1974-79)     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पांचवीं    योजना </span></span>(1974-79)</p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sixth Plan (1980-85)     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>छठी    योजना </span></span>(1980-85)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_10" data-correct="1">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which growth model    formed the basis of the First Five-Year Plan, and which sector did    it primarily emphasize?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पहली    पंचवर्षीय योजना किस विकास    मॉडल पर आधारित थी और इसमें    मुख्य रूप से किस क्षेत्र    पर ज़ोर दिया गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Harrod–Domar model; Agriculture     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>हैरोड</span></span>-<span style="font-family:'Nirmala UI'"><span>डोमर    मॉडल</span></span>; <span style="font-family:'Nirmala UI'"><span>कृषि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Keynesian model; Heavy industry     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केन्सियन    मॉडल</span></span>; <span style="font-family:'Nirmala UI'"><span>भारी    उद्योग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Classical trade theory; Export promotion     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>क्लासिकल    व्यापार सिद्धांत</span></span>;    <span style="font-family:'Nirmala UI'"><span>निर्यात    प्रोत्साहन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Monetarist model; Services sector     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मुद्रावादी    मॉडल</span></span>; <span style="font-family:'Nirmala UI'"><span>सेवा    क्षेत्र</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_11" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The significant    devaluation of the Indian rupee in 1966 (from ₹4.76 to ₹7.50    per USD) was largely a result of the economic challenges and    policy failures associated with the _________ Five-Year Plan.</b></p>    <p style="orphans:0;widows:0"><b>1966    </b><span style="font-family:'Nirmala UI'"><span>में    भारतीय रुपये का महत्वपूर्ण    अवमूल्यन </span></span><b>(₹4.76    </b><span style="font-family:'Nirmala UI'"><span>से    ₹</span></span><b>7.50    </b><span style="font-family:'Nirmala UI'"><span>प्रति    अमरीकी डॉलर</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>काफी    हद तक </span></span><b>_________    </b><span style="font-family:'Nirmala UI'"><span>पंचवर्षीय    योजना से जुड़ी आर्थिक    चुनौतियों और नीतिगत विफलताओं    का परिणाम था।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    First     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रथम</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Second     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दूसरी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Third     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तीसरी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fourth     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चौथी</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_12" data-correct="1">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>During which of the    following was the enactment of the Industrial Development and    Regulation Act (IDRA) of 1951, aimed at regulating India’s    industrial sector?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किसके दौरान औद्योगिक    विकास और विनियमन अधिनियम    </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>आईडीआरए</span></span><b>)    1951 </b><span style="font-family:'Nirmala UI'"><span>को    अधिनियमित किया गया था</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जिसका    उद्देश्य भारत के औद्योगिक    क्षेत्र को विनियमित करना    था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    First Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रथम    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Second Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दूसरी    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Third Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तीसरी    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fourth Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चौथी    पंचवर्षीय योजना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_13" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which statement    accurately describes the actual growth outcomes of the First    Five-Year Plan?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    कथन पहली पंचवर्षीय योजना    के वास्तविक विकास परिणामों    का सही वर्णन करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Actual growth 4.3%     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वास्तविक    वृद्धि </span></span>4.3%</p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Actual growth 3.6%     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वास्तविक    वृद्धि </span></span>3.6%</p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Actual growth 2.8%     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वास्तविक    वृद्धि </span></span>2.8%</p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Actual growth 3.3%     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वास्तविक    वृद्धि </span></span>3.3%</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_14" data-correct="1">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    constituted the core thrust areas of the Rolling Plan (1978–1980),    which superseded the Fifth Five-Year Plan in its policy    orientation?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा रोलिंग प्लान    </span></span><b>(1978-1980)    </b><span style="font-family:'Nirmala UI'"><span>का    मुख्य जोर देने वाला क्षेत्र    था</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जिसने    अपनी नीति अभिविन्यास में    पांचवीं पंचवर्षीय योजना    को पीछे छोड़ दिया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rural development and social welfare programme        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ग्रामीण    विकास और सामाजिक कल्याण    कार्यक्रम</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Space technology development     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अंतरिक्ष    प्रौद्योगिकी विकास</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Strategic disinvestment and privatization of state-owned    enterprises     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राज्य    के स्वामित्व वाले उद्यमों    का रणनीतिक विनिवेश और निजीकरण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Promotion of outward-looking, export-driven economic strategies        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>बाह्य</span></span>-<span style="font-family:'Nirmala UI'"><span>दृष्टिकोण</span></span>,    <span style="font-family:'Nirmala UI'"><span>निर्यात</span></span>-<span style="font-family:'Nirmala UI'"><span>संचालित    आर्थिक रणनीतियों को बढ़ावा    देना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_15" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What major policy action    was taken during the "Three Annual Plans" of India    (1966–1969), colloquially called the "Plan Holiday"?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    की </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>तीन    वार्षिक योजनाओं</span></span><b>"    (1966–1969) </b><span style="font-family:'Nirmala UI'"><span>के    दौरान</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जिन्हें    आम बोलचाल में </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>योजना    अवकाश</span></span><b>"    (Plan Holiday) </b><span style="font-family:'Nirmala UI'"><span>कहा    जाता है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    प्रमुख नीतिगत कदम उठाया    गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Nationalization of major commercial banks     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रमुख    व्यावसायिक बैंकों का    राष्ट्रीयकरण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Implementation of new agricultural strategies        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नई    कृषि रणनीतियों का कार्यान्वयन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Initiation of structural economic reforms     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संरचनात्मक    आर्थिक सुधारों की शुरुआत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Mandatory implementation of population restrictions        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जनसंख्या    प्रतिबंधों को अनिवार्य रूप    से लागू करना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_16" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    sectors was declared the "prime moving force" of the    Indian economy under the Tenth Five-Year Plan (2002–2007)?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दसवीं    पंचवर्षीय योजना </span></span><b>(2002–2007)    </b><span style="font-family:'Nirmala UI'"><span>के    तहत भारतीय अर्थव्यवस्था    का </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>मुख्य    प्रेरक बल</span></span><b>"    (prime moving force) </b><span style="font-family:'Nirmala UI'"><span>किस    क्षेत्र को घोषित किया गया    था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Industrial sector     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>औद्योगिक    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Agriculture sector     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कृषि    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Service sector     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सेवा    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    External trade sector     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बाह्य    व्यापार क्षेत्र</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_17" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What primary mandate was    given to the Planning Commission of India upon its establishment    in March 1950?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मार्च    </span></span><b>1950    </b><span style="font-family:'Nirmala UI'"><span>में    भारत के योजना आयोग की स्थापना    के समय उसे मुख्य रूप से क्या    काम सौंपा गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Conducting national demographic census surveys        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    जनसांख्यिकीय जनगणना सर्वेक्षण    करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Managing direct foreign investment flows     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रत्यक्ष    विदेशी निवेश के प्रवाह का    प्रबंधन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Formulating balanced national resource utilization        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    संसाधनों के संतुलित उपयोग    की रूपरेखा तैयार करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Operating basic and heavy industries     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बुनियादी    और भारी उद्योगों का संचालन</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_18" data-correct="4">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>During the first    Five-Year Plan, which of the following most accurately represents    the trade balance scenario?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>प्रथम    पंचवर्षीय योजना के दौरान</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन व्यापार संतुलन    परिदृश्य का सबसे सटीक    प्रतिनिधित्व करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    India consistently maintained a trade surplus driven by robust    export performance     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारत    ने मजबूत निर्यात प्रदर्शन    के कारण लगातार व्यापार    अधिशेष बनाए रखा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Trade data is unavailable for this period     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>इस    अवधि के लिए व्यापार डेटा    उपलब्ध नहीं है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The trade balance remained neutral, with exports and imports being    roughly equal     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>व्यापार    संतुलन तटस्थ रहा</span></span>,    <span style="font-family:'Nirmala UI'"><span>निर्यात    और आयात लगभग बराबर रहे</span></span></p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    India generally experienced trade deficits due to large-scale    imports for industrialization     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>औद्योगीकरण    के लिए बड़े पैमाने पर आयात    के कारण भारत को सामान्य तौर    पर व्यापार घाटे का सामना    करना पड़ा</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_19" data-correct="1">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    was a specific, monitorable social target set out in India's    Eleventh Five-Year Plan (2007–2012)?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    की ग्यारहवीं पंचवर्षीय    योजना </span></span><b>(2007–2012)    </b><span style="font-family:'Nirmala UI'"><span>में    इनमें से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    एक विशिष्ट और निगरानी</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>योग्य    सामाजिक लक्ष्य निर्धारित    किया गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Reducing child malnutrition     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बच्चों    में कुपोषण को कम करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Expanding defence production     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>रक्षा    उत्पादन का विस्तार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Increasing customs revenue     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सीमा    शुल्क राजस्व में वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Privatising public enterprises     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सार्वजनिक    उद्यमों का निजीकरण</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_20" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What is the central idea    of the Harrod-Domar model of economic growth?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>आर्थिक    विकास के हैरोड</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>डोमर    मॉडल का केंद्रीय विचार क्या    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fiscal policy interventions drive growth trajectories        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राजकोषीय    नीति हस्तक्षेप विकास पथ को    गति देते हैं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Growth is driven by a foreign trade surplus     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>विकास    विदेशी व्यापार अधिशेष से    प्रेरित है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Growth is determined by the interaction of savings and investment        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>विकास    बचत और निवेश की परस्पर क्रिया    से निर्धारित होता है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Factor endowments, particularly land and labor, constrain growth    possibilities     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कारक    संपदा</span></span>, <span style="font-family:'Nirmala UI'"><span>विशेषकर    भूमि और श्रम</span></span>, <span style="font-family:'Nirmala UI'"><span>विकास    की संभावनाओं को बाधित करते    हैं</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_21" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What specific subtitle    and core theme were officially adopted for India's Twelfth    Five-Year Plan (2012–2017)?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    की बारहवीं पंचवर्षीय योजना    </span></span><b>(2012–2017)    </b><span style="font-family:'Nirmala UI'"><span>के    लिए आधिकारिक तौर पर कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    विशिष्ट उप</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>शीर्षक    और मुख्य विषय अपनाया गया    था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Growth with Social Justice and Regional Equality        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सामाजिक    न्याय और क्षेत्रीय समानता    के साथ विकास</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Towards Faster and More Inclusive Growth     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तेज़    और ज़्यादा समावेशी विकास    की ओर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Faster, More Inclusive and Sustainable Growth        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तेज़</span></span>,    <span style="font-family:'Nirmala UI'"><span>ज़्यादा    समावेशी और टिकाऊ विकास</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Growth, Economic Stability and Self-Reliance        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>विकास</span></span>,    <span style="font-family:'Nirmala UI'"><span>आर्थिक    स्थिरता और आत्मनिर्भरता</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_22" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What were the specific    targeted growth rates for Real GDP and the agriculture sector    established under the Twelfth Five-Year Plan (2012–2017)?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>बारहवीं    पंचवर्षीय योजना </span></span><b>(2012–2017)    </b><span style="font-family:'Nirmala UI'"><span>के    तहत वास्तविक </span></span><b>GDP    </b><span style="font-family:'Nirmala UI'"><span>और    कृषि क्षेत्र के लिए विकास    दर के क्या विशिष्ट लक्ष्य    तय किए गए थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Real GDP: 9.0%, Agriculture: 3.7%     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वास्तविक    </span></span>GDP: 9.0%, <span style="font-family:'Nirmala UI'"><span>कृषि</span></span>:    3.7%</p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Real GDP: 8.0%, Agriculture: 4.0%     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वास्तविक    </span></span>GDP: 8.0%, <span style="font-family:'Nirmala UI'"><span>कृषि</span></span>:    4.0%</p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Real GDP: 7.6%, Agriculture: 4.5%     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वास्तविक    </span></span>GDP: 7.6%, <span style="font-family:'Nirmala UI'"><span>कृषि</span></span>:    4.5%</p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Real GDP: 6.5%, Agriculture: 3.5%     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वास्तविक    </span></span>GDP: 6.5%, <span style="font-family:'Nirmala UI'"><span>कृषि</span></span>:    3.5%</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_23" data-correct="4">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>According to the Seventh    Five-Year Plan (1985-1990), why was the railway system considered    vital to the Indian economy?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सातवीं    पंचवर्षीय योजना </span></span><b>(1985-1990)    </b><span style="font-family:'Nirmala UI'"><span>के    अनुसार रेलवे प्रणाली को    भारतीय अर्थव्यवस्था के लिए    महत्वपूर्ण क्यों माना गया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It was the only mode of transport available     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यह    परिवहन का एकमात्र उपलब्ध    साधन था</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It reduced the need for road transport     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>इससे    सड़क परिवहन की ज़रूरत कम    हो गई</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It primarily supported urban development     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>इसने    मुख्य रूप से शहरी विकास का    समर्थन किया</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It was the backbone of the country’s transport infrastructure        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यह    देश के परिवहन इंफ्रास्ट्रक्चर    की रीढ़ थी</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_24" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Indian planning was    inspired by</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    योजना किससे प्रेरित थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    U.S. model     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अमेरिकी    मॉडल</span></span>.</p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Soviet model     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सोवियत    मॉडल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    British model     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ब्रिटिश    मॉडल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Chinese model     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चीनी    मॉडल</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_25" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which institution was    envisaged to play a greater role in the planning process under the    Tenth Five-Year Plan to promote balanced development?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>संतुलित    विकास को बढ़ावा देने के लिए    दसवीं पंचवर्षीय योजना के    तहत योजना प्रक्रिया में    किस संस्था की बड़ी भूमिका    की परिकल्पना की गई थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Reserve Bank of India     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारतीय    रिजर्व बैंक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Panchayati Raj Institutions     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पंचायती    राज संस्थाएँ</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    International Monetary Fund     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अंतर्राष्ट्रीय    मुद्रा कोष</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Central Public Sector Enterprises     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केंद्रीय    सार्वजनिक क्षेत्र के उद्यम</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_26" data-correct="4">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q27.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    Indian institutions established during the 6th Five-Year Plan was    tasked with strengthening external trade financing?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>छठी    पंचवर्षीय योजना के दौरान    स्थापित निम्नलिखित में से    किस भारतीय संस्थान को बाहरी    व्यापार वित्तपोषण को मजबूत    करने का काम सौंपा गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_26" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    State Bank of India (SBI)     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारतीय    स्टेट बैंक </span></span>(<span style="font-family:'Nirmala UI'"><span>एसबीआई</span></span>)</p></span></label><label class="opt"><input type="radio" name="opt_26" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Small Industries Development Bank of India (SIDBI)        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारतीय    लघु उद्योग विकास बैंक </span></span>(<span style="font-family:'Nirmala UI'"><span>सिडबी</span></span>)</p></span></label><label class="opt"><input type="radio" name="opt_26" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Insurance Regulatory and Development Authority of India (IRDA )        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारतीय    बीमा विनियामक और विकास    प्राधिकरण </span></span>(<span style="font-family:'Nirmala UI'"><span>आईआरडीए</span></span>)</p></span></label><label class="opt"><input type="radio" name="opt_26" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Export-Import Bank of India (EXIM Bank)     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारतीय    निर्यात</span></span>-<span style="font-family:'Nirmala UI'"><span>आयात    बैंक </span></span>(<span style="font-family:'Nirmala UI'"><span>एक्ज़िम    बैंक</span></span>)</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_27" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q28.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The economic    liberalisation reforms in India were introduced during which    Five-Year Plan?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में आर्थिक उदारीकरण के सुधार    किस पंचवर्षीय योजना के दौरान    शुरू किए गए थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_27" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seventh Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सातवीं    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Eighth Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आठवीं    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ninth Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नौवीं    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Tenth Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दसवीं    पंचवर्षीय योजना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_28" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q29.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    policy shifts characterized the Tenth Five-Year Plan (2002–2007)    in terms of target setting?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>लक्ष्य    निर्धारण के संदर्भ में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    नीतिगत बदलाव दसवीं पंचवर्षीय    योजना </span></span><b>(2002–2007)    </b><span style="font-family:'Nirmala UI'"><span>की    विशेषता थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_28" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Phasing out centrally sponsored schemes     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>केंद्र</span></span>-<span style="font-family:'Nirmala UI'"><span>प्रायोजित    योजनाओं को चरणबद्ध तरीके    से समाप्त करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Introducing eleven core monitorable targets     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>निगरानी</span></span>-<span style="font-family:'Nirmala UI'"><span>योग्य    ग्यारह मुख्य लक्ष्यों का    परिचय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Restricting foreign direct investment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रत्यक्ष    विदेशी निवेश को सीमित करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Eliminating fiscal deficit targets entirely     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राजकोषीय    घाटे के लक्ष्यों को पूरी    तरह खत्म करना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_29" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q30.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which economist's model    was primarily used for India's Second Five-Year Plan focusing on    heavy industry development?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारी    उद्योग के विकास पर केंद्रित    भारत की द्वितीय पंचवर्षीय    योजना के लिए मुख्य रूप से    किस अर्थशास्त्री के मॉडल    का उपयोग किया गया था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_29" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    B. R. Shenoy     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बी</span></span>.    <span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>शेनॉय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    D. R. Gadgil     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>डी</span></span>.    <span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>गाडगिल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    P. C. Mahalanobis     </p>    <p style="orphans:0;widows:0">      <span style="font-family:'Nirmala UI'"><span>पी</span></span>.    <span style="font-family:'Nirmala UI'"><span>सी</span></span>.    <span style="font-family:'Nirmala UI'"><span>महालनोबिस    </span></span><br> <br>     </p></span></label><label class="opt"><input type="radio" name="opt_29" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    V. K. R. V. Rao     </p>    <p style="orphans:0;widows:0">      <span style="font-family:'Nirmala UI'"><span>वी</span></span>.    <span style="font-family:'Nirmala UI'"><span>के</span></span>.    <span style="font-family:'Nirmala UI'"><span>आर</span></span>.    <span style="font-family:'Nirmala UI'"><span>वी</span></span>.    <span style="font-family:'Nirmala UI'"><span>राव </span></span><br> <br>     </p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_30" data-correct="4">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q31.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which institution    formulated India's Twelfth Five-Year Plan for the period    2012–2017?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    संगठन ने वर्ष </span></span><b>2012    </b><span style="font-family:'Nirmala UI'"><span>से    </span></span><b>2017    </b><span style="font-family:'Nirmala UI'"><span>के    बीच भारत की </span></span><b>12</b><span style="font-family:'Nirmala UI'"><span>वीं    पंचवर्षीय योजना बनाई थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_30" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Reserve Bank of India     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारतीय    रिजर्व बैंक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Finance Commission of India     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारत    का वित्त आयोग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    NITI Aayog policy institution     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नीति    </span></span>(NITI) <span style="font-family:'Nirmala UI'"><span>आयोग    नीति संस्थान</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Planning Commission of India     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारत    का योजना आयोग</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_31" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q32.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which factor contributed    significantly to the lower-than-target GDP growth during the    Eleventh Five-Year Plan?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>ग्यारहवीं    पंचवर्षीय योजना के दौरान    लक्ष्य से कम जीडीपी वृद्धि    में किस कारक का सबसे अधिक    योगदान रहा</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_31" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Abolition of private investment across major industries        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रमुख    उद्योगों में निजी निवेश का    उन्मूलन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Global financial crises combined with domestic constraints        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>घरेलू    व्‍यवरोधों </span></span>(constraints) <span style="font-family:'Nirmala UI'"><span>के    साथ संयुक्त वैश्विक वित्तीय    संकट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Replacement of market reforms by industrial licensing        </p>    <p style="orphans:0;widows:0">      <span style="font-family:'Nirmala UI'"><span>औद्योगिक    लाइसेंसिंग द्वारा बाजार    सुधारों का प्रतिस्थापन  </span></span><br> <br>     </p></span></label><label class="opt"><input type="radio" name="opt_31" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Complete withdrawal of fiscal reform programmes nationwide        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>देश    भर में राजकोषीय सुधार </span></span>(fiscal    reform) <span style="font-family:'Nirmala UI'"><span>कार्यक्रमों    की पूर्ण वापसी</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_32" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q33.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>NITI Aayog was    established by a resolution of the Union Cabinet with effect from    which of the following dates?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नीति    आयोग की स्थापना केंद्रीय    मंत्रिमंडल के एक संकल्प    द्वारा निम्नलिखित में से    किस तिथि से प्रभावी रूप से    की गई थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_32" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    15 August 2015     </p>    <p style="orphans:0;widows:0"> 15    <span style="font-family:'Nirmala UI'"><span>अगस्त </span></span>2015</p></span></label><label class="opt"><input type="radio" name="opt_32" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    26 January 2015     </p>    <p style="orphans:0;widows:0"> 26    <span style="font-family:'Nirmala UI'"><span>जनवरी </span></span>2015</p></span></label><label class="opt"><input type="radio" name="opt_32" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 January 2015     </p>    <p style="orphans:0;widows:0"> 1    <span style="font-family:'Nirmala UI'"><span>जनवरी </span></span>2015</p></span></label><label class="opt"><input type="radio" name="opt_32" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 April 2015     </p>    <p style="orphans:0;widows:0"> 1    <span style="font-family:'Nirmala UI'"><span>अप्रैल </span></span>2015</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_33" data-correct="1">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q34.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What was the principal    objective of India’s Third Five-Year Plan during 1961–66?</b></p>    <p style="orphans:0;widows:0"><b>1961–66    </b><span style="font-family:'Nirmala UI'"><span>के    दौरान भारत की तृतीय पंचवर्षीय    योजना का मुख्य उद्देश्य    क्या था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_33" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Establishing a self-reliant and self-generating economy        </p>    <p style="orphans:0;widows:0">      <span style="font-family:'Nirmala UI'"><span>एक आत्मनिर्भर    और स्व</span></span>-<span style="font-family:'Nirmala UI'"><span>उत्पादक    अर्थव्यवस्था की स्थापना    </span></span><br> <br>     </p></span></label><label class="opt"><input type="radio" name="opt_33" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Establishing a foreign-dependent and import-oriented economy        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>विदेश    पर निर्भर और आयात पर आधारित    अर्थव्यवस्था की स्थापना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Establishing a consumption-driven and luxury-oriented economy        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उपभोग    संचालित और विलासिता</span></span>-<span style="font-family:'Nirmala UI'"><span>उन्‍मुख    अर्थव्यवस्था की स्थापना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Establishing a service-based and export-oriented economy        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एक    सेवा</span></span>-<span style="font-family:'Nirmala UI'"><span>आधारित    और निर्यात</span></span>-<span style="font-family:'Nirmala UI'"><span>उन्मुख    अर्थव्यवस्था की स्थापना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_34" data-correct="1">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q35.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>According to the    Ministry of Statistics and Programme Implementation (MOSPI), which    slogan best reflected the priority of the Seventh Five-Year Plan    (1985–1990)?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सांख्यिकी    और कार्यक्रम कार्यान्वयन    मंत्रालय </span></span><b>(MOSPI)    </b><span style="font-family:'Nirmala UI'"><span>के    अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>किस    नारे ने सातवीं पंचवर्षीय    योजना </span></span><b>(1985–1990)    </b><span style="font-family:'Nirmala UI'"><span>की    प्राथमिकता को सर्वोत्तम    रूप से प्रतिबिंबित किया</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_34" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Food, work and productivity for economic development        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आर्थिक    विकास के लिए खाद्य</span></span>,    <span style="font-family:'Nirmala UI'"><span>कार्य और    उत्पादकता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Liberalisation, privatisation and global competitiveness together        </p>    <p style="orphans:0;widows:0">      <span style="font-family:'Nirmala UI'"><span>उदारीकरण</span></span>,    <span style="font-family:'Nirmala UI'"><span>निजीकरण    और वैश्विक प्रतिस्पर्धात्मकता    एक साथ </span></span><br> <br>     </p></span></label><label class="opt"><input type="radio" name="opt_34" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Growth, equity and sustainability through reforms        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सुधारों    के माध्यम से संवृद्धि</span></span>,    <span style="font-family:'Nirmala UI'"><span>समता और    संधारणीयता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Infrastructure, exports and industrial modernisation together        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अवसंरचना</span></span>,    <span style="font-family:'Nirmala UI'"><span>निर्यात    और औद्योगिक आधुनिकीकरण एक    साथ</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_35" data-correct="4">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q36.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Under the Ninth    Five-Year Plan (1997–2002), which sector was expected to play a    greater role in promoting economic growth through increased    investment and participation?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>नौवीं    पंचवर्षीय योजना </span></span><b>(1997-2002)    </b><span style="font-family:'Nirmala UI'"><span>के    तहत</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>किस    क्षेत्र से निवेश और भागीदारी    में वृद्धि के माध्यम से    आर्थिक संवृद्धि को बढ़ावा    देने में अधिकतम योगदान    प्रत्याशित था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_35" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Agricultural sector only     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    कृषि क्षेत्रक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Cooperative sector     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सहकारी    क्षेत्रक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Public sector only     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    सार्वजनिक क्षेत्रक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Private sector     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>निजी    क्षेत्रक</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_36" data-correct="4">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q37.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>According to the    Ministry of Statistics and Programme Implementation (MOSPI), which    statement correctly distinguishes the First and Second Five-Year    Plans?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सांख्यिकी    और कार्यक्रम कार्यान्वयन    मंत्रालय </span></span><b>(MOSPI)    </b><span style="font-family:'Nirmala UI'"><span>के    अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    कथन प्रथम और द्वितीय पंचवर्षीय    योजनाओं को सही से विभेदित    करता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_36" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The First decentralised planning, whereas the Second abolished    central planning     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रथम    पंचवर्षीय योजना में विकेंद्रीकृत    योजना को अपनाया गया</span></span>,    <span style="font-family:'Nirmala UI'"><span>जबकि द्वितीय    पंचवर्षीय योजना में केंद्रीय    योजना को समाप्त कर दिया गया</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The First expanded exports, whereas the Second expanded service    sector activities     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रथम    पंचवर्षीय योजना ने निर्यात    का विस्तार किया</span></span>, <span style="font-family:'Nirmala UI'"><span>जबकि    द्वितीय पंचवर्षीय योजना    ने सेवा क्षेत्र की गतिविधियों    का विस्तार किया</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The First promoted liberalisation, whereas the Second promoted    privatisation measures     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रथम    पंचवर्षीय योजना ने उदारीकरण    को बढ़ावा दिया</span></span>, <span style="font-family:'Nirmala UI'"><span>जबकि    द्वितीय पंचवर्षीय योजना    ने निजीकरण उपायों को बढ़ावा    दिया</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The First prioritised agriculture, whereas the Second prioritised    heavy industries     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रथम    पंचवर्षीय योजना में कृषि    को प्राथमिकता दी गई</span></span>,    <span style="font-family:'Nirmala UI'"><span>जबकि द्वितीय    पंचवर्षीय योजना में भारी    उद्योगों को प्राथमिकता दी    गई</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_37" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q38.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Five-Year Plan was    interrupted due to the Indo-Pak War of 1965, successive droughts,    and resource constraints?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>वर्ष    </span></span><b>1965    </b><span style="font-family:'Nirmala UI'"><span>के    भारत</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>पाक    युद्ध</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>लगातार    अनावृष्‍टि और संसाधनों की    कमी के कारण कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सी    पंचवर्षीय योजना बाधित हुई    थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_37" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fourth Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चौथी    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Third Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तीसरी    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Second Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दूसरी    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    First Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पहली    पंचवर्षीय योजना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_38" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q39.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Fill in the blank:</b><b><br> The    primary objective of the ________ was "growth with stability"    and "progressive achievement of self-reliance."</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span><b>रिक्त    स्थान भरें</b></span></span><b>:</b><b><br> ________    </b><span style="font-family:'Nirmala UI'"><span>का    मुख्य उद्देश्य </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>स्थिरता    के साथ विकास</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>और    </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>आत्मनिर्भरता    की क्रमिक प्राप्ति</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>था।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_38" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    First Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रथम    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Second Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दूसरी    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fourth Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चौथी    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Eighth Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आठवीं    पंचवर्षीय योजना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_39" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q40.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Consider the following    statements:</b><b><br> </b><b>Statement    I:</b><b> The 5th    Five-year plan proposes the twin objectives of removing poverty    and attaining self-reliance.<br> </b><b>Statement    II:</b><b> The    rolling plan was launched between the sixth and the seventh    five-year plan.<br> Which of the above statements is/are </b><b>correct</b><b>?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span><b>निम्नलिखित    कथनों पर विचार करें</b></span></span><b>:</b><b><br> </b><span style="font-family:'Nirmala UI'"><span><b>कथन    </b></span></span><b>I:</b><b>    5</b><span style="font-family:'Nirmala UI'"><span>वीं    पंचवर्षीय योजना गरीबी हटाने    और आत्मनिर्भरता प्राप्त    करने के दोहरे उद्देश्यों    का प्रस्ताव करती है।</span></span><b><br> </b><span style="font-family:'Nirmala UI'"><span><b>कथन    </b></span></span><b>II:</b><b>    </b><span style="font-family:'Nirmala UI'"><span>रोलिंग    योजना छठी और सातवीं पंचवर्षीय    योजना के बीच शुरू की गई    थी।</span></span><b><br> </b><span style="font-family:'Nirmala UI'"><span>उपरोक्त    कथनों में से कौन सा</span></span><b>/</b><span style="font-family:'Nirmala UI'"><span>से    <b>सही</b>    है</span></span><b>/</b><span style="font-family:'Nirmala UI'"><span>हैं</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_39" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both statements I and II are correct     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कथन    </span></span>I <span style="font-family:'Nirmala UI'"><span>और    </span></span>II <span style="font-family:'Nirmala UI'"><span>दोनों    सही हैं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both statements I and II are incorrect     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कथन    </span></span>I <span style="font-family:'Nirmala UI'"><span>और    </span></span>II <span style="font-family:'Nirmala UI'"><span>दोनों    गलत हैं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Statement I is correct, Statement II is incorrect        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कथन    </span></span>I <span style="font-family:'Nirmala UI'"><span>और    </span></span>II <span style="font-family:'Nirmala UI'"><span>दोनों    गलत हैं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Statement I is incorrect, Statement II is correct        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कथन    </span></span>I <span style="font-family:'Nirmala UI'"><span>गलत    है</span></span>, <span style="font-family:'Nirmala UI'"><span>कथन    </span></span>II <span style="font-family:'Nirmala UI'"><span>सही    है</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_40" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q41.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who was the Prime    Minister during most of India's significant early Five Year Plans    (1951–1964)?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    की अधिकांश महत्वपूर्ण    प्रारंभिक पंचवर्षीय योजनाओं    </span></span><b>(1951-1964)    </b><span style="font-family:'Nirmala UI'"><span>के    दौरान प्रधानमंत्री कौन थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_40" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Morarji Desai     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मोरारजी    देसाई</span></span></p></span></label><label class="opt"><input type="radio" name="opt_40" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawaharlal Nehru     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जवाहरलाल    नेहरू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_40" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Indira Gandhi     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>इंदिरा    गांधी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_40" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Lal Bahadur Shastri     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लाल    बहादुर शास्त्री</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_41" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q42.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    was the first Deputy Chairman of the Planning commission?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से योजना आयोग के पहले    उपाध्यक्ष कौन थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_41" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    V.T. Krishnamachari     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वी</span></span>.    <span style="font-family:'Nirmala UI'"><span>टी</span></span>.    <span style="font-family:'Nirmala UI'"><span>कृष्णमाचारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    C.M. Trivedi     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सी</span></span>.    <span style="font-family:'Nirmala UI'"><span>एम</span></span>.    <span style="font-family:'Nirmala UI'"><span>त्रिवेदी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Gulzari Lal Nanda     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>गुलजारीलाल    नंदा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ashok Mehta     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अशोक    मेहता</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_42" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q43.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    best encapsulates the major objective of the Fifth Five Year Plan    (1974–1979), and how did it signify a shift in India's    development priorities compared to earlier plans?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    कथन पाँचवीं पंचवर्षीय योजना    </span></span><b>(1974–1979)    </b><span style="font-family:'Nirmala UI'"><span>के    प्रमुख उद्देश्य को सर्वोत्तम    रूप में प्रस्तुत करता है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>और    यह योजना भारत की विकास    प्राथमिकताओं में किस प्रकार    के बदलाव को रेखांकित करती    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_42" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Focus on rapid industrialization through foreign direct investment    and export promotion     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रत्यक्ष    विदेशी निवेश </span></span>(<span style="font-family:'Nirmala UI'"><span>एफडीआई</span></span>)    <span style="font-family:'Nirmala UI'"><span>और निर्यात    प्रोत्साहन के माध्यम से    तेज औद्योगिकीकरण पर ध्यान    केंद्रित किया गया।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Emphasis on poverty alleviation (Garibi Hatao), social justice,    and redistribution of wealth alongside economic growth        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>गरीबी    हटाओ</span></span>, <span style="font-family:'Nirmala UI'"><span>सामाजिक    न्याय</span></span>, <span style="font-family:'Nirmala UI'"><span>और    धन के पुनर्वितरण को आर्थिक    वृद्धि के साथ जोड़कर विशेष    बल दिया गया।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Complete deregulation of the economy and reduction in state    intervention     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अर्थव्यवस्था    का पूर्ण उदारीकरण और राज्य    हस्तक्षेप में कमी लागू की    गई।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Prioritization of heavy industries and capital goods production to    build self-reliance     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>आत्मनिर्भरता    हेतु भारी उद्योगों और पूंजीगत    वस्तुओं के उत्पादन को    प्राथमिकता देना।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_43" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q44.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In the context of the    Mahalanobis strategy adopted in India's Second Five Year Plan, why    was the capital goods sector identified as the lead sector, and    what economic trade-offs were implicit in this prioritization?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    की द्वितीय पंचवर्षीय योजना    में अपनाई गई महालनोबिस    रणनीति के संदर्भ में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>पूँजीगत    वस्तु क्षेत्र को अग्रणी    क्षेत्र क्यों माना गया था</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>और    इस प्राथमिकता में कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>कौन    से आर्थिक समझौते निहित थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_43" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Because it generated immediate consumer demand and high employment    in the short term     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>क्योंकि    इसने अल्पकाल में तत्काल    उपभोक्ता मांग उत्पन्न की    और उच्च रोजगार सृजित किया।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    As it ensured surplus food production through mechanized farming        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>क्योंकि    इसने यंत्रीकृत खेती द्वारा    अधिशेष खाद्यान्न उत्पादन    सुनिश्चित किया।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Due to its ability to build internal capacity for self-sustaining    industrial growth, despite the short-term sacrifice of consumption    and employment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>इस    नीति को अपनाया गया क्योंकि    यह स्व</span></span>-<span style="font-family:'Nirmala UI'"><span>निर्भर    औद्योगिक विकास की आंतरिक    क्षमता को निर्मित करने में    सक्षम थी</span></span>, <span style="font-family:'Nirmala UI'"><span>भले    ही इसके लिए अल्पकालिक उपभोग    और रोजगार की बलि देनी पड़ी।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Because it attracted high levels of foreign direct investment and    export earnings     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>क्योंकि    इसने प्रत्यक्ष विदेशी निवेश    और निर्यात आय के उच्च स्तर    को आकर्षित किया।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_44" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q45.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which Five-Year Plan is    referred to as the "Gadgil Plan"?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    पंचवर्षीय योजना को </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>गाडगिल    योजना</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>कहा    जाता है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_44" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    First Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रथम    योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Second Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>द्वितीय    योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Third Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तृतीय    योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fourth Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चतुर्थ    योजना</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_45" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q46.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    was the target of Tenth five year plan of India? I. Improvement in    Literacy. II. Reduction in infant and maternal mortality rates.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    की दसवीं पंचवर्षीय योजना    का लक्ष्य निम्नलिखित में    से क्या था</span></span><b>?<br> I.    </b><span style="font-family:'Nirmala UI'"><span>साक्षरता    में सुधार।</span></span><b><br> II.    </b><span style="font-family:'Nirmala UI'"><span>शिशु    एवं मातृ मृत्यु दर में कमी।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_45" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only I     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>I</p></span></label><label class="opt"><input type="radio" name="opt_45" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only II     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_45" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both I and II     </p>    <p style="orphans:0;widows:0"> I    <span style="font-family:'Nirmala UI'"><span>तथा </span></span>II    <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_45" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Neither I nor II     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ना    तो </span></span>I <span style="font-family:'Nirmala UI'"><span>तथा    ना ही </span></span>II</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_46" data-correct="4">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q47.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who is regarded as the    Father of Indian Planning?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारतीय    नियोजन का जनक किसे माना जाता    है</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_46" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Dadabhai Naoroji     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दादाभाई    नौरोजी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_46" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawaharlal Nehru     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जवाहरलाल    नेहरू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_46" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Mahalanobis     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>महालनोबिस</span></span></p></span></label><label class="opt"><input type="radio" name="opt_46" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    M. Visvesvaraya     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एम</span></span>.    <span style="font-family:'Nirmala UI'"><span>विश्वेश्वरैया</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_47" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q48.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The 'Bombay Plan',    proposed in 1944, was a development plan created by?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>बॉम्बे    प्लान</span></span><b>',    </b><span style="font-family:'Nirmala UI'"><span>जिसे    </span></span><b>1944    </b><span style="font-family:'Nirmala UI'"><span>में    प्रस्तावित किया गया था</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>किसके    द्वारा बनाई गई एक विकास    योजना थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_47" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The British Government     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ब्रिटिश    सरकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Planning Commission     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>योजना    आयोग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A group of Indian Industrialists     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारतीय    उद्योगपतियों का एक समूह</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Communist Party     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कम्युनिस्ट    पार्टी</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_48" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q49.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which body was set up in    1952 to approve the Five-Year Plans?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>पंचवर्षीय    योजनाओं को मंजूरी देने के    लिए </span></span><b>1952    </b><span style="font-family:'Nirmala UI'"><span>में    किस निकाय की स्थापना की गई    थी </span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_48" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Cabinet     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कैबिनेट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Parliament     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संसद</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The National Development Council (NDC)        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    विकास परिषद </span></span>(NDC)</p></span></label><label class="opt"><input type="radio" name="opt_48" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Finance Commission        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वित्त    आयोग</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_49" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q50.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The ‘Eighth Five-Year    Plan’ (1992-97) was the first plan to be launched after what    event? </b>    </p>    <p style="orphans:0;widows:0"><b>'</b><span style="font-family:'Nirmala UI'"><span>आठवीं    पंचवर्षीय योजना</span></span><b>'    (1992-97) </b><span style="font-family:'Nirmala UI'"><span>किस    घटना के बाद शुरू की गई पहली    योजना थी</span></span><b>?    </b>    </p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_49" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Green Revolution      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>हरित    क्रांति </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_49" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The Bank Nationalization       </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बैंक    राष्ट्रीयवरण </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_49" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The 1991 Economic Reforms      </p>    <p style="orphans:0;widows:0"> 1991    <span style="font-family:'Nirmala UI'"><span>के आर्थिक    सुधार </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_49" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The formation of NITI Aayog       </p>    <p style="orphans:0;widows:0"> NITI    <span style="font-family:'Nirmala UI'"><span>आयोग का गठन    </span></span>    </p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_50" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q51.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What is the primary goal    of the import substitution strategy adopted by India in the first    seven "five-year plans"?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    ने पहले सात </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>पंचवर्षीय    योजनाओं</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>में    जो इंपोर्ट सब्स्टिट्यूशन    स्ट्रेटेजी अपनाई थी</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>उसका    मुख्य लक्ष्य क्या था</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_50" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To encourage more imports and less domestic production.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ज़्यादा    इम्पोर्ट और कम घरेलू प्रोडक्शन    को बढ़ावा देना।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To replace imports with domestic production.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आयात    को घरेलू उत्पादन से बदलना।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To increase the import of luxury goods.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लक्जरी    सामानों का आयात बढ़ाना।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    To remove tariffs and quotas on imported goods.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आयातित    सामानों पर टैरिफ और कोटा    हटाना।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_51" data-correct="4">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q52.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Read the following    Assertion (A) and Reason (R) carefully and choose the correct    option.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>Assertion    (A):</b><b> The    planning approach between 1951-1990 led to a successful    transformation of India's employment structure.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>Reason    (R):</b><b> Over 65%    of India's workforce remained dependent on agriculture during this    period.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    अभिकथन </span></span><b>(A)    </b><span style="font-family:'Nirmala UI'"><span>और    कारण </span></span><b>(R)    </b><span style="font-family:'Nirmala UI'"><span>को    ध्यानपूर्वक पढ़ें और सही    विकल्प चुनें।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span><b>अभिकथन    </b></span></span><b>(A):    </b><b>1951-1990 </b><span style="font-family:'Nirmala UI'"><span>के    बीच नियोजन दृष्टिकोण ने    भारत की रोजगार संरचना में    सफल परिवर्तन किया।</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span><b>कारण    </b></span></span><b>(R)    :</b><b> </b><span style="font-family:'Nirmala UI'"><span>इस    अवधि के दौरान भारत का </span></span><b>65%    </b><span style="font-family:'Nirmala UI'"><span>से    अधिक कार्यबल कृषि पर निर्भर    रहा।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_51" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both A and R are true and R is the correct explanation of A.        </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>और </span></span>R    <span style="font-family:'Nirmala UI'"><span>दोनों सत्य    हैं और </span></span>R, A <span style="font-family:'Nirmala UI'"><span>का    सही स्पष्टीकरण है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both A and R are true but R is not the correct explanation of A.        </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>और </span></span>R    <span style="font-family:'Nirmala UI'"><span>दोनों सत्य    हैं लेकिन </span></span>R, A <span style="font-family:'Nirmala UI'"><span>का    सही स्पष्टीकरण नहीं है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A is true but R is false.     </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>सत्य है    लेकिन </span></span>R <span style="font-family:'Nirmala UI'"><span>असत्य    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A is false but R is true.      </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>गलत है लेकिन    </span></span>R <span style="font-family:'Nirmala UI'"><span>सत्य    है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_52" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q53.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Read the following    Assertion (A) and Reason (R) carefully and choose the correct    option.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>Assertion    (A): </b><b>The    Karve Committee (1955) supported rural industrialisation.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>Reason    (R):</b><b> It    focused on large-scale capital-intensive manufacturing in urban    centres.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    अभिकथन </span></span><b>(A)    </b><span style="font-family:'Nirmala UI'"><span>और    कारण </span></span><b>(R)    </b><span style="font-family:'Nirmala UI'"><span>को    ध्यानपूर्वक पढ़ें और सही    विकल्प चुनें।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span><b>अभिकथन    </b></span></span><b>(A):</b><b>    </b><span style="font-family:'Nirmala UI'"><span>कर्वे    समिति </span></span><b>(1955)    </b><span style="font-family:'Nirmala UI'"><span>ने    ग्रामीण औद्योगीकरण का समर्थन    किया।</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span><b>कारण    </b></span></span><b>(R)    : </b><span style="font-family:'Nirmala UI'"><span>इसने    शहरी केंद्रों में बड़े    पैमाने पर पूंजी</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>गहन    विनिर्माण पर ध्यान केंद्रित    किया।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_52" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both A and R are true and R is the correct explanation of A.        </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>और </span></span>R    <span style="font-family:'Nirmala UI'"><span>दोनों सत्य    हैं और </span></span>R, A <span style="font-family:'Nirmala UI'"><span>का    सही स्पष्टीकरण है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both A and R are true but R is not the correct explanation of A.        </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>और </span></span>R    <span style="font-family:'Nirmala UI'"><span>दोनों सत्य    हैं लेकिन </span></span>R, A <span style="font-family:'Nirmala UI'"><span>का    सही करण नहीं है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A is true but R is false.      </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>सत्य है    लेकिन </span></span>R <span style="font-family:'Nirmala UI'"><span>असत्य    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A is false but R is true.     </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>गलत है लेकिन    </span></span>R <span style="font-family:'Nirmala UI'"><span>सत्य    है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_53" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q54.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What role did    Small-Scale Industries (SSIS) play in the 6th Five-Year Plan's    trade strategy?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>छठी    पंचवर्षीय योजना की व्यापार    रणनीति में लघु उद्योगों    </span></span><b>(SSIS)    </b><span style="font-family:'Nirmala UI'"><span>की    क्या भूमिका थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_53" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    They were discouraged in favor of    large-scale units      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उन्हें    बड़े पैमाने की इकाइयों के    पक्ष में हतोत्साहित किया    गया </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_53" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    They were expected to focus only on local    markets     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उनसे    केवल स्थानीय बाजारों पर ही    ध्यान केंद्रित करने की    अपेक्षा की गई थी </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_53" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    They were promoted as key exporters and    employment generators     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उन्हें    प्रमुख निर्यातक और रोजगार    सृजनकर्ता के रूप में प्रचारित    किया गया </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_53" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    They were merged with public sector units        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उन्हें    सार्वजनिक क्षेत्र की इकाइयों    के साथ विलय कर दिया गया</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_54" data-correct="1">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q55.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Read the following    Assertion (A) and Reason (R) carefully and choose the correct    option.<br>  Assertion (A): The Minimum Needs Programme (MNP) was    introduced in the Fifth Plan.<br>  Reason (R): It targeted    improvement in quality of life through education, health, and    drinking water. king water</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span><b>निम्नलिखित    अभिकथन </b></span></span><b>(A)    </b><span style="font-family:'Nirmala UI'"><span><b>और    कारण </b></span></span><b>(R)    </b><span style="font-family:'Nirmala UI'"><span><b>को    ध्यानपूर्वक पढ़ें और सही    विकल्प चुनें।</b></span></span><b><br>     </b><span style="font-family:'Nirmala UI'"><span>अभिकथन    </span></span><b>(A):    </b><span style="font-family:'Nirmala UI'"><span>न्यूनतम    आवश्यकता कार्यक्रम </span></span><b>(MNP)    </b><span style="font-family:'Nirmala UI'"><span>पाँचवीं    पंचवर्षीय योजना में शुरू    किया गया था।</span></span><b><br>     </b><span style="font-family:'Nirmala UI'"><span>कारण    </span></span><b>(R):    </b><span style="font-family:'Nirmala UI'"><span>इसका    लक्ष्य शिक्षा</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>स्वास्थ्य    और पेयजल के माध्यम से जीवन    की गुणवत्ता में सुधार करना    था।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_54" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both A and R are true and R is the correct explanation of A.        </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>और </span></span>R    <span style="font-family:'Nirmala UI'"><span>दोनों सत्य    हैं और </span></span>R, A <span style="font-family:'Nirmala UI'"><span>का    सही स्पष्टीकरण है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both A and R are true but R is not the correct explanation of A.        </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>और </span></span>R    <span style="font-family:'Nirmala UI'"><span>दोनों सत्य    हैं लेकिन </span></span>R, A <span style="font-family:'Nirmala UI'"><span>का    सही स्पष्टीकरण नहीं है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A is true but R is false.     </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>सत्य है    लेकिन </span></span>R <span style="font-family:'Nirmala UI'"><span>असत्य    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A is false but R is true.     </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>असत्य है    लेकिन </span></span>R <span style="font-family:'Nirmala UI'"><span>सत्य    है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_55" data-correct="1">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q56.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Read the following    Assertion (A) and Reason (R) carefully and choose the correct    option.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>Assertion    (A): The Fourth Five Year Plan aimed at growth with stability and    self-reliance.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>Reason    (R): It was launched after the shocks of war and droughts during    the previous plan period. </b>    </p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    अभिकथन </span></span><b>(A)    </b><span style="font-family:'Nirmala UI'"><span>और    कारण </span></span><b>(R)    </b><span style="font-family:'Nirmala UI'"><span>को    ध्यानपूर्वक पढ़ें और सही    विकल्प चुनें।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>अभिकथन    </span></span><b>(A):    </b><span style="font-family:'Nirmala UI'"><span>चौथी    पंचवर्षीय योजना का उद्देश्य    स्थिरता और आत्मनिर्भरता    के साथ विकास करना था ।</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कारण    </span></span><b>(R)    : </b><span style="font-family:'Nirmala UI'"><span>इसे    पिछली योजना अवधि के दौरान    युद्ध और सूखे की मार के बाद    शुरू किया गया था।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_55" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both A and R are true and R is the correct explanation of A.        </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>और </span></span>R    <span style="font-family:'Nirmala UI'"><span>दोनों सत्य    हैं और </span></span>R, A <span style="font-family:'Nirmala UI'"><span>का    सही स्पष्टीकरण है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_55" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both A and R are true but R is not the correct explanation of A        </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>और </span></span>R    <span style="font-family:'Nirmala UI'"><span>दोनों सत्य    हैं लेकिन </span></span>R, A <span style="font-family:'Nirmala UI'"><span>का    सही स्पष्टीकरण नहीं है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_55" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A is true but R is false.     </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>सत्य है    लेकिन </span></span>R <span style="font-family:'Nirmala UI'"><span>असत्य    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_55" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A is false but R is true.     </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>असत्य है    लेकिन </span></span>R <span style="font-family:'Nirmala UI'"><span>सत्य    है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_56" data-correct="1">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q57.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Read the following    Assertion (A) and Reason (R) carefully and choose the correct    option.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>Assertion    (A): The Third Five Year Plan failed to meet its targets.<br> <br>     Reason (R): The failure was mainly due to external shocks like war    and drought. </b>    </p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    अभिकथन </span></span><b>(A)    </b><span style="font-family:'Nirmala UI'"><span>और    कारण </span></span><b>(R)    </b><span style="font-family:'Nirmala UI'"><span>को    ध्यानपूर्वक पढ़ें और सही    विकल्प चुनें।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>अभिकथन    </span></span><b>(A)    : </b><span style="font-family:'Nirmala UI'"><span>तीसरी    पंचवर्षीय योजना अपने लक्ष्यों    को प्राप्त करने में विफल    रही।</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कारण    </span></span><b>(R)    : </b><span style="font-family:'Nirmala UI'"><span>यह    विफलता मुख्यतः युद्ध और    सूखे जैसे बाहरी झटकों के    कारण हुई</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_56" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both A and R are true and R is the correct explanation of A.        </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>और </span></span>R    <span style="font-family:'Nirmala UI'"><span>दोनों सत्य    हैं और </span></span>R, A <span style="font-family:'Nirmala UI'"><span>का    सही स्पष्टीकरण है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_56" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both A and R are true but R is not the correct explanation of A.        </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>और </span></span>R    <span style="font-family:'Nirmala UI'"><span>दोनों सत्य    हैं लेकिन </span></span>R, A <span style="font-family:'Nirmala UI'"><span>का    सही स्पष्टीकरण नहीं है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_56" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A is true but R is false.     </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>सत्य है    लेकिन </span></span>R <span style="font-family:'Nirmala UI'"><span>असत्य    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_56" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A is false but R is true.      </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>असत्य है    लेकिन </span></span>R <span style="font-family:'Nirmala UI'"><span>सत्य    है।</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_57" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q58.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The Monopolies and    Restrictive Trade Practices (MRTP) Act was introduced during the    _________ Five-Year Plan period.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एकाधिकार    और प्रतिबंधात्मक व्यापार    व्यवहार </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>एमआरटीपी</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>अधिनियम    </span></span><b>_________    </b><span style="font-family:'Nirmala UI'"><span>पंचवर्षीय    योजना अवधि के दौरान पेश किया    गया था।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_57" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    First     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रथम</span></span></p></span></label><label class="opt"><input type="radio" name="opt_57" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Third     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तीसरी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_57" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fourth     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चौथी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_57" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seventh     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सातवीं</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_58" data-correct="1">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q59.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The District Industries    Centers (DICs) were established during the ________ Five-Year    Plan.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>जिला    उद्योग केंद्र </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>डीआईसी</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>की    स्थापना </span></span><b>________    </b><span style="font-family:'Nirmala UI'"><span>पंचवर्षीय    योजना के दौरान की गई थी।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_58" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fifth     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पांचवीं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sixth     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>छठी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seventh     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सातवीं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Eighth     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आठवीं</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_59" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q60.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    foreign countries assisted India in the establishment of heavy    industries during the Second Five-Year Plan?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दूसरी    पंचवर्षीय योजना के दौरान    भारत में भारी उद्योगों की    स्थापना में निम्नलिखित में    से किस विदेशी देश ने सहायता    की थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_59" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    USA, Japan, and UK     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संयुक्त    राज्य अमेरिका</span></span>, <span style="font-family:'Nirmala UI'"><span>जापान    और ब्रिटेन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Soviet Union, UK, and West Germany     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सोवियत    संघ</span></span>, <span style="font-family:'Nirmala UI'"><span>ब्रिटेन    और पश्चिम जर्मनी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    China and Bangladesh     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चीन    और बांग्लादेश</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    France and New Zealand     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>फ्रांस    और न्यूजीलैंड</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_60" data-correct="4">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q61.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>On whose ideas was the    second five year plan based? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>द्वितीय    पंचवर्षीय योजना किसके    विचारों पर आधारित थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_60" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Chaudhari Charan Singh       </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चौधरी    चरण सिंह</span></span></p></span></label><label class="opt"><input type="radio" name="opt_60" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sardar Vallabh Bhai Patel      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सरदार    वलल्</span></span>&amp;zwj;<span style="font-family:'Nirmala UI'"><span>लभ    भाई पटेल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_60" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    K Kamraj      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>के    कामराज</span></span></p></span></label><label class="opt"><input type="radio" name="opt_60" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Prasanta Chandra Mahalanobis      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>प्रशांतचंद्र    महालनोबिस</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_61" data-correct="1">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q62.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who was the Chairperson    of the Planning Commission when it was formed?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>योजना    आयोग के गठन के समय इसके    अध्यक्ष कौन थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_61" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Jawaharlal Nehru     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जवाहरलाल    नेहरू</span></span></p></span></label><label class="opt"><input type="radio" name="opt_61" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Morarji Desai     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मोरारजी    देसाई</span></span></p></span></label><label class="opt"><input type="radio" name="opt_61" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sardar Vallabh Bhai Patel     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सरदार    वल्लभ भाई पटेल</span></span></p></span></label><label class="opt"><input type="radio" name="opt_61" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    K Kamraj     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>के</span></span>.    <span style="font-family:'Nirmala UI'"><span>कामराज</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_62" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q63.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who among the following    was the deputy chairman of Planning Commission under the tenth    five year plan?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन दसवीं पंचवर्षीय    योजना के अंतर्गत योजना आयोग    के उपाध्यक्ष थे</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_62" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Shankarrao Chavan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>शंकरराव    चव्हाण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_62" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    K.C. Pant     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>के</span></span>.<span style="font-family:'Nirmala UI'"><span>सी</span></span>.    <span style="font-family:'Nirmala UI'"><span>पंत</span></span></p></span></label><label class="opt"><input type="radio" name="opt_62" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Yaswant Sinha     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यशवंत    सिन्हा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_62" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    P. Shiv Shankar     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पी</span></span>.    <span style="font-family:'Nirmala UI'"><span>शिव शंकर</span></span></p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_63" data-correct="3">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q64.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    statements is correct regarding five year plan in India?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>I.    India had emerged as one of the fastest growing economy by the end    of the Tenth Five year Plan.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>II.    Tenth Five year Plan had set 'monitorable targets for few key    indicators of development.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>भारत    में पंचवर्षीय योजना के संबंध    में निम्नलिखित में से कौन    सा कथन सही है</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>I.    </b><span style="font-family:'Nirmala UI'"><span>दसवीं    पंचवर्षीय योजना के अंत तक    भारत सबसे तेजी से बढ़ती    अर्थव्यवस्थाओं में से एक    के रूप में उभरा था।</span></span></p>    <p style="orphans:0;widows:0"><b>II.    </b><span style="font-family:'Nirmala UI'"><span>दसवीं    पंचवर्षीय योजना ने विकास    के कुछ प्रमुख संकेतकों के    लिए </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>निगरानी    योग्य लक्ष्य</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>निर्धारित    किए थे।</span></span></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_63" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Neither I nor II     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>I <span style="font-family:'Nirmala UI'"><span>और    न ही </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_63" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only II     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_63" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both I and II     </p>    <p style="orphans:0;widows:0"> I    <span style="font-family:'Nirmala UI'"><span>और </span></span>II    <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_63" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only I     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>I</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_64" data-correct="2">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q65.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Match the items in List    I with those in List II.</b></p>    <table cellpadding="4" cellspacing="0">     <colgroup><col>      <col>      <col>      <col>      </colgroup><tbody><tr>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>List I</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>List II</b></p>      </td>     </tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(i)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>Garibi Hatao</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(a)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>Fifth Five-Year Plan</b></p>      </td>     </tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(ii)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>LPG policies</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(b)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>Ninth Five-Year Plan</b></p>      </td>     </tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(iii)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>Rolling Plan</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(c)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>1978-80</b></p>      </td>     </tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(iv)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>Growth with justice       and equity</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(d)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>Eighth Five-Year Plan</b></p>      </td>     </tr>    </tbody></table>    <p style="line-height:100%;orphans:0;widows:0;margin-bottom:0in">    <span style="font-family:'Nirmala UI'"><span>सूची    </span></span><b>I    </b><span style="font-family:'Nirmala UI'"><span>में    दिए गए मदों का सूची </span></span><b>II    </b><span style="font-family:'Nirmala UI'"><span>में    दिए गए मदों से मिलान कीजिए।</span></span></p>    <table cellpadding="4" cellspacing="0">     <colgroup><col>      <col>      <col>      <col>      </colgroup><tbody><tr>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <span style="font-family:'Nirmala UI'"><span><b>सूची       </b></span></span><b>I</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <span style="font-family:'Nirmala UI'"><span><b>सूची       </b></span></span><b>II</b></p>      </td>     </tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(i)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <span style="font-family:'Nirmala UI'"><span>गरीबी       हटाओ</span></span></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(a)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <span style="font-family:'Nirmala UI'"><span>पांचवीं       पंचवर्षीय योजना</span></span></p>      </td>     </tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(ii)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>LPG </b><span style="font-family:'Nirmala UI'"><span>नीतियाँ</span></span></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(b)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <span style="font-family:'Nirmala UI'"><span>नौवीं       पंचवर्षीय योजना</span></span></p>      </td>     </tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(iii)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <span style="font-family:'Nirmala UI'"><span>रोलिंग       योजना</span></span></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(c)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>1978-80</b></p>      </td>     </tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr></tr>     <tr>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(iv)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <span style="font-family:'Nirmala UI'"><span>न्याय       और समानता के साथ विकास</span></span></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <b>(d)</b></p>      </td>      <td style="border: 1px solid black;">
+<p style="orphans:0;widows:0">       <span style="font-family:'Nirmala UI'"><span>आठवीं       पंचवर्षीय योजना</span></span></p>      </td>     </tr>    </tbody></table></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_64" value="1" autocomplete="off"><span class="opt-body"><p style="line-height:100%;orphans:0;widows:0;margin-bottom:0in">    i-c, ii-d, iii-a, iv-b</p></span></label><label class="opt"><input type="radio" name="opt_64" value="2" autocomplete="off"><span class="opt-body"><p style="line-height:100%;orphans:0;widows:0;margin-bottom:0in">    i-a, ii-d, iii-c, iv-b     </p></span></label><label class="opt"><input type="radio" name="opt_64" value="3" autocomplete="off"><span class="opt-body"><p style="line-height:100%;orphans:0;widows:0;margin-bottom:0in">    i-b, ii-c, iii-d, iv-a</p></span></label><label class="opt"><input type="radio" name="opt_64" value="4" autocomplete="off"><span class="opt-body"><p style="line-height:100%;orphans:0;widows:0;margin-bottom:0in">    i-c, ii-b, iii-d, iv-a</p></span></label></div>
+          
+        </section>
+
+        <section class="q" id="q_65" data-correct="4">
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
+          <div class="q-head"><span class="q-num">Q66.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the Five-Year    Plans was prepared and launched by DP Dhar?</b></p>    <p style="orphans:0;widows:0"><b>DP    </b><span style="font-family:'Nirmala UI'"><span>धर    द्वारा कौन सी पंचवर्षीय    योजना तैयार और लॉन्च की गई    थी</span></span><b>?</b></p></div>
+          <div class="opts"><label class="opt"><input type="radio" name="opt_65" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sixth Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>छठी    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_65" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seventh Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सातवीं    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_65" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fourth Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चौथी    पंचवर्षीय योजना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_65" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fifth Five-Year Plan     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पांचवी    पंचवर्षीय योजना</span></span></p></span></label></div>
+          
+        </section>
+  </div>
+
+  <button id="submit-btn" type="button">SUBMIT QUIZ ✓</button>
+
+  <div id="result-box">
+    <div class="res-title" id="res-title">Quiz Completed!</div>
+    <div class="res-score" id="res-score">0 / 66</div>
+    <div class="res-msg" id="res-msg"></div>
+  </div>
+
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a> • RoyalWorld Premium Learning</footer>
+  <div id="rw-confirm-modal" class="rw-modal-bg" role="dialog" aria-modal="true">
+    <div class="rw-modal-card">
+      <h3 id="rw-m-title" style="margin:0 0 8px; font-size:1.1rem; color:var(--gold2);">Confirm</h3>
+      <p id="rw-m-text" style="margin:0 0 18px; font-size:0.92rem; color:var(--muted);"></p>
+      <div style="display:flex; gap:10px;">
+        <button type="button" id="rw-m-cancel" style="flex:1; padding:10px; border-radius:999px; border:1px solid var(--line-strong); background:transparent; color:var(--muted); font-weight:700; cursor:pointer;">Cancel</button>
+        <button type="button" id="rw-m-ok" style="flex:1; padding:10px; border-radius:999px; border:none; background:linear-gradient(135deg,#f8df95,#f0c45c); color:#0a0d14; font-weight:800; cursor:pointer;">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+
+  const themeBtn = document.getElementById('quizThemeBtn');
+  function applyRwTheme(isLight) {
+    document.documentElement.classList.toggle('light', !!isLight);
+    if (themeBtn) themeBtn.innerHTML = isLight ? SUN_SVG : MOON_SVG;
+  }
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      applyRwTheme(window.parent.document.documentElement.classList.contains('light'));
+    } else if (localStorage.getItem('rw_theme') === 'light') {
+      applyRwTheme(true);
+    } else {
+      applyRwTheme(false);
+    }
+  } catch (e) { applyRwTheme(false); }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function() {
+      const nextLight = !document.documentElement.classList.contains('light');
+      applyRwTheme(nextLight);
+      try { localStorage.setItem('rw_theme', nextLight ? 'light' : 'dark'); } catch (e) {}
+    });
+  }
+
+  window.addEventListener('message', function(ev) {
+    if (ev.data && ev.data.type === 'RW_SET_THEME') {
+      applyRwTheme(ev.data.theme === 'light');
+    }
+  });
+
+  const backBtn = document.getElementById('quizBackBtn');
+  if (backBtn) {
+    backBtn.addEventListener('click', function() {
+      try {
+        if (window.parent && window.parent !== window) {
+          if (typeof window.parent.closeTestRunner === 'function') {
+            window.parent.closeTestRunner();
+            return;
+          }
+          window.parent.postMessage({ type: 'RW_CLOSE_TEST' }, '*');
+          return;
+        }
+      } catch (e) {}
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = '/';
+    });
+  }
+
+  const TOTAL = 66;
+  const quizId = 'rw_quiz_' + encodeURIComponent(document.title || 'quiz').substring(0, 40);
+
+  const submitBtn = document.getElementById('submit-btn');
+  const resetBtn = document.getElementById('reset-btn');
+  const topStatus = document.getElementById('top-status');
+  const resultBox = document.getElementById('result-box');
+  const resTitle = document.getElementById('res-title');
+  const resScore = document.getElementById('res-score');
+  const resMsg = document.getElementById('res-msg');
+
+  document.querySelectorAll('.q input[type="radio"]').forEach(inp => { inp.checked = false; });
+
+  function lockQuiz(scoreData) {
+    document.querySelectorAll('.q').forEach(q => {
+      q.classList.add('locked');
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
+
+      q.querySelectorAll('input').forEach(input => { input.disabled = true; });
+
+      q.querySelectorAll('.opt').forEach(opt => {
+        const input = opt.querySelector('input');
+        const inputVal = input.value;
+        const isCorrectOption = correctVals.includes(inputVal);
+
+        if (isCorrectOption) {
+          opt.classList.add('correct');
+        } else if (scoreData.choices && scoreData.choices[q.id] === inputVal && !isCorrectOption) {
+          opt.classList.add('wrong');
+        }
+
+        if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
+          input.checked = true;
+        }
+      });
+
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.add('show');
+    });
+
+    if (submitBtn) submitBtn.style.display = 'none';
+    if (resultBox) resultBox.style.display = 'block';
+    if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = scoreData.score + ' / ' + TOTAL;
+
+    if (scoreData.isPrevious) {
+      if (resTitle) {
+        resTitle.textContent = 'Already Attempted!';
+        resTitle.style.color = 'var(--gold2)';
+      }
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top if you want to attempt again.';
+    } else {
+      if (resTitle) {
+        resTitle.textContent = 'Quiz Submitted Successfully!';
+        resTitle.style.color = '#2ecc71';
+      }
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top anytime to re-attempt.';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  }
+
+  let rwPendingFn = null;
+  const rwModal = document.getElementById('rw-confirm-modal');
+  function rwConfirm(title, text, onOk) {
+    document.getElementById('rw-m-title').textContent = title;
+    document.getElementById('rw-m-text').textContent = text;
+    rwPendingFn = onOk;
+    rwModal.classList.add('open');
+  }
+  document.getElementById('rw-m-cancel').addEventListener('click', () => { rwModal.classList.remove('open'); rwPendingFn = null; });
+  document.getElementById('rw-m-ok').addEventListener('click', () => { const fn = rwPendingFn; rwModal.classList.remove('open'); rwPendingFn = null; if (fn) fn(); });
+
+  function doResetQuiz() {
+    try { localStorage.removeItem(quizId); } catch (e) {}
+
+    document.querySelectorAll('.q').forEach(q => {
+      q.classList.remove('locked');
+      q.querySelectorAll('input').forEach(input => {
+        input.disabled = false;
+        input.checked = false;
+      });
+      q.querySelectorAll('.opt').forEach(opt => {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
+    });
+
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Q: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  if (resetBtn) resetBtn.addEventListener('click', () => rwConfirm('Reset Quiz?', 'Are you sure you want to reset this quiz and attempt again?', doResetQuiz));
+
+  try {
+    const savedData = localStorage.getItem(quizId);
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      parsed.isPrevious = true;
+      lockQuiz(parsed);
+    }
+  } catch (e) {}
+
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      let attempted = 0;
+      document.querySelectorAll('.q').forEach(q => {
+        if (q.querySelector('input:checked')) attempted++;
+      });
+
+      const msg = attempted < TOTAL
+        ? 'You have only answered ' + attempted + ' out of ' + TOTAL + ' questions. Are you sure you want to submit?'
+        : 'Are you sure you want to submit your quiz?';
+      rwConfirm('Submit Quiz?', msg, function() {
+        let finalScore = 0;
+        let userChoices = {};
+
+        document.querySelectorAll('.q').forEach(q => {
+          const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
+          const selectedInput = q.querySelector('input:checked');
+
+          if (selectedInput) {
+            const selectedVal = selectedInput.value;
+            userChoices[q.id] = selectedVal;
+            if (correctVals.includes(selectedVal)) finalScore++;
+          }
+        });
+
+        const scoreData = {
+          score: finalScore,
+          total: TOTAL,
+          choices: userChoices,
+          timestamp: new Date().toISOString()
+        };
+
+        try { localStorage.setItem(quizId, JSON.stringify(scoreData)); } catch (e) {}
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'RW_TEST_SCORE', score: finalScore, total: TOTAL }, '*');
+          }
+        } catch (e) {}
+
+        scoreData.isPrevious = false;
+        lockQuiz(scoreData);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

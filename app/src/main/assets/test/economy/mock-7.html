@@ -2,570 +2,727 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LECTURE-7 INFLATION &amp; UNEMPLOYMENT — Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#070a12">
+<meta name="rw-theme-support" content="true">
+<title>LECTURE-7 INFLATION &amp; UNEMPLOYMENT — Quiz | RoyalWorld</title>
 <style>
-  * { box-sizing: border-box; overflow-wrap: break-word; }
+  :root {
+    --bg: #060811;
+    --panel: rgba(20, 26, 44, 0.56);
+    --panel2: rgba(15, 20, 35, 0.72);
+    --gold: #f0c45c;
+    --gold2: #f8df95;
+    --text: #f4f6fa;
+    --muted: #9aa8bd;
+    --line: rgba(255, 255, 255, 0.085);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --lg-blur: blur(24px) saturate(165%);
+    --blue: #6ea8ff;
+    --red: #ff5a5f;
+    --green: #2ecc71;
+  }
+  html.light {
+    --bg: #f2f5fb;
+    --panel: rgba(255, 255, 255, 0.78);
+    --panel2: rgba(255, 255, 255, 0.92);
+    --line: rgba(15, 23, 42, 0.085);
+    --line-strong: rgba(15, 23, 42, 0.16);
+  }
+  * { box-sizing: border-box; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; padding: 24px 16px 80px;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    background: #f4f5f7; color: #1c1e21;
+    margin: 0;
+    padding: 0 0 80px;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(232,185,72,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(56,189,248,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(99,102,241,0.10), transparent 70%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
   }
-  .wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 10; }
-  h1 { font-size: 1.4rem; margin: 0 0 4px; font-weight: 800; color: #0f172a; }
-  .meta { color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 16px; }
+  html.light body {
+    color: #0f172a;
+    background-image:
+      radial-gradient(65% 45% at 15% 0%, rgba(245,158,11,0.14), transparent 70%),
+      radial-gradient(55% 45% at 88% 12%, rgba(59,130,246,0.12), transparent 70%),
+      radial-gradient(60% 50% at 50% 100%, rgba(139,92,246,0.08), transparent 70%);
+  }
 
-  /* Sticky Top Bar */
+  /* Full-Width Sticky Liquid Glass Top Bar */
   #top-bar {
-    position: sticky; top: 10px; z-index: 30;
-    background: #0f172a; color: #fff; border-radius: 12px;
-    padding: 12px 16px; margin-bottom: 20px;
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    position: sticky; top: 0; z-index: 900; width: 100%;
+    background: rgba(10, 14, 26, 0.90);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    margin-bottom: 18px;
   }
-  #top-status { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.2px; }
+  html.light #top-bar {
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  .hdr-inner {
+    width: 100%; max-width: 860px; margin: 0 auto; padding: 10px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .rw-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .back-btn {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+    background: rgba(240,196,92,0.10); color: var(--gold2);
+    border: 1px solid rgba(240,196,92,0.38);
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease; padding: 0;
+  }
+  .back-btn:hover { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #0a0d14; border-color: transparent; }
+  html.light .back-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .rw-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #f8df95, #b88326);
+    color: #0a0d14; display: grid; place-items: center;
+    font-weight: 900; font-size: 15px;
+    box-shadow: 0 6px 18px rgba(240,196,92,0.25);
+    flex-shrink: 0;
+  }
+  .rw-brand-title { font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.15; white-space: nowrap; }
+  .rw-brand-sub { font-size: 10px; color: var(--gold2); opacity: 0.8; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+  html.light .rw-brand-title { color: #0f172a; }
+  html.light .rw-brand-sub { color: #b45309; }
+
+  .top-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .icon-pill-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(240,196,92,0.35); background: rgba(240,196,92,0.08);
+    color: var(--gold2); display: grid; place-items: center; cursor: pointer; transition: 0.2s;
+  }
+  html.light .icon-pill-btn { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
+  .top-pill {
+    border: 1px solid rgba(240,196,92,0.35); color: var(--gold2); background: rgba(240,196,92,0.08);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    white-space: nowrap;
+  }
+  html.light .top-pill { color: #b45309; border-color: rgba(180,83,9,0.35); background: rgba(245,158,11,0.12); }
   #reset-btn {
-    background: #ef4444; color: #fff; border: none; border-radius: 8px;
-    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
-    transition: background .15s, transform .1s; white-space: nowrap;
+    background: rgba(255, 90, 95, 0.14); color: #ff8a8e;
+    border: 1px solid rgba(255, 90, 95, 0.45); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap; font-family: inherit;
   }
-  #reset-btn:hover { background: #dc2626; }
-  #reset-btn:active { transform: scale(0.97); }
+  #reset-btn:hover { background: #ff5a5f; color: #fff; border-color: #ff5a5f; }
+  html.light #reset-btn { color: #dc2626; border-color: rgba(220,38,38,0.35); background: rgba(239,68,68,0.10); }
 
-  .q { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.04); border: 1px solid #e2e8f0; }
-  .q-head { font-size: 1.05rem; margin-bottom: 16px; line-height: 1.6; font-weight: 600; }
-  .q-num { font-weight: 800; color: #1a73e8; margin-right: 6px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 10; }
 
+  /* Title Hero Card */
+  .hero-header {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 22px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+  }
+  html.light .hero-header { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  h1 { font-size: 1.3rem; margin: 0 0 6px; font-weight: 800; color: var(--gold2); line-height: 1.35; }
+  html.light h1 { color: #b45309; }
+  .meta { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+  html.light .meta { color: #475569; }
+
+  /* Branding */
+  .credit { color: var(--text); font-size: 0.88rem; font-weight: 700; margin-top: 10px; }
+  html.light .credit { color: #0f172a; }
+  .credit-foot { text-align: center; margin-top: 32px; color: var(--muted); font-size: 0.84rem; font-weight: 700; }
+  .credit a, .credit-foot a, .q-link a, .brand-gold { color: var(--gold2); font-weight: 700; text-decoration: none; }
+  html.light .credit a, html.light .credit-foot a, html.light .q-link a, html.light .brand-gold { color: #b45309; }
+  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
+  .q-link { font-size: 0.78rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+
+  /* Question Cards */
+  .q {
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s;
+  }
+  html.light .q { box-shadow: 0 14px 34px rgba(15,23,42,0.08); }
+  .q:hover { border-color: var(--line-strong); }
+  .q-head { font-size: 1.02rem; margin-bottom: 16px; line-height: 1.65; font-weight: 600; color: var(--text); }
+  html.light .q-head { color: #0f172a; }
+  .q-head p { margin: 0 0 6px; }
+  .q-num {
+    display: inline-block;
+    background: rgba(240, 196, 92, 0.14);
+    color: var(--gold2);
+    border: 1px solid rgba(240, 196, 92, 0.35);
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    margin-right: 8px;
+  }
+  html.light .q-num { color: #b45309; background: rgba(245,158,11,0.12); border-color: rgba(180,83,9,0.3); }
+
+  /* Options */
   .opts { display: flex; flex-direction: column; gap: 10px; }
   .opt {
     display: flex; align-items: flex-start; gap: 12px;
-    border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px;
-    cursor: pointer; transition: all .2s ease; background: #fff;
+    border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    cursor: pointer; transition: all 0.2s ease; background: var(--panel2); color: var(--text);
   }
-  .opt:hover { background: #f8fafc; border-color: #94a3b8; }
-  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
-  .opt-body p { margin: 0; }
+  html.light .opt { color: #0f172a; border-color: #cbd5e1; background: #f8fafc; }
+  .opt:hover { border-color: var(--gold); background: rgba(240,196,92,0.08); }
+  html.light .opt:hover { background: #f1f5f9; border-color: #d97706; }
+  .opt input { margin-top: 4px; flex-shrink: 0; transform: scale(1.15); cursor: pointer; accent-color: var(--gold); }
+  .opt-body p { margin: 0; line-height: 1.5; }
 
-  /* Post-Submit / Locked State Styles */
+  /* Post-Submit / Locked State */
   .q.locked .opt { cursor: default; }
-  .q.locked .opt:hover { background: #fff; border-color: #cbd5e1; }
-  .q.locked .opt.correct { background: #ecfdf5 !important; border-color: #10b981 !important; box-shadow: 0 0 0 1px #10b981; }
-  .q.locked .opt.wrong { background: #fef2f2 !important; border-color: #ef4444 !important; }
+  .q.locked .opt:hover { background: var(--panel2); border-color: var(--line); }
+  html.light .q.locked .opt:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .q.locked .opt.correct { background: rgba(46, 204, 113, 0.16) !important; border-color: var(--green) !important; box-shadow: 0 0 0 1px var(--green); }
+  .q.locked .opt.wrong { background: rgba(255, 90, 95, 0.16) !important; border-color: var(--red) !important; }
 
-  /* Solutions initially hidden */
-  .sol { display: none; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e2e8f0; background: #f8fafc; padding: 16px; border-radius: 8px; }
-  .sol.show { display: block; animation: fadeIn 0.4s ease; }
-  .sol-tag { font-weight: 800; color: #1a73e8; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
-  .sol-body p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: #334155; }
-
-  /* Branding */
-  .credit, .credit-foot { color: #0f172a; font-size: 0.95rem; font-weight: 700; margin: 10px 0 18px; }
-  .credit-foot { text-align: center; margin-top: 30px; }
-  .credit a, .credit-foot a, .q-link a { color: #1a73e8; font-weight: 700; text-decoration: none; }
-  .credit a:hover, .credit-foot a:hover, .q-link a:hover { text-decoration: underline; }
-  .q-link { font-size: 0.8rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
-
-  /* UI Elements */
-  #submit-btn {
-    display: block; width: 100%; max-width: 400px; margin: 30px auto;
-    background: #1a73e8; color: white; border: none; border-radius: 12px;
-    padding: 16px 24px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
-    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); transition: background .2s, transform .1s;
+  /* Solutions */
+  .sol {
+    display: none; margin-top: 16px; padding: 16px;
+    border-top: 1px dashed var(--line);
+    border-left: 4px solid var(--gold);
+    background: rgba(8, 11, 18, 0.55);
+    border-radius: 12px;
   }
-  #submit-btn:hover { background: #1557b0; }
+  html.light .sol { background: #f8fafc; border-top-color: #e2e8f0; }
+  .sol.show { display: block; animation: fadeIn 0.35s ease; }
+  .sol-tag { font-weight: 800; color: var(--gold2); margin-bottom: 8px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.6px; }
+  html.light .sol-tag { color: #b45309; }
+  .sol-body p { margin: 0 0 8px; font-size: 0.94rem; line-height: 1.55; color: #dbe4f0; }
+  html.light .sol-body p { color: #334155; }
+
+  /* Pill CTA Submit Button */
+  #submit-btn {
+    display: block; width: 100%; max-width: 420px; margin: 28px auto;
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #0a0d14; border: none; border-radius: 999px;
+    padding: 15px 24px; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(240, 196, 92, 0.32);
+    transition: filter 0.2s, transform 0.15s; font-family: inherit;
+  }
+  #submit-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
   #submit-btn:active { transform: scale(0.98); }
 
+  /* Result Card */
   #result-box {
-    display: none; background: #fff; border-radius: 12px; padding: 24px;
-    text-align: center; margin: 30px auto; max-width: 500px;
-    border: 3px solid #1a73e8; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: none;
+    background: var(--panel);
+    backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+    border-radius: 22px; padding: 26px;
+    text-align: center; margin: 28px auto; max-width: 500px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
   }
-  .res-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
-  .res-score { font-size: 2.5rem; font-weight: 900; color: #1a73e8; }
-  .res-msg { font-size: 0.9rem; color: #475569; font-weight: 600; margin-top: 10px; }
+  .res-title { font-size: 1.25rem; font-weight: 800; color: var(--gold2); margin-bottom: 8px; }
+  html.light .res-title { color: #b45309; }
+  .res-score { font-size: 2.6rem; font-weight: 900; color: var(--green); }
+  .res-msg { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-top: 10px; }
 
-  /* Custom Confirmation Modal */
-  .modal-backdrop {
-    display: none; position: fixed; inset: 0; z-index: 100;
-    background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-card {
-    background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
-    padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-  }
-  .modal-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
-  .modal-text { font-size: 0.95rem; color: #475569; margin: 0 0 20px; line-height: 1.5; }
-  .modal-actions { display: flex; gap: 10px; justify-content: center; }
-  .modal-btn {
-    flex: 1; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
-    border: none; cursor: pointer; transition: opacity .15s;
-  }
-  .modal-btn.cancel { background: #e2e8f0; color: #334155; }
-  .modal-btn.confirm { background: #1a73e8; color: #fff; }
-  .modal-btn.danger { background: #ef4444; color: #fff; }
+  .rw-modal-bg { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.68); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 16px; }
+  .rw-modal-bg.open { display: flex; }
+  .rw-modal-card { background: var(--panel); backdrop-filter: var(--lg-blur); border: 1px solid var(--line); border-radius: 22px; max-width: 380px; width: 100%; padding: 22px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
+  html.light .rw-modal-card { background: #ffffff; border-color: #e2e8f0; color: #0f172a; }
 
+  @media (max-width: 600px) {
+    .hdr-inner { padding: 9px 12px; gap: 6px; }
+    .rw-brand-sub { display: none; }
+    .rw-brand-title { font-size: 14.5px; }
+    .top-pill { padding: 5px 9px; font-size: 11px; }
+    #reset-btn { padding: 5px 10px; font-size: 11px; }
+  }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-  .watermark { position: fixed; inset: 0; z-index: -1; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.25%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalworld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
+  .watermark { position: fixed; inset: 0; z-index: 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%23f0c45c%22%20fill-opacity%3D%220.07%22%20transform%3D%22rotate(-32%20230%20125)%22%3ERoyalWorld%3C%2Ftext%3E%3C%2Fsvg%3E"); background-repeat: repeat; pointer-events: none; user-select: none; }
 </style>
 </head>
 <body>
 <div class="watermark" aria-hidden="true"></div>
-<div class="wrap">
-  <h1>LECTURE-7 INFLATION &amp; UNEMPLOYMENT — Quiz</h1>
-  <div class="meta">Total Questions: 63</div>
-  <div class="credit"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></div>
-
   <div id="top-bar">
-    <span id="top-status">Questions: 63</span>
-    <button id="reset-btn" type="button">Reset Quiz</button>
+    <div class="hdr-inner">
+      <div class="rw-brand">
+        <button type="button" class="back-btn" id="quizBackBtn" title="Go Back" aria-label="Go Back">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="rw-logo">RW</div>
+        <div>
+          <div class="rw-brand-title">RoyalWorld</div>
+          <div class="rw-brand-sub">Premium Learning</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <button type="button" id="quizThemeBtn" class="icon-pill-btn" title="Dark / Light Mode" aria-label="Toggle Theme"></button>
+        <span class="top-pill" id="top-status">Q: 63</span>
+        <button id="reset-btn" type="button">↻ Reset</button>
+      </div>
+    </div>
+  </div>
+
+<div class="wrap">
+  <div class="hero-header">
+    <h1>LECTURE-7 INFLATION &amp; UNEMPLOYMENT — Quiz</h1>
+    <div class="meta">Total Questions: 63 • Attempt &amp; Submit to View Score &amp; Solutions</div>
+    <div class="credit"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a></div>
   </div>
 
   <div id="quiz-container">
     
         <section class="q" id="q_0" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q1.</span> <p style="orphans:0;widows:0">    <b>According to the Usual    Principal Status approach, which condition identifies a person as    unemployed in India?<br> </b><span style="font-family:'Nirmala UI'"><span>यूज़ुअल    प्रिंसिपल स्टेटस </span></span><b>(Usual    Principal Status) </b><span style="font-family:'Nirmala UI'"><span>उपागम    के अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भारत    में किस परिस्थिति में कोई    व्यक्ति बेरोज़गार कहलाता    है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_0" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Worked for a subsidiary period during the reference year        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संदर्भ    वर्ष के दौरान एक सहायक अवधि    के लिए काम किया</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Sought work for the relatively longer period during the reference    year     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संदर्भ    वर्ष के दौरान अपेक्षाकृत    लंबी अवधि तक काम की तलाश की</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Remained outside the labour force during the reference year        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संदर्भ    वर्ष के दौरान श्रम बल से    बाहर रहे</span></span></p></span></label><label class="opt"><input type="radio" name="opt_0" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Worked for the relatively longer period during the reference year        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संदर्भ    वर्ष के दौरान अपेक्षाकृत    लंबी अवधि तक काम किया</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_1" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q2.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>According to the    Periodic Labour Force Survey (PLFS) Annual Report, which    labour-market issue continued to remain a structural concern in    India despite an improvement in overall employment indicators?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>आवधिक    श्रम बल सर्वेक्षण </span></span><b>(PLFS)    </b><span style="font-family:'Nirmala UI'"><span>की    वार्षिक रिपोर्ट के अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>समग्र    रोज़गार संकेतकों में सुधार    होते हुए भी भारत में श्रम</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>बाज़ार    से संबंधित कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सी    समस्या एक संरचनात्मक चिंता    बनी रही</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_1" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Decline in female labor force participation rate (LFPR)        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>महिला    श्रम बल भागीदारी दर </span></span>(LFPR)    <span style="font-family:'Nirmala UI'"><span>में गिरावट</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Elimination of informal employment from rural labor markets        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ग्रामीण    श्रम बाज़ारों से अनौपचारिक    रोज़गार का उन्मूलन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    High proportion of youth not in employment, education, or training    (NEET)     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>रोज़गार</span></span>,    <span style="font-family:'Nirmala UI'"><span>शिक्षा या    प्रशिक्षण में शामिल न होने    वाले </span></span>(NEET) <span style="font-family:'Nirmala UI'"><span>युवाओं    का उच्च अनुपात</span></span></p></span></label><label class="opt"><input type="radio" name="opt_1" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Total decline of manufacturing sector employment        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>विनिर्माण    क्षेत्र के रोज़गार में कुल    गिरावट</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_2" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q3.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    terms is commonly used to describe cyclical unemployment?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>चक्रीय    बेरोजगारी का वर्णन करने के    लिए सामान्यतः निम्नलिखित    में से किस शब्द का प्रयोग    किया जाता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_2" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Frictional Unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>घर्षणात्मक    बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Demand-deficient Unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मांग</span></span>-<span style="font-family:'Nirmala UI'"><span>अभाव    जनित बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Structural Unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संरचनात्मक    बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_2" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seasonal Unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौसमी    बेरोजगारी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_3" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q4.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>During a period of high    inflation, which policy combination is most likely to protect    vulnerable households while supporting price stability in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>उच्च    मुद्रास्फीति की अवधि के    दौरान</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भारत    में कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    नीति संयोजन कमजोर परिवारों    की रक्षा करने के साथ</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>साथ    मूल्य स्थिरता का समर्थन    करने की सबसे अधिक संभावना    रखता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_3" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Raising agricultural support prices for farmers        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>किसानों    के लिए कृषि समर्थन मूल्य    बढ़ाना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Implementing targeted cash transfers alongside fiscal discipline        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राजकोषीय    अनुशासन के साथ लक्षित नकद    अंतरण लागू करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Increasing public sector wages along with broad tax reductions        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>व्यापक    कर कटौती के साथ सार्वजनिक    क्षेत्र के वेतन बढ़ाना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_3" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Expanding public sector employment through higher government    borrowing     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अधिक    सरकारी उधारी के माध्यम से    सार्वजनिक क्षेत्र के रोजगार    का विस्तार करना</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_4" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q5.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    situations is an example of cyclical unemployment in the Indian    economy?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सी    स्थिति भारतीय अर्थव्यवस्था    में चक्रीय बेरोज़गारी का    उदाहरण है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_4" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Graduates seeking first employment after college        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>स्नातक    जो कॉलेज के बाद पहली नौकरी    की तलाश में हैं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Farm laborers out of work after harvest     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>फसल    कटाई के बाद बेरोज़गार हुए    कृषि मज़दूर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Workers unable to find jobs due to skill mismatch        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कौशल    बेमेल के कारण नौकरी न पा    सकने वाले श्रमिक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_4" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Workers lose jobs during a period of economic slowdown        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आर्थिक    मंदी के दौरान नौकरी खोने    वाले श्रमिक</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_5" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q6.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which characteristic of    informal employment in India contributes the most to the economic    vulnerability of workers?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में अनौपचारिक रोजगार का    कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    अभिलक्षण</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>श्रमिकों    की आर्थिक सुभेद्यता </span></span><b>(economic    vulnerability) </b><span style="font-family:'Nirmala UI'"><span>में    सर्वाधिक योगदान करती है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_5" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seasonal migration     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौसमी    प्रवास</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Low rural demand     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कम    ग्रामीण मांग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Flexible working hours     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>काम    के लचीले घंटे</span></span></p></span></label><label class="opt"><input type="radio" name="opt_5" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Limited access to social security mechanisms        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सामाजिक    सुरक्षा तंत्रों तक सीमित    पहुंच</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_6" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q7.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>If a Universal Basic    Income (UBI) were introduced in India, which outcome is consistent    with its likely impact on structural unemployment, given the    country's existing labour market characteristics?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि    भारत में यूनिवर्सल बेसिक    इनकम </span></span><b>(Universal    Basic Income - UBI) </b><span style="font-family:'Nirmala UI'"><span>लागू    की जाती है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>तो    देश के श्रम बाजार की मौजूदा    विशेषताओं को देखते हुए निम्न    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    परिणाम</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>संरचनात्मक    बेरोजगारी पर इसके संभावित    प्रभाव के साथ सुसंगत होगा</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_6" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It would primarily reduce structural unemployment by replacing the    need for skill development programmes.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यह    मुख्यतः कौशल विकास कार्यक्रमों    की आवश्यकता को प्रतिस्थापित    करके संरचनात्मक बेरोजगारी    को कम करेगा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It would improve income security but would not directly address    skill mismatches or underemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यह    आय सुरक्षा में सुधार करेगा    लेकिन कौशल विसंगतियों या    अल्प रोजगार को प्रत्यक्ष    रूप से संबोधित नहीं करेगा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It would automatically increase labour productivity across all    sectors by encouraging workforce participation.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यह    स्वचालित रूप से कार्यबल    सहभागिता को प्रोत्साहित    करके सभी क्षेत्रों में श्रम    उत्पादकता में वृद्धि करेगा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_6" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It would substantially reduce structural unemployment by    eliminating skill mismatches.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यह    कौशल विसंगतियों को समाप्त    करके संरचनात्मक बेरोजगारी    को काफी हद तक कम कर देगा</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_7" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q8.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The objective of price    control policies was:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मूल्य    नियंत्रण नीतियों का उद्देश्य    क्या था</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_7" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Prevent inflation     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मुद्रास्फीति    को रोकना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Reduce imports     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आयात    को कम करना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Encourage exports     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>निर्यात    को बढ़ावा देना</span></span></p></span></label><label class="opt"><input type="radio" name="opt_7" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Increase profits     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मुनाफ़ा    बढ़ाना</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_8" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q9.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Inflation refers to:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मुद्रास्फीति    से तात्पर्य है</span></span><b>:</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_8" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Increase in general price level     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सामान्य    मूल्य स्तर में वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Increase in employment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>रोजगार    में वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Decrease in money supply     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मुद्रा    आपूर्ति में कमी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_8" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Decrease in general price level     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सामान्य    मूल्य स्तर में गिरावट</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_9" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q10.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The high percentage of    cultivators in rural India signifies which structural problem?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>ग्रामीण    भारत में कृषकों का उच्च    प्रतिशत किस संरचनात्मक    समस्या को दर्शाता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_9" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Disguised unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रच्छन्न    बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Educational backwardness     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>शैक्षिक    पिछड़ापन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Urban migration     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>शहरी    प्रवास</span></span></p></span></label><label class="opt"><input type="radio" name="opt_9" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Higher wages     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उच्च    मजदूरी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_10" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q11.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    best captures the structural reasons behind the phenomenon of    'jobless growth' in India, particularly in the post-1991 reform    period?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    कथन भारत में </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>रोजगारविहीन    विकास</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>की    संरचनात्मक वजहों को विशेष    रूप से </span></span><b>1991    </b><span style="font-family:'Nirmala UI'"><span>के    सुधारों के बाद की अवधि में    सर्वोत्तम ढंग से स्पष्ट    करता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_10" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Excessive investment in agriculture and primary sector    productivity     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अत्यधिक    निवेश कृषि और प्राथमिक    क्षेत्र की उत्पादकता में</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    High population growth rate exceeding labor force demand        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जनसंख्या    वृद्धि दर ने श्रम शक्ति की    मांग को पीछे छोड़ दिया।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A growth model led by capital-intensive and service sectors with    limited employment elasticity     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>पूंजी</span></span>-<span style="font-family:'Nirmala UI'"><span>प्रधान    </span></span>(capital-intensive) <span style="font-family:'Nirmala UI'"><span>और    सेवा क्षेत्रों द्वारा    संचालित विकास मॉडल</span></span>,    <span style="font-family:'Nirmala UI'"><span>जिसकी रोजगार    लचीलता </span></span>(employment elasticity) <span style="font-family:'Nirmala UI'"><span>सीमित    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_10" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Deliberate government policy to curb rural employment in favor of    urbanization     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ग्रामीण    रोजगार को नियंत्रित करने    की एक जानबूझकर सरकारी नीति</span></span>,    <span style="font-family:'Nirmala UI'"><span>जो शहरीकरण    को प्राथमिकता देती है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_11" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q12.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    statements best explains the concept of "shrinkflation"    in the context of consumer markets and its macroeconomic    implications in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    कथन उपभोक्ता बाजारों की    पृष्ठभूमि में </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>श्रिंकफ्लेशन</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>की    अवधारणा और भारत में इसके    व्यापक आर्थिक प्रभावों को    सर्वोत्तम रूप से स्पष्ट    करता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_11" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Shrinkflation refers to a deliberate strategy where producers    reduce the price of goods while keeping their quality and quantity    constant, primarily to gain competitive advantage during    deflationary periods.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>श्रिंकफ्लेशन    एक रणनीतिक प्रक्रिया है    जिसमें उत्पादक मूल्य को    घटाते हैं जबकि गुणवत्ता और    मात्रा को अपरिवर्तित रखते    हैं</span></span>, <span style="font-family:'Nirmala UI'"><span>जिससे    विशेष रूप से मुद्रास्फीति    की कमी </span></span>(<span style="font-family:'Nirmala UI'"><span>डिफ्लेशन</span></span>)    <span style="font-family:'Nirmala UI'"><span>के समय    प्रतिस्पर्धात्मक लाभ प्राप्त    किया जाता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Shrinkflation denotes a phenomenon where producers reduce the size    or quantity of a product while maintaining its price, often to    cope with rising input costs, which may distort inflation    measurements and consumer welfare assessments.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>श्रिंकफ्लेशन    वह स्थिति है जब उत्पादक कीमत    समान रखते हुए वस्तु का आकार    या मात्रा घटा देते हैं</span></span>;    <span style="font-family:'Nirmala UI'"><span>इससे उपभोक्ता    कल्याण और मुद्रास्फीति की    माप प्रभावित हो सकती है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Shrinkflation is a temporary monetary tool used by central banks    to shrink currency supply in response to hyperinflation, generally    accompanied by contractionary fiscal policies.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>श्रिंकफ्लेशन    </span></span>(Shrinkflation) <span style="font-family:'Nirmala UI'"><span>केंद्रीय    बैंकों द्वारा मुद्रा आपूर्ति    को संकुचित करने हेतु अस्थायी    मौद्रिक उपकरण है</span></span>, <span style="font-family:'Nirmala UI'"><span>जिसे    प्रायः संकुचनात्मक राजकोषीय    नीतियों के साथ लागू किया    जाता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_11" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Shrinkflation describes a scenario in which shrinking foreign    exchange reserves lead to inflation in essential goods due to    higher import prices.     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>श्रिंकफ्लेशन    उस स्थिति का वर्णन करता है    जब विदेशी मुद्रा भंडार में    गिरावट के कारण आवश्यक वस्तुओं    में मुद्रास्फीति बढ़ जाती    है क्योंकि आयात लागत अधिक    हो जाती है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_12" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q13.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>According to PLFS, a    person is considered unemployed if he/she does not even work for    ________.</b></p>    <p style="orphans:0;widows:0"><b>PLFS    </b><span style="font-family:'Nirmala UI'"><span>के    अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>एक    व्यक्ति बेरोजगार माना जाता    है यदि वह </span></span><b>________    </b><span style="font-family:'Nirmala UI'"><span>के    लिए भी काम नहीं करता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_12" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    24 hours on any day during the week     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सप्ताह    के दौरान किसी भी दिन </span></span>24    <span style="font-family:'Nirmala UI'"><span>घंटे</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    1 hour on any day during the week     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सप्ताह    के दौरान किसी भी दिन </span></span>1    <span style="font-family:'Nirmala UI'"><span>घंटा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    10 hours on any day during the week     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सप्ताह    के दौरान किसी भी दिन </span></span>10    <span style="font-family:'Nirmala UI'"><span>घंटे</span></span></p></span></label><label class="opt"><input type="radio" name="opt_12" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    5 hours on any day during the week     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सप्ताह    के दौरान किसी भी दिन </span></span>5    <span style="font-family:'Nirmala UI'"><span>घंटे</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_13" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q14.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>________ unemployment    refers to the time lag between jobs when an individual is    searching for a new job or is switching between jobs.</b></p>    <p style="orphans:0;widows:0"><b>________    </b><span style="font-family:'Nirmala UI'"><span>बेरोजगारी    नौकरियों के बीच समय अंतराल    को संदर्भित करती है जब कोई    व्यक्ति नई नौकरी की तलाश    कर रहा होता है या नौकरी बदल    रहा होता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_13" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seasonal     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौसमी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Technological     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तकनीकी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Frictional     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>घर्षण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_13" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Structural     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संरचनात्मक</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_14" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q15.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    types of unemployment arises from a mismatch between the jobs    available in the market and the skills of the available workers in    the market?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सी बेरोजगारी का    प्रकार बाजार में उपलब्ध    नौकरियों और बाजार में उपलब्ध    श्रमिकों के कौशल के बीच    बेमेल से उत्पन्न होता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_14" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Frictional     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>घर्षणात्मक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Disguised     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रच्छन्न</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Structural     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संरचनात्मक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_14" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seasonal     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौसमी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_15" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q16.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Consider the following    statements and select the correct option:</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>i.    Marginal Worker is a person who works for less than 183 days (or    six months) in a year.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>ii.    Main Worker is a person who works for atleast 300 days (or ten    months) in a year. </b>    </p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    कथनों पर विचार करें और सही    विकल्प चुनिए</span></span><b>:</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>i.    </b><span style="font-family:'Nirmala UI'"><span>सीमांत    श्रमिक वह व्यक्ति होता है    जो एक वर्ष में </span></span><b>183    </b><span style="font-family:'Nirmala UI'"><span>दिनों    </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>या    छह महीनों</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>से    कम समय तक काम करता है।</span></span></p>    <p style="orphans:0;widows:0"><b>ii.    </b><span style="font-family:'Nirmala UI'"><span>मुख्य    श्रमिक वह व्यक्ति होता है    जो एक वर्ष में कम से कम </span></span><b>300    </b><span style="font-family:'Nirmala UI'"><span>दिनों    </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>या    दस महीनों</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>तक    काम करता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_15" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both i and ii are correct.     </p>    <p style="orphans:0;widows:0"> i    <span style="font-family:'Nirmala UI'"><span>और </span></span>ii    <span style="font-family:'Nirmala UI'"><span>दोनों सही    हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only i is correct.      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>i <span style="font-family:'Nirmala UI'"><span>सही    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both i and ii are incorrect.      </p>    <p style="orphans:0;widows:0"> i    <span style="font-family:'Nirmala UI'"><span>और </span></span>ii    <span style="font-family:'Nirmala UI'"><span>दोनों गलत    हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_15" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only ii is correct.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>ii <span style="font-family:'Nirmala UI'"><span>सही    है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_16" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q17.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which index is used to    measure headline inflation in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में हेडलाइन मुद्रास्फीति    को मापने के लिए किस सूचकांक    का उपयोग किया जाता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_16" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Consumer Price Index Combined     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उपभोक्ता    मूल्य सूचकांक संयुक्त    </span></span>(<span style="font-family:'Nirmala UI'"><span>कंबाइंड</span></span>)</p></span></label><label class="opt"><input type="radio" name="opt_16" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Gross Domestic Product Deflator     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सकल    घरेलू उत्पाद अवस्फीतिकारक    </span></span>(<span style="font-family:'Nirmala UI'"><span>जीडीपी    डिफ्लेटर</span></span>)</p></span></label><label class="opt"><input type="radio" name="opt_16" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Index of Industrial Production     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>औद्योगिक    उत्पादन सूचकांक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_16" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Wholesale Price Index     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>थोक    मूल्य सूचकांक</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_17" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q18.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Disguised unemployment    is generally found in:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>प्रच्छन्न    बेरोजगारी आमतौर पर किस    क्षेत्र में पाई जाती है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_17" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Agricultural sector     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कृषि    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    IT sector     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आईटी    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Industrial sector     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>औद्योगिक    क्षेत्र</span></span></p></span></label><label class="opt"><input type="radio" name="opt_17" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Service sector     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सेवा    क्षेत्र</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_18" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q19.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Main Worker in India is    a person who works for at least ____ days in a year.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में मुख्य कार्यकर्ता वह    व्यक्ति होता है जो एक वर्ष    में कम से कम </span></span><b>____    </b><span style="font-family:'Nirmala UI'"><span>दिनों    तक काम करता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_18" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    83</p></span></label><label class="opt"><input type="radio" name="opt_18" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    90</p></span></label><label class="opt"><input type="radio" name="opt_18" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    100</p></span></label><label class="opt"><input type="radio" name="opt_18" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0">    183</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_19" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q20.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    best describes ‘disguised unemployment’ in the Indian context?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>भारतीय    संदर्भ में ‘प्रच्छन्न    बेरोजगारी </span></span><b>(disguised    unemployment)’ </b><span style="font-family:'Nirmala UI'"><span>का    सर्वोत्तम रूप से वर्णन करता    है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_19" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Workers are temporarily unemployed during economic slowdown.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आर्थिक    मंदी के दौरान श्रमिक अस्थायी    रूप से बेरोजगार हो जाते हैं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Workers shift from one job to another frequently.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>श्रमिक    प्रायः एक जॉब से दूसरी जॉब    पर शिफ्ट हो जाते हैं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    More people are employed than actually needed, with marginal    productivity being zero.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वास्तविक    आवश्यकता से अधिक व्यक्ति    कार्यरत हैं</span></span>, <span style="font-family:'Nirmala UI'"><span>सीमांत    उत्पादकता शून्य है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_19" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Workers are not willing to work.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>श्रमिक    कार्य करने के इच्छुक नहीं    हैं</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_20" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q21.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which type of    unemployment is caused by a decline in aggregate demand during    economic downturns?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>आर्थिक    मंदी के दौरान समग्र मांग    में गिरावट के कारण किस प्रकार    की बेरोजगारी उत्पन्न होती    है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_20" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seasonal     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौसमी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Structural     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संरचनात्मक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Cyclical     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चक्रीय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_20" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Voluntary     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ऐच्छिक</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_21" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q22.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is an example of structural unemployment?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    संरचनात्मक बेरोजगारी का    उदाहरण है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_21" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A worker loses their job due to seasonal fluctuations in tourism        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पर्यटन    में मौसमी उतार</span></span>-<span style="font-family:'Nirmala UI'"><span>चढ़ाव    के कारण एक श्रमिक अपनी नौकरी    खो देता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A person quits a job to pursue higher education        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>एक    व्यक्ति उच्च शिक्षा प्राप्त    करने के लिए अपनी नौकरी छोड़    देता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A worker is laid off during a temporary dip in demand        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मांग    में अस्थायी कमी के दौरान    एक श्रमिक की छंटनी कर दी    जाती है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_21" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A textile worker loses the job due to industry automation        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उद्योग    के स्वचालन के कारण एक कपड़ा    श्रमिक अपनी नौकरी खो देता    है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_22" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q23.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In the short-run    Phillips Curve: </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अल्पावधि    फिलिप्स वन में</span></span><b>:</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_22" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Inflation and unemployment are negatively related.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मुद्रास्फीति    और बेरोजगारी नकारात्मक रूप    से संबंधित हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Trade-off exists only in the long run.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ट्रेड</span></span>-<span style="font-family:'Nirmala UI'"><span>ऑफ    केवल दीर्घकाल में ही संभव    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Inflation and unemployment are positively related.        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मुद्रास्फीति    और बेरोजगारी सका सकारात्मक    रूप से संबंधित है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_22" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    No relation exists.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कोई    संबंध मौजूद नहीं है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_23" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q24.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What does the term    'frictional unemployment' refer to in economics?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अर्थशास्त्र    में </span></span><b>'</b><span style="font-family:'Nirmala UI'"><span>घर्षणात्मक    बेरोजगारी</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>शब्द    किसे संदर्भित करता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_23" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Unemployment due to seasons     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौसम    के कारण बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Unemployment due to a recession     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मंदी    के कारण बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Temporary unemployment as a person moves from one job to another        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जब    कोई व्यक्ति एक नौकरी से    दूसरी नौकरी में जाता है तो    उसे अस्थायी बेरोजगारी होती    है</span></span></p></span></label><label class="opt"><input type="radio" name="opt_23" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Permanent unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>स्थायी    बेरोजगारी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_24" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q25.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What does 'CPI' (a    measure of inflation) stand for?</b></p>    <p style="orphans:0;widows:0"><b>CPI    (</b><span style="font-family:'Nirmala UI'"><span>मुद्रास्फीति    का एक माप</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>का    पूरा नाम क्या है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_24" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Consumer Price Index     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उपभोक्ता    मूल्य सूचकांक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Corporate Price Index     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कॉर्पोरेट    मूल्य सूचकांक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Capital Payment Index     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पूंजी    भुगतान सूचकांक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_24" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Credit Price Index     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>क्रेडिट    मूल्य सूचकांक</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_25" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q26.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Unemployment that occurs    due to the regular seasonal changes in a year is called?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>एक    वर्ष में नियमित मौसमी    परिवर्तनों के कारण होने    वाली बेरोजगारी क्या कहलाती    है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_25" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Frictional Unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>घर्षणात्मक    बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Structural Unemployment        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संरचनात्मक    बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seasonal Unemployment        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौसमी    बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_25" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Cyclical Unemployment        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चक्रीय    बेरोजगारी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_26" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q27.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A situation with a very    high rate of inflation, where money loses its value very quickly,    is called?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मुद्रास्फीति    की बहुत उच्च दर वाली स्थिति</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जहाँ    पैसा बहुत तेजी से अपना मूल्य    खो देता है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>क्या    कहलाती है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_26" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Deflation     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मुद्रास्फीति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Disinflation     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>मुद्रास्फीति    में कमी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Stagflation     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मंदीमूलक    मुद्रास्फीति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_26" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Hyperinflation     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अतिशय    मुद्रास्फीति</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_27" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q28.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What does the term    'Jobless Growth', a criticism of the reforms, mean?</b></p>    <p style="orphans:0;widows:0"><b>'</b><span style="font-family:'Nirmala UI'"><span>जॉबलेस    ग्रोथ</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>शब्द</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जो    सुधारों की एक आलोचना है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>का    क्या अर्थ है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_27" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The economy grew, but not enough new jobs were created        </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अर्थव्यवस्था    बढ़ी</span></span>, <span style="font-family:'Nirmala UI'"><span>लेकिन    नई नौकरियाँ नहीं बनीं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    People stopped working     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लोगों    ने काम करना बंद कर दिया</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    All jobs moved to other countries     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सभी    नौकरियाँ दूसरे देशों में    चली</span></span></p></span></label><label class="opt"><input type="radio" name="opt_27" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only government jobs were created     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    सरकारी नौकरियाँ बनाई गई</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_28" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q29.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In economics,    'Stagflation' refers to a difficult economic situation    characterized by?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>अर्थशास्त्र    में</span></span><b>,    '</b><span style="font-family:'Nirmala UI'"><span>मुद्रास्फीतिजनित    मंदी</span></span><b>'    </b><span style="font-family:'Nirmala UI'"><span>एक    कठिन आर्थिक स्थिति को संदर्भित    करती है जिसकी विशेषता क्या    होती है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_28" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    High Growth and Low Inflation     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उच्च    विकास और कम मुद्रास्फीति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Low Growth and Low Inflation     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कम    वृद्धि और कम मुद्रास्फीति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    High Inflation and High Unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उच्च    मुद्रास्फीति और उच्च बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_28" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    High Growth and Deflation     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उच्च    वृद्धि और अपस्फीति</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_29" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q30.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>A fall in aggregate    demand can lead to which economic condition?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>समग्र    मांग में गिरावट किस आर्थिक    स्थिति को जन्म दे सकती है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_29" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Hyperinflation     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अतिस्फीति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Deflationary gap     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अपस्फीतिकारी    अंतर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Full employment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पूर्ण    रोजगार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_29" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Economic boom     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आर्थिक    उछाल</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_30" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q31.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What does 'WPI' (another    measure of inflation) stand for?</b></p>    <p style="orphans:0;widows:0"><b>'WPI'    (</b><span style="font-family:'Nirmala UI'"><span>मुद्रास्फीति    का एक अन्य माप</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>का    पूरा नाम क्या है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_30" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Wholesale Price Index     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>थोक    मूल्य सूचकांक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Workers Payment Index     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>श्रमिक    भुगतान सूचकांक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    World Price Index     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>विश्व    कीमत सूचकांक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_30" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Wage Price Index     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मजदूरी    मूल्य सूचकांक</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_31" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q32.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What is the concept of    the "Paradox of Thrift"?</b></p>    <p style="orphans:0;widows:0"><b>"</b><span style="font-family:'Nirmala UI'"><span>पैराडॉक्स    ऑफ थ्रिफ्ट</span></span><b>"    </b><span style="font-family:'Nirmala UI'"><span>की    अवधारणा क्या है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_31" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Savings and investment are always equal     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बचत    और निवेश हमेशा बराबर होते    हैं।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Savings reduce consumption but increase Gross Domestic Product.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बचत    से उपभोग कम होता है लेकिन    सकल घरेलू उत्पाद बढ़ता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    High savings always lead to high investment.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उच्च    बचत सदैव उच्च निवेश की ओर    ले जाती है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_31" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Increased savings during a recession deepens the recession.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मंदी    के दौरान बचत में वृद्धि से    मंदी और गहरी हो जाती है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_32" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q33.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>As per the Keynesian    framework, unemployment can exist due to:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>कीनेसियन    ढांचे के अनुसार</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>बेरोजगारी    निम्नलिखित कारणों से मौजूद    हो सकती है</span></span><b>:</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_32" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Insufficient aggregate demand     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अपर्याप्त    समग्र मांग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Rigid prices     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कठोर    कीमतें</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Flexible wages     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लचीला    वेतन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_32" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Excessive supply of labour     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>श्रम    की अत्यधिक आपूर्ति</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_33" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q34.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What term describes a    situation in which a person is employed but not in the desired    capacity, in terms of compensation, hours, or skill level?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>वह    शब्द क्या है जो ऐसी स्थिति    का वर्णन करता है जिसमें कोई    व्यक्ति नियोजित होता है    लेकिन वांछित क्षमता में    नहीं</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>मुआवजे</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>घंटों    या कौशल स्तर के संदर्भ में</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_33" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Part-time employment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अंशकालिक    रोजगार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Underemployment     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>अल्प</span></span>-<span style="font-family:'Nirmala UI'"><span>रोजगार    </span></span>(Underemployment)</p></span></label><label class="opt"><input type="radio" name="opt_33" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Involuntary employment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनिवार्य    रोजगार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_33" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Low wage employment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कम    वेतन वाला रोजगार</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_34" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q35.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which measurement method    includes all those who are found unemployed in the reference year    and reflects chronic unemployment?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    माप पद्धति में उन सभी को    शामिल किया जाता है जो संदर्भ    वर्ष में बेरोजगार पाए जाते    हैं और जो दीर्घकालिक बेरोजगारी    को दर्शाते हैं</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_34" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Usual Subsidiary Status Unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सामान्य    सहायक स्थिति बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Current Weekly Status Unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वर्तमान    साप्ताहिक स्थिति बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Current Daily Status Unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वर्तमान    दैनिक स्थिति बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_34" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Usual Principal Status Unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सामान्य    प्रमुख स्थिति बेरोजगारी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_35" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q36.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is an example of a macroeconomic indicator?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    एक समष्टि आर्थिक संकेतक    </span></span><b>(Macroeconomic    Indicator) </b><span style="font-family:'Nirmala UI'"><span>का    उदाहरण है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_35" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Price of a specific product     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>किसी    विशेष उत्पाद का मूल्य</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    National unemployment rate     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    बेरोज़गारी दर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Demand for a particular brand     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>किसी    ब्रांड की मांग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_35" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Cost of production for a company     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>किसी    कंपनी की उत्पादन लागत</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_36" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q37.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Unemployment reflects    the inability of the economy to provide jobs to those willing to    work. Which organisation conducts the Periodic Labour Force Survey    (PLFS) in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>बेरोजगारी    अर्थव्यवस्था की उन लोगों    को नौकरी प्रदान करने में    असमर्थता को दर्शाती है जो    काम करने के इच्छुक हैं। भारत    में आवधिक श्रम बल सर्वेक्षण    </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>पीएलएफएस</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>कौन    सा संगठन आयोजित करता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_36" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Ministry of Labour and Employment      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>श्रम    और रोजगार मंत्रालय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    RBI (Reserve Bank of India)     </p>    <p style="orphans:0;widows:0"> RBI    (<span style="font-family:'Nirmala UI'"><span>भारतीय    रिजर्व बैंक</span></span>)</p></span></label><label class="opt"><input type="radio" name="opt_36" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    NITI Aayog     </p>    <p style="orphans:0;widows:0"> NITI    <span style="font-family:'Nirmala UI'"><span>आयोग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_36" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    NSO (National Statistical Office)     </p>    <p style="orphans:0;widows:0"> NSO    (<span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    सांख्यिकी कार्यालय</span></span>)</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_37" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q38.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Who is considered    unemployed under the Usual Status (US) measure?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>सामान्य    स्थिति </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>यूएस</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>माप    के तहत किसे बेरोजगार माना    जाता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_37" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Someone working only one day a week      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कोई    व्यक्ति जो सप्ताह में केवल    एक दिन काम करता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Someone retired from work     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कोई    व्यक्ति जो काम से सेवानिवृत्त    हो गया है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Someone not working but seeking work over a long period         </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कोई    व्यक्ति जो काम नहीं कर रहा    है लेकिन लंबे समय से काम की    तलाश में है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_37" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Someone working part-time     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>कोई    व्यक्ति जो अंशकालिक काम कर    रहा है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_38" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q39.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    was a major drawback of the Indian economy at the time of    independence? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>स्वतंत्रता    के समय भारतीय अर्थव्यवस्था    की एक प्रमुख कमी निम्नलिखित    में से क्या थी</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_38" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Self-sufficiency in food grains     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>खाद्यान्न    में आत्मनिर्भरता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    High unemployment and poverty     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उच्च    बेरोजगारी और गरीबी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Strong infrastructure     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मजबूत    बुनियादी ढांचा</span></span></p></span></label><label class="opt"><input type="radio" name="opt_38" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    High industrial output     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उच्च    औद्योगिक उत्पादन</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_39" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q40.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    statements is CORRECT?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    कथनों में से कौन सा सही है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_39" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The process of moving from casual wageworker to self-employment    and regular salaried employment is known as casualisation of    workforce.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनियमित    दिहाड़ी कर्मचारी से स्वरोजगार    और नियमित वैतनिक रोजगार    में जाने की प्रक्रिया को    कार्यबल के अनियतीकरण के    रूप में जाना जाता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The process of moving from self-employment and regular salaried    employment to casual wageworker is known as casualisation of    workforce.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>स्व</span></span>-<span style="font-family:'Nirmala UI'"><span>रोजगार    और नियमित वैतनिक रोजगार से    अनियमित दिहाड़ी कर्मचारी    की ओर जाने की प्रक्रिया को    कार्यबल के अनियतीकरण के    रूप में जाना जाता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The process of remaining in regular salaried employment and    self-employment is known as casualisation of workforce.        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नियमित    वैतनिक रोजगार और स्वरोजगार    में बने रहने की प्रक्रिया    को कार्यबल के अनियतीकरण के    रूप में जाना जाता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_39" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    The process of moving from self-employment and casual wageworker    to regular salaried employment is known as casualisation of    workforce.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>स्व</span></span>-<span style="font-family:'Nirmala UI'"><span>रोजगार    और अनियमित दिहाड़ी कर्मचारी    से नियमित वैतनिक रोजगार    में जाने की प्रक्रिया को    कार्यबल के अनियतीकरण के    रूप में जाना जाता है। </span></span>    </p></span></label></div>
           
         </section>
 
         <section class="q" id="q_40" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q41.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The term "Current    Weekly Status" in India is related to which of the following?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में </span></span><b>"</b><span style="font-family:'Nirmala UI'"><span>वर्तमान    साप्ताहिक स्थिति</span></span><b>"    (</b><span style="font-family:'Nirmala UI'"><span>करंट    वीकली स्टेटस</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>शब्द    निम्नलिखित में से किससे    संबंधित है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_40" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Employment and unemployment status     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>रोजगार    और बेरोजगारी की स्थिति</span></span></p></span></label><label class="opt"><input type="radio" name="opt_40" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Weekly rainfall measurement     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>साप्ताहिक    वर्षा माप</span></span></p></span></label><label class="opt"><input type="radio" name="opt_40" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    National nutrition survey     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    पोषण सर्वेक्षण</span></span></p></span></label><label class="opt"><input type="radio" name="opt_40" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Parliamentary attendance reports     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संसदीय    उपस्थिति रिपोर्ट</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_41" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q42.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Why prices rise when the    government increases spending or cuts taxes?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>जब    सरकार खर्च बढ़ाती है या करों    में कटौती करती है तो कीमतें    क्यों बढ़ जाती हैं</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_41" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Firm not be able to produce higher quantities that are being    demanded at ongoing prices.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>फर्म    मौजूदा कीमतों पर मांग से    अधिक मात्रा में उत्पादन    करने में सक्षम नहीं होती    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Aggregate demand falls rapidly     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>समग्र    मांग में तेजी से गिरावट आती    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Wage increases unprecedently.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वेतन    में अभूतपूर्व वृद्धि होती    है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_41" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Firm exports their produces to the foreign destinations        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>फर्म    अपने उत्पादों को विदेशी    गंतव्यों तक निर्यात करती    है।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_42" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q43.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Suppose a person has    four acres of land in India, and he actually needs only two    workers and himself to carry out various operations on his farm in    a year, but if he employs five workers and his family members such    as his wife and children”, this situation known as ____________.    </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मान    लीजिए कि भारत में एक व्यक्ति    के पास चार एकड़ भूमि है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>और    उसे अपने खेत में एक वर्ष में    विभिन्न कार्यों को करने के    लिए वास्तव में केवल दो    कामगारों और खुद की आवश्यकता    है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>लेकिन    अगर वह पाँच कामगारों और अपने    परिवार के सदस्यों जैसे उसकी    पत्नी और बच्चों को काम पर    रखता है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>तो    इस स्थिति को </span></span><b>____________    </b><span style="font-family:'Nirmala UI'"><span>के    रूप में जाना जाता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_42" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Transitional Unemployment      </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संक्रमणकालीन    बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Open Unemployment      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रकाश    में बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seasonal Unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौसमी    बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_42" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Disguised Unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रच्छन्न    बेरोजगारी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_43" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q44.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What is the primary    factor contributing to structural unemployment in India? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में संरचनात्मक बेरोजगारी    में योगदान करने वाला प्राथमिक    कारक क्या है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_43" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Lack of education      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>शिक्षा    की कमी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seasonal variations     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौसमी    बदलाव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Unavailability of jobs      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नौकरियों    की अनुपलब्धता</span></span></p></span></label><label class="opt"><input type="radio" name="opt_43" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Technological advancements     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तकनीकी    प्रगति</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_44" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q45.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>What does the government    do in a contractionary fiscal policy for lowering inflation?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>महंगाई    कम करने के लिए सरकार एक    अनुबंधित राजकोषीय नीति में    क्या करती है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_44" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Reduce the quantum of money by decreasing taxes and increasing    spending     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>करों    को कम करने और खर्च बढ़ाने    से धन की मात्रा कम करें</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Increase the quantum of money by raising taxes and reducing    spending     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>करों    को बढ़ाकर और खर्च कम करके    धन की मात्रा बढ़ाएं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Increase the quantum of money by decreasing taxes and increasing    spending     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>करों    को कम करने और खर्च बढ़ाने    से धन की मात्रा बढ़ाएं</span></span></p></span></label><label class="opt"><input type="radio" name="opt_44" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Reduce the quantum of money by raising taxes and reducing spending        </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>करों    को बढ़ाकर और खर्च कम करके    धन की मात्रा कम करें</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_45" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q46.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>The rise in unemployment    in India due to the 2008 financial crisis was an example of:</b></p>    <p style="orphans:0;widows:0"><b>2008    </b><span style="font-family:'Nirmala UI'"><span>के    वित्तीय संकट के कारण भारत    में बेरोजगारी में वृद्धि    निम्न का एक उदाहरण था</span></span><b>:</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_45" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    involuntary unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अनैच्छिक    बेरोजगारी </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_45" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    seasonal unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौसमी    बेरोजगारी </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_45" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    cyclical unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चक्रीय    बेरोजगारी </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_45" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    structural unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संरचनात्मक    बेरोजगारी </span></span>    </p></span></label></div>
           
         </section>
 
         <section class="q" id="q_46" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q47.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>In India, documented by    a study, in which level of education is the majority of the    population unemployed?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>एक    अध्ययन द्वारा प्रलेखित</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>किस    शिक्षा स्तर पर अधिकांश आबादी    बेरोजगार है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_46" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Primary school     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्राथमिक    विद्यालय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_46" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Graduate and post-graduate     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>स्नातक    और स्नातकोत्तर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_46" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Middle school     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मध्य    विद्यालय</span></span></p></span></label><label class="opt"><input type="radio" name="opt_46" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Matriculates     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मैट्रिक    पास</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_47" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q48.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    profession is a type of seasonal unemployment?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन सा पेशा मौसमी    बेरोजगारी का एक प्रकार है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_47" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Doctors     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चिकित्सक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Information Technology professional      </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सूचना    प्रौद्योगिकी पेशेवर</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Accountants     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>लेखाकार</span></span></p></span></label><label class="opt"><input type="radio" name="opt_47" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Farmer     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>किसान</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_48" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q49.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which among the    following type of unemployment is also known as the real wage    unemployment?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से किस प्रकार की बेरोजगारी    को वास्तविक मजदूरी बेरोजगारी    के रूप में भी जाना जाता है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_48" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    classical     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>पारंपरिक    </span></span>    </p></span></label><label class="opt"><input type="radio" name="opt_48" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    seasonal     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौसमी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    structural     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संरचनात्मक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_48" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    frictional     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>संघर्षात्मक    </span></span>    </p></span></label></div>
           
         </section>
 
         <section class="q" id="q_49" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q50.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Formula to find    unemployment rate is ________.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>बेरोजगारी    दर ज्ञात करने का सूत्र    </span></span><b>________    </b><span style="font-family:'Nirmala UI'"><span>है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_49" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    (Employed workers/Total labour force) × 100        </p>    <p style="orphans:0;widows:0"> (<span style="font-family:'Nirmala UI'"><span>रोज़गार    श्रमिक</span></span>/<span style="font-family:'Nirmala UI'"><span>कुल    श्रम बल</span></span>) × 100</p></span></label><label class="opt"><input type="radio" name="opt_49" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    (Unemployed workers/Total labour force) × 100        </p>    <p style="orphans:0;widows:0"> (<span style="font-family:'Nirmala UI'"><span>बेरोजगार    श्रमिक</span></span>/<span style="font-family:'Nirmala UI'"><span>कुल    श्रम बल</span></span>) × 100</p></span></label><label class="opt"><input type="radio" name="opt_49" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    (Unemployed male workers/ Total labour force) × 1000        </p>    <p style="orphans:0;widows:0"> (<span style="font-family:'Nirmala UI'"><span>बेरोजगार    पुरुष श्रमिक</span></span>/<span style="font-family:'Nirmala UI'"><span>कुल    श्रम बल</span></span>)×1000</p></span></label><label class="opt"><input type="radio" name="opt_49" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    (Employed Workers/ Male labour force) × 100        </p>    <p style="orphans:0;widows:0"> (<span style="font-family:'Nirmala UI'"><span>रोजगार    श्रमिक</span></span>/<span style="font-family:'Nirmala UI'"><span>पुरुष    श्रम बल</span></span>) × 100</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_50" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q51.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>_______ unemployment    refers to the lowest unemployment level a healthy economy can    sustain without causing inflation.</b></p>    <p style="orphans:0;widows:0"><b>_______</b><span style="font-family:'Nirmala UI'"><span>बेरोज़गारी    उस न्यूनतम बेरोज़गारी स्तर    को कहते हैं</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>जिसे    एक स्वस्थ अर्थव्यवस्था</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>मुद्रास्फीति    पैदा किए बिना बनाए रख सकती    है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_50" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Structural     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संरचनात्मक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Disguised     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रच्छन्न</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Natural     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्राकृतिक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_50" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Frictional     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>प्रतिरोधात्मक</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_51" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q52.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    statements regarding seasonal unemployment is CORRECT?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>मौसमी    बेरोजगारी के संबंध में    निम्नलिखित में से कौन सा    कथन सही है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_51" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It happens when people are not able to find jobs during some    months of the year.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>ऐसा    तब होता है जब साल के कुछ    महीनों में लोगों को नौकरी    नहीं मिल पाती है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    It happens mainly in urban areas.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यह    मुख्य रूप से शहरी क्षेत्रों    में होता है।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    If a field requires 4 people, and 7 are employed, then 3 people    are seasonally unemployed.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>यदि    किसी क्षेत्र में </span></span>4 <span style="font-family:'Nirmala UI'"><span>लोगों    की आवश्यकता है और </span></span>7 <span style="font-family:'Nirmala UI'"><span>लोग    कार्यरत हैं</span></span>, <span style="font-family:'Nirmala UI'"><span>तो    ऐसे में </span></span>3 <span style="font-family:'Nirmala UI'"><span>लोग    मौसमी बेरोजगार कहलाएँगे।</span></span></p></span></label><label class="opt"><input type="radio" name="opt_51" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    People who do not depend upon agriculture usually face such kind    of unemployment.     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जो    लोग कृषि पर निर्भर नहीं हैं    वे आमतौर पर इस तरह की बेरोजगारी    का सामना करते हैं।</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_52" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q53.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>If unemployment    continues to be a long-term feature of a country, then it is    called _______ unemployment.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>यदि    बेरोजगारी किसी देश की    दीर्घकालिक विशेषता बनी    रहती है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>तो    इसे </span></span><b>_______    </b><span style="font-family:'Nirmala UI'"><span>बेरोजगारी    कहा जाता है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_52" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    structural     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>संरचनात्मक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    casual     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>सामयिक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    frictional     </p>    <p style="orphans:0;widows:0">    <span style="font-family:'Nirmala UI'"><span>प्रतिरोधात्मक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_52" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    chronic     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>दीर्घकालिक</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_53" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q54.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Bhagwati Committee    (1973) presented a report on ____________.</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भगवती    समिति </span></span><b>(1973)    </b><span style="font-family:'Nirmala UI'"><span>ने    </span></span><b>_________    </b><span style="font-family:'Nirmala UI'"><span>पर    एक रिपोर्ट प्रस्तुत की।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_53" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_53" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    poverty     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>गरीबी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_53" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    population growth     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>जनसंख्या    वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_53" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    commerce     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>वाणिज्य</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_54" data-correct="4">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q55.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is NOT a cause of unemployment in India?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन</span></span><b>-</b><span style="font-family:'Nirmala UI'"><span>सा    भारत में बेरोजगारी का कारण    नहीं है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_54" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Slow economic growth     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>धीमी    आर्थिक वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Increase in labour force     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>श्रम    बल में वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Lack of infrastructure development     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>बुनियादी    ढांचे के विकास का अभाव</span></span></p></span></label><label class="opt"><input type="radio" name="opt_54" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Lack of housing facilities     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>आवासीय    सुविधाओं का अभाव</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_55" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q56.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which type of    unemployment is mostly found in urban areas?</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>किस    प्रकार की बेरोजगारी अधिकतर    शहरी क्षेत्रों में पायी    जाती है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_55" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Educated unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>शिक्षित    बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_55" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Cyclic unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>चक्रीय    बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_55" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Open unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>खुली    बेरोजगारी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_55" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Seasonal unemployment     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>मौसमी    बेरोजगारी</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_56" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q57.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Industrial development    is a precondition for _________ of unemployment. </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>बेरोजगारी    के </span></span><b>_________    </b><span style="font-family:'Nirmala UI'"><span>के    लिए औद्योगिक विकास एक पूर्व    शर्त है।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_56" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    acceleration     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तेजी</span></span></p></span></label><label class="opt"><input type="radio" name="opt_56" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    eradication     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>उन्मूलन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_56" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    encouragement     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>प्रोत्साहन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_56" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    addition     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>परिवर्धन</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_57" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q58.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    type of unemployment is there in rural areas?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>I.    Seasonal Unemployment</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>II.    Disguised Unemployment </b>    </p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>ग्रामीण    क्षेत्रों में निम्न में से    किस प्रकार की बेरोजगारी    है</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>I.    </b><span style="font-family:'Nirmala UI'"><span>मौसमी    बेरोजगारी</span></span></p>    <p style="orphans:0;widows:0"><b>II.    </b><span style="font-family:'Nirmala UI'"><span>प्रच्छन्न    बेरोजगारी</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_57" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both I and II     </p>    <p style="orphans:0;widows:0"> I    <span style="font-family:'Nirmala UI'"><span>और </span></span>II    <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_57" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only I     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>I</p></span></label><label class="opt"><input type="radio" name="opt_57" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Neither I nor II     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>I <span style="font-family:'Nirmala UI'"><span>न    ही </span></span>II</p></span></label><label class="opt"><input type="radio" name="opt_57" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only II     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>II</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_58" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q59.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Unemployment is measured    in India on the methods prescribed by the:</b></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>भारत    में बेरोजगारी को निर्धारित    तरीकों से मापा जाता है</span></span><b>:</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_58" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    National Employment Department     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    रोजगार विभाग</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Reserve Bank of India     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>भारतीय    रिजर्व बैंक</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    National Sample Survey Organisation     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>राष्ट्रीय    नमूना सर्वेक्षण संगठन</span></span></p></span></label><label class="opt"><input type="radio" name="opt_58" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    National Stock Exchange     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>नेशनल    स्टॉक एक्सचेंज</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_59" data-correct="2">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q60.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    is the reason for unemployment? </b>    </p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    में से कौन बेरोजगारी का कारण    है</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_59" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Good education system     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>अच्छी    शिक्षा प्रणाली</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Large migration to a particular area     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>किसी    विशेष क्षेत्र में बड़ा प्रवास</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Slow population growth     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>धीमी    जनसंख्या वृद्धि</span></span></p></span></label><label class="opt"><input type="radio" name="opt_59" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Fast economic growth     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>तेजी    से आर्थिक विकास</span></span></p></span></label></div>
           
         </section>
 
         <section class="q" id="q_60" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q61.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Which of the following    statement(s) is true?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>A)    Higher inflation means lower real GDP, ceteris paribus</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>B)    Price Index is 200 if nominal GDP and real GDP are the same</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>निम्नलिखित    कथनों में से कौनसा सही है</span></span><b>?</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>A)    </b><span style="font-family:'Nirmala UI'"><span>उच्च    मुद्रास्फीति का अर्थ है कम    वास्तविक सकल घरेलू उत्पाद    </span></span><b>(GDP),    </b><span style="font-family:'Nirmala UI'"><span>यदि    अन्य कारक समान रहें।</span></span></p>    <p style="orphans:0;widows:0"><b>B)    </b><span style="font-family:'Nirmala UI'"><span>यदि    नाममात्र </span></span><b>(</b><span style="font-family:'Nirmala UI'"><span>मौद्रिक</span></span><b>)    </b><span style="font-family:'Nirmala UI'"><span>सकल    घरेलू उत्पाद </span></span><b>(GDP)    </b><span style="font-family:'Nirmala UI'"><span>और    वास्तविक सकल घरेलू उत्पाद    </span></span><b>(GDP)    </b><span style="font-family:'Nirmala UI'"><span>समान    है</span></span><b>,    </b><span style="font-family:'Nirmala UI'"><span>तो    कीमत सूचकांक </span></span><b>200    </b><span style="font-family:'Nirmala UI'"><span>होगा।</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_60" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only B     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>B</p></span></label><label class="opt"><input type="radio" name="opt_60" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Both A and B     </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>और </span></span>B    <span style="font-family:'Nirmala UI'"><span>दोनों</span></span></p></span></label><label class="opt"><input type="radio" name="opt_60" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only A     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>A</p></span></label><label class="opt"><input type="radio" name="opt_60" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Neither A nor B     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>A <span style="font-family:'Nirmala UI'"><span>और    न ही </span></span>B</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_61" data-correct="3">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q62.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Lack of financial    discipline by the government can lead to ______.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>(A)    excess expenditure</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>(B)    inflation</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>सरकार    द्वारा वित्तीय अनुशासन के    अभाव से </span></span><b>_______    </b><span style="font-family:'Nirmala UI'"><span>हो    सकता है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>(A)    </b><span style="font-family:'Nirmala UI'"><span>अतिरिक्त    व्यय</span></span></p>    <p style="orphans:0;widows:0"><b>(B)    </b><span style="font-family:'Nirmala UI'"><span>मुद्रास्फीति</span></span></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_61" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only B     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>B</p></span></label><label class="opt"><input type="radio" name="opt_61" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only A     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>A</p></span></label><label class="opt"><input type="radio" name="opt_61" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    A and B     </p>    <p style="orphans:0;widows:0"> A    <span style="font-family:'Nirmala UI'"><span>और </span></span>B</p></span></label><label class="opt"><input type="radio" name="opt_61" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Neither A nor B     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>न    तो </span></span>A <span style="font-family:'Nirmala UI'"><span>और    न ही </span></span>B</p></span></label></div>
           
         </section>
 
         <section class="q" id="q_62" data-correct="1">
-          <div class="q-link"><a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Join: Royalworld</strong></a></div>
+          <div class="q-link"><a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>Join: RoyalWorld</strong></a></div>
           <div class="q-head"><span class="q-num">Q63.</span> <p style="orphans:0;widows:0;margin-bottom:0in">    <b>Consider the following    statements about unemployment in India:</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>a)    Seasonal unemployment is mainly found in urban areas.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>b)    Educated unemployed people are mainly found in rural areas of    India.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>c)    Higher cropping intensity is desirable for reducing unemployment    in the rural economy.</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>Which    of the given statements is/are correct? </b>    </p>    <p style="orphans:0;widows:0;margin-bottom:0in"><span style="font-family:'Nirmala UI'"><span>भारत    में बेरोजगारी के बारे में    निम्नलिखित कथनों पर विचार    करें</span></span><b>:</b></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>a)    </b><span style="font-family:'Nirmala UI'"><span>मौसमी    बेरोजगारी मुख्यतः शहरी    क्षेत्रों में पाई जाती है।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>b)    </b><span style="font-family:'Nirmala UI'"><span>शिक्षित    बेरोजगार लोग मुख्यतः भारत    के ग्रामीण क्षेत्रों में    पाए जाते हैं।</span></span></p>    <p style="orphans:0;widows:0;margin-bottom:0in"><b>c)    </b><span style="font-family:'Nirmala UI'"><span>ग्रामीण    अर्थव्यवस्था में बेरोजगारी    कम करने के लिए उच्च फसल सघनता    वांछनीय है।</span></span></p>    <p style="orphans:0;widows:0"><span style="font-family:'Nirmala UI'"><span>दिए    गए कथनों में से कौन सा</span></span><b>/</b><span style="font-family:'Nirmala UI'"><span>से    सही है</span></span><b>/</b><span style="font-family:'Nirmala UI'"><span>हैं</span></span><b>?</b></p></div>
           <div class="opts"><label class="opt"><input type="radio" name="opt_62" value="1" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only c     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>c</p></span></label><label class="opt"><input type="radio" name="opt_62" value="2" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only b and c     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>b <span style="font-family:'Nirmala UI'"><span>और    </span></span>c</p></span></label><label class="opt"><input type="radio" name="opt_62" value="3" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only a and b     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>a <span style="font-family:'Nirmala UI'"><span>और    </span></span>b</p></span></label><label class="opt"><input type="radio" name="opt_62" value="4" autocomplete="off"><span class="opt-body"><p style="orphans:0;widows:0;margin-bottom:0in">    Only a     </p>    <p style="orphans:0;widows:0"> <span style="font-family:'Nirmala UI'"><span>केवल    </span></span>a</p></span></label></div>
           
         </section>
   </div>
 
-  <button id="submit-btn" type="button">SUBMIT QUIZ</button>
+  <button id="submit-btn" type="button">SUBMIT QUIZ ✓</button>
 
   <div id="result-box">
     <div class="res-title" id="res-title">Quiz Completed!</div>
@@ -573,111 +730,94 @@
     <div class="res-msg" id="res-msg"></div>
   </div>
 
-  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://royalworldofficiall" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"><strong>Royalworld</strong></a></footer>
-</div>
-
-<!-- Custom Confirmation Modal -->
-<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
-  <div class="modal-card">
-    <h3 class="modal-title" id="modal-title">Confirm Action</h3>
-    <p class="modal-text" id="modal-text"></p>
-    <div class="modal-actions">
-      <button type="button" class="modal-btn cancel" id="modal-cancel">Cancel</button>
-      <button type="button" class="modal-btn confirm" id="modal-ok">Confirm</button>
+  <footer class="credit-foot"><strong>Prepared by:</strong> <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer"><strong>RoyalWorld</strong></a> • RoyalWorld Premium Learning</footer>
+  <div id="rw-confirm-modal" class="rw-modal-bg" role="dialog" aria-modal="true">
+    <div class="rw-modal-card">
+      <h3 id="rw-m-title" style="margin:0 0 8px; font-size:1.1rem; color:var(--gold2);">Confirm</h3>
+      <p id="rw-m-text" style="margin:0 0 18px; font-size:0.92rem; color:var(--muted);"></p>
+      <div style="display:flex; gap:10px;">
+        <button type="button" id="rw-m-cancel" style="flex:1; padding:10px; border-radius:999px; border:1px solid var(--line-strong); background:transparent; color:var(--muted); font-weight:700; cursor:pointer;">Cancel</button>
+        <button type="button" id="rw-m-ok" style="flex:1; padding:10px; border-radius:999px; border:none; background:linear-gradient(135deg,#f8df95,#f0c45c); color:#0a0d14; font-weight:800; cursor:pointer;">Confirm</button>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
 (function() {
-  const TOTAL = 63;
-  const quizId = 'quiz_state_' + encodeURIComponent(document.title || 'quiz').substring(0, 30) + '_' + TOTAL;
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
 
-  const topStatus = document.getElementById('top-status');
-  const resetBtn = document.getElementById('reset-btn');
+  const themeBtn = document.getElementById('quizThemeBtn');
+  function applyRwTheme(isLight) {
+    document.documentElement.classList.toggle('light', !!isLight);
+    if (themeBtn) themeBtn.innerHTML = isLight ? SUN_SVG : MOON_SVG;
+  }
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      applyRwTheme(window.parent.document.documentElement.classList.contains('light'));
+    } else if (localStorage.getItem('rw_theme') === 'light') {
+      applyRwTheme(true);
+    } else {
+      applyRwTheme(false);
+    }
+  } catch (e) { applyRwTheme(false); }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function() {
+      const nextLight = !document.documentElement.classList.contains('light');
+      applyRwTheme(nextLight);
+      try { localStorage.setItem('rw_theme', nextLight ? 'light' : 'dark'); } catch (e) {}
+    });
+  }
+
+  window.addEventListener('message', function(ev) {
+    if (ev.data && ev.data.type === 'RW_SET_THEME') {
+      applyRwTheme(ev.data.theme === 'light');
+    }
+  });
+
+  const backBtn = document.getElementById('quizBackBtn');
+  if (backBtn) {
+    backBtn.addEventListener('click', function() {
+      try {
+        if (window.parent && window.parent !== window) {
+          if (typeof window.parent.closeTestRunner === 'function') {
+            window.parent.closeTestRunner();
+            return;
+          }
+          window.parent.postMessage({ type: 'RW_CLOSE_TEST' }, '*');
+          return;
+        }
+      } catch (e) {}
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = '/';
+    });
+  }
+
+  const TOTAL = 63;
+  const quizId = 'rw_quiz_' + encodeURIComponent(document.title || 'quiz').substring(0, 40);
+
   const submitBtn = document.getElementById('submit-btn');
+  const resetBtn = document.getElementById('reset-btn');
+  const topStatus = document.getElementById('top-status');
   const resultBox = document.getElementById('result-box');
   const resTitle = document.getElementById('res-title');
   const resScore = document.getElementById('res-score');
   const resMsg = document.getElementById('res-msg');
 
-  const confirmModal = document.getElementById('confirm-modal');
-  const modalTitle = document.getElementById('modal-title');
-  const modalText = document.getElementById('modal-text');
-  const modalCancel = document.getElementById('modal-cancel');
-  const modalOk = document.getElementById('modal-ok');
-
-  let pendingAction = null;
-
-  function openConfirm(title, text, okLabel, isDanger, onConfirm) {
-    modalTitle.textContent = title;
-    modalText.textContent = text;
-    modalOk.textContent = okLabel;
-    modalOk.className = 'modal-btn ' + (isDanger ? 'danger' : 'confirm');
-    pendingAction = onConfirm;
-    confirmModal.classList.add('open');
-  }
-
-  function closeConfirm() {
-    confirmModal.classList.remove('open');
-    pendingAction = null;
-  }
-
-  modalCancel.addEventListener('click', closeConfirm);
-  confirmModal.addEventListener('click', function(e) {
-    if (e.target === confirmModal) closeConfirm();
-  });
-  modalOk.addEventListener('click', function() {
-    const fn = pendingAction;
-    closeConfirm();
-    if (typeof fn === 'function') fn();
-  });
-
-  function clearAllInputs() {
-    document.querySelectorAll('.q input[type="radio"]').forEach(function(input) {
-      input.checked = false;
-      input.disabled = false;
-    });
-  }
-
-  function resetQuiz() {
-    try {
-      localStorage.removeItem(quizId);
-    } catch (e) {
-      console.error("Could not clear localStorage:", e);
-    }
-
-    document.querySelectorAll('.q').forEach(function(q) {
-      q.classList.remove('locked');
-      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
-        input.checked = false;
-        input.disabled = false;
-      });
-      q.querySelectorAll('.opt').forEach(function(opt) {
-        opt.classList.remove('correct', 'wrong');
-      });
-      const sol = q.querySelector('.sol');
-      if (sol) sol.classList.remove('show');
-    });
-
-    if (resultBox) resultBox.style.display = 'none';
-    if (submitBtn) submitBtn.style.display = 'block';
-    if (topStatus) topStatus.textContent = 'Questions: ' + TOTAL;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  document.querySelectorAll('.q input[type="radio"]').forEach(inp => { inp.checked = false; });
 
   function lockQuiz(scoreData) {
-    document.querySelectorAll('.q').forEach(function(q) {
+    document.querySelectorAll('.q').forEach(q => {
       q.classList.add('locked');
-      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
+      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
 
-      q.querySelectorAll('input[type="radio"]').forEach(function(input) {
-        input.disabled = true;
-      });
+      q.querySelectorAll('input').forEach(input => { input.disabled = true; });
 
-      q.querySelectorAll('.opt').forEach(function(opt) {
-        const inputEl = opt.querySelector('input[type="radio"]');
-        const inputVal = inputEl.value;
+      q.querySelectorAll('.opt').forEach(opt => {
+        const input = opt.querySelector('input');
+        const inputVal = input.value;
         const isCorrectOption = correctVals.includes(inputVal);
 
         if (isCorrectOption) {
@@ -687,7 +827,7 @@
         }
 
         if (scoreData.choices && scoreData.choices[q.id] === inputVal) {
-          inputEl.checked = true;
+          input.checked = true;
         }
       });
 
@@ -698,104 +838,110 @@
     if (submitBtn) submitBtn.style.display = 'none';
     if (resultBox) resultBox.style.display = 'block';
     if (resScore) resScore.textContent = scoreData.score + ' / ' + TOTAL;
-    if (topStatus) topStatus.textContent = 'Score: ' + scoreData.score + ' / ' + TOTAL;
+    if (topStatus) topStatus.textContent = scoreData.score + ' / ' + TOTAL;
 
     if (scoreData.isPrevious) {
       if (resTitle) {
-        resTitle.textContent = 'Previous Attempt Loaded';
-        resTitle.style.color = '#1a73e8';
+        resTitle.textContent = 'Already Attempted!';
+        resTitle.style.color = 'var(--gold2)';
       }
-      if (resMsg) resMsg.textContent = 'Click "Reset Quiz" at the top to attempt again.';
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top if you want to attempt again.';
     } else {
       if (resTitle) {
         resTitle.textContent = 'Quiz Submitted Successfully!';
-        resTitle.style.color = '#10b981';
+        resTitle.style.color = '#2ecc71';
       }
-      if (resMsg) resMsg.textContent = 'You can click "Reset Quiz" at the top anytime to re-attempt.';
+      if (resMsg) resMsg.textContent = 'Click "Reset" at the top anytime to re-attempt.';
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
     }
   }
 
-  function performSubmit() {
-    let finalScore = 0;
-    let userChoices = {};
+  let rwPendingFn = null;
+  const rwModal = document.getElementById('rw-confirm-modal');
+  function rwConfirm(title, text, onOk) {
+    document.getElementById('rw-m-title').textContent = title;
+    document.getElementById('rw-m-text').textContent = text;
+    rwPendingFn = onOk;
+    rwModal.classList.add('open');
+  }
+  document.getElementById('rw-m-cancel').addEventListener('click', () => { rwModal.classList.remove('open'); rwPendingFn = null; });
+  document.getElementById('rw-m-ok').addEventListener('click', () => { const fn = rwPendingFn; rwModal.classList.remove('open'); rwPendingFn = null; if (fn) fn(); });
 
-    document.querySelectorAll('.q').forEach(function(q) {
-      const correctVals = (q.getAttribute('data-correct') || '').split(',').map(function(v) { return v.trim(); });
-      const selectedInput = q.querySelector('input[type="radio"]:checked');
+  function doResetQuiz() {
+    try { localStorage.removeItem(quizId); } catch (e) {}
 
-      if (selectedInput) {
-        const selectedVal = selectedInput.value;
-        userChoices[q.id] = selectedVal;
-        if (correctVals.includes(selectedVal)) {
-          finalScore++;
-        }
-      }
+    document.querySelectorAll('.q').forEach(q => {
+      q.classList.remove('locked');
+      q.querySelectorAll('input').forEach(input => {
+        input.disabled = false;
+        input.checked = false;
+      });
+      q.querySelectorAll('.opt').forEach(opt => {
+        opt.classList.remove('correct', 'wrong');
+      });
+      const sol = q.querySelector('.sol');
+      if (sol) sol.classList.remove('show');
     });
 
-    const scoreData = {
-      score: finalScore,
-      total: TOTAL,
-      choices: userChoices,
-      timestamp: new Date().toISOString()
-    };
-
-    try {
-      localStorage.setItem(quizId, JSON.stringify(scoreData));
-    } catch (e) {
-      console.error("Could not save to localStorage:", e);
-    }
-
-    scoreData.isPrevious = false;
-    lockQuiz(scoreData);
+    if (resultBox) resultBox.style.display = 'none';
+    if (submitBtn) submitBtn.style.display = 'block';
+    if (topStatus) topStatus.textContent = 'Q: ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // 1. Initialize on Page Load (fix browser autofill/pre-tick bug)
-  let hasSavedAttempt = false;
+  if (resetBtn) resetBtn.addEventListener('click', () => rwConfirm('Reset Quiz?', 'Are you sure you want to reset this quiz and attempt again?', doResetQuiz));
+
   try {
     const savedData = localStorage.getItem(quizId);
     if (savedData) {
       const parsed = JSON.parse(savedData);
-      if (parsed && typeof parsed.score === 'number') {
-        parsed.isPrevious = true;
-        lockQuiz(parsed);
-        hasSavedAttempt = true;
-      }
+      parsed.isPrevious = true;
+      lockQuiz(parsed);
     }
-  } catch (e) {
-    console.error("Local storage error:", e);
-  }
+  } catch (e) {}
 
-  if (!hasSavedAttempt) {
-    clearAllInputs();
-  }
-
-  // 2. Handle Reset Button Click
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function() {
-      openConfirm(
-        'Reset Quiz?',
-        'This will clear all your answers and score so you can attempt the quiz again.',
-        'Yes, Reset',
-        true,
-        resetQuiz
-      );
-    });
-  }
-
-  // 3. Handle Submit Button Click (supports partial attempts)
   if (submitBtn) {
     submitBtn.addEventListener('click', function() {
       let attempted = 0;
-      document.querySelectorAll('.q').forEach(function(q) {
-        if (q.querySelector('input[type="radio"]:checked')) attempted++;
+      document.querySelectorAll('.q').forEach(q => {
+        if (q.querySelector('input:checked')) attempted++;
       });
 
       const msg = attempted < TOTAL
-        ? 'You have answered ' + attempted + ' out of ' + TOTAL + ' questions. Submit anyway?'
-        : 'Are you sure you want to submit your answers?';
+        ? 'You have only answered ' + attempted + ' out of ' + TOTAL + ' questions. Are you sure you want to submit?'
+        : 'Are you sure you want to submit your quiz?';
+      rwConfirm('Submit Quiz?', msg, function() {
+        let finalScore = 0;
+        let userChoices = {};
 
-      openConfirm('Submit Quiz?', msg, 'Submit', false, performSubmit);
+        document.querySelectorAll('.q').forEach(q => {
+          const correctVals = (q.getAttribute('data-correct') || '').split(',').map(v => v.trim());
+          const selectedInput = q.querySelector('input:checked');
+
+          if (selectedInput) {
+            const selectedVal = selectedInput.value;
+            userChoices[q.id] = selectedVal;
+            if (correctVals.includes(selectedVal)) finalScore++;
+          }
+        });
+
+        const scoreData = {
+          score: finalScore,
+          total: TOTAL,
+          choices: userChoices,
+          timestamp: new Date().toISOString()
+        };
+
+        try { localStorage.setItem(quizId, JSON.stringify(scoreData)); } catch (e) {}
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'RW_TEST_SCORE', score: finalScore, total: TOTAL }, '*');
+          }
+        } catch (e) {}
+
+        scoreData.isPrevious = false;
+        lockQuiz(scoreData);
+      });
     });
   }
 })();
