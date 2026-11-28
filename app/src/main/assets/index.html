@@ -1904,14 +1904,207 @@ html.light footer {
   color: #475569 !important;
 }
 
+
+/* === PERFORMANCE / ANIMATION MODES (FULL / BALANCED / LITE) === */
+.perf-btn-full { color: var(--gold2) !important; }
+.perf-btn-balanced { color: #38bdf8 !important; border-color: rgba(56, 189, 248, 0.45) !important; background: rgba(56, 189, 248, 0.10) !important; }
+.perf-btn-lite { color: #4ade80 !important; border-color: rgba(74, 222, 128, 0.45) !important; background: rgba(74, 222, 128, 0.12) !important; }
+html.light .perf-btn-balanced { color: #0284c7 !important; border-color: rgba(2, 132, 199, 0.42) !important; background: rgba(2, 132, 199, 0.10) !important; }
+html.light .perf-btn-lite { color: #15803d !important; border-color: rgba(22, 163, 74, 0.42) !important; background: rgba(22, 163, 74, 0.12) !important; }
+
+.perf-opt {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+html.light .perf-opt {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+.perf-opt:hover { border-color: var(--gold); }
+.perf-opt.active {
+  border-color: var(--gold);
+  background: rgba(240, 196, 92, 0.13);
+}
+html.light .perf-opt.active {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.12);
+}
+.perf-opt-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.perf-opt-desc { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+.perf-opt-check {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  border: 2px solid var(--line-strong);
+  display: grid; place-items: center; font-size: 12px; font-weight: 900; color: transparent;
+}
+.perf-opt.active .perf-opt-check {
+  background: var(--gold); border-color: var(--gold); color: #0a0d14;
+}
+html.light .perf-opt.active .perf-opt-check {
+  background: #d97706; border-color: #d97706; color: #ffffff;
+}
+@media (max-width: 600px) {
+  .header-right { gap: 4px !important; }
+  .icon-pill-btn, .notif-btn { width: 30px !important; height: 30px !important; }
+  .live-status-pill { width: 30px !important; height: 30px !important; }
+}
+
+/* BALANCED MODE: Smooth transitions & glass header/dock, zero heavy canvas/blur/infinite repaints */
+html.perf-balanced .rw-blob { animation: none !important; opacity: 0.42; }
+html.perf-balanced .rw-fx-layer canvas { display: none !important; }
+html.perf-balanced .global-search,
+html.perf-balanced .course-card,
+html.perf-balanced .sub-card,
+html.perf-balanced .class-card,
+html.perf-balanced .test-card,
+html.perf-balanced .other-card,
+html.perf-balanced .modal-box {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(17, 23, 38, 0.94) !important;
+}
+html.light.perf-balanced .global-search,
+html.light.perf-balanced .course-card,
+html.light.perf-balanced .sub-card,
+html.light.perf-balanced .class-card,
+html.light.perf-balanced .test-card,
+html.light.perf-balanced .other-card,
+html.light.perf-balanced .modal-box {
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+html.perf-balanced .logo,
+html.perf-balanced .logo::after,
+html.perf-balanced .brand h1,
+html.perf-balanced #continueLearningBanner,
+html.perf-balanced #continueLearningBanner::before,
+html.perf-balanced .card-prog-bar-fill::after,
+html.perf-balanced .badge-locked,
+html.perf-balanced .badge-soon,
+html.perf-balanced .countdown-timer,
+html.perf-balanced .btn-resume::after,
+html.perf-balanced .btn-unlock-cta,
+html.perf-balanced .btn-unlock-cta::after,
+html.perf-balanced .btn-unlock-course::after,
+html.perf-balanced .modal[style*="flex"] .lb-row.me,
+html.perf-balanced .notif-badge::after,
+html.perf-balanced .streak-pill svg {
+  animation: none !important;
+}
+html.perf-balanced .course-card::before, html.perf-balanced .sub-card::before,
+html.perf-balanced .other-card::before, html.perf-balanced .class-card::before, html.perf-balanced .test-card::before,
+html.perf-balanced .course-card::after, html.perf-balanced .sub-card::after,
+html.perf-balanced .other-card::after, html.perf-balanced .class-card::after, html.perf-balanced .test-card::after {
+  display: none !important;
+}
+html.perf-balanced .rw-show {
+  animation-duration: 0.28s !important;
+}
+
+/* LITE MODE: Zero animations, zero blur, instant response for 2GB-4GB RAM / low-end phones */
+html.perf-lite .rw-fx-layer,
+html.perf-lite #rwScrollBar,
+html.perf-lite .rw-spark,
+html.perf-lite .rw-ripple {
+  display: none !important;
+}
+html.perf-lite :not(#rwSplash):not(#rwSplash *),
+html.perf-lite :not(#rwSplash):not(#rwSplash *)::before,
+html.perf-lite :not(#rwSplash):not(#rwSplash *)::after {
+  animation: none !important;
+  transition: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.perf-lite .rw-pre.rw-pre {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html.perf-lite header,
+html.perf-lite .rw-bottom-nav,
+html.perf-lite .global-search,
+html.perf-lite .course-card,
+html.perf-lite .sub-card,
+html.perf-lite .class-card,
+html.perf-lite .test-card,
+html.perf-lite .other-card,
+html.perf-lite .modal-box {
+  background: #101625 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+}
+html.light.perf-lite header,
+html.light.perf-lite .rw-bottom-nav,
+html.light.perf-lite .global-search,
+html.light.perf-lite .course-card,
+html.light.perf-lite .sub-card,
+html.light.perf-lite .class-card,
+html.light.perf-lite .test-card,
+html.light.perf-lite .other-card,
+html.light.perf-lite .modal-box {
+  background: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08) !important;
+}
+html.perf-lite .c-thumb-wrap.is-locked .c-thumb {
+  filter: brightness(0.62) !important;
+  transform: none !important;
+}
+
+
+/* Zero-Overlap Guarantee on Narrow Phones (320px-400px) & Android APK Large Font */
+@media (max-width: 400px) {
+  .hdr-inner { padding: 8px 9px !important; gap: 5px !important; }
+  .brand { gap: 6px !important; min-width: 0 !important; flex: 1 1 auto !important; overflow: hidden !important; }
+  .logo { width: 30px !important; height: 30px !important; font-size: 13px !important; border-radius: 9px !important; }
+  .brand h1 { font-size: 14px !important; }
+  .header-right { gap: 3.5px !important; flex-shrink: 0 !important; }
+  .streak-pill { padding: 4px 6px !important; font-size: 10px !important; gap: 2px !important; }
+  .icon-pill-btn, .notif-btn, .live-status-pill { width: 28px !important; height: 28px !important; }
+  .icon-pill-btn svg, .notif-btn svg { width: 13.5px !important; height: 13.5px !important; }
+}
+
 </style>
 </head>
 <body oncontextmenu="return handleContextMenu(event);" onkeydown="return disableShortcuts(event);">
+<script>
+/* RW Performance Mode Early Init (Full / Balanced / Lite + Auto-Detect for Low-RAM phones) */
+(function(){try{
+  var saved = null;
+  try { saved = localStorage.getItem('rw_perf_mode'); } catch(e){}
+  var autoPicked = false;
+  if (saved !== 'full' && saved !== 'balanced' && saved !== 'lite') {
+    var mem = Number(navigator.deviceMemory || 0);
+    var cores = Number(navigator.hardwareConcurrency || 0);
+    var lowMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (lowMotion || (mem > 0 && mem <= 2) || (cores > 0 && cores <= 4 && (!mem || mem <= 3))) {
+      saved = 'lite'; autoPicked = true;
+    } else if ((mem > 0 && mem <= 4) || (cores > 0 && cores <= 6)) {
+      saved = 'balanced'; autoPicked = true;
+    } else {
+      saved = 'full';
+    }
+  }
+  window.__rwPerfMode = saved;
+  window.__rwPerfAuto = autoPicked;
+  var r = document.documentElement;
+  r.classList.remove('perf-balanced', 'perf-lite');
+  if (saved === 'balanced') r.classList.add('perf-balanced');
+  else if (saved === 'lite') r.classList.add('perf-lite');
+}catch(e){ window.__rwPerfMode = 'full'; }})();
+</script>
 <!-- RW MOTION LAYER: welcome splash (sirf session me ek baar). Hatana ho to ye poora block delete karein. -->
 <script>
 (function(){try{
-  if(sessionStorage.getItem('rw_splash_seen')) return;
-  sessionStorage.setItem('rw_splash_seen','1');
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var L='RoyalWorld'.split('').map(function(c,i){return '<span style="--d:'+i+'">'+c+'</span>';}).join('');
   document.body.insertAdjacentHTML('afterbegin',
@@ -1938,6 +2131,7 @@ html.light footer {
     </div>
     <div class="header-right">
       <div class="streak-pill" id="streakPill" onclick="openLeaderboardModal()" title="Daily Study Streak (Complete a class 90%+ to grow)"><svg class="rw-svg" style="width:14px;height:14px;color:#fb923c;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.7 3.2-1.5 5.1-2.6 6.8-.9 1.4-1.4 2.7-1.4 4.2a4 4 0 0 0 8 0c0-1.6-.7-3.1-1.6-4.4-.2 1.3-1 2.2-1.9 2.6.6-2.4.7-5.6-.5-9.2z"></path></svg> <span id="streakCount">0</span>d</div>
+      <button type="button" class="icon-pill-btn perf-btn-full" id="perfModeBtn" onclick="openPerfModeModal()" title="Animation & Speed Mode (Full / Balanced / Lite)" aria-label="Animation Mode"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></button>
       <button type="button" class="icon-pill-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Dark / Light Mode" aria-label="Toggle Theme"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
       <button type="button" class="notif-btn" onclick="openNotificationsModal()" title="Notifications" aria-label="Notifications">
         <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
@@ -2412,6 +2606,39 @@ html.light footer {
     <a href="https://t.me/RoyalWorldOfficiall" target="_blank" rel="noopener noreferrer" onclick="openExternalLink(event, 'https://t.me/RoyalWorldOfficiall')" style="display:flex; align-items:center; justify-content:center; background:#2481cc; color:#fff; text-decoration:none; padding:12px; border-radius:9px; font-weight:700; margin-bottom:10px;">Join Telegram</a>
     <a href="https://whatsapp.com/channel/0029VbE8ZojJ93wVnz8WRj3g" target="_blank" rel="noopener noreferrer" onclick="openExternalLink(event, 'https://whatsapp.com/channel/0029VbE8ZojJ93wVnz8WRj3g')" style="display:flex; align-items:center; justify-content:center; background:#25d366; color:#fff; text-decoration:none; padding:12px; border-radius:9px; font-weight:700; margin-bottom:12px;">Join WhatsApp</a>
     <button onclick="dismissCommunityPopup()" style="background:none; border:none; color:var(--muted); text-decoration:underline; cursor:pointer; font-size:13.5px; padding:8px;">I have already joined (Skip)</button>
+  </div>
+</div>
+
+
+<!-- Performance / Animation Mode Modal -->
+<div id="perfModeModal" class="modal" style="display: none;">
+  <div class="modal-box" style="max-width:400px;">
+    <button class="close-modal" onclick="closeModals()">×</button>
+    <h3 class="modal-title">⚡ Animation &amp; Speed Mode</h3>
+    <p id="perfModeSubtitle" style="color:var(--muted); font-size:12.5px; margin:-6px 0 14px; line-height:1.45;">Apne phone ke hisaab se animation speed select karein — bina page reload ke turant apply hoga.</p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button type="button" class="perf-opt" id="perfOpt_full" onclick="setPerfMode('full')">
+        <div>
+          <div class="perf-opt-title">✨ Full Smooth <span style="font-size:10.5px; padding:2px 7px; border-radius:99px; background:rgba(240,196,92,0.16); color:var(--gold2);">60–144Hz</span></div>
+          <div class="perf-opt-desc">Saare animations, gold dust, sparkles aur liquid-glass blur active rahenge.</div>
+        </div>
+        <span class="perf-opt-check">✓</span>
+      </button>
+      <button type="button" class="perf-opt" id="perfOpt_balanced" onclick="setPerfMode('balanced')">
+        <div>
+          <div class="perf-opt-title">⚖️ Balanced <span style="font-size:10.5px; padding:2px 7px; border-radius:99px; background:rgba(56,189,248,0.16); color:#38bdf8;">Recommended</span></div>
+          <div class="perf-opt-desc">Light &amp; smooth transitions rahenge, heavy dust canvas aur card blur band.</div>
+        </div>
+        <span class="perf-opt-check">✓</span>
+      </button>
+      <button type="button" class="perf-opt" id="perfOpt_lite" onclick="setPerfMode('lite')">
+        <div>
+          <div class="perf-opt-title">⚡ Lite (Fastest) <span style="font-size:10.5px; padding:2px 7px; border-radius:99px; background:rgba(74,222,128,0.16); color:#22c55e;">Low RAM</span></div>
+          <div class="perf-opt-desc">Zero animations &amp; zero blur — 2GB–4GB RAM aur chhote phones par bilkul makkhan speed.</div>
+        </div>
+        <span class="perf-opt-check">✓</span>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -4271,6 +4498,45 @@ function toggleThemeMode() {
   syncTestFrameTheme();
 }
 
+function updatePerfModeUI() {
+  const mode = window.__rwPerfMode || 'full';
+  const btn = document.getElementById('perfModeBtn');
+  if (btn) {
+    btn.classList.remove('perf-btn-full', 'perf-btn-balanced', 'perf-btn-lite');
+    btn.classList.add('perf-btn-' + mode);
+    btn.title = 'Animation Mode: ' + mode.toUpperCase();
+  }
+  ['full', 'balanced', 'lite'].forEach(m => {
+    const el = document.getElementById('perfOpt_' + m);
+    if (el) el.classList.toggle('active', m === mode);
+  });
+  const sub = document.getElementById('perfModeSubtitle');
+  if (sub && window.__rwPerfAuto) {
+    sub.textContent = 'Aapke phone ke RAM/CPU ke hisaab se "' + mode.toUpperCase() + '" auto-select kiya gaya hai. Aap kabhi bhi change kar sakte hain:';
+  }
+}
+function openPerfModeModal() {
+  updatePerfModeUI();
+  const m = document.getElementById('perfModeModal');
+  if (m) m.style.display = 'flex';
+}
+function setPerfMode(mode) {
+  if (mode !== 'full' && mode !== 'balanced' && mode !== 'lite') mode = 'full';
+  window.__rwPerfMode = mode;
+  window.__rwPerfAuto = false;
+  safeStorageSet(localStorage, 'rw_perf_mode', mode);
+  const r = document.documentElement;
+  r.classList.remove('perf-balanced', 'perf-lite');
+  if (mode === 'balanced') r.classList.add('perf-balanced');
+  else if (mode === 'lite') r.classList.add('perf-lite');
+  if (typeof window.__rwSyncPerfMode === 'function') window.__rwSyncPerfMode(mode);
+  updatePerfModeUI();
+  closeModals();
+  const labels = { full: '✨ Full Smooth Mode ON', balanced: '⚖️ Balanced Mode ON', lite: '⚡ Lite Fast Mode ON (Zero Lag)' };
+  showToast(labels[mode]);
+}
+
+
 let verifiedWatchedClasses = safeJsonParse(safeStorageGet(localStorage, 'rw_verified_watched'), {});
 function getCurrentMonthKey() {
   const d = new Date();
@@ -4294,13 +4560,40 @@ function formatWatchHours(totalSec) {
   return m + 'm';
 }
 let rwWatchSyncAccum = 0;
+let rwWatchFracAccum = 0;
+let rwSessionWatchSec = 0;
+let rwSessionStreakRecorded = false;
 function addVerifiedWatchSeconds(deltaSec) {
-  if (!deltaSec || deltaSec <= 0) return;
+  const d = Number(deltaSec || 0);
+  if (!isFinite(d) || d <= 0 || d > 15) return;
+  rwWatchFracAccum += d;
+  const wholeSec = Math.floor(rwWatchFracAccum);
+  if (wholeSec < 1) return;
+  rwWatchFracAccum -= wholeSec;
   const st = getMonthlyWatchState();
-  st.sec = Math.floor(Number(st.sec || 0) + deltaSec);
+  st.sec = Math.floor(Number(st.sec || 0)) + wholeSec;
   safeStorageSet(localStorage, 'rw_monthly_watch_v1', JSON.stringify(st));
-  rwWatchSyncAccum += deltaSec;
+  rwSessionWatchSec += wholeSec;
+  if (!rwSessionStreakRecorded && rwSessionWatchSec >= 60) {
+    rwSessionStreakRecorded = true;
+    try { recordDailyStudyActivity(); } catch (e) {}
+  }
+  rwWatchSyncAccum += wholeSec;
   if (rwWatchSyncAccum >= 30) {
+    rwWatchSyncAccum = 0;
+    syncLeaderboardToFirebase();
+  }
+}
+function flushPendingWatchTime() {
+  if (rwWatchFracAccum >= 0.5) {
+    const extra = Math.round(rwWatchFracAccum);
+    rwWatchFracAccum = 0;
+    const st = getMonthlyWatchState();
+    st.sec = Math.floor(Number(st.sec || 0)) + extra;
+    safeStorageSet(localStorage, 'rw_monthly_watch_v1', JSON.stringify(st));
+    rwWatchSyncAccum += extra;
+  }
+  if (rwWatchSyncAccum > 0) {
     rwWatchSyncAccum = 0;
     syncLeaderboardToFirebase();
   }
@@ -4559,8 +4852,23 @@ async function openLeaderboardModal() {
       }
     } catch (e) {}
   }
-  if (!rows.some(r => r.id === p.id)) {
+  const myExistingRow = rows.find(r => r.id === p.id);
+  if (!myExistingRow) {
     rows.push({ id: p.id, name: p.name || 'You (Tap my card to set name)', streak: myStreak, watchSeconds: mw.sec || 0, month: curMonth });
+  } else {
+    const remoteWatch = (myExistingRow.month === curMonth) ? Number(myExistingRow.watchSeconds || 0) : 0;
+    const localWatch = Number(mw.sec || 0);
+    if (localWatch > remoteWatch) {
+      myExistingRow.watchSeconds = localWatch;
+      myExistingRow.month = curMonth;
+      myExistingRow.streak = Math.max(myStreak, Number(myExistingRow.streak || 0));
+      syncLeaderboardToFirebase();
+    } else if (remoteWatch > localWatch) {
+      mw.sec = Math.floor(remoteWatch);
+      safeStorageSet(localStorage, 'rw_monthly_watch_v1', JSON.stringify(mw));
+      const myCardWatch = myCardEl.querySelector('span[style*="#4de08a"]');
+      if (myCardWatch) myCardWatch.textContent = '⏱️ ' + formatWatchHours(mw.sec);
+    }
   }
   rows.forEach(r => {
     r._monthWatch = (r.month === curMonth) ? Number(r.watchSeconds || 0) : 0;
@@ -6093,10 +6401,13 @@ async function playVideo(classIdOrUrl) {
       safeStorageSet(localStorage, 'rw_video_positions', JSON.stringify(videoPositions));
       trackActualWatchProgress(nativeVid.currentTime, nativeVid.duration);
     };
-    nativeVid.onended = () => finalizeWatchOnEnded(nativeVid.duration);
+    nativeVid.onplay = () => { if (rwWatchState) rwWatchState.isPaused = false; };
+    nativeVid.onpause = () => { if (rwWatchState) rwWatchState.isPaused = true; flushPendingWatchTime(); };
+    nativeVid.onended = () => { if (rwWatchState) rwWatchState.isPaused = true; finalizeWatchOnEnded(nativeVid.duration); flushPendingWatchTime(); };
     document.getElementById('playerStatusText').textContent = 'Offline Vault (No Internet Needed)';
     document.getElementById('playerModal').dataset.activeClassId = cls.id;
     document.getElementById('playerModal').style.display = 'flex';
+    startActiveWatchTimer(cls.id);
     return;
   }
   nativeVid.style.display = 'none';
@@ -6114,6 +6425,7 @@ async function playVideo(classIdOrUrl) {
         document.getElementById('playerStatusText').textContent = 'Token Verified (App)';
         document.getElementById('playerModal').dataset.activeClassId = cls ? cls.id : '';
         document.getElementById('playerModal').style.display = 'flex';
+        startActiveWatchTimer(cls ? cls.id : '');
         return;
       }
     } catch (e) {}
@@ -6130,6 +6442,7 @@ async function playVideo(classIdOrUrl) {
           document.getElementById('playerStatusText').textContent = 'Token Verified';
           document.getElementById('playerModal').dataset.activeClassId = cls ? cls.id : '';
           document.getElementById('playerModal').style.display = 'flex';
+          startActiveWatchTimer(cls ? cls.id : '');
           return;
         }
       }
@@ -6140,6 +6453,7 @@ async function playVideo(classIdOrUrl) {
   iframe.src = url.includes('drive.google.com') ? url.replace(/\/view.*/, '/preview') : url;
   document.getElementById('playerModal').dataset.activeClassId = cls ? cls.id : '';
   document.getElementById('playerModal').style.display = 'flex';
+  startActiveWatchTimer(cls ? cls.id : '');
 }
 
 function markActiveClassCompleted() {
@@ -6164,10 +6478,29 @@ function markActiveClassCompleted() {
   else if (currentView === 'courses') showCourses();
 }
 
-let rwWatchState = { classId: '', actualSec: 0, duration: 0, lastPos: -1, completed: false };
+let rwWatchState = { classId: '', actualSec: 0, duration: 0, lastPos: -1, completed: false, isPaused: false, lastRealTimeupdateAt: 0 };
+let rwActiveWatchTimer = null;
+
+function formatPillElapsed(sec) {
+  const s = Math.max(0, Math.floor(Number(sec || 0)));
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  if (m > 0) return m + 'm ' + String(rem).padStart(2, '0') + 's';
+  return rem + 's';
+}
 
 function resetWatchProgress(cid) {
-  rwWatchState = { classId: cid || '', actualSec: 0, duration: 0, lastPos: -1, completed: Boolean(cid && completedClasses[cid]) };
+  rwWatchState = {
+    classId: cid || '',
+    actualSec: 0,
+    duration: 0,
+    lastPos: -1,
+    completed: Boolean(cid && completedClasses[cid]),
+    isPaused: false,
+    lastRealTimeupdateAt: 0
+  };
+  rwSessionWatchSec = 0;
+  rwSessionStreakRecorded = false;
   const pill = document.getElementById('watchProgressPill');
   if (pill) {
     pill.textContent = rwWatchState.completed ? '✓ Completed' : 'Watching: 0%';
@@ -6175,9 +6508,45 @@ function resetWatchProgress(cid) {
   }
 }
 
+function startActiveWatchTimer(cid) {
+  stopActiveWatchTimer(false);
+  if (!rwWatchState || rwWatchState.classId !== (cid || '')) {
+    resetWatchProgress(cid || '');
+  }
+  rwActiveWatchTimer = setInterval(() => {
+    const pm = document.getElementById('playerModal');
+    if (!pm || pm.style.display !== 'flex') return;
+    if (document.visibilityState !== 'visible') return;
+    if (rwWatchState.isPaused) return;
+    // Avoid double-counting when real Bunny Player.js or HTML5 <video> timeupdate is active
+    if (Date.now() - (rwWatchState.lastRealTimeupdateAt || 0) < 8000) return;
+    rwWatchState.actualSec += 5;
+    addVerifiedWatchSeconds(5);
+    const pill = document.getElementById('watchProgressPill');
+    if (pill && !rwWatchState.completed) {
+      if (rwWatchState.duration > 10) {
+        const pct = Math.min(100, Math.round((rwWatchState.actualSec / rwWatchState.duration) * 100));
+        pill.textContent = `Watching: ${pct}%`;
+      } else {
+        pill.textContent = `Watching: ${formatPillElapsed(rwWatchState.actualSec)}`;
+      }
+    }
+  }, 5000);
+}
+
+function stopActiveWatchTimer(shouldFlush) {
+  if (rwActiveWatchTimer) {
+    clearInterval(rwActiveWatchTimer);
+    rwActiveWatchTimer = null;
+  }
+  if (shouldFlush) flushPendingWatchTime();
+}
+
 function trackActualWatchProgress(currentSec, durationSec) {
   const cur = Number(currentSec || 0);
   const dur = Number(durationSec || 0);
+  rwWatchState.lastRealTimeupdateAt = Date.now();
+  rwWatchState.isPaused = false;
   if (dur > 0) rwWatchState.duration = dur;
   if (rwWatchState.lastPos >= 0) {
     const delta = cur - rwWatchState.lastPos;
@@ -6211,18 +6580,26 @@ function finalizeWatchOnEnded(durationSec) {
   }
 }
 
+function subscribeBunnyPlayerEvents(vf) {
+  try {
+    if (!vf || !vf.contentWindow || !vf.src || !vf.src.includes('mediadelivery.net')) return;
+    ['timeupdate', 'play', 'pause', 'ended'].forEach((ev) => {
+      vf.contentWindow.postMessage(JSON.stringify({ context: 'player.js', version: '0.0.11', method: 'addEventListener', value: ev }), '*');
+    });
+  } catch (e) {}
+}
+
 (function attachBunnyPlayerJsHook() {
   const vf = document.getElementById('videoFrame');
   if (!vf) return;
   vf.addEventListener('load', () => {
-    const cid = document.getElementById('playerModal').dataset.activeClassId || '';
+    const pm = document.getElementById('playerModal');
+    if (!pm || pm.style.display !== 'flex') return;
+    const cid = pm.dataset.activeClassId || '';
     resetWatchProgress(cid);
-    try {
-      if (vf.contentWindow && vf.src && vf.src.includes('mediadelivery.net')) {
-        vf.contentWindow.postMessage(JSON.stringify({ context: 'player.js', version: '0.0.11', method: 'addEventListener', value: 'timeupdate' }), '*');
-        vf.contentWindow.postMessage(JSON.stringify({ context: 'player.js', version: '0.0.11', method: 'addEventListener', value: 'ended' }), '*');
-      }
-    } catch (e) {}
+    subscribeBunnyPlayerEvents(vf);
+    setTimeout(() => subscribeBunnyPlayerEvents(vf), 1200);
+    setTimeout(() => subscribeBunnyPlayerEvents(vf), 3000);
   });
 })();
 
@@ -6234,14 +6611,31 @@ window.addEventListener('message', (event) => {
     try { parsed = JSON.parse(d); } catch (e) { parsed = d; }
   }
   const evtName = (parsed && (parsed.event || parsed.type || parsed.name || '')).toString().toLowerCase();
-  if (evtName === 'timeupdate' && parsed.value) {
+  if (evtName === 'ready') {
+    subscribeBunnyPlayerEvents(document.getElementById('videoFrame'));
+  } else if (evtName === 'play' || evtName === 'playing') {
+    if (rwWatchState) rwWatchState.isPaused = false;
+  } else if (evtName === 'pause' || evtName === 'paused') {
+    if (rwWatchState) rwWatchState.isPaused = true;
+    flushPendingWatchTime();
+  } else if (evtName === 'timeupdate' && parsed.value) {
     trackActualWatchProgress(parsed.value.seconds, parsed.value.duration);
   } else if (evtName === 'ended' || evtName === 'finish' || evtName === 'complete' || d === 'ended') {
+    if (rwWatchState) rwWatchState.isPaused = true;
     finalizeWatchOnEnded(parsed && parsed.value ? parsed.value.duration : 0);
+    flushPendingWatchTime();
   }
 });
 
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') flushPendingWatchTime();
+});
+window.addEventListener('pagehide', () => {
+  flushPendingWatchTime();
+});
+
 function closePlayer() {
+  stopActiveWatchTimer(true);
   const vf = document.getElementById('videoFrame');
   if (vf) vf.src = 'about:blank';
   const nv = document.getElementById('nativeVideoPlayer');
@@ -6250,6 +6644,7 @@ function closePlayer() {
   }
   if (typeof rwWatchState === 'object' && rwWatchState) {
     rwWatchState.classId = '';
+    rwWatchState.isPaused = true;
   }
   document.getElementById('playerModal').dataset.activeClassId = '';
   document.getElementById('playerModal').style.display = 'none';
@@ -6770,6 +7165,7 @@ function downloadUpdatedJSON() {
 function downloadUpdatedHTML() {
   db.lastUpdated = Date.now();
   const clone = document.documentElement.cloneNode(true);
+  clone.classList.remove('perf-balanced', 'perf-lite');
   // RW motion layer: effects ke temporary nodes/classes export me save nahi hone chahiye
   clone.querySelectorAll('[data-rw-fx]').forEach(el => el.remove());
   clone.querySelectorAll('.rw-ripple').forEach(el => el.remove());
@@ -6975,6 +7371,7 @@ function triggerApkUpdateDownload() {
 function rwInitApp() {
   try {
     initThemeMode();
+    updatePerfModeUI();
     updateStreakUI();
     refreshOfflineDownloads();
     updateOnlineStatus();
@@ -7127,9 +7524,11 @@ if (document.readyState === 'loading') {
       });
 
       /* Native refresh-rate loop (60/90/120/144Hz) with delta-time normalization */
+      var dustRaf = 0;
       function loop(t) {
-        if (!running) return;
-        requestAnimationFrame(loop);
+        dustRaf = 0;
+        if (!running || window.__rwPerfMode !== 'full') return;
+        dustRaf = requestAnimationFrame(loop);
         if (covered) { last = t; return; }
         var dt = last ? Math.min((t - last) / 16.6667, 2.5) : 1;
         last = t;
@@ -7149,7 +7548,14 @@ if (document.readyState === 'loading') {
         }
         ctx.globalAlpha = 1;
       }
-      requestAnimationFrame(loop);
+      if (window.__rwPerfMode === 'full') dustRaf = requestAnimationFrame(loop);
+      window.__rwSyncPerfMode = function (mode) {
+        if (mode === 'full') {
+          if (!dustRaf && running) { last = 0; dustRaf = requestAnimationFrame(loop); }
+        } else if (dustRaf) {
+          cancelAnimationFrame(dustRaf); dustRaf = 0;
+        }
+      };
     })();
 
     /* ---------- 2. Scroll progress bar (native-Hz rAF) ---------- */
@@ -7194,7 +7600,7 @@ if (document.readyState === 'loading') {
         Object.keys(touched).forEach(function (id) {
           var g = touched[id], now = Date.now();
           var sig = g.children.length + '|' + (g.textContent || '').length;
-          if (typing || (lastSig[id] === sig && now - (lastTime[id] || 0) < 4000)) return;
+          if (window.__rwPerfMode === 'lite' || typing || (lastSig[id] === sig && now - (lastTime[id] || 0) < 4000)) return;
           lastSig[id] = sig; lastTime[id] = now;
           for (var i = 0; i < g.children.length; i++) {
             var c = g.children[i];
@@ -7289,7 +7695,7 @@ if (document.readyState === 'loading') {
       }
     }
     doc.addEventListener('pointerdown', function (e) {
-      if (e.button > 0 || !e.target.closest) return;
+      if (e.button > 0 || !e.target.closest || window.__rwPerfMode === 'lite') return;
       var host = e.target.closest(RIP);
       if (host && !host.disabled) {
         host.classList.add('rw-rip-rel', 'rw-rip-host');
@@ -7301,7 +7707,7 @@ if (document.readyState === 'loading') {
         host.appendChild(rp);
         setTimeout(function () { rp.remove(); }, 720);
       }
-      if (e.target.closest(SPK)) spark(e.clientX, e.clientY);
+      if (window.__rwPerfMode === 'full' && e.target.closest(SPK)) spark(e.clientX, e.clientY);
     }, { passive: true });
 
     /* ---------- 7. Typewriter placeholder in search ---------- */
@@ -7313,7 +7719,7 @@ if (document.readyState === 'loading') {
       var hi = 0, ci = 0, del = false;
       (function tick() {
         var delay = 70;
-        if (doc.hidden || doc.activeElement === inp || inp.value) {
+        if (window.__rwPerfMode !== 'full' || doc.hidden || doc.activeElement === inp || inp.value) {
           if (inp.getAttribute('placeholder') !== base) inp.setAttribute('placeholder', base);
           ci = 0; del = false;
           return setTimeout(tick, 700);
