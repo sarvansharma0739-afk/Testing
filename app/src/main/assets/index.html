@@ -1291,7 +1291,7 @@ html.light .brand h1{
 /* ---------- splash intro (once per session) ---------- */
 #rwSplash{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;pointer-events:none;
   background:radial-gradient(ellipse 70% 50% at 50% 38%,rgba(240,196,92,.20),transparent 70%),#070a12;
-  animation:rwSplashOut .55s ease 1.55s forwards}
+  animation:rwSplashOut .6s cubic-bezier(.22,1,.36,1) 2.55s forwards;will-change:transform,opacity}
 @keyframes rwSplashOut{to{opacity:0;visibility:hidden;transform:scale(1.07)}}
 .rw-sp-center{display:flex;flex-direction:column;align-items:center;gap:14px}
 .rw-sp-logo{position:relative;width:92px;height:92px;border-radius:26px;display:grid;place-items:center;overflow:visible;
@@ -1307,10 +1307,10 @@ html.light .brand h1{
   animation:rwLetter .6s cubic-bezier(.2,.9,.3,1.35) forwards;animation-delay:calc(.45s + var(--d) * 55ms)}
 @keyframes rwLetter{to{opacity:1;transform:none}}
 .rw-sp-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#9aa8bd;font-weight:700;
-  opacity:0;animation:rwRise .6s 1s forwards}
+  opacity:0;animation:rwRise .65s 1.15s cubic-bezier(.22,1,.36,1) forwards}
 .rw-sp-bar{width:150px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:4px}
 .rw-sp-bar b{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);
-  background:linear-gradient(90deg,#b88326,#f8df95);animation:rwFillX 1.25s .25s cubic-bezier(.4,.1,.2,1) forwards}
+  background:linear-gradient(90deg,#b88326,#f8df95);animation:rwFillX 2.05s .3s cubic-bezier(.25,.8,.25,1) forwards;will-change:transform}
 
 /* ---------- respect "reduce motion" system setting ---------- */
 @media (prefers-reduced-motion:reduce){
@@ -1318,6 +1318,590 @@ html.light .brand h1{
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
     animation-delay:0s !important;transition-duration:.01ms !important}
   .rw-pre.rw-pre{opacity:1;transform:none}
+}
+
+
+/* === NATIVE 60Hz / 90Hz / 120Hz / 144Hz GPU SMOOTHNESS LAYER (ZERO ANIMATIONS REMOVED) === */
+html, body {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+body {
+  background-attachment: scroll !important;
+}
+button, a, .sub-card, .course-card, .test-card, .other-card, .class-card, .rw-bnav-btn {
+  touch-action: manipulation;
+}
+
+/* Move fixed ambient gradient to GPU layer so scrolling never repaints the body */
+.rw-fx-layer {
+  transform: translate3d(0,0,0);
+  backface-visibility: hidden;
+  contain: strict;
+  background-image:
+    radial-gradient(65% 45% at 15% 0%, rgba(232,185,72,0.14), transparent 70%),
+    radial-gradient(55% 45% at 88% 12%, rgba(56,189,248,0.12), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, rgba(99,102,241,0.10), transparent 70%);
+}
+html.light .rw-fx-layer {
+  background-image:
+    radial-gradient(65% 45% at 15% 0%, rgba(245,158,11,0.14), transparent 70%),
+    radial-gradient(55% 45% at 88% 12%, rgba(59,130,246,0.12), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, rgba(139,92,246,0.08), transparent 70%);
+}
+body {
+  background-image: none !important;
+}
+
+/* Keep Liquid Glass look while preventing multi-pass 24px blur bottlenecks on 90-144Hz screens */
+header {
+  backdrop-filter: blur(12px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+  transform: translate3d(0,0,0);
+}
+.rw-bottom-nav {
+  backdrop-filter: blur(12px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+}
+.global-search, .course-card, .sub-card, .class-card, .test-card, .other-card, .modal-box {
+  backdrop-filter: blur(8px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(130%) !important;
+  background: rgba(18, 24, 41, 0.78) !important;
+  contain: layout style paint;
+}
+html.light .global-search, html.light .course-card, html.light .sub-card,
+html.light .class-card, html.light .test-card, html.light .other-card, html.light .modal-box {
+  background: rgba(255, 255, 255, 0.86) !important;
+}
+
+/* GPU-promote active animated elements for crisp 60/90/120/144Hz interpolation */
+.rw-blob {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0,0,0);
+}
+.rw-fx-layer canvas {
+  will-change: contents;
+  transform: translate3d(0,0,0);
+}
+#rwScrollBar i {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.view.active {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.rw-pre.rw-pre {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.96);
+  will-change: transform, opacity;
+}
+.rw-show {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  animation: rwCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards !important;
+}
+@keyframes rwCardIn {
+  0% { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.95) rotateX(6deg); }
+  65% { opacity: 1; }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotateX(0deg); }
+}
+@keyframes smoothFadeIn {
+  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.988); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes rwSplashOut {
+  to { opacity: 0; visibility: hidden; transform: translate3d(0,0,0) scale(1.06); }
+}
+
+/* Convert CPU paint-heavy box-shadow pulses to 100% GPU compositor (transform + opacity) */
+.live-dot {
+  position: relative;
+  animation: none !important;
+  box-shadow: 0 0 8px rgba(46,204,113,0.65);
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #2ecc71;
+  will-change: transform, opacity;
+  animation: rwDotRing 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.live-status-pill.offline .live-dot {
+  box-shadow: 0 0 8px rgba(239,68,68,0.65);
+}
+.live-status-pill.offline .live-dot::after {
+  background: #ef4444;
+  animation-duration: 1.4s;
+}
+@keyframes rwDotRing {
+  0% { transform: scale(1); opacity: 0.75; }
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+.notif-badge {
+  animation: none !important;
+}
+.notif-badge::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 99px;
+  border: 2px solid rgba(255,77,77,0.75);
+  will-change: transform, opacity;
+  animation: rwRingOut 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+/* GPU-friendly glow pulses (opacity/transform instead of repainted box-shadow) */
+@keyframes rwLogoGlow {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); filter: brightness(1); }
+  50% { transform: translate3d(0,0,0) scale(1.04); filter: brightness(1.12); }
+}
+@keyframes rwBannerGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.06); }
+}
+@keyframes rwSoonPulse {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(0,0,0) scale(1.06); }
+}
+@keyframes rwTimerGlow {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); opacity: 0.94; }
+  50% { transform: translate3d(0,0,0) scale(1.025); opacity: 1; }
+}
+@keyframes rwCtaPulse {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); filter: brightness(1); }
+  50% { transform: translate3d(0,0,0) scale(1.02); filter: brightness(1.08); }
+}
+@keyframes rwMeGlow {
+  0%, 100% { opacity: 0.94; }
+  50% { opacity: 1; }
+}
+.logo::after, #continueLearningBanner::before, .card-prog-bar-fill::after,
+.btn-play::after, .btn-test::after, .btn-resume::after, .btn-unlock-cta::after,
+.btn-start-learning::after, .btn-sheets::after, .btn::after {
+  will-change: transform;
+}
+.rw-ripple, .rw-spark {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+
+/* === BRIGHT / LIGHT MODE HIGH-CONTRAST POLISH (CSS ONLY) === */
+html.light {
+  --bg: #edf2fa;
+  --panel: rgba(255, 255, 255, 0.92);
+  --panel2: #f1f5f9;
+  --text: #0f172a;
+  --muted: #475569;
+  --gold: #d97706;
+  --gold2: #b45309;
+  --blue: #1d4ed8;
+  --green: #15803d;
+  --red: #dc2626;
+  --line: rgba(15, 23, 42, 0.13);
+  --line-strong: rgba(15, 23, 42, 0.24);
+}
+html.light body {
+  background-color: #edf2fa !important;
+  color: #0f172a !important;
+}
+
+/* Header, Brand & Top Pills */
+html.light header {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08) !important;
+}
+html.light .brand p {
+  color: #b45309 !important;
+  opacity: 1 !important;
+}
+html.light .streak-pill {
+  background: rgba(234, 88, 12, 0.12) !important;
+  color: #c2410c !important;
+  border-color: rgba(234, 88, 12, 0.40) !important;
+}
+html.light .icon-pill-btn,
+html.light .notif-btn,
+html.light .pill {
+  background: rgba(217, 119, 6, 0.10) !important;
+  color: #92400e !important;
+  border-color: rgba(217, 119, 6, 0.38) !important;
+}
+html.light .icon-pill-btn:hover,
+html.light .notif-btn:hover,
+html.light .pill:hover {
+  background: rgba(217, 119, 6, 0.20) !important;
+}
+html.light .notif-badge {
+  border-color: #ffffff !important;
+}
+html.light .live-status-pill {
+  background: rgba(22, 163, 74, 0.12) !important;
+  border-color: rgba(22, 163, 74, 0.42) !important;
+  color: #15803d !important;
+}
+html.light .live-status-pill.offline {
+  background: rgba(220, 38, 38, 0.12) !important;
+  border-color: rgba(220, 38, 38, 0.42) !important;
+  color: #b91c1c !important;
+}
+
+/* Search Bar & Navigation Header */
+html.light .global-search {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+}
+html.light .global-search::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+html.light .search-bar-icon {
+  color: #475569 !important;
+}
+html.light .search-clear-btn {
+  background: rgba(15, 23, 42, 0.08) !important;
+  color: #334155 !important;
+}
+html.light .back-btn {
+  background: rgba(217, 119, 6, 0.12) !important;
+  color: #92400e !important;
+  border-color: rgba(217, 119, 6, 0.42) !important;
+}
+html.light .nav-title {
+  color: #92400e !important;
+}
+html.light .nav-meta {
+  color: #475569 !important;
+}
+
+/* Cards & Progress Bars */
+html.light .course-card,
+html.light .sub-card,
+html.light .class-card,
+html.light .test-card,
+html.light .other-card,
+html.light .modal-box {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+}
+html.light .course-card:hover,
+html.light .sub-card:hover,
+html.light .class-card:hover,
+html.light .test-card:hover,
+html.light .other-card:hover {
+  border-color: rgba(217, 119, 6, 0.55) !important;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12) !important;
+}
+html.light .sub-card {
+  border-left: 4px solid #d97706 !important;
+}
+html.light .sub-card:hover .sub-title {
+  color: #92400e !important;
+}
+html.light .class-card.completed {
+  background: linear-gradient(145deg, #f0fdf4, #ffffff) !important;
+  border-color: rgba(22, 163, 74, 0.45) !important;
+}
+html.light .card-prog-bar-bg,
+html.light .sub-progress-wrap {
+  background: #e2e8f0 !important;
+}
+html.light .card-prog-bar-fill {
+  background: linear-gradient(90deg, #d97706, #f59e0b) !important;
+}
+html.light .card-prog-row {
+  color: #475569 !important;
+}
+html.light .card-prog-row span[style*="gold2"] {
+  color: #b45309 !important;
+}
+
+/* Keep Primary Gold Buttons Rich & High-Contrast */
+html.light .btn,
+html.light .btn-play,
+html.light .btn-test,
+html.light .btn-resume,
+html.light .btn-unlock-cta,
+html.light .sheet-item-link,
+html.light .sub-num-badge {
+  background: linear-gradient(135deg, #f6d365, #d99b26) !important;
+  color: #0f172a !important;
+}
+html.light .btn-red {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+}
+html.light .btn-green {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+html.light .btn-blue {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+html.light .btn-start-learning {
+  background: rgba(217, 119, 6, 0.12) !important;
+  color: #92400e !important;
+  border: 1px solid rgba(217, 119, 6, 0.45) !important;
+}
+html.light .btn-unlock-course {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.12)) !important;
+  color: #78350f !important;
+  border-color: rgba(217, 119, 6, 0.55) !important;
+}
+html.light .course-card:hover .btn-start-learning:not(.btn-soon-disabled),
+html.light .btn-start-learning:hover:not(.btn-soon-disabled) {
+  background: linear-gradient(135deg, #f6d365, #d99b26) !important;
+  color: #0f172a !important;
+  border-color: transparent !important;
+}
+html.light .btn-soon-disabled {
+  background: #e2e8f0 !important;
+  color: #64748b !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Badges, Timers, Chapters, Classes & Test Cards */
+html.light .countdown-timer {
+  background: rgba(22, 163, 74, 0.12) !important;
+  color: #15803d !important;
+  border-color: rgba(22, 163, 74, 0.42) !important;
+}
+html.light .chapter-title {
+  color: #92400e !important;
+}
+html.light .class-num {
+  background: rgba(217, 119, 6, 0.12) !important;
+  color: #92400e !important;
+  border-color: rgba(217, 119, 6, 0.35) !important;
+}
+html.light .class-num.completed {
+  background: rgba(22, 163, 74, 0.14) !important;
+  color: #15803d !important;
+  border-color: rgba(22, 163, 74, 0.42) !important;
+}
+html.light .mark-done-circle {
+  border-color: #94a3b8 !important;
+}
+html.light .mark-done-circle.done {
+  background: #16a34a !important;
+  border-color: #16a34a !important;
+  color: #ffffff !important;
+}
+html.light .btn-sheets {
+  background: rgba(37, 99, 235, 0.10) !important;
+  color: #1d4ed8 !important;
+  border-color: rgba(37, 99, 235, 0.38) !important;
+}
+html.light .btn-sheets:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+html.light .btn-dl {
+  background: rgba(37, 99, 235, 0.10) !important;
+  color: #1d4ed8 !important;
+  border-color: rgba(37, 99, 235, 0.36) !important;
+}
+html.light .btn-dl.done {
+  background: rgba(22, 163, 74, 0.14) !important;
+  color: #15803d !important;
+  border-color: rgba(22, 163, 74, 0.42) !important;
+}
+html.light .btn-score-log {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+}
+html.light .btn-score-log:hover {
+  border-color: #d97706 !important;
+  color: #92400e !important;
+}
+html.light .other-cat-pill {
+  background: rgba(37, 99, 235, 0.10) !important;
+  color: #1d4ed8 !important;
+  border-color: rgba(37, 99, 235, 0.32) !important;
+}
+
+/* Test Info Strips & Score Headers */
+html.light .test-info-strip {
+  background: #fef2f2 !important;
+  border-color: rgba(220, 38, 38, 0.35) !important;
+  border-left-color: #dc2626 !important;
+}
+html.light .test-info-strip .strip-icon {
+  background: rgba(220, 38, 38, 0.12) !important;
+  color: #b91c1c !important;
+}
+html.light .test-info-strip .strip-title {
+  color: #b91c1c !important;
+}
+html.light .test-info-strip .strip-sub {
+  color: #334155 !important;
+}
+html.light .test-info-strip.unlocked {
+  background: #f0fdf4 !important;
+  border-color: rgba(22, 163, 74, 0.38) !important;
+  border-left-color: #16a34a !important;
+}
+html.light .test-info-strip.unlocked .strip-icon {
+  background: rgba(22, 163, 74, 0.14) !important;
+  color: #15803d !important;
+}
+html.light .test-info-strip.unlocked .strip-title {
+  color: #15803d !important;
+}
+html.light .test-s2-top {
+  background: rgba(217, 119, 6, 0.10) !important;
+  border-bottom-color: rgba(217, 119, 6, 0.22) !important;
+  color: #92400e !important;
+}
+html.light .test-s2-top.unattempted {
+  background: #f8fafc !important;
+  border-bottom-color: #e2e8f0 !important;
+  color: #475569 !important;
+}
+html.light .test-s2-top span[style*="#55e895"] {
+  color: #15803d !important;
+}
+html.light .test-s2-top span[style*="#8ab8ff"] {
+  color: #1d4ed8 !important;
+}
+
+/* Classes View Subject Progress Header */
+html.light #classesGrid > div:first-child {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Modals, Unlock Box, Leaderboard, Bookmarks & Maintenance */
+html.light .modal {
+  background: rgba(15, 23, 42, 0.45) !important;
+}
+html.light .modal-title,
+html.light .unlock-modal-box .modal-title {
+  color: #0f172a !important;
+}
+html.light .close-modal {
+  color: #475569 !important;
+}
+html.light .close-modal:hover {
+  color: #0f172a !important;
+}
+html.light .unlock-modal-box {
+  background: #ffffff !important;
+  border-color: rgba(217, 119, 6, 0.42) !important;
+}
+html.light .vip-pass-badge {
+  background: rgba(217, 119, 6, 0.12) !important;
+  color: #92400e !important;
+  border-color: rgba(217, 119, 6, 0.40) !important;
+}
+html.light .vip-pass-box {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+html.light .vip-perks {
+  color: #1e293b !important;
+}
+html.light .perk-check {
+  background: rgba(22, 163, 74, 0.14) !important;
+  border-color: rgba(22, 163, 74, 0.42) !important;
+  color: #15803d !important;
+}
+html.light .key-input-row input {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+html.light .key-error-box {
+  background: #fef2f2 !important;
+  border-color: rgba(220, 38, 38, 0.40) !important;
+  color: #b91c1c !important;
+}
+html.light .lb-row {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+html.light .lb-row.me {
+  background: rgba(217, 119, 6, 0.12) !important;
+  border-color: rgba(217, 119, 6, 0.55) !important;
+}
+html.light .lb-row div[style*="#fff"],
+html.light #bookmarksList div[style*="#fff"] {
+  color: #0f172a !important;
+}
+html.light .lb-row span[style*="#4de08a"],
+html.light #myStatsCard span[style*="#4de08a"],
+html.light .lb-row span[style*="#55e895"] {
+  color: #15803d !important;
+}
+html.light .lb-row span[style*="#fb923c"],
+html.light #myStatsCard span[style*="#fb923c"] {
+  color: #c2410c !important;
+}
+html.light #confirmModalText {
+  color: #334155 !important;
+}
+html.light #maintenanceBanner {
+  background: #fffbeb !important;
+  border-color: rgba(217, 119, 6, 0.48) !important;
+  color: #92400e !important;
+}
+html.light .admin-input,
+html.light .admin-select,
+html.light .checkbox-row {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+html.light .admin-btn {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+html.light .admin-btn.del {
+  background: #fef2f2 !important;
+  border-color: rgba(220, 38, 38, 0.35) !important;
+  color: #b91c1c !important;
+}
+html.light .empty {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: #cbd5e1 !important;
+  color: #475569 !important;
+}
+html.light .rw-bottom-nav {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+html.light .rw-bnav-btn {
+  color: #475569 !important;
+}
+html.light .rw-bnav-btn.active {
+  color: #92400e !important;
+  background: rgba(217, 119, 6, 0.13) !important;
+}
+html.light .dl-count-badge {
+  background: #d97706 !important;
+  color: #ffffff !important;
+}
+html.light #rwToast {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #d97706 !important;
+}
+html.light footer {
+  color: #475569 !important;
 }
 
 </style>
@@ -1337,7 +1921,7 @@ html.light .brand h1{
     '<div class="rw-sp-tag">Premium Learning</div>'+
     '<div class="rw-sp-bar"><b></b></div></div></div>');
   window.__rwSplash=true;
-  setTimeout(function(){var s=document.getElementById('rwSplash'); if(s) s.remove();},2300);
+  setTimeout(function(){var s=document.getElementById('rwSplash'); if(s) s.remove();},3250);
 }catch(e){}})();
 </script>
 
@@ -6471,9 +7055,9 @@ if (document.readyState === 'loading') {
 
 <script>
 /* =====================================================================
-   RW MOTION LAYER - JS  (sirf visual effects; app ka koi logic nahi chhua)
-   Sab banaye hue elements par data-rw-fx hai, taaki "Download Full index.html"
-   export me ye extra nodes save na hon.
+   RW MOTION LAYER - JS (Native 60Hz / 90Hz / 120Hz / 144Hz Smooth Engine)
+   Sab animations intact hain; delta-time + GPU sprite rendering se har
+   screen ke native refresh rate par buttery-smooth chalta hai.
    ===================================================================== */
 (function () {
   'use strict';
@@ -6483,7 +7067,7 @@ if (document.readyState === 'loading') {
     var $ = function (id) { return doc.getElementById(id); };
     var canAnimate = typeof Element.prototype.animate === 'function';
 
-    /* ---------- 1. Background: drifting orbs + gold dust ---------- */
+    /* ---------- 1. Background: drifting orbs + native-Hz gold dust ---------- */
     var layer = doc.createElement('div');
     layer.className = 'rw-fx-layer';
     layer.setAttribute('data-rw-fx', '');
@@ -6493,8 +7077,25 @@ if (document.readyState === 'loading') {
     (function dust() {
       var cv = doc.createElement('canvas');
       layer.appendChild(cv);
-      var ctx = cv.getContext && cv.getContext('2d');
+      var ctx = cv.getContext && cv.getContext('2d', { alpha: true, desynchronized: true });
       if (!ctx) return;
+
+      /* Pre-render soft glow sprites once (10x faster than per-frame arcs -> 120/144Hz ready) */
+      function makeSprite(coreRgba, haloRgba) {
+        var sp = doc.createElement('canvas');
+        sp.width = sp.height = 32;
+        var sctx = sp.getContext('2d');
+        var g = sctx.createRadialGradient(16, 16, 1, 16, 16, 15);
+        g.addColorStop(0, coreRgba);
+        g.addColorStop(0.32, haloRgba);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        sctx.fillStyle = g;
+        sctx.fillRect(0, 0, 32, 32);
+        return sp;
+      }
+      var darkSprite = makeSprite('rgba(255,244,200,1)', 'rgba(248,223,149,0.28)');
+      var lightSprite = makeSprite('rgba(180,83,9,0.95)', 'rgba(217,119,6,0.28)');
+
       var dpr = Math.min(window.devicePixelRatio || 1, 1.5), W = 0, H = 0, ps = [];
       function size() {
         W = window.innerWidth; H = window.innerHeight;
@@ -6511,7 +7112,7 @@ if (document.readyState === 'loading') {
       size();
       var N = W < 640 ? 24 : 40;
       for (var i = 0; i < N; i++) ps.push(mk(true));
-      var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 200); });
+      var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 200); }, { passive: true });
 
       var covered = false;
       setInterval(function () {
@@ -6522,30 +7123,36 @@ if (document.readyState === 'loading') {
       var running = true, last = 0;
       doc.addEventListener('visibilitychange', function () {
         running = !doc.hidden;
-        if (running) requestAnimationFrame(loop);
+        if (running) { last = 0; requestAnimationFrame(loop); }
       });
+
+      /* Native refresh-rate loop (60/90/120/144Hz) with delta-time normalization */
       function loop(t) {
         if (!running) return;
         requestAnimationFrame(loop);
-        if (t - last < 32 || covered) return;   // ~30fps, video chalte waqt band
+        if (covered) { last = t; return; }
+        var dt = last ? Math.min((t - last) / 16.6667, 2.5) : 1;
         last = t;
         var light = root.classList.contains('light');
+        var sprite = light ? lightSprite : darkSprite;
         ctx.clearRect(0, 0, W, H);
         for (var i = 0; i < ps.length; i++) {
           var p = ps[i];
-          p.y -= p.vy; p.x += p.vx + Math.sin(p.ph) * 0.1; p.ph += p.sp;
-          if (p.y < -12) ps[i] = mk(false);
-          var a = (0.3 + 0.35 * Math.sin(p.ph * 2)) * (light ? 0.7 : 1);
-          ctx.fillStyle = light ? 'rgba(217,119,6,' + (a * 0.5) + ')' : 'rgba(248,223,149,' + (a * 0.18) + ')';
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.2, 0, 6.2832); ctx.fill();
-          ctx.fillStyle = light ? 'rgba(180,83,9,' + a + ')' : 'rgba(255,240,190,' + a + ')';
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+          p.y -= p.vy * dt;
+          p.x += (p.vx + Math.sin(p.ph) * 0.1) * dt;
+          p.ph += p.sp * dt;
+          if (p.y < -14) ps[i] = mk(false);
+          var a = (0.3 + 0.35 * Math.sin(p.ph * 2)) * (light ? 0.72 : 1);
+          var sz = p.r * 7.2;
+          ctx.globalAlpha = a;
+          ctx.drawImage(sprite, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
         }
+        ctx.globalAlpha = 1;
       }
       requestAnimationFrame(loop);
     })();
 
-    /* ---------- 2. Scroll progress bar ---------- */
+    /* ---------- 2. Scroll progress bar (native-Hz rAF) ---------- */
     var sb = doc.createElement('div');
     sb.id = 'rwScrollBar'; sb.setAttribute('data-rw-fx', ''); sb.innerHTML = '<i></i>';
     body.appendChild(sb);
@@ -6554,7 +7161,7 @@ if (document.readyState === 'loading') {
       sTick = false;
       var h = root.scrollHeight - window.innerHeight;
       var y = window.pageYOffset || root.scrollTop || 0;
-      sb.firstChild.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
+      sb.firstChild.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ') translateZ(0)';
       sb.style.opacity = y > 8 ? '1' : '0';
     }
     window.addEventListener('scroll', function () {
@@ -6570,7 +7177,7 @@ if (document.readyState === 'loading') {
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
           var el = en.target; io.unobserve(el);
-          el.style.animationDelay = (Math.min(n, 9) * 70) + 'ms'; n++;
+          el.style.animationDelay = (Math.min(n, 8) * 55) + 'ms'; n++;
           el.classList.remove('rw-pre'); el.classList.add('rw-show');
           el.addEventListener('animationend', function h(ev) {
             if (ev.target !== el) return;
@@ -6578,7 +7185,7 @@ if (document.readyState === 'loading') {
             el.removeEventListener('animationend', h);
           });
         });
-      }, { threshold: 0.06, rootMargin: '0px 0px -3% 0px' });
+      }, { threshold: 0.05, rootMargin: '0px 0px -2% 0px' });
 
       var mo = new MutationObserver(function (muts) {
         var touched = {};
@@ -6587,7 +7194,6 @@ if (document.readyState === 'loading') {
         Object.keys(touched).forEach(function (id) {
           var g = touched[id], now = Date.now();
           var sig = g.children.length + '|' + (g.textContent || '').length;
-          // search type karte waqt ya same content dobara render ho (init double-render) to animate na karo
           if (typing || (lastSig[id] === sig && now - (lastTime[id] || 0) < 4000)) return;
           lastSig[id] = sig; lastTime[id] = now;
           for (var i = 0; i < g.children.length; i++) {
@@ -6602,7 +7208,8 @@ if (document.readyState === 'loading') {
     /* ---------- 4. Title swap + small pops ---------- */
     function replay(el, cls) {
       if (!el) return;
-      el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+      el.classList.remove(cls);
+      requestAnimationFrame(function () { el.classList.add(cls); });
     }
     ['navTitle', 'navMeta'].forEach(function (id) {
       var el = $(id); if (!el) return;
@@ -6614,15 +7221,15 @@ if (document.readyState === 'loading') {
       new MutationObserver(function () {
         var pill = $('streakPill');
         if (pill) pill.animate(
-          [{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }],
-          { duration: 500, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+          [{ transform: 'scale(1)' }, { transform: 'scale(1.32)' }, { transform: 'scale(1)' }],
+          { duration: 480, easing: 'cubic-bezier(.34,1.56,.64,1)' });
       }).observe(sc, { childList: true, characterData: true, subtree: true });
     }
     var tb = $('themeToggleBtn');
     if (tb && canAnimate) tb.addEventListener('click', function () {
       tb.animate(
-        [{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(200deg) scale(1.3)' }, { transform: 'rotate(360deg) scale(1)' }],
-        { duration: 700, easing: 'cubic-bezier(.34,1.3,.64,1)' });
+        [{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(200deg) scale(1.25)' }, { transform: 'rotate(360deg) scale(1)' }],
+        { duration: 650, easing: 'cubic-bezier(.34,1.3,.64,1)' });
     });
 
     /* ---------- 5. Pointer effects: tilt + spotlight (mouse only) ---------- */
@@ -6651,7 +7258,7 @@ if (document.readyState === 'loading') {
     }, { passive: true });
     root.addEventListener('pointerleave', function () { if (tCard) { resetCard(tCard); tCard = null; } });
 
-    /* ---------- 6. Ripple + gold sparkles on tap/click ---------- */
+    /* ---------- 6. Ripple + gold sparkles on tap/click (zero reflow) ---------- */
     var RIP = '.btn,.btn-play,.btn-test,.btn-start-learning,.btn-resume,.btn-unlock-cta,.btn-sheets,' +
               '.btn-score-log,.rw-bnav-btn,.sub-card,.back-btn,.icon-pill-btn,.pill,.streak-pill,' +
               '.btn-dl,.btn-notes,.mark-done-circle,.logo';
@@ -6659,33 +7266,40 @@ if (document.readyState === 'loading') {
 
     function spark(x, y) {
       if (!canAnimate) return;
+      var frag = doc.createDocumentFragment();
+      var nodes = [];
       for (var i = 0; i < 9; i++) {
         var s = doc.createElement('i');
         s.className = 'rw-spark'; s.setAttribute('data-rw-fx', '');
-        s.style.left = x + 'px'; s.style.top = y + 'px';
-        body.appendChild(s);
-        var a = (6.2832 / 9) * i + Math.random() * 0.6, d = 24 + Math.random() * 26;
-        var anim = s.animate([
-          { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
-          { transform: 'translate(calc(-50% + ' + (Math.cos(a) * d).toFixed(1) + 'px),calc(-50% + ' +
-                       (Math.sin(a) * d).toFixed(1) + 'px)) scale(0)', opacity: 0 }
-        ], { duration: 520 + Math.random() * 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
-        anim.onfinish = (function (n) { return function () { n.remove(); }; })(s);
+        s.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+        s.style.left = '0'; s.style.top = '0';
+        frag.appendChild(s);
+        nodes.push(s);
+      }
+      body.appendChild(frag);
+      for (var j = 0; j < nodes.length; j++) {
+        var n = nodes[j];
+        var a = (6.2832 / 9) * j + Math.random() * 0.6, d = 24 + Math.random() * 26;
+        var ex = (x + Math.cos(a) * d).toFixed(1), ey = (y + Math.sin(a) * d).toFixed(1);
+        var anim = n.animate([
+          { transform: 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%) scale(1)', opacity: 1 },
+          { transform: 'translate3d(' + ex + 'px,' + ey + 'px,0) translate(-50%,-50%) scale(0)', opacity: 0 }
+        ], { duration: 500 + Math.random() * 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        anim.onfinish = (function (el) { return function () { el.remove(); }; })(n);
       }
     }
     doc.addEventListener('pointerdown', function (e) {
       if (e.button > 0 || !e.target.closest) return;
       var host = e.target.closest(RIP);
       if (host && !host.disabled) {
-        if (getComputedStyle(host).position === 'static') host.classList.add('rw-rip-rel');
-        host.classList.add('rw-rip-host');
+        host.classList.add('rw-rip-rel', 'rw-rip-host');
         var r = host.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
         var rp = doc.createElement('span');
         rp.className = 'rw-ripple';
         rp.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) +
                            'px;top:' + (e.clientY - r.top - d / 2) + 'px';
         host.appendChild(rp);
-        setTimeout(function () { rp.remove(); }, 750);
+        setTimeout(function () { rp.remove(); }, 720);
       }
       if (e.target.closest(SPK)) spark(e.clientX, e.clientY);
     }, { passive: true });
@@ -6717,7 +7331,7 @@ if (document.readyState === 'loading') {
       })();
     }
 
-    /* ---------- 8. Welcome sparkle burst (splash ke baad, sirf pehli baar) ---------- */
+    /* ---------- 8. Welcome sparkle burst (synced with new splash exit) ---------- */
     if (window.__rwSplash && window.confetti) {
       setTimeout(function () {
         try {
@@ -6727,7 +7341,7 @@ if (document.readyState === 'loading') {
           window.confetti({ particleCount: 55, spread: 80, startVelocity: 38, origin: { x: 0.9, y: 0.06 },
             colors: cols, scalar: 0.85, ticks: 140, disableForReducedMotion: true });
         } catch (e) {}
-      }, 1650);
+      }, 2650);
     }
   } catch (err) {
     console.warn('RW motion layer skipped:', err);

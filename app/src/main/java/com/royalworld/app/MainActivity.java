@@ -21,6 +21,7 @@ import android.content.ContentValues;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.Settings;
+import android.view.Display;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
@@ -89,6 +90,34 @@ public class MainActivity extends AppCompatActivity {
         }
     };
 
+
+    private void enableHighestRefreshRate() {
+        try {
+            Display display = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                ? getDisplay()
+                : getWindowManager().getDefaultDisplay();
+            if (display == null) return;
+            Display.Mode current = display.getMode();
+            Display.Mode bestMode = current;
+            float maxRate = current != null ? current.getRefreshRate() : 60f;
+            for (Display.Mode mode : display.getSupportedModes()) {
+                boolean sameRes = (current == null)
+                    || (mode.getPhysicalWidth() == current.getPhysicalWidth()
+                        && mode.getPhysicalHeight() == current.getPhysicalHeight());
+                if (sameRes && mode.getRefreshRate() > maxRate) {
+                    maxRate = mode.getRefreshRate();
+                    bestMode = mode;
+                }
+            }
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            if (bestMode != null) {
+                lp.preferredDisplayModeId = bestMode.getModeId();
+                lp.preferredRefreshRate = maxRate;
+                getWindow().setAttributes(lp);
+            }
+        } catch (Throwable ignored) {}
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -97,6 +126,7 @@ public class MainActivity extends AppCompatActivity {
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
         getWindow().setStatusBarColor(Color.parseColor("#080b12"));
         getWindow().setNavigationBarColor(Color.parseColor("#080b12"));
+        enableHighestRefreshRate();
 
         // 2. ENVIRONMENT SECURITY CHECKS
         String securityIssue = checkSecurityEnvironment();
@@ -125,6 +155,11 @@ public class MainActivity extends AppCompatActivity {
         startLocalVaultStreamServer();
 
         webView = new WebView(this);
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            webView.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
+        }
         webView.setBackgroundColor(Color.parseColor("#080b12"));
         setContentView(webView);
 
