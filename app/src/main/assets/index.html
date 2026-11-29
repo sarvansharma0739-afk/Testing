@@ -4956,10 +4956,67 @@ function refreshOfflineDownloads() {
     try {
       const arr = JSON.parse(window.AndroidBridge.getOfflineVideos() || '[]');
       offlineDownloads = {};
-      arr.forEach(item => { if (item && item.classId) offlineDownloads[item.classId] = item; });
+      arr.forEach(item => { const k = item && (item.classId || item.id); if (k) offlineDownloads[k] = item; });
     } catch (e) {}
   }
   updateOfflineBadgeCount();
+}
+
+const RW_DL_ICON = '<svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+const rwDlUiPending = {};
+const rwRecentlyCancelled = {};
+let rwDlUiRaf = 0;
+
+// Update only the tiny % label / progress bar (no innerHTML rebuild -> no flicker, no animation replay, no jank).
+function rwPatchDlButton(cid) {
+  const info = downloadProgressMap[cid];
+  document.querySelectorAll('.btn-dl[data-cid="' + CSS.escape(cid) + '"]').forEach(btn => {
+    if (btn.classList.contains('done')) return;
+    if (info && info.stateName === 'downloading') {
+      let lab = btn.querySelector('.dl-pct');
+      if (!lab) {
+        btn.innerHTML = '<span class="dl-pct" style="font-size:10.5px;font-weight:900;"></span><span style="margin-left:4px;font-size:11px;opacity:.85;">✕</span>';
+        lab = btn.querySelector('.dl-pct');
+      }
+      const t = (info.pct || 0) + '%';
+      if (lab.textContent !== t) lab.textContent = t;
+      btn.title = 'Tap to cancel';
+    } else if (!btn.querySelector('svg')) {
+      btn.innerHTML = RW_DL_ICON;
+      btn.title = 'Save Offline';
+    }
+  });
+}
+
+function rwPatchVaultRow(cid) {
+  const info = downloadProgressMap[cid];
+  const row = document.querySelector('#offlineVaultList [data-vcid="' + CSS.escape(cid) + '"]');
+  if (!row || !info) return;
+  const p = row.querySelector('.v-pct'), f = row.querySelector('.v-fill'), st = row.querySelector('.v-status');
+  if (p) p.textContent = (info.pct || 0) + '%';
+  if (f) f.style.width = (info.pct || 0) + '%';
+  if (st) st.textContent = info.status || 'Downloading...';
+}
+
+function rwQueueDlUi(cid, structural) {
+  rwDlUiPending[cid] = !!(rwDlUiPending[cid] || structural);
+  if (rwDlUiRaf) return;
+  rwDlUiRaf = requestAnimationFrame(() => {
+    rwDlUiRaf = 0;
+    const ids = Object.keys(rwDlUiPending);
+    let needRender = false;
+    ids.forEach(id => { if (rwDlUiPending[id]) needRender = true; rwPatchDlButton(id); });
+    ids.forEach(id => { delete rwDlUiPending[id]; });
+    const vm = document.getElementById('offlineVaultModal');
+    const vaultOpen = !!(vm && vm.style.display === 'flex');
+    if (needRender) {
+      // only when a download starts / finishes / fails / is cancelled
+      if (currentView === 'classes') renderClassCards(getFilteredClasses(), false);
+      if (vaultOpen) openOfflineVaultModal();
+    } else if (vaultOpen) {
+      ids.forEach(rwPatchVaultRow);
+    }
+  });
 }
 
 window.onDownloadProgress = function(cid, pct, status, stateName) {
@@ -4968,16 +5025,28 @@ window.onDownloadProgress = function(cid, pct, status, stateName) {
     delete downloadProgressMap[cid];
     refreshOfflineDownloads();
     showToast('✅ Video saved in App Offline Vault!');
+    rwQueueDlUi(cid, true);
   } else if (st === 'error' || st === 'cancelled') {
     delete downloadProgressMap[cid];
     showToast('⚠️ ' + (status || 'Download stopped'));
+    rwQueueDlUi(cid, true);
   } else {
+    if (rwRecentlyCancelled[cid] && Date.now() - rwRecentlyCancelled[cid] < 4000) return; // late tick after the user cancelled
+    const prev = downloadProgressMap[cid];
     downloadProgressMap[cid] = { pct, status, stateName: st };
+    rwQueueDlUi(cid, !prev);
   }
-  if (currentView === 'classes') renderClassCards(getFilteredClasses(), false);
-  const vm = document.getElementById('offlineVaultModal');
-  if (vm && vm.style.display === 'flex') openOfflineVaultModal();
 };
+
+function cancelOfflineVideoDownload(cid, e) {
+  if (e) e.stopPropagation();
+  if (window.AndroidBridge && window.AndroidBridge.cancelOfflineDownload) {
+    try { window.AndroidBridge.cancelOfflineDownload(cid); } catch (err) {}
+  }
+  rwRecentlyCancelled[cid] = Date.now();
+  delete downloadProgressMap[cid];
+  rwQueueDlUi(cid, true);
+}
 
 let pdfHideTimer = null;
 window.onPdfDownloadProgress = function(name, pct, status, state) {
@@ -5016,9 +5085,18 @@ function startOfflineVideoDownload(classId, title, url, chapterName, lecLabel, e
   if (!window.AndroidBridge) {
     return showToast('📱 Offline video download sirf RoyalWorld Android App mein available hai.');
   }
+  const running = downloadProgressMap[classId];
+  if (running && running.stateName === 'downloading') {
+    showConfirmModal('Is video ka download cancel karein?', () => cancelOfflineVideoDownload(classId));
+    return;
+  }
   if (!url) return showToast('⚠️ Video link missing');
   const crs = db.courses.find(x => x.id === activeCourseId);
   const courseName = crs ? crs.title : 'RoyalWorld Batch';
+  delete rwRecentlyCancelled[classId];
+  // instant visual feedback (before the native service even answers)
+  downloadProgressMap[classId] = { pct: 1, status: 'Starting...', stateName: 'downloading' };
+  rwQueueDlUi(classId, false);
   if (window.AndroidBridge.saveOfflineVideoWithMeta) {
     window.AndroidBridge.saveOfflineVideoWithMeta(classId, title, url, courseName, chapterName || 'General', lecLabel || 'Lec');
   } else if (window.AndroidBridge.saveOfflineVideo) {
@@ -5039,10 +5117,10 @@ function openOfflineVaultModal() {
       ${activeEntries.map(([cid, info]) => {
         const clsObj = db.classes.find(x => x.id === cid);
         const t = clsObj ? clsObj.title : 'Lecture';
-        return `<div class="lb-row" style="flex-direction:column; align-items:stretch; gap:6px; margin-bottom:8px;">
-          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;"><span>${esc(t)}</span><span style="color:var(--gold2);">${info.pct || 0}%</span></div>
-          <div class="rw-pdf-dl-track"><div class="rw-pdf-dl-fill" style="width:${info.pct || 0}%;"></div></div>
-          <div style="font-size:11px; color:var(--muted);">${esc(info.status || 'Downloading...')}</div>
+        return `<div class="lb-row" data-vcid="${esc(cid)}" style="flex-direction:column; align-items:stretch; gap:6px; margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13px; font-weight:800;"><span>${esc(t)}</span><span style="display:flex; align-items:center; gap:8px;"><span class="v-pct" style="color:var(--gold2);">${info.pct || 0}%</span><button class="admin-btn del" style="flex:none; padding:4px 9px;" onclick="cancelOfflineVideoDownload('${esc(cid)}', event)">✕ Cancel</button></span></div>
+          <div class="rw-pdf-dl-track"><div class="rw-pdf-dl-fill v-fill" style="width:${info.pct || 0}%;"></div></div>
+          <div class="v-status" style="font-size:11px; color:var(--muted);">${esc(info.status || 'Downloading...')}</div>
         </div>`;
       }).join('')}
     </div>`;
@@ -5136,6 +5214,15 @@ function getDeviceFingerprint() {
 async function signUnlockToken(courseId, expiry) {
   const salt = db.config.adminSalt || 'RW_SEC_V2_9f8a7b6c';
   return await sha256Hex(`${salt}|${courseId}|${expiry}|${getDeviceFingerprint()}`);
+}
+
+// APK loads index.html from file:///android_asset/, so a site-relative link like "/my-course.html"
+// would become file:///my-course.html (does not exist). Point it at the live site instead.
+const RW_SITE_BASE = 'https://royalworldofficial.vercel.app';
+function resolveAppUrl(u) {
+  u = String(u || '').trim();
+  if (u.startsWith('/') && !u.startsWith('//') && !window.location.protocol.startsWith('http')) return RW_SITE_BASE + u;
+  return u;
 }
 
 function isSafeUrl(url, allowRelative = false) {
@@ -5889,7 +5976,11 @@ function handleCourseClick(id, isSoon) {
     let targetUrl = course.pageUrl.trim();
     if (!targetUrl.startsWith('https://') && !targetUrl.startsWith('/')) targetUrl = '/' + targetUrl;
     if (isSafeUrl(targetUrl, true)) {
-      window.location.href = targetUrl;
+      if (!navigator.onLine) {
+        showToast('🌐 Is course ke liye Internet ON karein.');
+        return;
+      }
+      window.location.href = resolveAppUrl(targetUrl);
       return;
     }
   }
@@ -6058,7 +6149,7 @@ function renderClassCards(clsList, append = false) {
             <button class="btn-play" onclick="playVideo('${esc(c.id)}')">${SVG_ICO.play} ${offlineDownloads[c.id] ? 'Offline' : 'Play'}</button>
             ${window.AndroidBridge ? (offlineDownloads[c.id]
               ? `<button class="btn-dl done" onclick="openOfflineVaultModal()" title="Saved Offline"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>`
-              : `<button class="btn-dl" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', '${esc(chapter)}', 'Lec ${String(i + 1).padStart(2, '0')}', event)" title="Save Offline">${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'downloading' ? `<span style="font-size:10.5px;font-weight:900;">${downloadProgressMap[c.id].pct}%</span>` : '<svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'}</button>`) : ''}
+              : `<button class="btn-dl" data-cid="${esc(c.id)}" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', '${esc(chapter)}', 'Lec ${String(i + 1).padStart(2, '0')}', event)" title="Save Offline">${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'downloading' ? `<span class="dl-pct" style="font-size:10.5px;font-weight:900;">${downloadProgressMap[c.id].pct}%</span><span style="margin-left:4px;font-size:11px;opacity:.85;">✕</span>` : '<svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'}</button>`) : ''}
             ${safeNotes ? `<a href="${esc(safeNotes)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(safeNotes)}', '${esc(c.title + '_Notes')}')" class="btn-notes" title="PDF">${SVG_ICO.pdfRed}</a>` : ''}
           </div>
           ${isAdmin ? `
@@ -6226,11 +6317,7 @@ function openSafeTestUrl(testId, url) {
   const isLight = document.documentElement.classList.contains('light');
   frame.style.background = isLight ? '#ffffff' : '#070a12';
   frame.onload = () => { syncTestFrameTheme(); setTimeout(syncTestFrameTheme, 250); };
-  let resolvedUrl = url;
-  if (window.location.protocol === 'file:' && url.includes('royalworldofficial.vercel.app/test/')) {
-    resolvedUrl = url.split('royalworldofficial.vercel.app/')[1];
-  }
-  frame.src = resolvedUrl;
+  frame.src = resolveAppUrl(url);
   document.getElementById('testRunnerModal').style.display = 'flex';
 
   testScoreWatchTimer = setInterval(() => scanTestFrameForScore(testId), 1200);
@@ -6358,6 +6445,26 @@ function showOther() {
 }
 
 // --- PLAYER (With Bunny Stream Token Signing via /api/sign-video) ---
+// Native signing call that does NOT block the WebView (the old sync call froze animations for up to several seconds).
+const rwSignWaiters = {};
+window.__rwSignDone = function(rid, url) {
+  const r = rwSignWaiters[rid];
+  if (r) { delete rwSignWaiters[rid]; r(url || ''); }
+};
+function rwSignViaBridge(videoId) {
+  return new Promise(resolve => {
+    const b = window.AndroidBridge;
+    if (!b) return resolve('');
+    if (!b.fetchSignedVideoUrlAsync) {
+      try { return resolve((b.fetchSignedVideoUrl && b.fetchSignedVideoUrl(videoId)) || ''); } catch (e) { return resolve(''); }
+    }
+    const rid = 'sg' + Date.now() + Math.random().toString(36).slice(2, 7);
+    rwSignWaiters[rid] = resolve;
+    setTimeout(() => { if (rwSignWaiters[rid]) { delete rwSignWaiters[rid]; resolve(''); } }, 12000);
+    try { b.fetchSignedVideoUrlAsync(videoId, rid); } catch (e) { delete rwSignWaiters[rid]; resolve(''); }
+  });
+}
+
 async function playVideo(classIdOrUrl) {
   const cls = db.classes.find(c => c.id === classIdOrUrl);
   if (cls) {
@@ -6423,9 +6530,9 @@ async function playVideo(classIdOrUrl) {
       if (window.AndroidBridge.signBunnyVideo) {
         nativeSigned = window.AndroidBridge.signBunnyVideo(bunnyMatch[1]) || '';
       }
-      if ((!nativeSigned || !nativeSigned.startsWith('https://')) && window.AndroidBridge.fetchSignedVideoUrl) {
+      if (!nativeSigned || !nativeSigned.startsWith('https://')) {
         document.getElementById('playerStatusText').textContent = 'Signing secure stream...';
-        nativeSigned = window.AndroidBridge.fetchSignedVideoUrl(bunnyMatch[1]) || '';
+        nativeSigned = await rwSignViaBridge(bunnyMatch[1]);
       }
       if (nativeSigned && nativeSigned.startsWith('https://')) {
         iframe.src = nativeSigned;

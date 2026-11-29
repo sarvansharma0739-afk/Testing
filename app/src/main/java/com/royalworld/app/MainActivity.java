@@ -49,6 +49,13 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.io.RandomAccessFile;
+import java.io.BufferedOutputStream;
+import java.net.InetAddress;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebResourceError;
 import java.net.HttpURLConnection;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -72,6 +79,11 @@ public class MainActivity extends AppCompatActivity {
     private View customVideoView;
     private WebChromeClient.CustomViewCallback customViewCallback;
     private int localStreamPort = 0;
+    private ServerSocket vaultServer;
+    private final ExecutorService streamPool = Executors.newCachedThreadPool();
+    private String pendingDeepLink = null;
+    private boolean pageLoaded = false;
+    private boolean pageRequested = false;
 
     private final BroadcastReceiver downloadProgressReceiver = new BroadcastReceiver() {
         @Override
@@ -148,6 +160,11 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
+            && ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 1002);
+        }
+
         // 4. Safe Firebase Push Topic Subscription (Auto-activates when google-services.json is added)
         try {
             FirebaseMessaging.getInstance().subscribeToTopic("all_students");
@@ -156,7 +173,7 @@ public class MainActivity extends AppCompatActivity {
         startLocalVaultStreamServer();
 
         webView = new WebView(this);
-        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        // (no forced LAYER_TYPE_HARDWARE: it makes the whole WebView one giant texture -> slower scrolling / flicker)
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             webView.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
@@ -174,6 +191,10 @@ public class MainActivity extends AppCompatActivity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setDatabaseEnabled(true);
+        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setDisplayZoomControls(false);
         try {
             CookieManager cm = CookieManager.getInstance();
             cm.setAcceptCookie(true);
@@ -226,19 +247,70 @@ public class MainActivity extends AppCompatActivity {
                 return handleUrl(url);
             }
 
+            private boolean isTrustedHost(String url) {
+                try {
+                    String host = Uri.parse(url).getHost();
+                    if (host == null) return false;
+                    host = host.toLowerCase(Locale.ROOT);
+                    String[] trusted = {"127.0.0.1", "localhost", "royalworldofficial.vercel.app",
+                        "mediadelivery.net", "b-cdn.net", "bunnycdn.com", "drive.google.com"};
+                    for (String t : trusted) {
+                        if (host.equals(t) || host.endsWith("." + t)) return true;
+                    }
+                } catch (Exception ignored) {}
+                return false;
+            }
+
             private boolean handleUrl(String url) {
+                if (url == null) return false;
                 if (url.startsWith("royalworld://")) {
                     handleDeepLinkUrl(url);
                     return true;
                 }
                 if (url.startsWith("http://") || url.startsWith("https://")) {
-                    if (url.contains("127.0.0.1") || url.contains("localhost") || url.contains("royalworldofficial.vercel.app") || url.contains("mediadelivery.net") || url.contains("b-cdn.net") || url.contains("bunnycdn.com") || url.contains("drive.google.com")) {
-                        return false;
-                    }
+                    if (isTrustedHost(url)) return false;
                     openInChromeBrowser(url);
                     return true;
                 }
-                return false;
+                if (url.startsWith("file:") || url.startsWith("about:") || url.startsWith("data:")
+                    || url.startsWith("blob:") || url.startsWith("javascript:")) {
+                    return false;
+                }
+                // tel:, mailto:, whatsapp:, tg:, intent: ... -> hand over to the system instead of a blank error page
+                try {
+                    Intent i = url.startsWith("intent:") ? Intent.parseUri(url, Intent.URI_INTENT_SCHEME) : new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(i);
+                } catch (Exception ignored) {}
+                return true;
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                if (url != null && url.startsWith("file:///android_asset/index.html")) {
+                    pageLoaded = true;
+                    deliverPendingDeepLink();
+                }
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                super.onReceivedError(view, request, error);
+                if (request != null && request.isForMainFrame()) {
+                    String u = request.getUrl().toString();
+                    if (u.startsWith("http")) {
+                        Toast.makeText(MainActivity.this, "\uD83C\uDF10 Page load nahi hua - internet check karke dobara try karein.", Toast.LENGTH_LONG).show();
+                        view.post(() -> { if (view.canGoBack()) view.goBack(); });
+                    }
+                }
+            }
+
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                // WebView renderer crashed / was killed by low memory: rebuild the screen instead of crashing the app
+                runOnUiThread(() -> recreate());
+                return true;
             }
 
             @Override
@@ -283,9 +355,31 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onPause() {
+        super.onPause();
+        if (webView != null) webView.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (webView != null) webView.onResume();
+    }
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         try { unregisterReceiver(downloadProgressReceiver); } catch (Exception ignored) {}
+        try { if (vaultServer != null) vaultServer.close(); } catch (Exception ignored) {}
+        streamPool.shutdownNow();
+        if (webView != null) {
+            try {
+                android.view.ViewGroup parent = (android.view.ViewGroup) webView.getParent();
+                if (parent != null) parent.removeView(webView);
+                webView.destroy();
+            } catch (Throwable ignored) {}
+            webView = null;
+        }
     }
 
     private String checkSecurityEnvironment() {
@@ -317,6 +411,15 @@ public class MainActivity extends AppCompatActivity {
         return null;
     }
 
+    private HttpURLConnection openHttp(String url, int connectMs, int readMs) throws Exception {
+        HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
+        conn.setInstanceFollowRedirects(true);
+        conn.setConnectTimeout(connectMs);
+        conn.setReadTimeout(readMs);
+        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36");
+        return conn;
+    }
+
     private void openInChromeBrowser(String url) {
         try {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
@@ -333,12 +436,19 @@ public class MainActivity extends AppCompatActivity {
             String key = uri.getQueryParameter("key");
             String cid = uri.getQueryParameter("b");
             if (cid == null) cid = uri.getQueryParameter("unlock");
-            final String fKey = key != null ? key : "";
-            final String fCid = cid != null ? cid : "";
-            runOnUiThread(() -> {
-                webView.evaluateJavascript("if(window.handleIncomingKeyFromDeepLink){ window.handleIncomingKeyFromDeepLink('" + fKey + "', '" + fCid + "'); }", null);
-            });
+            final String js = "if(window.handleIncomingKeyFromDeepLink){ window.handleIncomingKeyFromDeepLink("
+                + JSONObject.quote(key != null ? key : "") + ", "
+                + JSONObject.quote(cid != null ? cid : "") + "); }";
+            runOnUiThread(() -> { if (webView != null) webView.evaluateJavascript(js, null); });
         } catch (Exception ignored) {}
+    }
+
+    /** A deep link that arrives before the page is ready is kept and delivered right after the page finishes loading. */
+    private void deliverPendingDeepLink() {
+        if (pendingDeepLink == null || !pageLoaded) return;
+        String link = pendingDeepLink;
+        pendingDeepLink = null;
+        handleDeepLinkUrl(link);
     }
 
     @Override
@@ -348,38 +458,58 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void handleIntent(Intent intent) {
+        if (webView == null) return;
         if (intent != null && intent.getData() != null && "royalworld".equals(intent.getData().getScheme())) {
-            handleDeepLinkUrl(intent.getData().toString());
-            if (webView.getUrl() != null) return;
+            pendingDeepLink = intent.getData().toString();
+            deliverPendingDeepLink();
         }
-        webView.loadUrl("file:///android_asset/index.html");
+        // Load the app only once. Re-loading on every notification tap / relaunch used to wipe the user's current screen.
+        if (!pageRequested) {
+            pageRequested = true;
+            webView.loadUrl("file:///android_asset/index.html");
+        }
     }
 
     private void startLocalVaultStreamServer() {
+        try {
+            // Loopback ONLY: before, any device on the same Wi-Fi could stream the decrypted vault videos.
+            vaultServer = new ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"));
+            localStreamPort = vaultServer.getLocalPort();
+        } catch (Exception e) {
+            return;
+        }
+        final ServerSocket server = vaultServer;
         new Thread(() -> {
             try {
-                ServerSocket serverSocket = new ServerSocket(0);
-                localStreamPort = serverSocket.getLocalPort();
-                while (!serverSocket.isClosed()) {
-                    Socket client = serverSocket.accept();
-                    new Thread(() -> handleStreamClient(client)).start();
+                while (!server.isClosed()) {
+                    final Socket client = server.accept();
+                    streamPool.execute(() -> handleStreamClient(client));
                 }
             } catch (Exception ignored) {}
-        }).start();
+        }, "rw-vault-server").start();
     }
 
     private void handleStreamClient(Socket client) {
         try {
+            client.setSoTimeout(20000);
             BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
             String reqLine = in.readLine();
             if (reqLine == null) {
                 client.close();
                 return;
             }
+            // Read ALL request headers first: closing a socket with unread data triggers a TCP reset
+            // that can truncate the video response (random "stuck / not playing" bug).
+            String rangeHeader = null;
+            String line;
+            while ((line = in.readLine()) != null && !line.isEmpty()) {
+                if (line.regionMatches(true, 0, "range:", 0, 6)) rangeHeader = line.substring(6).trim();
+            }
+
+            OutputStream out = new BufferedOutputStream(client.getOutputStream(), 32 * 1024);
             if (reqLine.startsWith("OPTIONS ")) {
-                OutputStream o = client.getOutputStream();
-                o.write("HTTP/1.1 204 No Content\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, HEAD, OPTIONS\r\nAccess-Control-Allow-Headers: Range\r\nConnection: close\r\n\r\n".getBytes(StandardCharsets.UTF_8));
-                o.flush();
+                out.write("HTTP/1.1 204 No Content\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, HEAD, OPTIONS\r\nAccess-Control-Allow-Headers: Range\r\nConnection: close\r\n\r\n".getBytes(StandardCharsets.UTF_8));
+                out.flush();
                 client.close();
                 return;
             }
@@ -388,93 +518,105 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
             boolean isHead = reqLine.startsWith("HEAD ");
-            String pathPart = reqLine.split(" ")[1].split("\\?")[0];
-            OutputStream out = client.getOutputStream();
+            String[] reqParts = reqLine.split(" ");
+            if (reqParts.length < 2) {
+                client.close();
+                return;
+            }
+            String pathPart = reqParts[1].split("\\?")[0];
+            File vaultDir = new File(getFilesDir(), "rw_vault");
 
             // Route 1: HLS Offline Vault (/hls/{classId}/index.m3u8 or seg_X.rwts)
             if (pathPart.startsWith("/hls/")) {
                 String rel = pathPart.substring(5);
-                File target = new File(new File(getFilesDir(), "rw_vault"), rel);
-                if (!target.exists() || !target.isFile()) {
+                File target = new File(vaultDir, rel);
+                // path traversal guard
+                if (rel.contains("..") || !target.getCanonicalPath().startsWith(vaultDir.getCanonicalPath() + File.separator)
+                    || !target.exists() || !target.isFile()) {
                     out.write("HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n".getBytes(StandardCharsets.UTF_8));
+                    out.flush();
                     client.close();
                     return;
                 }
                 boolean isPlaylist = rel.endsWith(".m3u8");
-                String contentType = isPlaylist ? "application/vnd.apple.mpegurl" : "video/mp2t";
-                long fileLen = target.length();
-                String headers = "HTTP/1.1 200 OK\r\n"
-                    + "Content-Type: " + contentType + "\r\n"
-                    + "Access-Control-Allow-Origin: *\r\n"
-                    + "Content-Length: " + fileLen + "\r\n"
-                    + "Connection: close\r\n\r\n";
-                out.write(headers.getBytes(StandardCharsets.UTF_8));
-
-                FileInputStream fis = new FileInputStream(target);
-                byte[] buf = new byte[16384];
-                int read;
-                while ((read = fis.read(buf)) != -1) {
-                    if (!isPlaylist) {
-                        for (int i = 0; i < read; i++) buf[i] = (byte) (buf[i] ^ XOR_KEY);
-                    }
-                    out.write(buf, 0, read);
-                }
-                out.flush();
-                fis.close();
+                serveVaultFile(out, target, isPlaylist ? "application/vnd.apple.mpegurl" : "video/mp2t", rangeHeader, !isPlaylist, isHead);
                 client.close();
                 return;
             }
 
             // Route 2: Direct MP4 Vault (/{classId}.mp4)
             String classId = pathPart.replace("/", "").replace(".mp4", "");
-            File vidFile = new File(new File(getFilesDir(), "rw_vault"), classId + ".rwvid");
-            if (!vidFile.exists()) {
+            File vidFile = new File(vaultDir, classId + ".rwvid");
+            if (classId.contains("..") || !vidFile.exists()) {
                 out.write("HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n".getBytes(StandardCharsets.UTF_8));
+                out.flush();
                 client.close();
                 return;
             }
-            long fileLen = vidFile.length();
-            long start = 0;
-            long end = fileLen - 1;
-            String line;
-            boolean isPartial = false;
-            while ((line = in.readLine()) != null && !line.isEmpty()) {
-                if (line.toLowerCase().startsWith("range: bytes=")) {
-                    isPartial = true;
-                    String range = line.substring(13);
-                    String[] parts = range.split("-");
-                    start = Long.parseLong(parts[0]);
-                    if (parts.length > 1 && !parts[1].isEmpty()) {
-                        end = Long.parseLong(parts[1]);
-                    }
-                }
-            }
-            long contentLen = end - start + 1;
-            String headers = (isPartial ? "HTTP/1.1 206 Partial Content\r\n" : "HTTP/1.1 200 OK\r\n")
-                + "Content-Type: video/mp4\r\n"
-                + "Accept-Ranges: bytes\r\n"
-                + "Access-Control-Allow-Origin: *\r\n"
-                + "Content-Length: " + contentLen + "\r\n"
-                + (isPartial ? "Content-Range: bytes " + start + "-" + end + "/" + fileLen + "\r\n" : "")
-                + "Connection: close\r\n\r\n";
-            out.write(headers.getBytes(StandardCharsets.UTF_8));
-
-            FileInputStream fis = new FileInputStream(vidFile);
-            fis.skip(start);
-            byte[] buf = new byte[16384];
-            long remaining = contentLen;
-            int read;
-            while (remaining > 0 && (read = fis.read(buf, 0, (int) Math.min(buf.length, remaining))) != -1) {
-                for (int i = 0; i < read; i++) buf[i] = (byte) (buf[i] ^ XOR_KEY);
-                out.write(buf, 0, read);
-                remaining -= read;
-            }
-            out.flush();
-            fis.close();
+            serveVaultFile(out, vidFile, "video/mp4", rangeHeader, true, isHead);
             client.close();
         } catch (Exception ignored) {
+            // player closed the connection (seek / pause) - perfectly normal
             try { client.close(); } catch (Exception ignored2) {}
         }
+    }
+
+    /** Serves a vault file with proper Range support; decode=true un-XORs the bytes on the fly. */
+    private void serveVaultFile(OutputStream out, File file, String contentType, String rangeHeader, boolean decode, boolean isHead) throws Exception {
+        long fileLen = file.length();
+        long start = 0;
+        long end = fileLen - 1;
+        boolean partial = false;
+        if (rangeHeader != null && rangeHeader.toLowerCase(Locale.ROOT).startsWith("bytes=")) {
+            try {
+                String spec = rangeHeader.substring(6).split(",")[0].trim();
+                int dash = spec.indexOf('-');
+                String a = spec.substring(0, dash).trim();
+                String b = spec.substring(dash + 1).trim();
+                if (a.isEmpty()) {
+                    start = Math.max(0, fileLen - Long.parseLong(b));
+                } else {
+                    start = Long.parseLong(a);
+                    if (!b.isEmpty()) end = Math.min(end, Long.parseLong(b));
+                }
+                partial = true;
+            } catch (Exception e) {
+                start = 0;
+                end = fileLen - 1;
+                partial = false;
+            }
+        }
+        if (partial && (start >= fileLen || start > end)) {
+            out.write(("HTTP/1.1 416 Range Not Satisfiable\r\nContent-Range: bytes */" + fileLen + "\r\nConnection: close\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+            out.flush();
+            return;
+        }
+        long contentLen = Math.max(0, end - start + 1);
+        String headers = (partial ? "HTTP/1.1 206 Partial Content\r\n" : "HTTP/1.1 200 OK\r\n")
+            + "Content-Type: " + contentType + "\r\n"
+            + "Accept-Ranges: bytes\r\n"
+            + "Access-Control-Allow-Origin: *\r\n"
+            + "Content-Length: " + contentLen + "\r\n"
+            + (partial ? "Content-Range: bytes " + start + "-" + end + "/" + fileLen + "\r\n" : "")
+            + "Connection: close\r\n\r\n";
+        out.write(headers.getBytes(StandardCharsets.UTF_8));
+        if (!isHead && contentLen > 0) {
+            try (RandomAccessFile raf = new RandomAccessFile(file, "r")) {
+                raf.seek(start);
+                byte[] buf = new byte[64 * 1024];
+                long remaining = contentLen;
+                while (remaining > 0) {
+                    int read = raf.read(buf, 0, (int) Math.min(buf.length, remaining));
+                    if (read < 0) break;
+                    if (decode) {
+                        for (int i = 0; i < read; i++) buf[i] = (byte) (buf[i] ^ XOR_KEY);
+                    }
+                    out.write(buf, 0, read);
+                    remaining -= read;
+                }
+            }
+        }
+        out.flush();
     }
 
     @Override
@@ -502,8 +644,8 @@ public class MainActivity extends AppCompatActivity {
                 String apiUrl = "https://royalworldofficial.vercel.app/api/sign-video?videoId=" + videoId;
                 HttpURLConnection conn = (HttpURLConnection) new URL(apiUrl).openConnection();
                 conn.setInstanceFollowRedirects(true);
-                conn.setConnectTimeout(12000);
-                conn.setReadTimeout(12000);
+                conn.setConnectTimeout(8000);
+                conn.setReadTimeout(8000);
                 conn.setRequestProperty("Referer", "https://royalworldofficial.vercel.app/");
                 conn.setRequestProperty("Origin", "https://royalworldofficial.vercel.app");
                 conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36");
@@ -519,6 +661,18 @@ public class MainActivity extends AppCompatActivity {
                 }
             } catch (Exception ignored) {}
             return "";
+        }
+
+        /** Non-blocking version: the result is pushed back to JS (window.__rwSignDone) so the UI never freezes. */
+        @JavascriptInterface
+        public void fetchSignedVideoUrlAsync(final String videoId, final String requestId) {
+            streamPool.execute(() -> {
+                String url = fetchSignedVideoUrl(videoId);
+                final String js = "if(window.__rwSignDone){window.__rwSignDone("
+                    + JSONObject.quote(requestId != null ? requestId : "") + ","
+                    + JSONObject.quote(url != null ? url : "") + ");}";
+                runOnUiThread(() -> { if (webView != null) webView.evaluateJavascript(js, null); });
+            });
         }
 
         @JavascriptInterface
@@ -550,10 +704,14 @@ public class MainActivity extends AppCompatActivity {
             if (rawUrl == null || rawUrl.trim().isEmpty()) return;
             final String safeTitle = (title != null && !title.trim().isEmpty() ? title.trim() : "RoyalWorld_Notes")
                 .replaceAll("[^a-zA-Z0-9._\\- ]", "_").replaceAll("\\s+", "_");
-            final String fileName = safeTitle.toLowerCase().endsWith(".pdf") ? safeTitle : (safeTitle + ".pdf");
+            final String fileName = safeTitle.toLowerCase(Locale.ROOT).endsWith(".pdf") ? safeTitle : (safeTitle + ".pdf");
 
             emitPdfProgress(fileName, 5, "Connecting...", "downloading");
-            new Thread(() -> {
+            streamPool.execute(() -> {
+                Uri pendingUri = null;
+                File legacyFile = null;
+                OutputStream os = null;
+                HttpURLConnection conn = null;
                 try {
                     String dlUrl = rawUrl.trim();
                     String driveId = null;
@@ -568,29 +726,21 @@ public class MainActivity extends AppCompatActivity {
                         dlUrl = "https://drive.usercontent.google.com/download?id=" + driveId + "&export=download&confirm=t";
                     }
 
-                    HttpURLConnection conn = (HttpURLConnection) new URL(dlUrl).openConnection();
-                    conn.setInstanceFollowRedirects(true);
-                    conn.setConnectTimeout(15000);
-                    conn.setReadTimeout(25000);
-                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36");
+                    conn = openHttp(dlUrl, 12000, 20000);
                     int code = conn.getResponseCode();
                     if (code >= 400 && driveId != null) {
                         conn.disconnect();
-                        dlUrl = "https://drive.google.com/uc?export=download&confirm=t&id=" + driveId;
-                        conn = (HttpURLConnection) new URL(dlUrl).openConnection();
-                        conn.setInstanceFollowRedirects(true);
-                        conn.setConnectTimeout(15000);
-                        conn.setReadTimeout(25000);
-                        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36");
+                        conn = openHttp("https://drive.google.com/uc?export=download&confirm=t&id=" + driveId, 12000, 20000);
                         code = conn.getResponseCode();
                     }
                     if (code >= 400) throw new Exception("HTTP " + code);
 
                     String ctype = conn.getContentType();
-                    if (ctype != null && ctype.toLowerCase().contains("text/html") && driveId != null) {
+                    if (ctype != null && ctype.toLowerCase(Locale.ROOT).contains("text/html") && driveId != null) {
+                        // Google "can't scan for viruses" confirmation page -> follow its confirm form
                         InputStream his = conn.getInputStream();
                         ByteArrayOutputStream hbos = new ByteArrayOutputStream();
-                        byte[] hbuf = new byte[4096];
+                        byte[] hbuf = new byte[8192];
                         int hr;
                         while ((hr = his.read(hbuf)) != -1 && hbos.size() < 262144) hbos.write(hbuf, 0, hr);
                         his.close();
@@ -599,33 +749,37 @@ public class MainActivity extends AppCompatActivity {
                         java.util.regex.Matcher um = java.util.regex.Pattern.compile("name=\"uuid\"\\s+value=\"([^\"]+)\"").matcher(html);
                         String confirmUrl = "https://drive.usercontent.google.com/download?id=" + driveId + "&export=download&confirm=t";
                         if (um.find()) confirmUrl += "&uuid=" + java.net.URLEncoder.encode(um.group(1), "UTF-8");
-                        conn = (HttpURLConnection) new URL(confirmUrl).openConnection();
-                        conn.setInstanceFollowRedirects(true);
-                        conn.setConnectTimeout(15000);
-                        conn.setReadTimeout(25000);
-                        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36");
+                        conn = openHttp(confirmUrl, 12000, 20000);
                         code = conn.getResponseCode();
                         if (code >= 400) throw new Exception("HTTP " + code);
+                        ctype = conn.getContentType();
+                    }
+                    if (ctype != null && ctype.toLowerCase(Locale.ROOT).contains("text/html")) {
+                        // Saving this would create a broken "PDF" (it is a web page) - tell the user instead
+                        throw new Exception("File open nahi ho paayi (link private ya Drive limit). Link 'Anyone with the link' rakhein.");
                     }
 
                     long total = conn.getContentLengthLong();
                     InputStream is = conn.getInputStream();
-                    OutputStream os;
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                         ContentValues cv = new ContentValues();
                         cv.put(MediaStore.Downloads.DISPLAY_NAME, fileName);
                         cv.put(MediaStore.Downloads.MIME_TYPE, "application/pdf");
                         cv.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/RoyalWorld");
-                        android.net.Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
-                        if (uri == null) throw new Exception("Cannot create file in Downloads");
-                        os = getContentResolver().openOutputStream(uri);
+                        cv.put(MediaStore.MediaColumns.IS_PENDING, 1); // invisible until fully written -> no half PDFs
+                        pendingUri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                        if (pendingUri == null) throw new Exception("Cannot create file in Downloads");
+                        os = getContentResolver().openOutputStream(pendingUri);
                     } else {
                         File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "RoyalWorld");
                         if (!dir.exists()) dir.mkdirs();
-                        os = new FileOutputStream(new File(dir, fileName));
+                        legacyFile = new File(dir, fileName);
+                        os = new FileOutputStream(legacyFile);
                     }
+                    if (os == null) throw new Exception("Cannot open output file");
+                    os = new BufferedOutputStream(os, 64 * 1024);
 
-                    byte[] buf = new byte[16384];
+                    byte[] buf = new byte[64 * 1024];
                     long downloaded = 0;
                     long lastEmitTime = 0;
                     int fakePct = 10;
@@ -643,21 +797,35 @@ public class MainActivity extends AppCompatActivity {
                                 fakePct = Math.min(95, fakePct + 6);
                                 pct = fakePct;
                             }
-                            String mb = String.format(java.util.Locale.US, "%.2f MB", downloaded / (1024.0 * 1024.0));
+                            String mb = String.format(Locale.US, "%.2f MB", downloaded / (1024.0 * 1024.0));
                             emitPdfProgress(fileName, pct, "Downloading (" + mb + ")...", "downloading");
                         }
                     }
                     os.flush();
                     os.close();
+                    os = null;
                     is.close();
-                    conn.disconnect();
+                    if (downloaded <= 0) throw new Exception("Empty file");
+                    if (total > 0 && downloaded < total) throw new Exception("Network interrupted");
 
-                    String finalMb = String.format(java.util.Locale.US, "%.2f MB", downloaded / (1024.0 * 1024.0));
+                    if (pendingUri != null) {
+                        ContentValues done = new ContentValues();
+                        done.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                        getContentResolver().update(pendingUri, done, null, null);
+                    }
+
+                    String finalMb = String.format(Locale.US, "%.2f MB", downloaded / (1024.0 * 1024.0));
                     emitPdfProgress(fileName, 100, "Saved to Downloads/RoyalWorld (" + finalMb + ")", "done");
                 } catch (Exception e) {
+                    try { if (os != null) os.close(); } catch (Exception ignored) {}
+                    // never leave a broken half-downloaded PDF behind
+                    try { if (pendingUri != null) getContentResolver().delete(pendingUri, null, null); } catch (Exception ignored) {}
+                    try { if (legacyFile != null) legacyFile.delete(); } catch (Exception ignored) {}
                     emitPdfProgress(fileName, 0, "Download failed: " + e.getMessage(), "error");
+                } finally {
+                    if (conn != null) try { conn.disconnect(); } catch (Exception ignored) {}
                 }
-            }).start();
+            });
         }
 
         private void emitPdfProgress(String name, int pct, String status, String state) {
@@ -730,7 +898,7 @@ public class MainActivity extends AppCompatActivity {
                                 .setProgress(100, pct, totalLen <= 0);
                             nm.notify(updNotifId, b.build());
                             final int fp = pct;
-                            runOnUiThread(() -> webView.evaluateJavascript("if(window.onAppUpdateProgress){window.onAppUpdateProgress(" + fp + ");}", null));
+                            runOnUiThread(() -> { if (webView != null) webView.evaluateJavascript("if(window.onAppUpdateProgress){window.onAppUpdateProgress(" + fp + ");}", null); });
                         }
                     }
                     fos.close();
@@ -917,7 +1085,9 @@ public class MainActivity extends AppCompatActivity {
                             java.util.Scanner s = new java.util.Scanner(f).useDelimiter("\\A");
                             String content = s.hasNext() ? s.next() : "";
                             s.close();
-                            arr.put(new JSONObject(content));
+                            JSONObject meta = new JSONObject(content);
+                            if (!meta.has("classId")) meta.put("classId", meta.optString("id", ""));
+                            arr.put(meta);
                         }
                     }
                 }

@@ -1,5 +1,6 @@
 package com.royalworld.app;
 
+import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -7,7 +8,9 @@ import android.app.Service;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.os.Build;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import androidx.core.app.NotificationCompat;
 import org.json.JSONObject;
 import java.io.BufferedReader;
@@ -19,12 +22,16 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
+import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
@@ -51,15 +58,42 @@ public class VideoDownloadService extends Service {
     private static final int NOTIF_ID = 4001;
     private static final byte XOR_KEY = (byte) 0x5A;
     private static final String BUNNY_CDN_HOST = "vz-0d9ed9ee-956.b-cdn.net";
+    private static final String VERCEL_ORIGIN = "https://royalworldofficial.vercel.app/";
+    private static final String PLAYER_REFERER = "https://player.mediadelivery.net/";
+    private static final String UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
+
+    private static final int SEGMENT_THREADS = 8;
+    private static final int IO_BUFFER = 64 * 1024;
+
+    /** One running / queued download. Cancelling also force-closes its sockets so it stops instantly. */
+    private static final class Job {
+        final String classId;
+        final AtomicBoolean cancelled = new AtomicBoolean(false);
+        final Set<HttpURLConnection> conns = Collections.newSetFromMap(new ConcurrentHashMap<HttpURLConnection, Boolean>());
+
+        Job(String classId) { this.classId = classId; }
+
+        void cancel() {
+            cancelled.set(true);
+            for (HttpURLConnection c : conns) {
+                try { c.disconnect(); } catch (Exception ignored) {}
+            }
+        }
+    }
 
     private NotificationManager notifManager;
-    private final ConcurrentHashMap<String, AtomicBoolean> cancelFlags = new ConcurrentHashMap<>();
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final Object notifLock = new Object();
+    private final ConcurrentHashMap<String, Job> jobs = new ConcurrentHashMap<>();
     private final ExecutorService jobQueue = Executors.newSingleThreadExecutor();
     private final AtomicInteger activeJobs = new AtomicInteger(0);
+    private volatile String runningClassId = null;
+    private Notification lastNotification = null; // guarded by notifLock
 
     @Override
     public void onCreate() {
         super.onCreate();
+        try { System.setProperty("http.maxConnections", "16"); } catch (Throwable ignored) {}
         notifManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         createChannel();
     }
@@ -77,15 +111,24 @@ public class VideoDownloadService extends Service {
     }
 
     @Override
+    public void onDestroy() {
+        super.onDestroy();
+        for (Job j : jobs.values()) j.cancel();
+        jobQueue.shutdownNow();
+    }
+
+    @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent == null) return START_NOT_STICKY;
+        if (intent == null) {
+            stopIfIdle();
+            return START_NOT_STICKY;
+        }
         String action = intent.getAction();
         String classId = intent.getStringExtra(EXTRA_CLASS_ID);
 
-        if (ACTION_CANCEL.equals(action) && classId != null) {
-            AtomicBoolean flag = cancelFlags.get(classId);
-            if (flag != null) flag.set(true);
-            sendProgressBroadcast(classId, 0, "Download Cancelled", "cancelled");
+        if (ACTION_CANCEL.equals(action)) {
+            if (classId != null) cancelJob(classId);
+            stopIfIdle();
             return START_NOT_STICKY;
         }
 
@@ -95,36 +138,99 @@ public class VideoDownloadService extends Service {
         String courseTitle = intent.getStringExtra(EXTRA_COURSE);
         String chapterName = intent.getStringExtra(EXTRA_CHAPTER);
         String lecNum = intent.getStringExtra(EXTRA_LEC_NUM);
-        if (classId == null || url == null) return START_NOT_STICKY;
+        final String safeTitle = title != null ? title : "Lecture";
 
-        AtomicBoolean cancelFlag = new AtomicBoolean(false);
-        cancelFlags.put(classId, cancelFlag);
+        // startForegroundService() obliges us to call startForeground() quickly - always do it first.
+        Notification initial;
+        synchronized (notifLock) {
+            initial = (activeJobs.get() > 0 && lastNotification != null)
+                ? lastNotification
+                : buildProgressNotif(safeTitle, "Connecting...", 0, classId != null ? classId : "x").build();
+        }
+        startForegroundCompat(initial);
+
+        if (classId == null || url == null) {
+            stopIfIdle();
+            return START_NOT_STICKY;
+        }
+
+        // Same lecture tapped twice -> ignore the duplicate.
+        if (jobs.containsKey(classId)) return START_NOT_STICKY;
+
+        final Job job = new Job(classId);
+        jobs.put(classId, job);
         activeJobs.incrementAndGet();
 
-        startForegroundCompat(title != null ? title : "Lecture", "Connecting...", 0, classId);
+        final String fUrl = url.trim();
+        final String fQuality = "720p".equals(quality) ? "720p" : "480p";
+        final String fCourse = courseTitle;
+        final String fChapter = chapterName;
+        final String fLec = lecNum;
+
+        sendProgressBroadcast(classId, 1, "Queued...", "downloading");
 
         jobQueue.submit(() -> {
             try {
-                runDownloadJob(classId, title != null ? title : "Lecture", url.trim(), "720p".equals(quality) ? "720p" : "480p", courseTitle, chapterName, lecNum, cancelFlag);
-            } finally {
-                cancelFlags.remove(classId);
-                if (activeJobs.decrementAndGet() <= 0) {
-                    stopForeground(STOP_FOREGROUND_DETACH);
-                    stopSelf();
+                if (!job.cancelled.get()) {
+                    runningClassId = classId;
+                    final Notification n = buildProgressNotif(safeTitle, "Connecting...", 0, classId).build();
+                    synchronized (notifLock) { lastNotification = n; }
+                    mainHandler.post(() -> { if (!job.cancelled.get()) startForegroundCompat(n); });
+                    runDownloadJob(job, safeTitle, fUrl, fQuality, fCourse, fChapter, fLec);
                 }
+            } catch (Throwable t) {
+                // runDownloadJob handles its own errors; this is a last-resort guard
+            } finally {
+                runningClassId = null;
+                jobs.remove(classId);
+                if (activeJobs.decrementAndGet() <= 0) stopIfIdle();
             }
         });
 
         return START_NOT_STICKY;
     }
 
-    private void startForegroundCompat(String title, String text, int progress, String classId) {
-        NotificationCompat.Builder builder = buildProgressNotif(title, text, progress, classId);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(NOTIF_ID, builder.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
-        } else {
-            startForeground(NOTIF_ID, builder.build());
+    /** Cancel one job: stop sockets now, drop its notification immediately. */
+    private void cancelJob(String classId) {
+        Job job = jobs.get(classId);
+        if (job == null) {
+            sendProgressBroadcast(classId, 0, "Download Cancelled", "cancelled");
+            return;
         }
+        boolean wasRunning;
+        synchronized (notifLock) {
+            job.cancelled.set(true); // set under the lock so no late progress update can re-post the notification
+            wasRunning = classId.equals(runningClassId);
+            if (wasRunning) lastNotification = null;
+        }
+        job.cancel();
+        sendProgressBroadcast(classId, 0, "Download Cancelled", "cancelled");
+        if (wasRunning) {
+            mainHandler.post(() -> {
+                try { stopForeground(Service.STOP_FOREGROUND_REMOVE); } catch (Throwable ignored) {}
+                try { notifManager.cancel(NOTIF_ID); } catch (Throwable ignored) {}
+            });
+        }
+    }
+
+    /** When no job is left: remove the foreground notification for good and stop the service. */
+    private void stopIfIdle() {
+        mainHandler.post(() -> {
+            if (activeJobs.get() > 0) return;
+            try { stopForeground(Service.STOP_FOREGROUND_REMOVE); } catch (Throwable ignored) {}
+            try { notifManager.cancel(NOTIF_ID); } catch (Throwable ignored) {}
+            stopSelf();
+        });
+    }
+
+    private void startForegroundCompat(Notification n) {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+            } else {
+                startForeground(NOTIF_ID, n);
+            }
+        } catch (Throwable ignored) {}
     }
 
     private NotificationCompat.Builder buildProgressNotif(String title, String text, int progress, String classId) {
@@ -134,7 +240,7 @@ public class VideoDownloadService extends Service {
         Intent cancelIntent = new Intent(this, VideoDownloadService.class);
         cancelIntent.setAction(ACTION_CANCEL);
         cancelIntent.putExtra(EXTRA_CLASS_ID, classId);
-        PendingIntent cancelPi = PendingIntent.getService(this, classId.hashCode(), cancelIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        PendingIntent cancelPi = PendingIntent.getService(this, Math.abs(classId.hashCode()), cancelIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         return new NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.stat_sys_download)
@@ -142,9 +248,20 @@ public class VideoDownloadService extends Service {
             .setContentText(text)
             .setOnlyAlertOnce(true)
             .setOngoing(true)
+            .setCategory(NotificationCompat.CATEGORY_PROGRESS)
             .setProgress(100, progress, progress == 0)
             .setContentIntent(openPi)
             .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Cancel", cancelPi);
+    }
+
+    /** Progress update that can never resurrect a notification of a cancelled download. */
+    private void postProgress(Job job, String title, String text, int pct) {
+        synchronized (notifLock) {
+            if (job.cancelled.get()) return;
+            Notification n = buildProgressNotif(title, text, pct, job.classId).build();
+            lastNotification = n;
+            notifManager.notify(NOTIF_ID, n);
+        }
     }
 
     private void notifyFinished(String title, String msg, boolean success, int idOffset) {
@@ -170,17 +287,23 @@ public class VideoDownloadService extends Service {
         sendBroadcast(i);
     }
 
-    private void runDownloadJob(String classId, String title, String rawUrl, String requestedQuality, String courseTitle, String chapterName, String lecNum, AtomicBoolean cancelled) {
+    private static void xor(byte[] b, int len) {
+        for (int i = 0; i < len; i++) b[i] = (byte) (b[i] ^ XOR_KEY);
+    }
+
+    private void runDownloadJob(Job job, String title, String rawUrl, String requestedQuality, String courseTitle, String chapterName, String lecNum) {
+        final String classId = job.classId;
         try {
             File vaultRoot = new File(getFilesDir(), "rw_vault");
             if (!vaultRoot.exists()) vaultRoot.mkdirs();
             try { File nm = new File(vaultRoot, ".nomedia"); if (!nm.exists()) nm.createNewFile(); } catch (Exception ignored) {}
 
             sendProgressBroadcast(classId, 1, "Finding stream...", "downloading");
+            postProgress(job, title, "Finding stream...", 0);
 
             // Case A: Direct MP4 Link
             if (rawUrl.endsWith(".mp4") || rawUrl.contains(".mp4?")) {
-                downloadDirectMp4(vaultRoot, classId, title, requestedQuality, rawUrl, cancelled);
+                downloadDirectMp4(job, vaultRoot, title, requestedQuality, rawUrl, courseTitle, chapterName, lecNum);
                 return;
             }
 
@@ -190,8 +313,9 @@ public class VideoDownloadService extends Service {
                 throw new Exception("Invalid Bunny video link");
             }
 
-            // Step 1: Resolve exact sub-playlist from master playlist.m3u8 first, then fallback to direct paths
+            // Step 1: resolve playlist (signed-embed route and direct-CDN route race in parallel -> fast start)
             String[] resolved = resolveBunnyHlsPlaylist(rawUrl, videoUuid, requestedQuality);
+            if (job.cancelled.get()) return;
             if (resolved == null) {
                 throw new Exception("Stream not reachable on Bunny CDN");
             }
@@ -226,34 +350,38 @@ public class VideoDownloadService extends Service {
             }
 
             File hlsDir = new File(vaultRoot, classId);
-            if (!hlsDir.exists()) hlsDir.mkdirs();
+            if (hlsDir.exists()) deleteRecursive(hlsDir); // never mix with a half-finished older attempt
+            hlsDir.mkdirs();
 
-            // Multi-threaded 6x parallel segment download!
-            ExecutorService pool = Executors.newFixedThreadPool(6);
-            AtomicInteger completed = new AtomicInteger(0);
-            AtomicLong totalBytes = new AtomicLong(0);
-            AtomicBoolean failed = new AtomicBoolean(false);
+            // Parallel segment download
+            ExecutorService pool = Executors.newFixedThreadPool(Math.min(SEGMENT_THREADS, totalSegments));
+            final AtomicInteger completed = new AtomicInteger(0);
+            final AtomicLong totalBytes = new AtomicLong(0);
+            final AtomicLong lastEmit = new AtomicLong(0);
+            final AtomicBoolean failed = new AtomicBoolean(false);
             List<Future<?>> futures = new ArrayList<>();
 
             for (int i = 0; i < totalSegments; i++) {
                 final int idx = i;
                 final String segUrl = segmentUrls.get(i);
                 futures.add(pool.submit(() -> {
-                    if (cancelled.get() || failed.get()) return;
+                    if (job.cancelled.get() || failed.get()) return;
                     File outSeg = new File(hlsDir, "seg_" + idx + ".rwts");
-                    long bytes = downloadAndEncryptWithRetry(segUrl, outSeg, cancelled);
+                    long bytes = downloadAndEncryptWithRetry(job, segUrl, outSeg);
                     if (bytes <= 0) {
-                        failed.set(true);
+                        if (!job.cancelled.get()) failed.set(true);
                         return;
                     }
                     totalBytes.addAndGet(bytes);
                     int done = completed.incrementAndGet();
                     int pct = Math.min(99, (int) ((done * 100L) / totalSegments));
-                    if (done == 1 || done % 3 == 0 || done == totalSegments) {
+                    long now = System.currentTimeMillis();
+                    long prev = lastEmit.get();
+                    if (done == totalSegments || (now - prev >= 500 && lastEmit.compareAndSet(prev, now))) {
                         String mb = String.format(Locale.US, "%.1f MB", totalBytes.get() / (1024.0 * 1024.0));
-                        String status = pct + "% • " + mb + " (" + activeQuality + ")";
-                        notifManager.notify(NOTIF_ID, buildProgressNotif(title, status, pct, classId).build());
-                        sendProgressBroadcast(classId, pct, status, "downloading");
+                        String status = pct + "% \u2022 " + mb + " (" + activeQuality + ")";
+                        postProgress(job, title, status, pct);
+                        if (!job.cancelled.get()) sendProgressBroadcast(classId, pct, status, "downloading");
                     }
                 }));
             }
@@ -263,9 +391,8 @@ public class VideoDownloadService extends Service {
             }
             pool.shutdownNow();
 
-            if (cancelled.get()) {
+            if (job.cancelled.get()) {
                 deleteRecursive(hlsDir);
-                notifManager.cancel(NOTIF_ID);
                 return;
             }
             if (failed.get()) {
@@ -295,70 +422,89 @@ public class VideoDownloadService extends Service {
             mFos.write(meta.toString().getBytes(StandardCharsets.UTF_8));
             mFos.close();
 
-            notifManager.cancel(NOTIF_ID);
-            notifyFinished("✅ Saved Offline: " + title, activeQuality + " • " + sizeMb + " (Ready to watch offline)", true, classId.hashCode());
+            notifyFinished("\u2705 Saved Offline: " + title, activeQuality + " \u2022 " + sizeMb + " (Ready to watch offline)", true, classId.hashCode());
             sendProgressBroadcast(classId, 100, "Saved (" + sizeMb + ")", "done");
 
         } catch (Exception e) {
-            notifManager.cancel(NOTIF_ID);
-            notifyFinished("❌ Download Failed: " + title, e.getMessage(), false, classId.hashCode());
-            sendProgressBroadcast(classId, 0, "Failed: " + e.getMessage(), "error");
+            if (job.cancelled.get()) return;
+            String msg = e.getMessage() != null ? e.getMessage() : "Unknown error";
+            notifyFinished("\u274C Download Failed: " + title, msg, false, classId.hashCode());
+            sendProgressBroadcast(classId, 0, "Failed: " + msg, "error");
         }
     }
 
-    private void downloadDirectMp4(File vaultRoot, String classId, String title, String qLabel, String mp4Url, AtomicBoolean cancelled) throws Exception {
-        HttpURLConnection conn = (HttpURLConnection) new URL(mp4Url).openConnection();
-        conn.setRequestProperty("Referer", "https://player.mediadelivery.net/");
-        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36");
-        conn.setConnectTimeout(15000);
-        conn.setReadTimeout(25000);
-        if (conn.getResponseCode() >= 400) throw new Exception("HTTP " + conn.getResponseCode());
-
-        long contentLength = conn.getContentLengthLong();
+    private void downloadDirectMp4(Job job, File vaultRoot, String title, String qLabel, String mp4Url,
+                                   String courseTitle, String chapterName, String lecNum) throws Exception {
+        final String classId = job.classId;
         File outFile = new File(vaultRoot, classId + ".rwvid");
-        InputStream is = conn.getInputStream();
-        FileOutputStream fos = new FileOutputStream(outFile);
-        byte[] buf = new byte[16384];
-        int len;
+        HttpURLConnection conn = openConnection(mp4Url, PLAYER_REFERER, 12000, 30000);
+        job.conns.add(conn);
         long total = 0;
-        long lastUpdate = 0;
-
-        while ((len = is.read(buf)) != -1) {
-            if (cancelled.get()) {
-                fos.close(); is.close(); outFile.delete();
-                notifManager.cancel(NOTIF_ID);
-                return;
+        try {
+            if (conn.getResponseCode() >= 400) throw new Exception("HTTP " + conn.getResponseCode());
+            long contentLength = conn.getContentLengthLong();
+            long lastUpdate = 0;
+            try (InputStream is = conn.getInputStream(); FileOutputStream fos = new FileOutputStream(outFile)) {
+                byte[] buf = new byte[IO_BUFFER];
+                int len;
+                while ((len = is.read(buf)) != -1) {
+                    if (job.cancelled.get()) break;
+                    xor(buf, len);
+                    fos.write(buf, 0, len);
+                    total += len;
+                    long now = System.currentTimeMillis();
+                    if (now - lastUpdate > 500) {
+                        lastUpdate = now;
+                        int pct = contentLength > 0 ? (int) Math.min(99, (total * 100L) / contentLength) : 50;
+                        String mb = String.format(Locale.US, "%.1f MB", total / (1024.0 * 1024.0));
+                        String status = pct + "% \u2022 " + mb;
+                        postProgress(job, title, status, pct);
+                        if (!job.cancelled.get()) sendProgressBroadcast(classId, pct, status, "downloading");
+                    }
+                }
             }
-            for (int i = 0; i < len; i++) buf[i] = (byte) (buf[i] ^ XOR_KEY);
-            fos.write(buf, 0, len);
-            total += len;
-            long now = System.currentTimeMillis();
-            if (now - lastUpdate > 400) {
-                lastUpdate = now;
-                int pct = contentLength > 0 ? (int) ((total * 100L) / contentLength) : 50;
-                String mb = String.format(Locale.US, "%.1f MB", total / (1024.0 * 1024.0));
-                String status = pct + "% • " + mb;
-                notifManager.notify(NOTIF_ID, buildProgressNotif(title, status, pct, classId).build());
-                sendProgressBroadcast(classId, pct, status, "downloading");
+            if (job.cancelled.get()) { outFile.delete(); return; }
+            if (contentLength > 0 && total < contentLength) {
+                outFile.delete();
+                throw new Exception("Network interrupted during download");
             }
+        } catch (Exception e) {
+            outFile.delete();
+            if (job.cancelled.get()) return; // sockets were force-closed by cancel
+            throw e;
+        } finally {
+            job.conns.remove(conn);
+            conn.disconnect();
         }
-        fos.close();
-        is.close();
 
         String sizeMb = String.format(Locale.US, "%.1f MB", total / (1024.0 * 1024.0));
         File metaFile = new File(vaultRoot, classId + ".json");
         JSONObject meta = new JSONObject();
         meta.put("id", classId);
+        meta.put("classId", classId);          // was missing -> MP4 downloads never showed up as "offline"
         meta.put("type", "mp4");
         meta.put("title", title + " (" + qLabel + ")");
+        meta.put("courseTitle", courseTitle != null ? courseTitle : "RoyalWorld");
+        meta.put("chapter", chapterName != null ? chapterName : "Chapter");
+        meta.put("lecNum", lecNum != null ? lecNum : "Lec");
         meta.put("sizeMb", sizeMb);
         FileOutputStream mFos = new FileOutputStream(metaFile);
         mFos.write(meta.toString().getBytes(StandardCharsets.UTF_8));
         mFos.close();
 
-        notifManager.cancel(NOTIF_ID);
-        notifyFinished("✅ Saved Offline: " + title, qLabel + " • " + sizeMb, true, classId.hashCode());
+        notifyFinished("\u2705 Saved Offline: " + title, qLabel + " \u2022 " + sizeMb, true, classId.hashCode());
         sendProgressBroadcast(classId, 100, "Saved (" + sizeMb + ")", "done");
+    }
+
+    private HttpURLConnection openConnection(String urlStr, String referer, int connectMs, int readMs) throws Exception {
+        HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
+        conn.setInstanceFollowRedirects(true);
+        conn.setRequestProperty("Referer", referer);
+        if (referer.endsWith("/")) conn.setRequestProperty("Origin", referer.substring(0, referer.length() - 1));
+        conn.setRequestProperty("User-Agent", UA);
+        conn.setConnectTimeout(connectMs);
+        conn.setReadTimeout(readMs);
+        return conn;
     }
 
     private String resolveRelativeUrl(String baseUrl, String rel) {
@@ -373,8 +519,8 @@ public class VideoDownloadService extends Service {
 
     private String fetchFreshSignedEmbedUrl(String videoUuid) {
         try {
-            String apiUrl = "https://royalworldofficial.vercel.app/api/sign-video?videoId=" + videoUuid;
-            String resp = fetchTextUrlWithReferer(apiUrl, "https://royalworldofficial.vercel.app/");
+            String apiUrl = VERCEL_ORIGIN + "api/sign-video?videoId=" + videoUuid;
+            String resp = fetchTextUrlWithReferer(apiUrl, VERCEL_ORIGIN);
             if (resp != null && resp.contains("http")) {
                 JSONObject obj = new JSONObject(resp.trim());
                 String u = obj.optString("url", "");
@@ -384,10 +530,27 @@ public class VideoDownloadService extends Service {
         return null;
     }
 
-    private String[] resolveBunnyHlsPlaylist(String rawUrl, String videoUuid, String requestedQuality) {
-        String baseRoot = "https://" + BUNNY_CDN_HOST + "/" + videoUuid + "/";
+    private static String[] mustFind(String[] r) throws Exception {
+        if (r == null) throw new Exception("not found");
+        return r;
+    }
 
-        // 0. Always fetch a FRESH signed Bunny embed URL from Vercel /api/sign-video first!
+    /** Two independent routes race; whichever gives a valid playlist first wins (no more waiting on a slow API). */
+    private String[] resolveBunnyHlsPlaylist(final String rawUrl, final String videoUuid, final String requestedQuality) {
+        ExecutorService ex = Executors.newFixedThreadPool(2);
+        try {
+            List<Callable<String[]>> tasks = new ArrayList<>();
+            tasks.add(() -> mustFind(resolveViaSignedEmbed(rawUrl, videoUuid, requestedQuality)));
+            tasks.add(() -> mustFind(resolveViaDirectCdn(videoUuid, requestedQuality)));
+            return ex.invokeAny(tasks, 45, TimeUnit.SECONDS);
+        } catch (Exception e) {
+            return null;
+        } finally {
+            ex.shutdownNow();
+        }
+    }
+
+    private String[] resolveViaSignedEmbed(String rawUrl, String videoUuid, String requestedQuality) {
         List<String> embedCandidates = new ArrayList<>();
         String freshSigned = fetchFreshSignedEmbedUrl(videoUuid);
         if (freshSigned != null) embedCandidates.add(freshSigned);
@@ -398,7 +561,7 @@ public class VideoDownloadService extends Service {
 
         for (String embedUrl : embedCandidates) {
             try {
-                String embedHtml = fetchTextUrlWithReferer(embedUrl, "https://royalworldofficial.vercel.app/");
+                String embedHtml = fetchTextUrlWithReferer(embedUrl, VERCEL_ORIGIN);
                 if (embedHtml == null) continue;
                 Matcher pm = Pattern.compile("(https://[^\"'\\s<>]+/playlist\\.m3u8[^\"'\\s<>]*)").matcher(embedHtml);
                 if (pm.find()) {
@@ -406,7 +569,7 @@ public class VideoDownloadService extends Service {
                         .replace("\\u0026", "&")
                         .replace("&amp;", "&")
                         .replace("\\/", "/");
-                    String masterHtml = fetchTextUrlWithReferer(foundMaster, "https://player.mediadelivery.net/");
+                    String masterHtml = fetchTextUrlWithReferer(foundMaster, PLAYER_REFERER);
                     if (masterHtml != null && masterHtml.contains("#EXTM3U")) {
                         String[] picked = pickVariantFromMaster(masterHtml, foundMaster, requestedQuality);
                         if (picked != null) return picked;
@@ -414,8 +577,12 @@ public class VideoDownloadService extends Service {
                 }
             } catch (Exception ignored) {}
         }
+        return null;
+    }
 
-        // 1. Fallback: Try direct master playlist.m3u8 on Bunny CDN
+    private String[] resolveViaDirectCdn(String videoUuid, String requestedQuality) {
+        String baseRoot = "https://" + BUNNY_CDN_HOST + "/" + videoUuid + "/";
+
         String directMasterUrl = baseRoot + "playlist.m3u8";
         String master = fetchTextUrl(directMasterUrl);
         if (master != null && master.contains("#EXTM3U")) {
@@ -423,7 +590,6 @@ public class VideoDownloadService extends Service {
             if (picked != null) return picked;
         }
 
-        // 2. Fallback: Direct quality paths
         String[] tryQ = "720p".equals(requestedQuality)
             ? new String[]{"720p", "480p", "360p"}
             : new String[]{"480p", "360p", "720p"};
@@ -481,14 +647,9 @@ public class VideoDownloadService extends Service {
     }
 
     private String fetchTextUrlWithReferer(String urlStr, String referer) {
+        HttpURLConnection conn = null;
         try {
-            HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
-            conn.setInstanceFollowRedirects(true);
-            conn.setRequestProperty("Referer", referer);
-            conn.setRequestProperty("Origin", referer.endsWith("/") ? referer.substring(0, referer.length() - 1) : referer);
-            conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36");
-            conn.setConnectTimeout(15000);
-            conn.setReadTimeout(18000);
+            conn = openConnection(urlStr, referer, 8000, 10000);
             if (conn.getResponseCode() >= 400) return null;
             BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
             StringBuilder sb = new StringBuilder();
@@ -496,43 +657,47 @@ public class VideoDownloadService extends Service {
             while ((line = br.readLine()) != null) sb.append(line).append("\n");
             br.close();
             return sb.toString();
-        } catch (Exception e) { return null; }
+        } catch (Exception e) {
+            if (conn != null) try { conn.disconnect(); } catch (Exception ignored) {}
+            return null;
+        }
     }
 
     private String fetchTextUrl(String urlStr) {
-        return fetchTextUrlWithReferer(urlStr, "https://player.mediadelivery.net/");
+        return fetchTextUrlWithReferer(urlStr, PLAYER_REFERER);
     }
 
-    private long downloadAndEncryptWithRetry(String urlStr, File outFile, AtomicBoolean cancelled) {
+    private long downloadAndEncryptWithRetry(Job job, String urlStr, File outFile) {
         for (int attempt = 0; attempt < 3; attempt++) {
-            if (cancelled.get()) return -1;
+            if (job.cancelled.get()) return -1;
+            HttpURLConnection conn = null;
+            boolean ok = false;
             try {
-                HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
-                conn.setInstanceFollowRedirects(true);
-                conn.setRequestProperty("Referer", "https://player.mediadelivery.net/");
-                conn.setRequestProperty("Origin", "https://player.mediadelivery.net");
-                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36");
-                conn.setConnectTimeout(15000);
-                conn.setReadTimeout(25000);
-                if (conn.getResponseCode() >= 400) continue;
-                InputStream is = conn.getInputStream();
-                FileOutputStream fos = new FileOutputStream(outFile);
-                byte[] buf = new byte[16384];
-                int len;
-                long total = 0;
-                while ((len = is.read(buf)) != -1) {
-                    if (cancelled.get()) {
-                        fos.close(); is.close(); outFile.delete();
-                        return -1;
+                conn = openConnection(urlStr, PLAYER_REFERER, 10000, 20000);
+                job.conns.add(conn);
+                if (conn.getResponseCode() < 400) {
+                    long total = 0;
+                    try (InputStream is = conn.getInputStream(); FileOutputStream fos = new FileOutputStream(outFile)) {
+                        byte[] buf = new byte[IO_BUFFER];
+                        int len;
+                        while ((len = is.read(buf)) != -1) {
+                            if (job.cancelled.get()) { outFile.delete(); return -1; }
+                            xor(buf, len);
+                            fos.write(buf, 0, len);
+                            total += len;
+                        }
                     }
-                    for (int i = 0; i < len; i++) buf[i] = (byte) (buf[i] ^ XOR_KEY);
-                    fos.write(buf, 0, len);
-                    total += len;
+                    if (total > 0) { ok = true; return total; } // stream fully read -> socket goes back to keep-alive pool
                 }
-                fos.close();
-                is.close();
-                if (total > 0) return total;
-            } catch (Exception ignored) {}
+            } catch (Exception ignored) {
+            } finally {
+                if (conn != null) {
+                    job.conns.remove(conn);
+                    if (!ok) try { conn.disconnect(); } catch (Exception ignored) {}
+                }
+            }
+            if (job.cancelled.get()) return -1;
+            try { Thread.sleep(250L * (attempt + 1)); } catch (InterruptedException ie) { return -1; }
         }
         return -1;
     }
