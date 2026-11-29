@@ -6317,7 +6317,17 @@ function openSafeTestUrl(testId, url) {
   const isLight = document.documentElement.classList.contains('light');
   frame.style.background = isLight ? '#ffffff' : '#070a12';
   frame.onload = () => { syncTestFrameTheme(); setTimeout(syncTestFrameTheme, 250); };
-  frame.src = resolveAppUrl(url);
+  let resolvedUrl = url;
+  if (window.location.protocol === 'file:') {
+    if (url.includes('royalworldofficial.vercel.app/test/')) {
+      resolvedUrl = url.split('royalworldofficial.vercel.app/')[1];
+    } else if (url.startsWith('/test/')) {
+      resolvedUrl = url.slice(1);
+    }
+  } else {
+    resolvedUrl = resolveAppUrl(url);
+  }
+  frame.src = resolvedUrl;
   document.getElementById('testRunnerModal').style.display = 'flex';
 
   testScoreWatchTimer = setInterval(() => scanTestFrameForScore(testId), 1200);
