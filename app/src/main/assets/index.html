@@ -4820,7 +4820,7 @@ async function syncTestScoreToFirebase(testId, score, total, pct) {
 }
 
 async function openLeaderboardModal() {
-  if (!navigator.onLine) return showToast('📡 No Internet Connection! Ranks dekhne ke liye Internet ON karein.');
+  if (!(await verifyRealInternetNow(true))) return showToast('📡 No Internet Connection! Ranks dekhne ke liye Internet ON karein.');
   const p = getStudentProfile();
   const myStreak = getMonthlyStreakCount();
   const mw = getMonthlyWatchState();
@@ -4891,7 +4891,7 @@ async function openLeaderboardModal() {
 }
 
 async function openTestLeaderboard(testId) {
-  if (!navigator.onLine) return showToast('📡 No Internet Connection! Test Ranks dekhne ke liye Internet ON karein.');
+  if (!(await verifyRealInternetNow(true))) return showToast('📡 No Internet Connection! Test Ranks dekhne ke liye Internet ON karein.');
   const t = db.tests.find(x => x.id === testId);
   document.getElementById('testLbTitle').textContent = `📊 ${t ? t.title : 'Test'} — Ranks`;
   const listEl = document.getElementById('testLeaderboardList');
@@ -5074,7 +5074,7 @@ window.onPdfDownloadProgress = function(name, pct, status, state) {
 };
 
 function handlePdfDownload(e, url, title) {
-  if (!navigator.onLine) { if (e) e.preventDefault(); showToast('📡 No Internet Connection! Notes/PDF ke liye Internet ON karein.'); return; }
+  if (!navigator.onLine || !rwRealOnline) { if (e) e.preventDefault(); verifyRealInternetNow(true); showToast('📡 No Internet Connection! Notes/PDF ke liye Internet ON karein.'); return; }
   if (!isSafeUrl(url)) { if (e) e.preventDefault(); return; }
   if (window.AndroidBridge && window.AndroidBridge.downloadPdfToPhone) {
     if (e) e.preventDefault();
@@ -5083,9 +5083,9 @@ function handlePdfDownload(e, url, title) {
   }
 }
 
-function startOfflineVideoDownload(classId, title, url, chapterName, lecLabel, e) {
+async function startOfflineVideoDownload(classId, title, url, chapterName, lecLabel, e) {
   if (e) e.stopPropagation();
-  if (!navigator.onLine) return showToast('📡 No Internet Connection! Video download karne ke liye Internet ON karein.');
+  if (!(await verifyRealInternetNow(true))) return showToast('📡 No Internet Connection! Video download karne ke liye Internet ON karein.');
   if (!window.AndroidBridge) {
     return showToast('📱 Offline video download sirf RoyalWorld Android App mein available hai.');
   }
@@ -5600,6 +5600,10 @@ function showUnlockKeyError(msg) {
 async function confirmCourseUnlock() {
   const courseId = pendingUnlockCourseId || (db.courses[0] ? db.courses[0].id : null);
   if (!courseId) return;
+  if (!(await verifyRealInternetNow(true))) {
+    showToast('📡 No Internet Connection! Batch unlock karne ke liye Internet ON karein.');
+    return;
+  }
   const errEl = document.getElementById('unlockKeyError');
   if (errEl) errEl.style.display = 'none';
 
@@ -6301,8 +6305,8 @@ function syncTestFrameTheme() {
   } catch (e) {}
 }
 
-function openSafeTestUrl(testId, url) {
-  if (!navigator.onLine) return showToast('📡 No Internet Connection! Tests aur Leaderboard ke liye Internet ON karein.');
+async function openSafeTestUrl(testId, url) {
+  if (!(await verifyRealInternetNow(true))) return showToast('📡 No Internet Connection! Tests aur Leaderboard ke liye Internet ON karein.');
   if (!isSafeUrl(url, true)) {
     showToast('⚠️ Invalid or unsafe test URL.');
     return;
@@ -6482,7 +6486,7 @@ function rwSignViaBridge(videoId) {
 async function playVideo(classIdOrUrl) {
   const cls = db.classes.find(c => c.id === classIdOrUrl);
   const isOfflineSaved = Boolean(cls && offlineDownloads[cls.id] && window.AndroidBridge && window.AndroidBridge.getLocalStreamUrl);
-  if (!isOfflineSaved && !navigator.onLine) {
+  if (!isOfflineSaved && !(await verifyRealInternetNow(true))) {
     showToast('📡 No Internet Connection! Sirf Offline Saved Videos bina internet ke play honge.');
     return;
   }
@@ -7349,11 +7353,15 @@ function downloadUpdatedHTML() {
   showToast('💾 index.html downloaded! Upload it to Vercel.');
 }
 
-function updateOnlineStatus() {
+let rwRealOnline = navigator.onLine;
+let rwLastNetCheckAt = 0;
+
+function applyOnlinePill(isOnline) {
+  rwRealOnline = Boolean(isOnline);
   const pill = document.getElementById('liveStatusPill');
   const txt = document.getElementById('liveStatusText');
   if (!pill || !txt) return;
-  if (navigator.onLine) {
+  if (rwRealOnline) {
     pill.classList.remove('offline');
     txt.textContent = 'Online';
   } else {
@@ -7361,8 +7369,47 @@ function updateOnlineStatus() {
     txt.textContent = 'Offline';
   }
 }
+
+async function verifyRealInternetNow(force = false) {
+  if (!navigator.onLine) {
+    applyOnlinePill(false);
+    return false;
+  }
+  const now = Date.now();
+  if (!force && (now - rwLastNetCheckAt) < 1500) {
+    return rwRealOnline;
+  }
+  rwLastNetCheckAt = now;
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 3500);
+    const r = await fetch('https://royalworldofficial.vercel.app/app_version.json?ping=' + now, {
+      method: 'GET',
+      cache: 'no-store',
+      signal: ctrl.signal
+    });
+    clearTimeout(t);
+    const ok = Boolean(r && r.ok);
+    applyOnlinePill(ok);
+    return ok;
+  } catch (e) {
+    applyOnlinePill(false);
+    return false;
+  }
+}
+
+function updateOnlineStatus() {
+  if (!navigator.onLine) {
+    applyOnlinePill(false);
+    return;
+  }
+  verifyRealInternetNow(true);
+}
 window.addEventListener('online', updateOnlineStatus);
-window.addEventListener('offline', updateOnlineStatus);
+window.addEventListener('offline', () => applyOnlinePill(false));
+window.addEventListener('focus', () => verifyRealInternetNow(true));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) verifyRealInternetNow(true); });
+setInterval(() => { if (!document.hidden) verifyRealInternetNow(true); }, 5000);
 
 // --- NOTIFICATIONS ---
 function updateNotifBadge() {
