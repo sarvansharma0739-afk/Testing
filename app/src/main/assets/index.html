@@ -4820,6 +4820,7 @@ async function syncTestScoreToFirebase(testId, score, total, pct) {
 }
 
 async function openLeaderboardModal() {
+  if (!navigator.onLine) return showToast('📡 No Internet Connection! Ranks dekhne ke liye Internet ON karein.');
   const p = getStudentProfile();
   const myStreak = getMonthlyStreakCount();
   const mw = getMonthlyWatchState();
@@ -4890,6 +4891,7 @@ async function openLeaderboardModal() {
 }
 
 async function openTestLeaderboard(testId) {
+  if (!navigator.onLine) return showToast('📡 No Internet Connection! Test Ranks dekhne ke liye Internet ON karein.');
   const t = db.tests.find(x => x.id === testId);
   document.getElementById('testLbTitle').textContent = `📊 ${t ? t.title : 'Test'} — Ranks`;
   const listEl = document.getElementById('testLeaderboardList');
@@ -5072,6 +5074,7 @@ window.onPdfDownloadProgress = function(name, pct, status, state) {
 };
 
 function handlePdfDownload(e, url, title) {
+  if (!navigator.onLine) { if (e) e.preventDefault(); showToast('📡 No Internet Connection! Notes/PDF ke liye Internet ON karein.'); return; }
   if (!isSafeUrl(url)) { if (e) e.preventDefault(); return; }
   if (window.AndroidBridge && window.AndroidBridge.downloadPdfToPhone) {
     if (e) e.preventDefault();
@@ -5082,6 +5085,7 @@ function handlePdfDownload(e, url, title) {
 
 function startOfflineVideoDownload(classId, title, url, chapterName, lecLabel, e) {
   if (e) e.stopPropagation();
+  if (!navigator.onLine) return showToast('📡 No Internet Connection! Video download karne ke liye Internet ON karein.');
   if (!window.AndroidBridge) {
     return showToast('📱 Offline video download sirf RoyalWorld Android App mein available hai.');
   }
@@ -6298,7 +6302,7 @@ function syncTestFrameTheme() {
 }
 
 function openSafeTestUrl(testId, url) {
-  if (!navigator.onLine) return showToast('🌐 Live Tests & Leaderboard ke liye Internet ON karein.');
+  if (!navigator.onLine) return showToast('📡 No Internet Connection! Tests aur Leaderboard ke liye Internet ON karein.');
   if (!isSafeUrl(url, true)) {
     showToast('⚠️ Invalid or unsafe test URL.');
     return;
@@ -6477,7 +6481,12 @@ function rwSignViaBridge(videoId) {
 
 async function playVideo(classIdOrUrl) {
   const cls = db.classes.find(c => c.id === classIdOrUrl);
-  if (cls) {
+  const isOfflineSaved = Boolean(cls && offlineDownloads[cls.id] && window.AndroidBridge && window.AndroidBridge.getLocalStreamUrl);
+  if (!isOfflineSaved && !navigator.onLine) {
+    showToast('📡 No Internet Connection! Sirf Offline Saved Videos bina internet ke play honge.');
+    return;
+  }
+  if (cls && !isOfflineSaved) {
     const sub = db.subjects.find(s => s.id === cls.subjectId);
     if (sub && db.config.adsEnabled && !isCourseUnlocked(sub.courseId) && !isAdmin) {
       openBatchUnlockModal(sub.courseId, false);
