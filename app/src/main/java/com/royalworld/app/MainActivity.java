@@ -202,6 +202,16 @@ public class MainActivity extends AppCompatActivity {
         } catch (Throwable ignored) {}
 
         webView.addJavascriptInterface(new RoyalBridge(), "AndroidBridge");
+        webView.setDownloadListener((dlUrl, userAgent, contentDisposition, mimetype, contentLength) -> {
+            // Block video downloads triggered from inside any web/HTML5 video player; users should use the Save Offline button.
+            String mt = mimetype != null ? mimetype.toLowerCase(Locale.ROOT) : "";
+            String uLower = dlUrl != null ? dlUrl.toLowerCase(Locale.ROOT) : "";
+            if (mt.contains("pdf") || uLower.contains(".pdf")) {
+                new RoyalBridge().downloadPdfToPhone(dlUrl, "RoyalWorld_Notes");
+            } else {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "Offline save ke liye lecture ka Save button use karein.", Toast.LENGTH_SHORT).show());
+            }
+        });
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onShowCustomView(View view, CustomViewCallback callback) {

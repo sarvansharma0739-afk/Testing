@@ -14,6 +14,7 @@ import android.os.Looper;
 import androidx.core.app.NotificationCompat;
 import org.json.JSONObject;
 import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -301,129 +302,34 @@ public class VideoDownloadService extends Service {
             sendProgressBroadcast(classId, 1, "Finding stream...", "downloading");
             postProgress(job, title, "Finding stream...", 0);
 
-            // Case A: Direct MP4 Link
-            if (rawUrl.endsWith(".mp4") || rawUrl.contains(".mp4?")) {
-                downloadDirectMp4(job, vaultRoot, title, requestedQuality, rawUrl, courseTitle, chapterName, lecNum);
+            String lowerUrl = rawUrl.toLowerCase(Locale.ROOT);
+            boolean isBunnyHost = lowerUrl.contains("mediadelivery.net/")
+                || lowerUrl.contains("b-cdn.net/")
+                || lowerUrl.contains("bunnycdn.com/");
+
+            // Case A: Direct video file URL on any server (with or without query string)
+            if (isDirectVideoExt(rawUrl)) {
+                String ref = isBunnyHost ? PLAYER_REFERER : null;
+                downloadDirectMp4(job, vaultRoot, title, requestedQuality, rawUrl, ref, courseTitle, chapterName, lecNum);
                 return;
             }
 
             // Case B: Bunny.net HLS (.m3u8)
-            String videoUuid = extractUuid(rawUrl);
-            if (videoUuid == null) {
-                throw new Exception("Invalid Bunny video link");
-            }
-
-            // Step 1: resolve playlist (signed-embed route and direct-CDN route race in parallel -> fast start)
-            String[] resolved = resolveBunnyHlsPlaylist(rawUrl, videoUuid, requestedQuality);
-            if (job.cancelled.get()) return;
-            if (resolved == null) {
-                throw new Exception("Stream not reachable on Bunny CDN");
-            }
-
-            String activeQuality = resolved[0];
-            String playlistText = resolved[1];
-            String baseSegmentUrl = resolved[2];
-
-            // Parse segments
-            String[] lines = playlistText.split("\\r?\\n");
-            List<String> segmentUrls = new ArrayList<>();
-            List<String> playlistOutputLines = new ArrayList<>();
-            int segIdx = 0;
-
-            for (String line : lines) {
-                String trimmed = line.trim();
-                if (trimmed.isEmpty()) continue;
-                if (trimmed.startsWith("#")) {
-                    playlistOutputLines.add(trimmed);
-                } else {
-                    String segUrl = resolveRelativeUrl(baseSegmentUrl, trimmed);
-                    String localName = "seg_" + segIdx + ".rwts";
-                    segmentUrls.add(segUrl);
-                    playlistOutputLines.add(localName);
-                    segIdx++;
+            if (isBunnyHost) {
+                String videoUuid = extractUuid(rawUrl);
+                if (videoUuid != null) {
+                    String[] resolved = resolveBunnyHlsPlaylist(rawUrl, videoUuid, requestedQuality);
+                    if (job.cancelled.get()) return;
+                    if (resolved == null) {
+                        throw new Exception("Stream not reachable on Bunny CDN");
+                    }
+                    downloadHlsPlaylistAndSave(job, vaultRoot, title, resolved[0], resolved[1], resolved[2], PLAYER_REFERER, courseTitle, chapterName, lecNum);
+                    return;
                 }
             }
 
-            final int totalSegments = segmentUrls.size();
-            if (totalSegments == 0) {
-                throw new Exception("No video segments found");
-            }
-
-            File hlsDir = new File(vaultRoot, classId);
-            if (hlsDir.exists()) deleteRecursive(hlsDir); // never mix with a half-finished older attempt
-            hlsDir.mkdirs();
-
-            // Parallel segment download
-            ExecutorService pool = Executors.newFixedThreadPool(Math.min(SEGMENT_THREADS, totalSegments));
-            final AtomicInteger completed = new AtomicInteger(0);
-            final AtomicLong totalBytes = new AtomicLong(0);
-            final AtomicLong lastEmit = new AtomicLong(0);
-            final AtomicBoolean failed = new AtomicBoolean(false);
-            List<Future<?>> futures = new ArrayList<>();
-
-            for (int i = 0; i < totalSegments; i++) {
-                final int idx = i;
-                final String segUrl = segmentUrls.get(i);
-                futures.add(pool.submit(() -> {
-                    if (job.cancelled.get() || failed.get()) return;
-                    File outSeg = new File(hlsDir, "seg_" + idx + ".rwts");
-                    long bytes = downloadAndEncryptWithRetry(job, segUrl, outSeg);
-                    if (bytes <= 0) {
-                        if (!job.cancelled.get()) failed.set(true);
-                        return;
-                    }
-                    totalBytes.addAndGet(bytes);
-                    int done = completed.incrementAndGet();
-                    int pct = Math.min(99, (int) ((done * 100L) / totalSegments));
-                    long now = System.currentTimeMillis();
-                    long prev = lastEmit.get();
-                    if (done == totalSegments || (now - prev >= 500 && lastEmit.compareAndSet(prev, now))) {
-                        String mb = String.format(Locale.US, "%.1f MB", totalBytes.get() / (1024.0 * 1024.0));
-                        String status = pct + "% \u2022 " + mb + " (" + activeQuality + ")";
-                        postProgress(job, title, status, pct);
-                        if (!job.cancelled.get()) sendProgressBroadcast(classId, pct, status, "downloading");
-                    }
-                }));
-            }
-
-            for (Future<?> f : futures) {
-                try { f.get(); } catch (Exception ignored) {}
-            }
-            pool.shutdownNow();
-
-            if (job.cancelled.get()) {
-                deleteRecursive(hlsDir);
-                return;
-            }
-            if (failed.get()) {
-                deleteRecursive(hlsDir);
-                throw new Exception("Network interrupted during download");
-            }
-
-            // Write local index.m3u8
-            StringBuilder sb = new StringBuilder();
-            for (String l : playlistOutputLines) sb.append(l).append("\n");
-            FileOutputStream pFos = new FileOutputStream(new File(hlsDir, "index.m3u8"));
-            pFos.write(sb.toString().getBytes(StandardCharsets.UTF_8));
-            pFos.close();
-
-            String sizeMb = String.format(Locale.US, "%.1f MB", totalBytes.get() / (1024.0 * 1024.0));
-            File metaFile = new File(vaultRoot, classId + ".json");
-            JSONObject meta = new JSONObject();
-            meta.put("id", classId);
-            meta.put("classId", classId);
-            meta.put("type", "hls");
-            meta.put("title", title + " (" + activeQuality + ")");
-            meta.put("courseTitle", courseTitle != null ? courseTitle : "RoyalWorld");
-            meta.put("chapter", chapterName != null ? chapterName : "Chapter");
-            meta.put("lecNum", lecNum != null ? lecNum : "Lec");
-            meta.put("sizeMb", sizeMb);
-            FileOutputStream mFos = new FileOutputStream(metaFile);
-            mFos.write(meta.toString().getBytes(StandardCharsets.UTF_8));
-            mFos.close();
-
-            notifyFinished("\u2705 Saved Offline: " + title, activeQuality + " \u2022 " + sizeMb + " (Ready to watch offline)", true, classId.hashCode());
-            sendProgressBroadcast(classId, 100, "Saved (" + sizeMb + ")", "done");
+            // Case C: Universal External Server (direct stream without .mp4 extension, generic .m3u8, Google Drive, or HTML watch/embed page)
+            downloadUniversalStream(job, vaultRoot, title, requestedQuality, rawUrl, null, 0, courseTitle, chapterName, lecNum);
 
         } catch (Exception e) {
             if (job.cancelled.get()) return;
@@ -433,17 +339,337 @@ public class VideoDownloadService extends Service {
         }
     }
 
-    private void downloadDirectMp4(Job job, File vaultRoot, String title, String qLabel, String mp4Url,
+    private boolean isDirectVideoExt(String url) {
+        String path = stripQuery(url).toLowerCase(Locale.ROOT);
+        return path.endsWith(".mp4") || path.endsWith(".m4v") || path.endsWith(".webm")
+            || path.endsWith(".mkv") || path.endsWith(".mov");
+    }
+
+    private String stripQuery(String url) {
+        if (url == null) return "";
+        int q = url.indexOf('?');
+        int h = url.indexOf('#');
+        int cut = url.length();
+        if (q >= 0 && q < cut) cut = q;
+        if (h >= 0 && h < cut) cut = h;
+        return url.substring(0, cut);
+    }
+
+    private String originOf(String urlStr) {
+        try {
+            URL u = new URL(urlStr);
+            int port = u.getPort();
+            return u.getProtocol() + "://" + u.getHost() + (port > 0 ? ":" + port : "") + "/";
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private String rewriteGoogleDriveUrl(String urlStr) {
+        try {
+            String driveId = null;
+            Matcher gm = Pattern.compile("/file/d/([a-zA-Z0-9_-]+)").matcher(urlStr);
+            if (gm.find()) {
+                driveId = gm.group(1);
+            } else if (urlStr.contains("drive.google.com") && urlStr.contains("id=")) {
+                Matcher gm2 = Pattern.compile("[?&]id=([a-zA-Z0-9_-]+)").matcher(urlStr);
+                if (gm2.find()) driveId = gm2.group(1);
+            }
+            if (driveId != null) {
+                return "https://drive.usercontent.google.com/download?id=" + driveId + "&export=download&confirm=t";
+            }
+        } catch (Exception ignored) {}
+        return urlStr;
+    }
+
+    private void downloadUniversalStream(Job job, File vaultRoot, String title, String requestedQuality,
+                                         String rawUrl, String customReferer, int depth,
+                                         String courseTitle, String chapterName, String lecNum) throws Exception {
+        if (job.cancelled.get()) return;
+        if (depth > 2) throw new Exception("Video stream could not be resolved");
+
+        String targetUrl = rewriteGoogleDriveUrl(rawUrl.trim());
+        String effectiveReferer = (customReferer != null && !customReferer.isEmpty()) ? customReferer : originOf(targetUrl);
+
+        HttpURLConnection conn = openConnection(targetUrl, effectiveReferer, 15000, 30000);
+        job.conns.add(conn);
+        try {
+            int code = conn.getResponseCode();
+            if ((code == 403 || code == 401 || code == 400) && effectiveReferer != null) {
+                job.conns.remove(conn);
+                try { conn.disconnect(); } catch (Exception ignored) {}
+                effectiveReferer = null;
+                conn = openConnection(targetUrl, null, 15000, 30000);
+                job.conns.add(conn);
+                code = conn.getResponseCode();
+            }
+            if (code >= 400) throw new Exception("HTTP " + code);
+
+            String finalUrl = conn.getURL() != null ? conn.getURL().toString() : targetUrl;
+            String ctype = conn.getContentType() != null ? conn.getContentType().toLowerCase(Locale.ROOT) : "";
+            String disp = conn.getHeaderField("Content-Disposition");
+            String dispLower = disp != null ? disp.toLowerCase(Locale.ROOT) : "";
+
+            boolean looksLikeM3u8 = ctype.contains("mpegurl") || ctype.contains("m3u8")
+                || stripQuery(finalUrl).toLowerCase(Locale.ROOT).endsWith(".m3u8");
+
+            if (looksLikeM3u8) {
+                String playlistText = readTextFromStream(conn.getInputStream(), 2 * 1024 * 1024);
+                job.conns.remove(conn);
+                conn.disconnect();
+                if (!playlistText.contains("#EXTM3U")) throw new Exception("Invalid HLS playlist");
+                handleGenericHlsText(job, vaultRoot, title, requestedQuality, playlistText, finalUrl, effectiveReferer, courseTitle, chapterName, lecNum);
+                return;
+            }
+
+            boolean looksLikeVideo = ctype.startsWith("video/")
+                || ctype.contains("application/octet-stream")
+                || ctype.contains("binary/octet-stream")
+                || ctype.contains("video/mp4")
+                || dispLower.contains(".mp4") || dispLower.contains(".mkv")
+                || dispLower.contains(".webm") || dispLower.contains(".mov")
+                || isDirectVideoExt(finalUrl);
+
+            if (looksLikeVideo) {
+                streamMp4ConnectionToVault(job, conn, vaultRoot, title, requestedQuality, courseTitle, chapterName, lecNum);
+                return;
+            }
+
+            // Read HTML / text body to inspect for embedded video URL or #EXTM3U
+            String body = readTextFromStream(conn.getInputStream(), 512 * 1024);
+            job.conns.remove(conn);
+            conn.disconnect();
+            if (job.cancelled.get()) return;
+
+            if (body.trim().startsWith("#EXTM3U")) {
+                handleGenericHlsText(job, vaultRoot, title, requestedQuality, body, finalUrl, effectiveReferer, courseTitle, chapterName, lecNum);
+                return;
+            }
+
+            // Check if the HTML embeds a Bunny playlist or mediadelivery link
+            Matcher bm = Pattern.compile("(https://[^\"'\\s<>]+mediadelivery\\.net/(?:embed|play)/\\d+/[0-9a-fA-F-]+[^\"'\\s<>]*)").matcher(body);
+            if (bm.find()) {
+                String bunnyEmbed = cleanExtractedUrl(bm.group(1));
+                String uuid = extractUuid(bunnyEmbed);
+                if (uuid != null) {
+                    String[] resolved = resolveBunnyHlsPlaylist(bunnyEmbed, uuid, requestedQuality);
+                    if (resolved != null) {
+                        downloadHlsPlaylistAndSave(job, vaultRoot, title, resolved[0], resolved[1], resolved[2], PLAYER_REFERER, courseTitle, chapterName, lecNum);
+                        return;
+                    }
+                }
+            }
+
+            String extracted = extractVideoUrlFromHtml(body, finalUrl, depth == 0);
+            if (extracted == null) {
+                throw new Exception("Video stream not found on this server");
+            }
+            downloadUniversalStream(job, vaultRoot, title, requestedQuality, extracted, finalUrl, depth + 1, courseTitle, chapterName, lecNum);
+        } catch (Exception e) {
+            if (job.cancelled.get()) return;
+            throw e;
+        } finally {
+            job.conns.remove(conn);
+            try { conn.disconnect(); } catch (Exception ignored) {}
+        }
+    }
+
+    private void handleGenericHlsText(Job job, File vaultRoot, String title, String requestedQuality,
+                                      String playlistText, String playlistUrl, String referer,
+                                      String courseTitle, String chapterName, String lecNum) throws Exception {
+        boolean isMaster = playlistText.contains("#EXT-X-STREAM-INF");
+        if (isMaster) {
+            String[] picked = pickVariantFromMaster(playlistText, playlistUrl, requestedQuality, referer);
+            if (picked == null) throw new Exception("No playable HLS variant found");
+            downloadHlsPlaylistAndSave(job, vaultRoot, title, picked[0], picked[1], picked[2], referer, courseTitle, chapterName, lecNum);
+        } else {
+            downloadHlsPlaylistAndSave(job, vaultRoot, title, requestedQuality, playlistText, playlistUrl, referer, courseTitle, chapterName, lecNum);
+        }
+    }
+
+    private String readTextFromStream(InputStream is, int maxBytes) throws Exception {
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        byte[] buf = new byte[8192];
+        int r;
+        while ((r = is.read(buf)) != -1) {
+            bos.write(buf, 0, r);
+            if (bos.size() >= maxBytes) break;
+        }
+        is.close();
+        return new String(bos.toByteArray(), StandardCharsets.UTF_8);
+    }
+
+    private String cleanExtractedUrl(String u) {
+        if (u == null) return null;
+        return u.trim()
+            .replace("\\u0026", "&")
+            .replace("&amp;", "&")
+            .replace("\\/", "/");
+    }
+
+    private String extractVideoUrlFromHtml(String html, String baseUrl, boolean allowIframe) {
+        if (html == null || html.isEmpty()) return null;
+        String[] patterns = new String[]{
+            "<video[^>]+src\\s*=\\s*[\"']([^\"']+)[\"']",
+            "<source[^>]+src\\s*=\\s*[\"']([^\"']+)[\"']",
+            "[\"']((?:https?:)?//[^\"'\\s<>\\\\]+\\.(?:mp4|m3u8|webm|mkv|m4v)(?:\\?[^\"'\\s<>\\\\]*)?)[\"']",
+            "(?:src|file|url|streamUrl|videoUrl|downloadUrl)\\s*[:=]\\s*[\"']([^\"'\\s<>]+(?:\\.(?:mp4|m3u8|webm|mkv|m4v)|/dl/|/stream/|/video/)[^\"'\\s<>]*)[\"']"
+        };
+        for (String pat : patterns) {
+            Matcher m = Pattern.compile(pat, Pattern.CASE_INSENSITIVE).matcher(html);
+            while (m.find()) {
+                String candidate = cleanExtractedUrl(m.group(1));
+                if (candidate == null || candidate.isEmpty() || candidate.startsWith("data:") || candidate.startsWith("blob:")) continue;
+                String resolved = resolveRelativeUrl(baseUrl, candidate);
+                if (!resolved.equals(baseUrl)) return resolved;
+            }
+        }
+        if (allowIframe) {
+            Matcher im = Pattern.compile("<iframe[^>]+src\\s*=\\s*[\"']([^\"']+)[\"']", Pattern.CASE_INSENSITIVE).matcher(html);
+            while (im.find()) {
+                String candidate = cleanExtractedUrl(im.group(1));
+                if (candidate == null || candidate.isEmpty() || candidate.startsWith("about:") || candidate.startsWith("javascript:")) continue;
+                String resolved = resolveRelativeUrl(baseUrl, candidate);
+                if (!resolved.equals(baseUrl)) return resolved;
+            }
+        }
+        return null;
+    }
+
+    private void downloadHlsPlaylistAndSave(Job job, File vaultRoot, String title, String activeQuality,
+                                            String playlistText, String baseSegmentUrl, String referer,
+                                            String courseTitle, String chapterName, String lecNum) throws Exception {
+        final String classId = job.classId;
+        String[] lines = playlistText.split("\\r?\\n");
+        List<String> segmentUrls = new ArrayList<>();
+        List<String> playlistOutputLines = new ArrayList<>();
+        int segIdx = 0;
+
+        for (String line : lines) {
+            String trimmed = line.trim();
+            if (trimmed.isEmpty()) continue;
+            if (trimmed.startsWith("#")) {
+                playlistOutputLines.add(trimmed);
+            } else {
+                String segUrl = resolveRelativeUrl(baseSegmentUrl, trimmed);
+                String localName = "seg_" + segIdx + ".rwts";
+                segmentUrls.add(segUrl);
+                playlistOutputLines.add(localName);
+                segIdx++;
+            }
+        }
+
+        final int totalSegments = segmentUrls.size();
+        if (totalSegments == 0) {
+            throw new Exception("No video segments found");
+        }
+
+        File hlsDir = new File(vaultRoot, classId);
+        if (hlsDir.exists()) deleteRecursive(hlsDir); // never mix with a half-finished older attempt
+        hlsDir.mkdirs();
+
+        ExecutorService pool = Executors.newFixedThreadPool(Math.min(SEGMENT_THREADS, totalSegments));
+        final AtomicInteger completed = new AtomicInteger(0);
+        final AtomicLong totalBytes = new AtomicLong(0);
+        final AtomicLong lastEmit = new AtomicLong(0);
+        final AtomicBoolean failed = new AtomicBoolean(false);
+        List<Future<?>> futures = new ArrayList<>();
+
+        for (int i = 0; i < totalSegments; i++) {
+            final int idx = i;
+            final String segUrl = segmentUrls.get(i);
+            futures.add(pool.submit(() -> {
+                if (job.cancelled.get() || failed.get()) return;
+                File outSeg = new File(hlsDir, "seg_" + idx + ".rwts");
+                long bytes = downloadAndEncryptWithRetry(job, segUrl, outSeg, referer);
+                if (bytes <= 0) {
+                    if (!job.cancelled.get()) failed.set(true);
+                    return;
+                }
+                totalBytes.addAndGet(bytes);
+                int done = completed.incrementAndGet();
+                int pct = Math.min(99, (int) ((done * 100L) / totalSegments));
+                long now = System.currentTimeMillis();
+                long prev = lastEmit.get();
+                if (done == totalSegments || (now - prev >= 500 && lastEmit.compareAndSet(prev, now))) {
+                    String mb = String.format(Locale.US, "%.1f MB", totalBytes.get() / (1024.0 * 1024.0));
+                    String status = pct + "% \u2022 " + mb + " (" + activeQuality + ")";
+                    postProgress(job, title, status, pct);
+                    if (!job.cancelled.get()) sendProgressBroadcast(classId, pct, status, "downloading");
+                }
+            }));
+        }
+
+        for (Future<?> f : futures) {
+            try { f.get(); } catch (Exception ignored) {}
+        }
+        pool.shutdownNow();
+
+        if (job.cancelled.get()) {
+            deleteRecursive(hlsDir);
+            return;
+        }
+        if (failed.get()) {
+            deleteRecursive(hlsDir);
+            throw new Exception("Network interrupted during download");
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (String l : playlistOutputLines) sb.append(l).append("\n");
+        FileOutputStream pFos = new FileOutputStream(new File(hlsDir, "index.m3u8"));
+        pFos.write(sb.toString().getBytes(StandardCharsets.UTF_8));
+        pFos.close();
+
+        String sizeMb = String.format(Locale.US, "%.1f MB", totalBytes.get() / (1024.0 * 1024.0));
+        File metaFile = new File(vaultRoot, classId + ".json");
+        JSONObject meta = new JSONObject();
+        meta.put("id", classId);
+        meta.put("classId", classId);
+        meta.put("type", "hls");
+        meta.put("title", title + " (" + activeQuality + ")");
+        meta.put("courseTitle", courseTitle != null ? courseTitle : "RoyalWorld");
+        meta.put("chapter", chapterName != null ? chapterName : "Chapter");
+        meta.put("lecNum", lecNum != null ? lecNum : "Lec");
+        meta.put("sizeMb", sizeMb);
+        FileOutputStream mFos = new FileOutputStream(metaFile);
+        mFos.write(meta.toString().getBytes(StandardCharsets.UTF_8));
+        mFos.close();
+
+        notifyFinished("\u2705 Saved Offline: " + title, activeQuality + " \u2022 " + sizeMb + " (Ready to watch offline)", true, classId.hashCode());
+        sendProgressBroadcast(classId, 100, "Saved (" + sizeMb + ")", "done");
+    }
+
+    private void downloadDirectMp4(Job job, File vaultRoot, String title, String qLabel, String mp4Url, String referer,
                                    String courseTitle, String chapterName, String lecNum) throws Exception {
+        String effectiveReferer = referer;
+        HttpURLConnection conn = openConnection(mp4Url, effectiveReferer, 15000, 30000);
+        job.conns.add(conn);
+        try {
+            int code = conn.getResponseCode();
+            if ((code == 403 || code == 401) && effectiveReferer != null) {
+                job.conns.remove(conn);
+                try { conn.disconnect(); } catch (Exception ignored) {}
+                conn = openConnection(mp4Url, null, 15000, 30000);
+                job.conns.add(conn);
+                code = conn.getResponseCode();
+            }
+            if (code >= 400) throw new Exception("HTTP " + code);
+            streamMp4ConnectionToVault(job, conn, vaultRoot, title, qLabel, courseTitle, chapterName, lecNum);
+        } finally {
+            job.conns.remove(conn);
+            try { conn.disconnect(); } catch (Exception ignored) {}
+        }
+    }
+
+    private void streamMp4ConnectionToVault(Job job, HttpURLConnection conn, File vaultRoot, String title, String qLabel,
+                                            String courseTitle, String chapterName, String lecNum) throws Exception {
         final String classId = job.classId;
         File outFile = new File(vaultRoot, classId + ".rwvid");
-        HttpURLConnection conn = openConnection(mp4Url, PLAYER_REFERER, 12000, 30000);
-        job.conns.add(conn);
         long total = 0;
         try {
-            if (conn.getResponseCode() >= 400) throw new Exception("HTTP " + conn.getResponseCode());
             long contentLength = conn.getContentLengthLong();
             long lastUpdate = 0;
+            int fakePct = 5;
             try (InputStream is = conn.getInputStream(); FileOutputStream fos = new FileOutputStream(outFile)) {
                 byte[] buf = new byte[IO_BUFFER];
                 int len;
@@ -455,15 +681,25 @@ public class VideoDownloadService extends Service {
                     long now = System.currentTimeMillis();
                     if (now - lastUpdate > 500) {
                         lastUpdate = now;
-                        int pct = contentLength > 0 ? (int) Math.min(99, (total * 100L) / contentLength) : 50;
+                        int pct;
+                        if (contentLength > 0) {
+                            pct = (int) Math.min(99, (total * 100L) / contentLength);
+                        } else {
+                            fakePct = Math.min(95, fakePct + 3);
+                            pct = fakePct;
+                        }
                         String mb = String.format(Locale.US, "%.1f MB", total / (1024.0 * 1024.0));
-                        String status = pct + "% \u2022 " + mb;
+                        String status = contentLength > 0 ? (pct + "% \u2022 " + mb) : mb;
                         postProgress(job, title, status, pct);
                         if (!job.cancelled.get()) sendProgressBroadcast(classId, pct, status, "downloading");
                     }
                 }
             }
             if (job.cancelled.get()) { outFile.delete(); return; }
+            if (total <= 0) {
+                outFile.delete();
+                throw new Exception("Empty video file");
+            }
             if (contentLength > 0 && total < contentLength) {
                 outFile.delete();
                 throw new Exception("Network interrupted during download");
@@ -472,9 +708,6 @@ public class VideoDownloadService extends Service {
             outFile.delete();
             if (job.cancelled.get()) return; // sockets were force-closed by cancel
             throw e;
-        } finally {
-            job.conns.remove(conn);
-            conn.disconnect();
         }
 
         String sizeMb = String.format(Locale.US, "%.1f MB", total / (1024.0 * 1024.0));
@@ -499,8 +732,14 @@ public class VideoDownloadService extends Service {
     private HttpURLConnection openConnection(String urlStr, String referer, int connectMs, int readMs) throws Exception {
         HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
         conn.setInstanceFollowRedirects(true);
-        conn.setRequestProperty("Referer", referer);
-        if (referer.endsWith("/")) conn.setRequestProperty("Origin", referer.substring(0, referer.length() - 1));
+        if (referer != null && !referer.isEmpty()) {
+            conn.setRequestProperty("Referer", referer);
+            String orig = originOf(referer);
+            if (orig != null && orig.endsWith("/")) {
+                conn.setRequestProperty("Origin", orig.substring(0, orig.length() - 1));
+            }
+        }
+        conn.setRequestProperty("Accept-Encoding", "identity");
         conn.setRequestProperty("User-Agent", UA);
         conn.setConnectTimeout(connectMs);
         conn.setReadTimeout(readMs);
@@ -571,7 +810,7 @@ public class VideoDownloadService extends Service {
                         .replace("\\/", "/");
                     String masterHtml = fetchTextUrlWithReferer(foundMaster, PLAYER_REFERER);
                     if (masterHtml != null && masterHtml.contains("#EXTM3U")) {
-                        String[] picked = pickVariantFromMaster(masterHtml, foundMaster, requestedQuality);
+                        String[] picked = pickVariantFromMaster(masterHtml, foundMaster, requestedQuality, PLAYER_REFERER);
                         if (picked != null) return picked;
                     }
                 }
@@ -586,7 +825,7 @@ public class VideoDownloadService extends Service {
         String directMasterUrl = baseRoot + "playlist.m3u8";
         String master = fetchTextUrl(directMasterUrl);
         if (master != null && master.contains("#EXTM3U")) {
-            String[] picked = pickVariantFromMaster(master, directMasterUrl, requestedQuality);
+            String[] picked = pickVariantFromMaster(master, directMasterUrl, requestedQuality, PLAYER_REFERER);
             if (picked != null) return picked;
         }
 
@@ -609,7 +848,7 @@ public class VideoDownloadService extends Service {
         return m.find() ? m.group(1) : null;
     }
 
-    private String[] pickVariantFromMaster(String master, String masterUrl, String requestedQuality) {
+    private String[] pickVariantFromMaster(String master, String masterUrl, String requestedQuality, String referer) {
         String[] lines = master.split("\\r?\\n");
         List<String> variants = new ArrayList<>();
         for (String l : lines) {
@@ -628,7 +867,7 @@ public class VideoDownloadService extends Service {
                 if (v.contains(p)) {
                     String subUrl = resolveRelativeUrl(masterUrl, v);
                     if (!subUrl.contains("?") && !masterQuery.isEmpty()) subUrl += masterQuery;
-                    String subText = fetchTextUrl(subUrl);
+                    String subText = fetchTextUrlWithReferer(subUrl, referer);
                     if (subText != null && subText.contains("#EXTM3U")) {
                         return new String[]{p, subText, subUrl};
                     }
@@ -638,7 +877,7 @@ public class VideoDownloadService extends Service {
         for (String v : variants) {
             String subUrl = resolveRelativeUrl(masterUrl, v);
             if (!subUrl.contains("?") && !masterQuery.isEmpty()) subUrl += masterQuery;
-            String subText = fetchTextUrl(subUrl);
+            String subText = fetchTextUrlWithReferer(subUrl, referer);
             if (subText != null && subText.contains("#EXTM3U")) {
                 return new String[]{requestedQuality, subText, subUrl};
             }
@@ -650,7 +889,13 @@ public class VideoDownloadService extends Service {
         HttpURLConnection conn = null;
         try {
             conn = openConnection(urlStr, referer, 8000, 10000);
-            if (conn.getResponseCode() >= 400) return null;
+            int code = conn.getResponseCode();
+            if ((code == 403 || code == 401) && referer != null) {
+                conn.disconnect();
+                conn = openConnection(urlStr, null, 8000, 10000);
+                code = conn.getResponseCode();
+            }
+            if (code >= 400) return null;
             BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
             StringBuilder sb = new StringBuilder();
             String line;
@@ -667,15 +912,25 @@ public class VideoDownloadService extends Service {
         return fetchTextUrlWithReferer(urlStr, PLAYER_REFERER);
     }
 
-    private long downloadAndEncryptWithRetry(Job job, String urlStr, File outFile) {
+    private long downloadAndEncryptWithRetry(Job job, String urlStr, File outFile, String referer) {
+        String activeRef = referer;
         for (int attempt = 0; attempt < 3; attempt++) {
             if (job.cancelled.get()) return -1;
             HttpURLConnection conn = null;
             boolean ok = false;
             try {
-                conn = openConnection(urlStr, PLAYER_REFERER, 10000, 20000);
+                conn = openConnection(urlStr, activeRef, 10000, 20000);
                 job.conns.add(conn);
-                if (conn.getResponseCode() < 400) {
+                int code = conn.getResponseCode();
+                if ((code == 403 || code == 401) && activeRef != null) {
+                    job.conns.remove(conn);
+                    try { conn.disconnect(); } catch (Exception ignored) {}
+                    activeRef = null;
+                    conn = openConnection(urlStr, null, 10000, 20000);
+                    job.conns.add(conn);
+                    code = conn.getResponseCode();
+                }
+                if (code < 400) {
                     long total = 0;
                     try (InputStream is = conn.getInputStream(); FileOutputStream fos = new FileOutputStream(outFile)) {
                         byte[] buf = new byte[IO_BUFFER];
