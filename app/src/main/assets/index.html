@@ -2443,11 +2443,11 @@ html.light .gc-open-pill{color:#15803d;}
     </div>
     <div class="header-right">
       <div class="streak-pill" id="streakPill" onclick="openLeaderboardModal()" title="Daily Study Streak (Complete a class 90%+ to grow)"><svg class="rw-svg" style="width:14px;height:14px;color:#fb923c;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.7 3.2-1.5 5.1-2.6 6.8-.9 1.4-1.4 2.7-1.4 4.2a4 4 0 0 0 8 0c0-1.6-.7-3.1-1.6-4.4-.2 1.3-1 2.2-1.9 2.6.6-2.4.7-5.6-.5-9.2z"></path></svg> <span id="streakCount">0</span>d</div>
-      <button type="button" class="icon-pill-btn perf-btn-balanced" id="perfModeBtn" onclick="openPerfModeModal()" title="Animation Mode: BALANCED" aria-label="Animation Mode"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></button>
+      <button type="button" class="icon-pill-btn perf-btn-full" id="perfModeBtn" onclick="openPerfModeModal()" title="Animation Mode: FULL" aria-label="Animation Mode"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></button>
       <button type="button" class="icon-pill-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Dark / Light Mode" aria-label="Toggle Theme"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
       <button type="button" class="notif-btn" onclick="openNotificationsModal()" title="Notifications" aria-label="Notifications">
         <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-        <span class="notif-badge" id="notifBadge" style="display: none;">1</span>
+        <span class="notif-badge" id="notifBadge" style="display: grid;">1</span>
       </button>
       <div class="live-status-pill" id="liveStatusPill" title="Live Connection Status"><span class="live-dot"></span><span id="liveStatusText">Online</span></div>
     </div>
@@ -2682,7 +2682,7 @@ html.light .gc-open-pill{color:#15803d;}
     <div style="flex:1; min-height:0; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#000; width:100%; position:relative;">
       <div class="iframe-container" style="position:relative;">
         <iframe id="videoFrame" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen *; encrypted-media; picture-in-picture" allowfullscreen="" webkitallowfullscreen="" mozallowfullscreen="" style="display: block;"></iframe>
-        <video id="nativeVideoPlayer" controls="" controlsList="nodownload noremoteplayback" disableRemotePlayback="" oncontextmenu="return false;" playsinline="" style="display:none; position:absolute; inset:0; width:100%; height:100%; background:#000;"></video>
+        <video id="nativeVideoPlayer" controls="" controlslist="nodownload noremoteplayback" disableremoteplayback="" oncontextmenu="return false;" playsinline="" style="display:none; position:absolute; inset:0; width:100%; height:100%; background:#000;"></video>
         <div id="audioModeOverlay" class="audio-mode-overlay" style="display: none;">
           <div class="audio-bars"><span></span><span></span><span></span><span></span><span></span></div>
           <h4 style="margin:0 0 6px; color:var(--gold2); font-size:16px;">🎧 Audio Revision Mode</h4>
@@ -3314,14 +3314,14 @@ html.light .gc-open-pill{color:#15803d;}
     <h3 class="modal-title">⚡ Animation &amp; Speed Mode</h3>
     <p id="perfModeSubtitle" style="color:var(--muted); font-size:12.5px; margin:-6px 0 14px; line-height:1.45;">Apne phone ke hisaab se animation speed select karein — bina page reload ke turant apply hoga.</p>
     <div style="display:flex; flex-direction:column; gap:10px;">
-      <button type="button" class="perf-opt" id="perfOpt_full" onclick="setPerfMode('full')">
+      <button type="button" class="perf-opt active" id="perfOpt_full" onclick="setPerfMode('full')">
         <div>
           <div class="perf-opt-title">✨ Full Smooth <span style="font-size:10.5px; padding:2px 7px; border-radius:99px; background:rgba(240,196,92,0.16); color:var(--gold2);">60–144Hz</span></div>
           <div class="perf-opt-desc">Saare animations, gold dust, sparkles aur liquid-glass blur active rahenge.</div>
         </div>
         <span class="perf-opt-check">✓</span>
       </button>
-      <button type="button" class="perf-opt active" id="perfOpt_balanced" onclick="setPerfMode('balanced')">
+      <button type="button" class="perf-opt" id="perfOpt_balanced" onclick="setPerfMode('balanced')">
         <div>
           <div class="perf-opt-title">⚖️ Balanced <span style="font-size:10.5px; padding:2px 7px; border-radius:99px; background:rgba(56,189,248,0.16); color:#38bdf8;">Recommended</span></div>
           <div class="perf-opt-desc">Light &amp; smooth transitions rahenge, heavy dust canvas aur card blur band.</div>
@@ -5921,7 +5921,7 @@ window.ROYAL_DATA = {
       "link2": "https://drive.google.com/file/d/12ExA7E9p2upec4yssUVuj-BnF5Gmp-li/view?usp=sharing"
     }
   ],
-  "lastUpdated": 1796232731077,
+  "lastUpdated": 1796273776165,
   "institutes": [
     {
       "id": "toppers",
