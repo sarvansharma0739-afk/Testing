@@ -6,6 +6,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>RoyalWorld | Premium Learning</title>
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com">
+<link rel="dns-prefetch" href="https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com">
+<link rel="preconnect" href="https://player.mediadelivery.net" crossorigin="">
+<link rel="dns-prefetch" href="https://player.mediadelivery.net">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <style>
 :root{
@@ -2447,7 +2451,7 @@ html.light .gc-open-pill{color:#15803d;}
       <button type="button" class="icon-pill-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Dark / Light Mode" aria-label="Toggle Theme"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
       <button type="button" class="notif-btn" onclick="openNotificationsModal()" title="Notifications" aria-label="Notifications">
         <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-        <span class="notif-badge" id="notifBadge" style="display: grid;">1</span>
+        <span class="notif-badge" id="notifBadge" style="display: none;">1</span>
       </button>
       <div class="live-status-pill" id="liveStatusPill" title="Live Connection Status"><span class="live-dot"></span><span id="liveStatusText">Online</span></div>
     </div>
@@ -2468,7 +2472,7 @@ html.light .gc-open-pill{color:#15803d;}
   <div id="continueLearningBanner" style="display: none;">
     <div class="cl-info">
       <h4>Continue Learning</h4>
-      <p id="clClassTitle">Class - 2</p>
+      <p id="clClassTitle">Class - 5</p>
     </div>
     <div class="cl-actions">
       <button class="btn-resume" onclick="resumeLastClass()">▶ Resume</button>
@@ -2630,23 +2634,23 @@ html.light .gc-open-pill{color:#15803d;}
     <button class="close-modal" onclick="closeModals()">×</button>
     <div class="unlock-icon-ring">🔐</div>
     <div class="vip-pass-badge">24-Hour Free Access Pass</div>
-    <h3 class="modal-title" style="color:#fff; margin-bottom:6px;" id="adModalTitle">Unlock Batch</h3>
+    <h3 class="modal-title" style="color:#fff; margin-bottom:6px;" id="adModalTitle">GK Toppers Batch 5.0</h3>
     <p style="color:var(--muted); font-size:13px; margin:0; line-height:1.45;" id="adModalSubtitle">Is batch ke lectures aur notes ko 24 ghante ke liye unlock karein.</p>
     <div class="vip-pass-box">
       <ul class="vip-perks">
-        <li><span class="perk-check">✓</span> <span id="adPerkBatch">Sabhi lectures &amp; PDF notes</span></li>
+        <li><span class="perk-check">✓</span> <span id="adPerkBatch"><strong>GK Toppers Batch 5.0</strong> ke sabhi lectures &amp; notes</span></li>
         <li><span class="perk-check">✓</span> <span>All Live Tests 24 ghante ke liye bilkul Free</span></li>
         <li><span class="perk-check">✓</span> <span>Instant activation — bina kisi fee ke</span></li>
       </ul>
     </div>
-    <button class="btn-unlock-cta" id="btnGetUnlockKey" onclick="confirmCourseUnlock()">🔑 Get 5-Min Unlock Key →</button>
+    <button class="btn-unlock-cta" id="btnGetUnlockKey" onclick="confirmCourseUnlock()">Activate Batch →</button>
     <div id="apkKeyVerifyBox" class="key-verify-box" style="display:none;">
       <div style="font-size:11.5px; font-weight:800; color:var(--gold2);">Already got your key from AroLink? Paste here:</div>
       <div class="key-input-row">
         <input type="text" id="unlockKeyInput" placeholder="RWK-XXXX-XXXX..." autocomplete="off">
         <button type="button" class="btn" style="padding:10px 14px; font-size:12.5px;" onclick="verifyAndUnlockWithKey()">Verify</button>
       </div>
-      <div id="unlockKeyError" class="key-error-box"></div>
+      <div id="unlockKeyError" class="key-error-box" style="display: none;"></div>
     </div>
     <p id="adModalFootNote" style="margin:10px 0 0; font-size:11px; color:var(--muted);">100% Free • Automatic activation after short ad</p>
   </div>
@@ -2670,7 +2674,7 @@ html.light .gc-open-pill{color:#15803d;}
       <h3 style="margin:0; font-size:14.5px; color:#fff; flex:1; min-width:140px;" id="playerTitle"></h3>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
         <button type="button" id="audioModeBtn" onclick="toggleAudioMode()" style="background:rgba(240,196,92,0.12); border:1px solid rgba(240,196,92,0.4); color:var(--gold2); font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:8px; cursor:pointer;">🎧 Audio Mode</button>
-        <select id="speedSelect" onchange="changePlaybackSpeed(this.value)" style="display:none; background:#151f33; color:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 6px; font-size:11.5px; font-weight:700;">
+        <select id="speedSelect" onchange="changePlaybackSpeed(this.value)" style="display: inline-block; background: rgb(21, 31, 51); color: rgb(255, 255, 255); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; font-size: 11.5px; font-weight: 700;">
           <option value="1">1x</option>
           <option value="1.25">1.25x</option>
           <option value="1.5">1.5x</option>
@@ -2681,8 +2685,8 @@ html.light .gc-open-pill{color:#15803d;}
     </div>
     <div style="flex:1; min-height:0; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#000; width:100%; position:relative;">
       <div class="iframe-container" style="position:relative;">
-        <iframe id="videoFrame" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen *; encrypted-media; picture-in-picture" allowfullscreen="" webkitallowfullscreen="" mozallowfullscreen="" style="display: block;"></iframe>
-        <video id="nativeVideoPlayer" controls="" controlslist="nodownload noremoteplayback" disableremoteplayback="" oncontextmenu="return false;" playsinline="" style="display:none; position:absolute; inset:0; width:100%; height:100%; background:#000;"></video>
+        <iframe id="videoFrame" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen *; encrypted-media; picture-in-picture" allowfullscreen="" webkitallowfullscreen="" mozallowfullscreen="" style="display: none;"></iframe>
+        <video id="nativeVideoPlayer" controls="" preload="auto" autoplay="" controlslist="nodownload noremoteplayback" disableremoteplayback="" oncontextmenu="return false;" playsinline="" style="display: block; position: absolute; inset: 0px; width: 100%; height: 100%; background: rgb(0, 0, 0);"></video>
         <div id="audioModeOverlay" class="audio-mode-overlay" style="display: none;">
           <div class="audio-bars"><span></span><span></span><span></span><span></span><span></span></div>
           <h4 style="margin:0 0 6px; color:var(--gold2); font-size:16px;">🎧 Audio Revision Mode</h4>
@@ -2694,7 +2698,7 @@ html.light .gc-open-pill{color:#15803d;}
     <div class="player-ftr-bar" style="flex-shrink:0; background:#0a0f1a; padding:10px 16px; color:#8899ac; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
       <span>🛡️ RoyalWorld Secure Player</span>
       <span id="watchProgressPill" style="display:none;">Watching: 0%</span>
-      <span id="playerStatusText" style="color:var(--gold2);"></span>
+      <span id="playerStatusText" style="color: var(--gold2); cursor: default;"></span>
     </div>
   </div>
 </div>
@@ -2706,6 +2710,13 @@ html.light .gc-open-pill{color:#15803d;}
     <span id="testRunnerTitle" style="display:none;">Mock Test</span>
     <span id="testRunnerScoreLive" style="display:none;"></span>
     <iframe id="testFrame" src="" style="flex: 1 1 0%; width: 100%; height: 100%; border: none; background: #070a12;" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</div>
+
+<!-- 4c. Full-Screen Direct HTML Course Runner Modal (Keeps Leaderboard Watch-Time Active) -->
+<div id="coursePageModal" class="modal" style="padding: 0px; z-index: 990; display: none;">
+  <div class="modal-box" style="padding:0; background:#070a12; display:flex; flex-direction:column; max-width:100%; width:100vw; height:100vh; max-height:100vh; border-radius:0; border:none;">
+    <iframe id="coursePageFrame" src="about:blank" style="flex: 1 1 0%; width: 100%; height: 100%; border: none; background: #070a12;" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen *; encrypted-media; picture-in-picture" allowfullscreen=""></iframe>
   </div>
 </div>
 
@@ -2735,7 +2746,7 @@ html.light .gc-open-pill{color:#15803d;}
   <div class="modal-box">
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title" id="instFormTitle">Edit Institute</h3>
-    <input type="hidden" id="instId" value="toppers">
+    <input type="hidden" id="instId" value="inst_p4res57g6">
     <input type="text" id="instName" class="admin-input" placeholder="Institute Name (e.g., Toppers Academy)">
     <input type="text" id="instShort" class="admin-input" placeholder="Short Badge (2-3 letters, e.g., TB)" maxlength="4">
     <input type="text" id="instDesc" class="admin-input" placeholder="Short Description">
@@ -2753,7 +2764,7 @@ html.light .gc-open-pill{color:#15803d;}
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title" id="courseFormTitle">Edit Course</h3>
     <input type="hidden" id="crsId" value="">
-    <select id="crsInstituteId" class="admin-select"><option value="">Select Institute...</option><option value="toppers" selected="">Parmar Academy</option><option value="careerwill">Careerwill</option><option value="spartan">Abhas Saini (Spartan)</option><option value="inst_iupdy7ine">UC Live</option><option value="inst_ik7z40ew6">Selection Way</option></select>
+    <select id="crsInstituteId" class="admin-select"><option value="">Select Institute...</option><option value="toppers">Parmar Academy</option><option value="careerwill">Careerwill</option><option value="spartan">Verbal Maths</option><option value="inst_iupdy7ine">UC Live</option><option value="inst_ik7z40ew6">Selection Way</option><option value="inst_p4res57g6" selected="">Vidiyagram</option><option value="inst_2nzmzechc">Maths Mania</option><option value="inst_6ixmcbn39">Science Magnet</option></select>
     <input type="text" id="crsTitle" class="admin-input" placeholder="Course Name (e.g., SSC GK BATCH)">
     <input type="url" id="crsThumb" class="admin-input" placeholder="Thumbnail Image URL (https://...)">
     <input type="text" id="crsSubtitle" class="admin-input" placeholder="Custom Subtitle [Optional]">
@@ -2771,9 +2782,9 @@ html.light .gc-open-pill{color:#15803d;}
 <div id="subjectModal" class="modal" style="display: none;">
   <div class="modal-box">
     <button class="close-modal" onclick="closeModals()">×</button>
-    <h3 class="modal-title" id="subFormTitle">Edit Subject</h3>
+    <h3 class="modal-title" id="subFormTitle">Add Subject</h3>
     <input type="hidden" id="subId" value="">
-    <select id="subCourseId" class="admin-select"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English By Rani Mam</option><option value="crs_m95el37ph">English By Aman Sir</option><option value="crs_rb6w0p922">Spartan Foundation 2027</option><option value="crs_woeqgv0vm">Targest Sation Master</option><option value="crs_opa1cox6m" selected="">Parmar GK 4.0</option></select>
+    <select id="subCourseId" class="admin-select"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English Achievers 9.0 Batch</option><option value="crs_m95el37ph">English Special 12.0 Batch</option><option value="crs_rb6w0p922">Spartan Foundation 2027 Batch</option><option value="crs_woeqgv0vm">Target Station Master Batch</option><option value="crs_opa1cox6m">Parmar GK Batch 4.0</option><option value="crs_lc3qmhul6" selected="">Ultra Calc 5.0 Batch</option><option value="crs_7m2ziuv9s">Nirman Mathematics Batch 2027</option><option value="crs_pw303v21n">Nirman Science Foundation 2026-27 Batch</option><option value="crs_g0izwswkv">Railway Super 100 Batch</option><option value="crs_h3pkz5l1i">Champoin 5.0 Batch</option><option value="crs_y98bexhdk">Maths Special VOD 9.0 Batch</option><option value="crs_kmssiqzvw">Maths SPL 48 By Rakesh Yadav</option></select>
     <input type="text" id="subTitle" class="admin-input" placeholder="Subject Name (e.g., Polity, Economy)">
     <button class="btn" onclick="saveSubject()">Save Subject</button>
   </div>
@@ -2784,9 +2795,9 @@ html.light .gc-open-pill{color:#15803d;}
   <div class="modal-box">
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title">📄 Chapter Practice Sheets</h3>
-    <select id="psCourseId" class="admin-select" onchange="populatePracticeSheetSubjects()"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English By Rani Mam</option><option value="crs_m95el37ph">English By Aman Sir</option><option value="crs_rb6w0p922">Spartan Foundation 2027</option><option value="crs_woeqgv0vm">Targest Sation Master</option><option value="crs_opa1cox6m" selected="">Parmar GK 4.0</option></select>
-    <select id="psSubjectId" class="admin-select" onchange="populatePracticeSheetChapters()"><option value="">Select Subject...</option><option value="sub_g1hw2ngmh">Geography</option><option value="sub_titp9j0li" selected="">Biology</option></select>
-    <select id="psChapterName" class="admin-select" onchange="loadPracticeSheetsForChapter()"><option value="">Select Chapter...</option><option value="Biology">Biology</option></select>
+    <select id="psCourseId" class="admin-select" onchange="populatePracticeSheetSubjects()"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl" selected="">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English By Rani Mam</option><option value="crs_m95el37ph">English By Aman Sir</option><option value="crs_rb6w0p922">Spartan Foundation 2027</option><option value="crs_woeqgv0vm">Targest Sation Master</option><option value="crs_opa1cox6m">Parmar GK 4.0</option></select>
+    <select id="psSubjectId" class="admin-select" onchange="populatePracticeSheetChapters()"><option value="">Select Subject...</option><option value="sub_wz0jkyjc5" selected="">Arithmetic</option><option value="sub_advance_maths">Advance Maths</option></select>
+    <select id="psChapterName" class="admin-select" onchange="loadPracticeSheetsForChapter()"><option value="">Select Chapter...</option><option value="Strategy">Strategy</option><option value="Calculation Booster">Calculation Booster</option><option value="Percentage">Percentage</option><option value="Ratio &amp; Proportion">Ratio &amp; Proportion</option><option value="Simple Interest">Simple Interest</option><option value="Compound Interest">Compound Interest</option><option value="Installment">Installment</option><option value="Profit &amp; Loss">Profit &amp; Loss</option><option value="Discount">Discount</option></select>
     <div style="background:#080c15; padding:12px; border-radius:10px; border:1px solid var(--line); margin-bottom:14px;">
       <label style="color:var(--gold2); font-size:12px; font-weight:700; display:block; margin-bottom:8px;">Practice Sheet Links (Up to 3)</label>
       <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:8px; margin-bottom:8px;">
@@ -2810,13 +2821,13 @@ html.light .gc-open-pill{color:#15803d;}
 <div id="practiceSheetsModal" class="modal" style="display: none;">
   <div class="modal-box">
     <button class="close-modal" onclick="closeModals()">×</button>
-    <h3 class="modal-title" id="practiceSheetsTitle"><svg class="rw-svg-lg" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#6ea8ff" fill-opacity="0.24" stroke="#6ea8ff" stroke-width="2" stroke-linejoin="round"></path><polyline points="14 2 14 8 20 8" stroke="#6ea8ff" stroke-width="2" stroke-linejoin="round"></polyline></svg> CALCULATION NICHOD — Practice Sheets</h3>
+    <h3 class="modal-title" id="practiceSheetsTitle"><svg class="rw-svg-lg" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#6ea8ff" fill-opacity="0.24" stroke="#6ea8ff" stroke-width="2" stroke-linejoin="round"></path><polyline points="14 2 14 8 20 8" stroke="#6ea8ff" stroke-width="2" stroke-linejoin="round"></polyline></svg> Discount — Practice Sheets</h3>
     <div id="practiceSheetsList">
         <div class="sheet-item-card">
-          <div class="sheet-item-title">1. Class 1</div>
-          <a href="https://drive.google.com/file/d/1m_ijB1qlZeVD2DdvETTsW-cFkcXPImZ3/view?usp=sharing" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, 'https://drive.google.com/file/d/1m_ijB1qlZeVD2DdvETTsW-cFkcXPImZ3/view?usp=sharing', 'Class 1')" class="sheet-item-link"><svg class="rw-svg-lg" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#ff5e5e" fill-opacity="0.22" stroke="#ff6b6b" stroke-width="2" stroke-linejoin="round"></path><polyline points="14 2 14 8 20 8" stroke="#ff6b6b" stroke-width="2" stroke-linejoin="round"></polyline></svg> Open PDF ↗</a>
+          <div class="sheet-item-title">1. Digital notes</div>
+          <a href="https://drive.google.com/file/d/1IMfcGJjEicORKvCb2beuXAF1OhB_8tKK/view?usp=sharing" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, 'https://drive.google.com/file/d/1IMfcGJjEicORKvCb2beuXAF1OhB_8tKK/view?usp=sharing', 'Digital notes')" class="sheet-item-link"><svg class="rw-svg-lg" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#ff5e5e" fill-opacity="0.22" stroke="#ff6b6b" stroke-width="2" stroke-linejoin="round"></path><polyline points="14 2 14 8 20 8" stroke="#ff6b6b" stroke-width="2" stroke-linejoin="round"></polyline></svg> Open PDF ↗</a>
         </div>
-      <button class="btn" style="margin-top:10px;" onclick="editChapterSheets('sub_yx5taxcb4', 'CALCULATION%20NICHOD', event)">✏ Edit Practice Sheets</button></div>
+      <button class="btn" style="margin-top:10px;" onclick="editChapterSheets('sub_wz0jkyjc5', 'Discount', event)">✏ Edit Practice Sheets</button></div>
   </div>
 </div>
 
@@ -2826,8 +2837,8 @@ html.light .gc-open-pill{color:#15803d;}
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title" id="clsFormTitle">Add Class</h3>
     <input type="hidden" id="clsId" value="">
-    <select id="clsCourseId" class="admin-select" onchange="populateSubjectDropdown()"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English By Rani Mam</option><option value="crs_m95el37ph">English By Aman Sir</option><option value="crs_rb6w0p922">Spartan Foundation 2027</option><option value="crs_woeqgv0vm">Targest Sation Master</option><option value="crs_opa1cox6m" selected="">Parmar GK 4.0</option></select>
-    <select id="clsSubjectId" class="admin-select"><option value="">Select Subject...</option><option value="sub_g1hw2ngmh">Geography</option><option value="sub_titp9j0li">Biology</option><option value="sub_a6ep6c56b">Chemistry</option><option value="sub_uxmvkv91v">Physics</option><option value="sub_58dw899uu" selected="">Static GK</option></select>
+    <select id="clsCourseId" class="admin-select" onchange="populateSubjectDropdown()"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English Achievers 9.0 Batch</option><option value="crs_m95el37ph">English Special 12.0 Batch</option><option value="crs_rb6w0p922">Spartan Foundation 2027 Batch</option><option value="crs_woeqgv0vm">Target Station Master Batch</option><option value="crs_opa1cox6m">Parmar GK Batch 4.0</option><option value="crs_lc3qmhul6" selected="">Ultra Calc 5.0 Batch</option><option value="crs_7m2ziuv9s">Nirman Mathematics Batch 2027</option><option value="crs_pw303v21n">Nirman Science Foundation 2026-27 Batch</option><option value="crs_g0izwswkv">Railway Super 100 Batch</option><option value="crs_h3pkz5l1i">Champoin 5.0 Batch</option><option value="crs_y98bexhdk">Maths Special VOD 9.0 Batch</option><option value="crs_kmssiqzvw">Maths SPL 48 By Rakesh Yadav</option></select>
+    <select id="clsSubjectId" class="admin-select"><option value="">Select Subject...</option><option value="sub_z65sqszu4" selected="">Ultra Calc 5.0</option></select>
     <input type="text" id="clsChapter" class="admin-input" placeholder="Chapter Name (e.g., Basics of Polity)">
     <input type="text" id="clsTitle" class="admin-input" placeholder="Class Title (e.g., Class - 1)">
     <input type="url" id="clsUrl" class="admin-input" placeholder="Online Video Link (https://...)">
@@ -2899,7 +2910,7 @@ html.light .gc-open-pill{color:#15803d;}
   <div class="modal-box" style="max-width:480px;">
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title">🔔 Notifications &amp; Updates</h3>
-    <div id="adminNotifForm" style="display:none; background: rgb(8, 12, 21); padding: 12px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 14px;">
+    <div id="adminNotifForm" style="display: none; background: rgb(8, 12, 21); padding: 12px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 14px;">
       <input type="text" id="notifTitleInput" class="admin-input" style="margin-bottom:8px;" placeholder="Notification Title (e.g. Sunday Mega Test)">
       <input type="text" id="notifMsgInput" class="admin-input" style="margin-bottom:8px;" placeholder="Message for students...">
       <button class="btn" onclick="addNotification()">+ Post Notification</button>
@@ -2927,7 +2938,7 @@ html.light .gc-open-pill{color:#15803d;}
     <div id="myStatsCard" style="background: rgba(240, 196, 92, 0.1); border: 1px solid rgba(240, 196, 92, 0.35); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; cursor: pointer;">
     <div>
       <div style="font-size:11px; color:var(--gold2); font-weight:800;">MY PROGRESS (2026-12)</div>
-      <div style="font-size:15px; font-weight:800;">Royal</div>
+      <div style="font-size:15px; font-weight:800;">RoyalWorld</div>
     </div>
     <div style="display:flex; gap:10px; font-size:12px; font-weight:800; flex-wrap:wrap;">
       <span style="color:#fb923c;">🔥 0d</span>
@@ -2938,28 +2949,226 @@ html.light .gc-open-pill{color:#15803d;}
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-weight:900; color:var(--gold2); min-width:26px;">#1</span>
-        <span style="font-weight:700; font-size:13.5px;">Komal</span>
+        <span style="font-weight:700; font-size:13.5px;">Sania</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 5h 12m</span>
+        <span style="color:#fb923c;">🔥 5d</span>
+        <span style="color:#4de08a;">⏱️ 17h 22m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-weight:900; color:var(--gold2); min-width:26px;">#2</span>
-        <span style="font-weight:700; font-size:13.5px;">Kajal</span>
+        <span style="font-weight:700; font-size:13.5px;">2503450350009</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 5h 10m</span>
+        <span style="color:#fb923c;">🔥 3d</span>
+        <span style="color:#4de08a;">⏱️ 14h 42m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-weight:900; color:var(--gold2); min-width:26px;">#3</span>
+        <span style="font-weight:700; font-size:13.5px;">Komal</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 5d</span>
+        <span style="color:#4de08a;">⏱️ 13h 26m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#4</span>
+        <span style="font-weight:700; font-size:13.5px;">Ajay Baghel</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 4d</span>
+        <span style="color:#4de08a;">⏱️ 12h 0m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#5</span>
+        <span style="font-weight:700; font-size:13.5px;">Mohit</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 5d</span>
+        <span style="color:#4de08a;">⏱️ 9h 49m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#6</span>
+        <span style="font-weight:700; font-size:13.5px;">Yogyata yadav</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 4d</span>
+        <span style="color:#4de08a;">⏱️ 9h 4m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#7</span>
+        <span style="font-weight:700; font-size:13.5px;">Purnima Sahu</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 3d</span>
+        <span style="color:#4de08a;">⏱️ 9h 0m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#8</span>
+        <span style="font-weight:700; font-size:13.5px;">Ayush</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 4d</span>
+        <span style="color:#4de08a;">⏱️ 8h 15m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#9</span>
+        <span style="font-weight:700; font-size:13.5px;">shivam</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 7h 36m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#10</span>
+        <span style="font-weight:700; font-size:13.5px;">Aa</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 2d</span>
+        <span style="color:#4de08a;">⏱️ 7h 16m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#11</span>
+        <span style="font-weight:700; font-size:13.5px;">Rv</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 5d</span>
+        <span style="color:#4de08a;">⏱️ 7h 13m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#12</span>
+        <span style="font-weight:700; font-size:13.5px;">Kajal</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 3d</span>
+        <span style="color:#4de08a;">⏱️ 6h 43m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#13</span>
+        <span style="font-weight:700; font-size:13.5px;">Amit kumar</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 1d</span>
+        <span style="color:#4de08a;">⏱️ 6h 9m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#14</span>
+        <span style="font-weight:700; font-size:13.5px;">Arya 🌸</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 2d</span>
+        <span style="color:#4de08a;">⏱️ 6h 3m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#15</span>
+        <span style="font-weight:700; font-size:13.5px;">PK</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 3d</span>
+        <span style="color:#4de08a;">⏱️ 5h 56m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#16</span>
+        <span style="font-weight:700; font-size:13.5px;">Krishna</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 5h 46m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#17</span>
+        <span style="font-weight:700; font-size:13.5px;">Steeve</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 4d</span>
+        <span style="color:#4de08a;">⏱️ 5h 34m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#18</span>
+        <span style="font-weight:700; font-size:13.5px;">Niket</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 4d</span>
+        <span style="color:#4de08a;">⏱️ 5h 24m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#19</span>
+        <span style="font-weight:700; font-size:13.5px;">Siddhant G</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 2d</span>
+        <span style="color:#4de08a;">⏱️ 5h 14m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#20</span>
+        <span style="font-weight:700; font-size:13.5px;">Deepanshi choudhary</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 3d</span>
+        <span style="color:#4de08a;">⏱️ 5h 12m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#21</span>
         <span style="font-weight:700; font-size:13.5px;">Neeraj Dube</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
@@ -2970,51 +3179,73 @@ html.light .gc-open-pill{color:#15803d;}
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#4</span>
-        <span style="font-weight:700; font-size:13.5px;">Amit kumar</span>
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#22</span>
+        <span style="font-weight:700; font-size:13.5px;">Vansh</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 4h 47m</span>
+        <span style="color:#fb923c;">🔥 5d</span>
+        <span style="color:#4de08a;">⏱️ 5h 3m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#5</span>
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#23</span>
         <span style="font-weight:700; font-size:13.5px;">Jai</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 1d</span>
-        <span style="color:#4de08a;">⏱️ 4h 40m</span>
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 4h 46m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#6</span>
-        <span style="font-weight:700; font-size:13.5px;">Arya 🌸</span>
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#24</span>
+        <span style="font-weight:700; font-size:13.5px;">Krish raj</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 1d</span>
-        <span style="color:#4de08a;">⏱️ 4h 39m</span>
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 4h 33m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#7</span>
-        <span style="font-weight:700; font-size:13.5px;">Purnima Sahu</span>
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#25</span>
+        <span style="font-weight:700; font-size:13.5px;">Sakshi jha</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 4h 25m</span>
+        <span style="color:#fb923c;">🔥 3d</span>
+        <span style="color:#4de08a;">⏱️ 4h 33m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#8</span>
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#26</span>
+        <span style="font-weight:700; font-size:13.5px;">Ankit</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 3d</span>
+        <span style="color:#4de08a;">⏱️ 4h 27m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#27</span>
+        <span style="font-weight:700; font-size:13.5px;">Ritank</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 4h 21m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#28</span>
         <span style="font-weight:700; font-size:13.5px;">Aniket kumar</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
@@ -3025,243 +3256,23 @@ html.light .gc-open-pill{color:#15803d;}
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#9</span>
-        <span style="font-weight:700; font-size:13.5px;">Yogyata yadav</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 1d</span>
-        <span style="color:#4de08a;">⏱️ 4h 12m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#10</span>
-        <span style="font-weight:700; font-size:13.5px;">Rv</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 4h 11m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#11</span>
-        <span style="font-weight:700; font-size:13.5px;">Y</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 1d</span>
-        <span style="color:#4de08a;">⏱️ 4h 8m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#12</span>
-        <span style="font-weight:700; font-size:13.5px;">Niket</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 3h 51m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#13</span>
-        <span style="font-weight:700; font-size:13.5px;">PK</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 3h 46m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#14</span>
-        <span style="font-weight:700; font-size:13.5px;">Steeve</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 3h 37m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#15</span>
-        <span style="font-weight:700; font-size:13.5px;">Krish raj</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 3h 36m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#16</span>
-        <span style="font-weight:700; font-size:13.5px;">Deepanshi choudhary</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 3h 35m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#17</span>
-        <span style="font-weight:700; font-size:13.5px;">Pramar</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 3h 29m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#18</span>
-        <span style="font-weight:700; font-size:13.5px;">Mohit</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 3h 19m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#19</span>
-        <span style="font-weight:700; font-size:13.5px;">Deepak</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 1d</span>
-        <span style="color:#4de08a;">⏱️ 3h 18m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#20</span>
-        <span style="font-weight:700; font-size:13.5px;">Abhishek</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 3h 7m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#21</span>
-        <span style="font-weight:700; font-size:13.5px;">Shubh</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 2h 40m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#22</span>
-        <span style="font-weight:700; font-size:13.5px;">Himanshi</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 2h 34m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#23</span>
-        <span style="font-weight:700; font-size:13.5px;">Vansh</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 2h 28m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#24</span>
-        <span style="font-weight:700; font-size:13.5px;">Yuvraj rana</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 2h 27m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#25</span>
-        <span style="font-weight:700; font-size:13.5px;">SHUBHAM</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 1d</span>
-        <span style="color:#4de08a;">⏱️ 2h 26m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#26</span>
-        <span style="font-weight:700; font-size:13.5px;">Rahul</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 2h 23m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#27</span>
-        <span style="font-weight:700; font-size:13.5px;">Krishna</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 2h 22m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#28</span>
-        <span style="font-weight:700; font-size:13.5px;">Shivam yadav</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 1d</span>
-        <span style="color:#4de08a;">⏱️ 2h 21m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-weight:900; color:var(--muted); min-width:26px;">#29</span>
-        <span style="font-weight:700; font-size:13.5px;">Ankit</span>
+        <span style="font-weight:700; font-size:13.5px;">Only study</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 2h 15m</span>
+        <span style="color:#fb923c;">🔥 3d</span>
+        <span style="color:#4de08a;">⏱️ 4h 16m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-weight:900; color:var(--muted); min-width:26px;">#30</span>
-        <span style="font-weight:700; font-size:13.5px;">Ritank</span>
+        <span style="font-weight:700; font-size:13.5px;">Y</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 2h 11m</span>
+        <span style="color:#fb923c;">🔥 1d</span>
+        <span style="color:#4de08a;">⏱️ 4h 8m</span>
       </div>
     </div>
   </div>
@@ -3869,7 +3880,7 @@ window.ROYAL_DATA = {
     },
     {
       "id": "crs_oficrj79k",
-      "title": "English By Rani Mam",
+      "title": "English Achievers 9.0 Batch",
       "instituteId": "inst_iupdy7ine",
       "thumb": "https://i.postimg.cc/FzfWCPyC/Rani-mam.jpg",
       "subtitle": "English Special Batch",
@@ -3879,7 +3890,7 @@ window.ROYAL_DATA = {
     },
     {
       "id": "crs_m95el37ph",
-      "title": "English By Aman Sir",
+      "title": "English Special 12.0 Batch",
       "instituteId": "inst_ik7z40ew6",
       "thumb": "https://i.postimg.cc/XJtmWS7y/Aman-sir.jpg",
       "subtitle": "English Special Batch",
@@ -3889,7 +3900,8 @@ window.ROYAL_DATA = {
     },
     {
       "id": "crs_rb6w0p922",
-      "title": "Spartan Foundation 2027",
+      "title": "Spartan Foundation 2027 Batch",
+      "instituteId": "spartan",
       "thumb": "https://i.postimg.cc/x8wxgpsM/Gemini-Generated-Image-93ozcq93ozcq93oz.jpg",
       "subtitle": "Maths By Abhas Saini",
       "pageUrl": "",
@@ -3898,7 +3910,7 @@ window.ROYAL_DATA = {
     },
     {
       "id": "crs_woeqgv0vm",
-      "title": "Targest Sation Master",
+      "title": "Target Station Master Batch",
       "instituteId": "inst_ik7z40ew6",
       "thumb": "https://i.postimg.cc/d0cDTXyH/Gemini-Generated-Image-r4hm6rr4hm6rr4hm.jpg",
       "subtitle": "Maths, English, GS or Reasoning",
@@ -3908,12 +3920,82 @@ window.ROYAL_DATA = {
     },
     {
       "id": "crs_opa1cox6m",
-      "title": "Parmar GK 4.0",
+      "title": "Parmar GK Batch 4.0",
       "instituteId": "toppers",
       "thumb": "https://i.postimg.cc/FsQXLmYP/6163506785818446781-120.jpg",
       "subtitle": "",
       "pageUrl": "",
       "comingSoon": false,
+      "adLink": ""
+    },
+    {
+      "id": "crs_lc3qmhul6",
+      "title": "Ultra Calc 5.0 Batch",
+      "instituteId": "inst_p4res57g6",
+      "thumb": "https://i.postimg.cc/zf0Q7R00/Gemini-Generated-Image-n2aitn2aitn2aitn.jpg",
+      "subtitle": "",
+      "pageUrl": "",
+      "comingSoon": false,
+      "adLink": ""
+    },
+    {
+      "id": "crs_7m2ziuv9s",
+      "title": "Nirman Mathematics Batch 2027",
+      "instituteId": "inst_2nzmzechc",
+      "thumb": "https://i.postimg.cc/1XHMmk2P/photo-5024266010474777738-w.jpg",
+      "subtitle": "",
+      "pageUrl": "",
+      "comingSoon": true,
+      "adLink": ""
+    },
+    {
+      "id": "crs_pw303v21n",
+      "title": "Nirman Science Foundation 2026-27 Batch",
+      "instituteId": "inst_6ixmcbn39",
+      "thumb": "https://i.postimg.cc/zfFycqgG/photo-5975244444950793624-w.jpg",
+      "subtitle": "",
+      "pageUrl": "",
+      "comingSoon": true,
+      "adLink": ""
+    },
+    {
+      "id": "crs_g0izwswkv",
+      "title": "Railway Super 100 Batch",
+      "instituteId": "spartan",
+      "thumb": "https://i.postimg.cc/y8Q1gW0C/6073431885578180214-121.jpg",
+      "subtitle": "",
+      "pageUrl": "",
+      "comingSoon": true,
+      "adLink": ""
+    },
+    {
+      "id": "crs_h3pkz5l1i",
+      "title": "Champoin 5.0 Batch",
+      "instituteId": "inst_p4res57g6",
+      "thumb": "https://i.postimg.cc/4NFsmzKL/6069142974186067163-119.jpg",
+      "subtitle": "",
+      "pageUrl": "",
+      "comingSoon": true,
+      "adLink": ""
+    },
+    {
+      "id": "crs_y98bexhdk",
+      "title": "Maths Special VOD 9.0 Batch",
+      "instituteId": "inst_ik7z40ew6",
+      "thumb": "https://i.postimg.cc/4N4pJTtW/Gemini-Generated-Image-rddxqerddxqerddx.jpg",
+      "subtitle": "",
+      "pageUrl": "",
+      "comingSoon": true,
+      "adLink": ""
+    },
+    {
+      "id": "crs_kmssiqzvw",
+      "title": "Maths SPL 48 By Rakesh Yadav",
+      "instituteId": "careerwill",
+      "thumb": "https://i.postimg.cc/fL53gBCm/Gemini-Generated-Image-946j5t946j5t946j-Photoroom.jpg",
+      "subtitle": "",
+      "pageUrl": "",
+      "comingSoon": true,
       "adLink": ""
     }
   ],
@@ -3995,6 +4077,27 @@ window.ROYAL_DATA = {
       "id": "sub_58dw899uu",
       "courseId": "crs_opa1cox6m",
       "title": "Static GK",
+      "icon": "",
+      "practiceSheets": []
+    },
+    {
+      "id": "sub_x1p5m5iy7",
+      "courseId": "crs_opa1cox6m",
+      "title": "Medieval History",
+      "icon": "",
+      "practiceSheets": []
+    },
+    {
+      "id": "sub_8pubmrfsz",
+      "courseId": "crs_opa1cox6m",
+      "title": "Modern History",
+      "icon": "",
+      "practiceSheets": []
+    },
+    {
+      "id": "sub_z65sqszu4",
+      "courseId": "crs_lc3qmhul6",
+      "title": "Ultra Calc 5.0",
       "icon": "",
       "practiceSheets": []
     }
@@ -4941,7 +5044,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_ka1lxxiya",
       "chapter": "Verb",
       "title": "Class - 4",
-      "url": "",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b144a6273062f417ad2b86d",
       "notesUrl": ""
     },
     {
@@ -5142,7 +5245,7 @@ window.ROYAL_DATA = {
       "chapter": "History",
       "title": "Class - 2",
       "url": "https://player.mediadelivery.net/play/808439/57c6bf11-f656-4926-9b71-453e104f0da3?token=eaedeb1ad27a60a7e41d65e5a44303b70c427c04985f20cfb94d58fe20d27120&expires=1796204131",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1egRIm7foDjjsyfsF1i2zaDkx68ZNnRvC/view?usp=sharing"
     },
     {
       "id": "cls_m4uuu8qjf",
@@ -5285,7 +5388,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 17",
-      "url": "",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b1250bd9728086c700441db",
       "notesUrl": ""
     },
     {
@@ -5293,7 +5396,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 18",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff29178d0379115d4941a",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff29178d0379115d49419",
       "notesUrl": ""
     },
     {
@@ -5759,6 +5862,262 @@ window.ROYAL_DATA = {
       "title": "Class - 15",
       "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10543d7c65cc9d19ae264e",
       "notesUrl": ""
+    },
+    {
+      "id": "cls_u47cxrr4x",
+      "subjectId": "sub_zxlgybl6y",
+      "chapter": "History",
+      "title": "Class - 3",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b110897593caba7ebf447f1",
+      "notesUrl": "https://drive.google.com/file/d/1KGPlznm9PaTLIshnX0zx008hBDTLHkBW/view?usp=sharing"
+    },
+    {
+      "id": "cls_c0ifyneng",
+      "subjectId": "sub_ka1lxxiya",
+      "chapter": "Verb",
+      "title": "Class - 21",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b11562e4ae69fc2764f6f38",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_qcirgfqyd",
+      "subjectId": "sub_zxlgybl6y",
+      "chapter": "History",
+      "title": "Class - 4",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b124c179728086c700441d1",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_178ayud6b",
+      "subjectId": "sub_zxlgybl6y",
+      "chapter": "History",
+      "title": "Class - 5",
+      "url": "https://temporarily-parked.classx.co.in/parmaracademy_db/paid_course3/videos/2026-12-04-0_9937929952309824.mp4",
+      "notesUrl": "https://drive.google.com/file/d/1b6cclYa5cf38saFizyNZUInsKlQhIikX/view?usp=drive_link"
+    },
+    {
+      "id": "cls_lzkflffnr",
+      "subjectId": "sub_x1p5m5iy7",
+      "chapter": "Medieval History",
+      "title": "Class - 1",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9046c13a84022525e5c5a",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_3xhpa4plh",
+      "subjectId": "sub_x1p5m5iy7",
+      "chapter": "Medieval History",
+      "title": "Class - 2",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b904a013a84022525e5c64",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_a2tc6dkhr",
+      "subjectId": "sub_x1p5m5iy7",
+      "chapter": "Medieval History",
+      "title": "Class - 3",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b904c913a84022525e5c6e",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_7tvqgk09o",
+      "subjectId": "sub_x1p5m5iy7",
+      "chapter": "Medieval History",
+      "title": "Class - 4",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b904fb13a84022525e5c7a",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_ncmckaau7",
+      "subjectId": "sub_x1p5m5iy7",
+      "chapter": "Medieval History",
+      "title": "Class - 5",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9052713a84022525e5c84",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_6emx1pgvm",
+      "subjectId": "sub_x1p5m5iy7",
+      "chapter": "Medieval History",
+      "title": "Class - 6",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9054e13a84022525e5c8e",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_tvojqhugm",
+      "subjectId": "sub_x1p5m5iy7",
+      "chapter": "Medieval History",
+      "title": "Class - 7",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9057613a84022525e5c98",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_92uec2h1y",
+      "subjectId": "sub_x1p5m5iy7",
+      "chapter": "Medieval History",
+      "title": "Class - 8",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9059f13a84022525e5ca2",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_sby5zr8ga",
+      "subjectId": "sub_x1p5m5iy7",
+      "chapter": "Medieval History",
+      "title": "Class - 9",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9060813a84022525e5cac",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_yowictafh",
+      "subjectId": "sub_8pubmrfsz",
+      "chapter": "Modern History",
+      "title": "Class - 1",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9063a13a84022525e5cb9",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_s934yvdmg",
+      "subjectId": "sub_8pubmrfsz",
+      "chapter": "Modern History",
+      "title": "Class - 2",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9066f13a84022525e5cc6",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_hg9kq7i9v",
+      "subjectId": "sub_8pubmrfsz",
+      "chapter": "Modern History",
+      "title": "Class - 3",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b906a313a84022525e5cd0",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_n262mnwha",
+      "subjectId": "sub_8pubmrfsz",
+      "chapter": "Modern History",
+      "title": "Class - 4",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b906dc13a84022525e5ce0",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_78gafmauj",
+      "subjectId": "sub_8pubmrfsz",
+      "chapter": "Modern History",
+      "title": "Class - 5",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9070913a84022525e5cec",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_vbq7tma2b",
+      "subjectId": "sub_8pubmrfsz",
+      "chapter": "Modern History",
+      "title": "Class - 6",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9073613a84022525e5cf6",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_hqs97mk58",
+      "subjectId": "sub_8pubmrfsz",
+      "chapter": "Modern History",
+      "title": "Class - 7",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9077913a84022525e5d00",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_joc3i6ad4",
+      "subjectId": "sub_8pubmrfsz",
+      "chapter": "Modern History",
+      "title": "Class - 8",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b907b713a84022525e5d0e",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_73vld4aeq",
+      "subjectId": "sub_8pubmrfsz",
+      "chapter": "Modern History",
+      "title": "Class - 9",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b907eb13a84022525e5d1c",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_gdsyvohri",
+      "subjectId": "sub_ka1lxxiya",
+      "chapter": "Verb",
+      "title": "Class - 22",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b144a6273062f417ad2b86c",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_mttun9rvc",
+      "subjectId": "sub_z65sqszu4",
+      "chapter": "Ultra Calc",
+      "title": "Class - 1",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a364f47f2b42c6621bc",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_tcxo75m1d",
+      "subjectId": "sub_z65sqszu4",
+      "chapter": "Ultra Calc",
+      "title": "Class - 2",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a2d4f47f2b42c6621b5",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_raysj1srp",
+      "subjectId": "sub_z65sqszu4",
+      "chapter": "Ultra Calc",
+      "title": "Class - 3",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a2d4f47f2b42c6621b3",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_z12or8mwh",
+      "subjectId": "sub_z65sqszu4",
+      "chapter": "Ultra Calc",
+      "title": "Class - 4",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a2e4f47f2b42c6621b6",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_jyo5l68zl",
+      "subjectId": "sub_z65sqszu4",
+      "chapter": "Ultra Calc",
+      "title": "Class - 5",
+      "url": "",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_kk4jew47b",
+      "subjectId": "sub_z65sqszu4",
+      "chapter": "Ultra Calc",
+      "title": "Class - 6",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a2d4f47f2b42c6621b4",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_kyjwqvqt0",
+      "subjectId": "sub_z65sqszu4",
+      "chapter": "Ultra Calc",
+      "title": "Class - 7",
+      "url": "",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_q668ctgpl",
+      "subjectId": "sub_z65sqszu4",
+      "chapter": "Ultra Calc",
+      "title": "Class - 8",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a2d4f47f2b42c6621b1",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_y6y0v1pxr",
+      "subjectId": "sub_z65sqszu4",
+      "chapter": "Ultra Calc",
+      "title": "Class - 9",
+      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a2d4f47f2b42c6621b2",
+      "notesUrl": ""
     }
   ],
   "chapterSheets": {
@@ -5892,6 +6251,14 @@ window.ROYAL_DATA = {
       {
         "title": "Digital notes",
         "url": "https://drive.google.com/file/d/1IMfcGJjEicORKvCb2beuXAF1OhB_8tKK/view?usp=sharing"
+      },
+      {
+        "title": "Practice Hindi",
+        "url": "https://drive.google.com/file/d/1HyNeoC-4NvIpDtno4lM-ZZMWSrB_168p/view?usp=sharing"
+      },
+      {
+        "title": "Practice English",
+        "url": "https://drive.google.com/file/d/1X7BafnNE9uwbRzkbVkDA80BWhNjl1ACS/view?usp=sharing"
       }
     ],
     "sub_dmz02ufnk::Basics of Economy": [
@@ -5902,6 +6269,12 @@ window.ROYAL_DATA = {
     ]
   },
   "notifications": [
+    {
+      "id": "ntf_g8cec1kp0",
+      "title": "Notice",
+      "message": "Aap log thoda sa support kijiye or Sabhi log apne friends ke sath website share kijiye..",
+      "date": "2026-12-05"
+    },
     {
       "id": "ntf_welcome",
       "title": "Welcome to RoyalWorld!",
@@ -5921,13 +6294,13 @@ window.ROYAL_DATA = {
       "link2": "https://drive.google.com/file/d/12ExA7E9p2upec4yssUVuj-BnF5Gmp-li/view?usp=sharing"
     }
   ],
-  "lastUpdated": 1796273776165,
+  "lastUpdated": 1796538474262,
   "institutes": [
     {
       "id": "toppers",
       "short": "PA",
       "title": "Parmar Academy",
-      "desc": "GK & Maths Toppers Batch 5.0 with complete notes",
+      "desc": "GK & Mathematics",
       "featured": false
     },
     {
@@ -5939,10 +6312,10 @@ window.ROYAL_DATA = {
     },
     {
       "id": "spartan",
-      "short": "AS",
-      "title": "Abhas Saini (Spartan)",
-      "featured": false,
-      "desc": "Spartan Foundation 2027 — Maths By Abhas Saini complete classes"
+      "short": "VM",
+      "title": "Verbal Maths",
+      "desc": "Mathematics By Abhas Saini",
+      "featured": false
     },
     {
       "id": "inst_iupdy7ine",
@@ -5955,7 +6328,28 @@ window.ROYAL_DATA = {
       "id": "inst_ik7z40ew6",
       "short": "SW",
       "title": "Selection Way",
-      "desc": "English",
+      "desc": "Mathematics & English",
+      "featured": false
+    },
+    {
+      "id": "inst_p4res57g6",
+      "short": "VG",
+      "title": "Vidiyagram",
+      "desc": "Mathematics by Aditya Ranjan & Abhinay Sharma",
+      "featured": false
+    },
+    {
+      "id": "inst_2nzmzechc",
+      "short": "MM",
+      "title": "Maths Mania",
+      "desc": "Mathematics  & Reasoning",
+      "featured": false
+    },
+    {
+      "id": "inst_6ixmcbn39",
+      "short": "SM",
+      "title": "Science Magnet",
+      "desc": "General Science By Neeraj Sir",
       "featured": false
     }
   ]
@@ -6116,11 +6510,17 @@ function formatWatchHours(totalSec) {
   return m + 'm';
 }
 let rwWatchSyncAccum = 0;
+let rwWatchFracAccum = 0;
 function addVerifiedWatchSeconds(deltaSec) {
   if (!deltaSec || deltaSec <= 0) return;
-  const st = getMonthlyWatchState();
-  st.sec = Math.floor(Number(st.sec || 0) + deltaSec);
-  safeStorageSet(localStorage, 'rw_monthly_watch_v1', JSON.stringify(st));
+  rwWatchFracAccum += deltaSec;
+  const wholeSec = Math.floor(rwWatchFracAccum);
+  if (wholeSec >= 1) {
+    rwWatchFracAccum -= wholeSec;
+    const st = getMonthlyWatchState();
+    st.sec = Math.floor(Number(st.sec || 0)) + wholeSec;
+    safeStorageSet(localStorage, 'rw_monthly_watch_v1', JSON.stringify(st));
+  }
   rwWatchSyncAccum += deltaSec;
   if (rwWatchSyncAccum >= 30) {
     rwWatchSyncAccum = 0;
@@ -7517,7 +7917,7 @@ function handleCourseClick(id, isSoon) {
     let targetUrl = course.pageUrl.trim();
     if (!targetUrl.startsWith('https://') && !targetUrl.startsWith('/')) targetUrl = '/' + targetUrl;
     if (isSafeUrl(targetUrl, true)) {
-      window.location.href = targetUrl;
+      openCoursePageModal(targetUrl);
       return;
     }
   }
@@ -7632,6 +8032,10 @@ function showClasses(subId) {
   `;
   document.getElementById('classesGrid').innerHTML = viewHeader;
   renderClassCards(clsList, true);
+  if (!window.__rwHerokuWarmed && clsList.some(c => c.url && c.url.includes('herokuapp.com'))) {
+    window.__rwHerokuWarmed = true;
+    try { fetch('https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/', { mode: 'no-cors', cache: 'no-store' }).catch(() => {}); } catch (e) {}
+  }
   switchView('classes', sub ? sub.title : 'Classes', `${clsList.length} Lectures`);
 }
 
@@ -7993,41 +8397,101 @@ function isDirectStreamUrl(url) {
   return true;
 }
 
+function clearDirectVideoTimers() {
+  if (window.__rwVidFallbackTimer) { clearTimeout(window.__rwVidFallbackTimer); window.__rwVidFallbackTimer = null; }
+  if (window.__rwVidFallbackTimer2) { clearTimeout(window.__rwVidFallbackTimer2); window.__rwVidFallbackTimer2 = null; }
+}
+
 function startNoDownloadVideo(cls, url) {
   const iframe = document.getElementById('videoFrame');
   const nativeVid = document.getElementById('nativeVideoPlayer');
   const speedSel = document.getElementById('speedSelect');
+  const statusEl = document.getElementById('playerStatusText');
+  clearDirectVideoTimers();
+
   iframe.style.display = 'none';
-  iframe.src = '';
+  iframe.src = 'about:blank';
   nativeVid.setAttribute('controlsList', 'nodownload noremoteplayback');
   nativeVid.setAttribute('disableRemotePlayback', '');
+  nativeVid.preload = 'auto';
+  nativeVid.autoplay = true;
   nativeVid.oncontextmenu = (ev) => { ev.preventDefault(); return false; };
   nativeVid.style.display = 'block';
   speedSel.style.display = 'inline-block';
   speedSel.value = '1';
+
+  let retried = false;
   nativeVid.onerror = () => {
-    // Safety fallback: if the browser cannot play this file directly, use the old iframe so the class never breaks
-    nativeVid.onerror = null;
-    try { nativeVid.pause(); nativeVid.removeAttribute('src'); } catch (e) {}
-    nativeVid.style.display = 'none';
-    speedSel.style.display = 'none';
-    iframe.style.display = 'block';
-    iframe.src = url;
+    const pm = document.getElementById('playerModal');
+    if (!pm || pm.style.display !== 'flex' || pm.dataset.activeClassId !== cls.id) return;
+    const errCode = nativeVid.error ? nativeVid.error.code : 0;
+    // Non-direct HTML pages (not /dl/ and not .mp4/.mkv/.webm): switch to iframe
+    if (errCode === 4 && !/\/dl\/|\.(mp4|mkv|webm|m3u8)(\?|$)/i.test(url)) {
+      nativeVid.onerror = null;
+      try { nativeVid.pause(); nativeVid.removeAttribute('src'); } catch (e) {}
+      nativeVid.style.display = 'none';
+      speedSel.style.display = 'none';
+      iframe.style.display = 'block';
+      iframe.src = url;
+      if (statusEl) statusEl.textContent = '';
+      return;
+    }
+    // Single auto-retry for cold-start / transient network glitch
+    if (!retried) {
+      retried = true;
+      if (statusEl) statusEl.textContent = 'Reconnecting...';
+      window.__rwVidFallbackTimer = setTimeout(() => {
+        if (pm.style.display === 'flex' && pm.dataset.activeClassId === cls.id) {
+          nativeVid.src = url;
+          nativeVid.play().catch(() => {});
+        }
+      }, 1200);
+      return;
+    }
+    if (statusEl) statusEl.textContent = '⚠️ Video server slow/offline — dubara Play dabayein';
   };
+
   nativeVid.src = url;
   nativeVid.playbackRate = 1;
+
   const savedPos = videoPositions[cls.id] || 0;
-  nativeVid.onloadedmetadata = () => { if (savedPos > 5 && savedPos < nativeVid.duration - 5) nativeVid.currentTime = savedPos; };
+  let seeked = false;
+  nativeVid.oncanplay = () => {
+    clearDirectVideoTimers();
+    if (!seeked && savedPos > 10 && nativeVid.duration && savedPos < nativeVid.duration - 10) {
+      seeked = true;
+      try { nativeVid.currentTime = savedPos; } catch (e) {}
+    }
+    if (statusEl) statusEl.textContent = '';
+    nativeVid.play().catch(() => {});
+  };
+  nativeVid.onplaying = () => {
+    clearDirectVideoTimers();
+    if (statusEl) statusEl.textContent = '';
+  };
   resetWatchProgress(cls.id);
   nativeVid.ontimeupdate = () => {
+    if (nativeVid.currentTime > 0 && statusEl && statusEl.textContent) statusEl.textContent = '';
     videoPositions[cls.id] = Math.floor(nativeVid.currentTime);
     safeStorageSet(localStorage, 'rw_video_positions', JSON.stringify(videoPositions));
     trackActualWatchProgress(nativeVid.currentTime, nativeVid.duration);
   };
   nativeVid.onended = () => finalizeWatchOnEnded(nativeVid.duration);
-  document.getElementById('playerStatusText').textContent = '';
+
+  nativeVid.onwaiting = () => {
+    if (statusEl && nativeVid.readyState < 3) statusEl.textContent = 'Buffering...';
+  };
+  nativeVid.onstalled = () => {
+    if (statusEl && nativeVid.readyState < 3) statusEl.textContent = 'Network slow, buffering...';
+  };
+  if (statusEl) {
+    statusEl.onclick = null;
+    statusEl.style.cursor = 'default';
+    statusEl.textContent = 'Connecting...';
+  }
   document.getElementById('playerModal').dataset.activeClassId = cls.id;
   document.getElementById('playerModal').style.display = 'flex';
+  nativeVid.play().catch(() => {});
 }
 
 // --- PLAYER (With Bunny Stream Token Signing via /api/sign-video) ---
@@ -8104,18 +8568,34 @@ async function playVideo(classIdOrUrl) {
       }
     } catch (e) {}
   }
-  if (bunnyMatch && (window.location.protocol.startsWith('http') || window.AndroidBridge)) {
+  if (bunnyMatch) {
+    window.__rwBunnySignCache = window.__rwBunnySignCache || {};
+    const cachedBunny = window.__rwBunnySignCache[bunnyMatch[1]];
+    if (cachedBunny && cachedBunny.exp > Date.now()) {
+      iframe.src = cachedBunny.url;
+      document.getElementById('playerStatusText').textContent = 'Token Verified';
+      document.getElementById('playerModal').dataset.activeClassId = cls ? cls.id : '';
+      document.getElementById('playerModal').style.display = 'flex';
+      return;
+    }
     try {
-      document.getElementById('playerStatusText').textContent = 'Signing secure stream...';
-      const apiBase = window.location.protocol.startsWith('http') ? '' : 'https://royalworldofficial.vercel.app';
-      const resp = await fetch(`${apiBase}/api/sign-video?videoId=${encodeURIComponent(bunnyMatch[1])}`);
+      document.getElementById('playerStatusText').textContent = 'Loading stream...';
+      document.getElementById('playerModal').dataset.activeClassId = cls ? cls.id : '';
+      document.getElementById('playerModal').style.display = 'flex';
+      const isHostedSameOrigin = window.location.protocol.startsWith('http') && !window.location.hostname.includes('usercontent.goog') && window.location.hostname !== 'localhost';
+      const apiBase = isHostedSameOrigin ? '' : 'https://royalworldofficial.vercel.app';
+      const ctrl = window.AbortController ? new AbortController() : null;
+      const tOut = ctrl ? setTimeout(() => ctrl.abort(), 6000) : null;
+      const resp = await fetch(`${apiBase}/api/sign-video?videoId=${encodeURIComponent(bunnyMatch[1])}`, ctrl ? { signal: ctrl.signal } : {});
+      if (tOut) clearTimeout(tOut);
       if (resp.ok) {
         const data = await resp.json();
         if (data && data.url) {
-          iframe.src = data.url;
-          document.getElementById('playerStatusText').textContent = 'Token Verified';
-          document.getElementById('playerModal').dataset.activeClassId = cls ? cls.id : '';
-          document.getElementById('playerModal').style.display = 'flex';
+          window.__rwBunnySignCache[bunnyMatch[1]] = { url: data.url, exp: Date.now() + 600000 };
+          if (document.getElementById('playerModal').style.display === 'flex') {
+            iframe.src = data.url;
+            document.getElementById('playerStatusText').textContent = 'Token Verified';
+          }
           return;
         }
       }
@@ -8161,7 +8641,9 @@ function resetWatchProgress(cid) {
   }
 }
 
+let rwLastRealTick = 0, rwIframeSecs = {};
 function trackActualWatchProgress(currentSec, durationSec) {
+  rwLastRealTick = Date.now();
   const cur = Number(currentSec || 0);
   const dur = Number(durationSec || 0);
   if (dur > 0) rwWatchState.duration = dur;
@@ -8170,6 +8652,11 @@ function trackActualWatchProgress(currentSec, durationSec) {
     if (delta > 0 && delta <= 4.0) {
       rwWatchState.actualSec += delta;
       addVerifiedWatchSeconds(delta);
+      if (rwWatchState.classId && rwWatchState.actualSec >= 120 && !verifiedWatchedClasses[rwWatchState.classId]) {
+        verifiedWatchedClasses[rwWatchState.classId] = true;
+        safeStorageSet(localStorage, 'rw_verified_watched', JSON.stringify(verifiedWatchedClasses));
+        syncLeaderboardToFirebase();
+      }
     }
   }
   rwWatchState.lastPos = cur;
@@ -8212,6 +8699,96 @@ function finalizeWatchOnEnded(durationSec) {
   });
 })();
 
+function openCoursePageModal(url) {
+  const modal = document.getElementById('coursePageModal');
+  const frame = document.getElementById('coursePageFrame');
+  if (!modal || !frame) { window.location.href = url; return; }
+  frame.onload = () => {
+    try {
+      const loc = frame.contentWindow && frame.contentWindow.location;
+      if (loc && (loc.pathname === '/' || loc.pathname === '/index.html')) {
+        closeCoursePageModal();
+        return;
+      }
+    } catch (e) {}
+  };
+  frame.src = url;
+  modal.style.display = 'flex';
+}
+
+function closeCoursePageModal() {
+  const modal = document.getElementById('coursePageModal');
+  const frame = document.getElementById('coursePageFrame');
+  if (frame) frame.src = 'about:blank';
+  if (modal) modal.style.display = 'none';
+  if (rwWatchSyncAccum > 0) {
+    rwWatchSyncAccum = 0;
+    syncLeaderboardToFirebase();
+  }
+}
+
+function isDocPlayingVideo(doc) {
+  if (!doc) return false;
+  const vids = doc.querySelectorAll('video');
+  for (let i = 0; i < vids.length; i++) {
+    const v = vids[i];
+    if (!v.paused && !v.ended && v.readyState >= 2) return true;
+  }
+  const iframes = doc.querySelectorAll('iframe');
+  for (let i = 0; i < iframes.length; i++) {
+    const f = iframes[i];
+    const s = f.getAttribute('src') || '';
+    if (!s || s === 'about:blank') continue;
+    const st = doc.defaultView ? doc.defaultView.getComputedStyle(f) : null;
+    if (st && (st.display === 'none' || st.visibility === 'hidden')) continue;
+    const r = f.getBoundingClientRect();
+    if (r.width >= 150 && r.height >= 100) {
+      try {
+        if (f.contentDocument) {
+          if (isDocPlayingVideo(f.contentDocument)) return true;
+          if (f.contentDocument.querySelector('video')) continue;
+        }
+      } catch (e) {}
+      return true;
+    }
+  }
+  return false;
+}
+
+// Fallback: HTML/iframe players & direct HTML course pages count visible viewing time for the leaderboard
+setInterval(() => {
+  if (document.hidden) return;
+  if (Date.now() - rwLastRealTick < 4000) return;
+
+  const pm = document.getElementById('playerModal');
+  const vf = document.getElementById('videoFrame');
+  if (pm && pm.style.display === 'flex' && vf && vf.style.display !== 'none') {
+    const cid = pm.dataset.activeClassId || vf.src;
+    if (!cid) return;
+    addVerifiedWatchSeconds(1);
+    rwIframeSecs[cid] = (rwIframeSecs[cid] || 0) + 1;
+    if (rwIframeSecs[cid] === 120 && pm.dataset.activeClassId && !verifiedWatchedClasses[pm.dataset.activeClassId]) {
+      verifiedWatchedClasses[pm.dataset.activeClassId] = true;
+      safeStorageSet(localStorage, 'rw_verified_watched', JSON.stringify(verifiedWatchedClasses));
+      syncLeaderboardToFirebase();
+    }
+    return;
+  }
+
+  const cpm = document.getElementById('coursePageModal');
+  const cpf = document.getElementById('coursePageFrame');
+  if (cpm && cpm.style.display === 'flex' && cpf) {
+    let playing = false;
+    try {
+      const doc = cpf.contentDocument || (cpf.contentWindow && cpf.contentWindow.document);
+      playing = isDocPlayingVideo(doc);
+    } catch (e) {}
+    if (playing) {
+      addVerifiedWatchSeconds(1);
+    }
+  }
+}, 1000);
+
 window.addEventListener('message', (event) => {
   const d = event.data;
   if (!d) return;
@@ -8228,6 +8805,7 @@ window.addEventListener('message', (event) => {
 });
 
 function closePlayer() {
+  clearDirectVideoTimers();
   try {
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
@@ -8238,6 +8816,12 @@ function closePlayer() {
   const nv = document.getElementById('nativeVideoPlayer');
   if (nv) {
     nv.onerror = null;
+    nv.onloadedmetadata = null;
+    nv.oncanplay = null;
+    nv.ontimeupdate = null;
+    nv.onended = null;
+    nv.onwaiting = null;
+    nv.onstalled = null;
     try { nv.pause(); nv.removeAttribute('src'); nv.load(); } catch (e) {}
   }
   audioModeActive = false;
@@ -8250,6 +8834,10 @@ function closePlayer() {
   if (pm) {
     pm.dataset.activeClassId = '';
     pm.style.display = 'none';
+  }
+  if (rwWatchSyncAccum > 0) {
+    rwWatchSyncAccum = 0;
+    syncLeaderboardToFirebase();
   }
 }
 
@@ -8754,7 +9342,12 @@ function applySyncedData(remote) {
   if (Array.isArray(remote.institutes)) db.institutes = remote.institutes;
   if (Array.isArray(remote.courses)) db.courses = remote.courses;
   if (Array.isArray(remote.subjects)) db.subjects = remote.subjects;
-  if (Array.isArray(remote.classes)) db.classes = remote.classes;
+  if (Array.isArray(remote.classes)) {
+    // If an outdated royal_data.json has placeholder links, keep this page's working links instead of wiping them
+    const keep = {};
+    (db.classes || []).forEach(c => { if (c && c.url && !/^vault:/.test(c.url)) keep[c.id] = c.url; });
+    db.classes = remote.classes.map(c => (c && /^vault:/.test(c.url || '') && keep[c.id]) ? { ...c, url: keep[c.id] } : c);
+  }
   if (Array.isArray(remote.testSubjects)) db.testSubjects = remote.testSubjects;
   if (Array.isArray(remote.tests)) db.tests = remote.tests;
   if (remote.chapterSheets && typeof remote.chapterSheets === 'object') db.chapterSheets = remote.chapterSheets;
@@ -8973,6 +9566,10 @@ window.handleAndroidBack = function() {
     closeTestRunner();
     return 'handled';
   }
+  if (document.getElementById('coursePageModal') && document.getElementById('coursePageModal').style.display === 'flex') {
+    closeCoursePageModal();
+    return 'handled';
+  }
   const openModals = Array.from(document.querySelectorAll('.modal')).filter(m => m.style.display === 'flex');
   if (openModals.length > 0) {
     closeModals();
@@ -9084,6 +9681,10 @@ function rwInitApp() {
     showHome();
     syncRemoteRoyalData();
     checkAppUpdateAndMaintenance();
+    if (!window.__rwHerokuWarmed) {
+      window.__rwHerokuWarmed = true;
+      try { fetch('https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/', { mode: 'no-cors', cache: 'no-store' }).catch(() => {}); } catch (e) {}
+    }
   }).catch(e => console.error('RW initAdCheck error:', e));
 }
 if (document.readyState === 'loading') {
