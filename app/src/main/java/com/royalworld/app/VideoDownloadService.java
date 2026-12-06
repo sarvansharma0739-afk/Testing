@@ -391,7 +391,7 @@ public class VideoDownloadService extends Service {
         String targetUrl = rewriteGoogleDriveUrl(rawUrl.trim());
         String effectiveReferer = (customReferer != null && !customReferer.isEmpty()) ? customReferer : originOf(targetUrl);
 
-        HttpURLConnection conn = openConnection(targetUrl, effectiveReferer, 15000, 30000);
+        HttpURLConnection conn = openConnection(targetUrl, effectiveReferer, 25000, 45000);
         job.conns.add(conn);
         try {
             int code = conn.getResponseCode();
@@ -399,7 +399,15 @@ public class VideoDownloadService extends Service {
                 job.conns.remove(conn);
                 try { conn.disconnect(); } catch (Exception ignored) {}
                 effectiveReferer = null;
-                conn = openConnection(targetUrl, null, 15000, 30000);
+                conn = openConnection(targetUrl, null, 25000, 45000);
+                job.conns.add(conn);
+                code = conn.getResponseCode();
+            }
+            if ((code == 502 || code == 503 || code == 504) && !job.cancelled.get()) {
+                job.conns.remove(conn);
+                try { conn.disconnect(); } catch (Exception ignored) {}
+                try { Thread.sleep(2500); } catch (InterruptedException ignored) {}
+                conn = openConnection(targetUrl, effectiveReferer, 25000, 45000);
                 job.conns.add(conn);
                 code = conn.getResponseCode();
             }
@@ -428,7 +436,8 @@ public class VideoDownloadService extends Service {
                 || ctype.contains("video/mp4")
                 || dispLower.contains(".mp4") || dispLower.contains(".mkv")
                 || dispLower.contains(".webm") || dispLower.contains(".mov")
-                || isDirectVideoExt(finalUrl);
+                || isDirectVideoExt(finalUrl)
+                || (!ctype.contains("text/html") && !ctype.contains("application/json") && finalUrl.contains("/dl/"));
 
             if (looksLikeVideo) {
                 streamMp4ConnectionToVault(job, conn, vaultRoot, title, requestedQuality, courseTitle, chapterName, lecNum);

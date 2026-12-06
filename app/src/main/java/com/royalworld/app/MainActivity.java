@@ -263,7 +263,7 @@ public class MainActivity extends AppCompatActivity {
                     if (host == null) return false;
                     host = host.toLowerCase(Locale.ROOT);
                     String[] trusted = {"127.0.0.1", "localhost", "royalworldofficial.vercel.app",
-                        "mediadelivery.net", "b-cdn.net", "bunnycdn.com", "drive.google.com"};
+                        "mediadelivery.net", "b-cdn.net", "bunnycdn.com", "drive.google.com", "herokuapp.com", "onrender.com"};
                     for (String t : trusted) {
                         if (host.equals(t) || host.endsWith("." + t)) return true;
                     }
