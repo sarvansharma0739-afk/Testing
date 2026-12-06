@@ -7948,6 +7948,8 @@ function handleCourseClick(id, isSoon) {
     if (isSafeUrl(targetUrl, true)) {
       if (targetUrl.startsWith('/') && (window.location.protocol === 'file:' || window.location.hostname.includes('usercontent.goog'))) {
         targetUrl = 'https://royalworldofficial.vercel.app' + targetUrl;
+        window.location.href = targetUrl;
+        return;
       }
       openCoursePageModal(targetUrl);
       return;
