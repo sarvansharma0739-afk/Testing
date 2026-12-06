@@ -6882,15 +6882,44 @@ window.onDownloadProgress = function(cid, pct, status, stateName) {
     delete downloadProgressMap[cid];
     refreshOfflineDownloads();
     showToast('✅ Video saved in App Offline Vault!');
-  } else if (st === 'error' || st === 'cancelled') {
+    if (currentView === 'classes') renderClassCards(getFilteredClasses(), false);
+    const vm = document.getElementById('offlineVaultModal');
+    if (vm && vm.style.display === 'flex') openOfflineVaultModal();
+    return;
+  }
+  if (st === 'error' || st === 'cancelled') {
     delete downloadProgressMap[cid];
     showToast('⚠️ ' + (status || 'Download stopped'));
-  } else {
-    downloadProgressMap[cid] = { pct, status, stateName: st };
+    if (currentView === 'classes') renderClassCards(getFilteredClasses(), false);
+    const vm = document.getElementById('offlineVaultModal');
+    if (vm && vm.style.display === 'flex') openOfflineVaultModal();
+    return;
   }
-  if (currentView === 'classes') renderClassCards(getFilteredClasses(), false);
+  const wasNew = !downloadProgressMap[cid];
+  downloadProgressMap[cid] = { pct, status, stateName: st };
+
+  // Update ONLY the target button in-place (prevents full page re-render & blinking)
+  if (currentView === 'classes') {
+    const btn = document.getElementById('dlBtn_' + cid);
+    if (btn) {
+      btn.innerHTML = `<span style="font-size:10.5px;font-weight:900;">${pct}%</span>`;
+    } else if (wasNew) {
+      renderClassCards(getFilteredClasses(), false);
+    }
+  }
   const vm = document.getElementById('offlineVaultModal');
-  if (vm && vm.style.display === 'flex') openOfflineVaultModal();
+  if (vm && vm.style.display === 'flex') {
+    const pEl = document.getElementById('vaultDlPct_' + cid);
+    const fEl = document.getElementById('vaultDlFill_' + cid);
+    const sEl = document.getElementById('vaultDlStatus_' + cid);
+    if (pEl && fEl && sEl) {
+      pEl.textContent = pct + '%';
+      fEl.style.width = pct + '%';
+      sEl.textContent = status || 'Downloading...';
+    } else {
+      openOfflineVaultModal();
+    }
+  }
 };
 
 let pdfHideTimer = null;
@@ -6954,9 +6983,9 @@ function openOfflineVaultModal() {
         const clsObj = db.classes.find(x => x.id === cid);
         const t = clsObj ? clsObj.title : 'Lecture';
         return `<div class="lb-row" style="flex-direction:column; align-items:stretch; gap:6px; margin-bottom:8px;">
-          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;"><span>${esc(t)}</span><span style="color:var(--gold2);">${info.pct || 0}%</span></div>
-          <div class="rw-pdf-dl-track"><div class="rw-pdf-dl-fill" style="width:${info.pct || 0}%;"></div></div>
-          <div style="font-size:11px; color:var(--muted);">${esc(info.status || 'Downloading...')}</div>
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;"><span>${esc(t)}</span><span id="vaultDlPct_${esc(cid)}" style="color:var(--gold2);">${info.pct || 0}%</span></div>
+          <div class="rw-pdf-dl-track"><div id="vaultDlFill_${esc(cid)}" class="rw-pdf-dl-fill" style="width:${info.pct || 0}%;"></div></div>
+          <div id="vaultDlStatus_${esc(cid)}" style="font-size:11px; color:var(--muted);">${esc(info.status || 'Downloading...')}</div>
         </div>`;
       }).join('')}
     </div>`;
@@ -8093,7 +8122,7 @@ function renderClassCards(clsList, append = false) {
             <button class="btn-play" onclick="playVideo('${esc(c.id)}')">${SVG_ICO.play} ${offlineDownloads[c.id] ? 'Offline' : 'Play'}</button>
             ${window.AndroidBridge && (offlineDownloads[c.id] || isSafeUrl(c.url)) ? (offlineDownloads[c.id]
               ? `<button class="btn-dl done" onclick="openOfflineVaultModal()" title="Saved Offline"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>`
-              : `<button class="btn-dl" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', '${esc(chapter)}', 'Lec ${String(i + 1).padStart(2, '0')}', event)" title="Save Offline">${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'downloading' ? `<span style="font-size:10.5px;font-weight:900;">${downloadProgressMap[c.id].pct}%</span>` : '<svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'}</button>`) : ''}
+              : `<button class="btn-dl" id="dlBtn_${esc(c.id)}" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', '${esc(chapter)}', 'Lec ${String(i + 1).padStart(2, '0')}', event)" title="Save Offline">${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'downloading' ? `<span style="font-size:10.5px;font-weight:900;">${downloadProgressMap[c.id].pct}%</span>` : '<svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'}</button>`) : ''}
             ${safeNotes ? `<a href="${esc(safeNotes)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(safeNotes)}', '${esc(c.title + '_Notes')}')" class="btn-notes" title="PDF">${SVG_ICO.pdfRed}</a>` : ''}
           </div>
           ${isAdmin ? `
