@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com">
 <link rel="dns-prefetch" href="https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com">
-<link rel="preconnect" href="https://player.mediadelivery.net" crossorigin="">
+<link rel="preconnect" href="https://player.mediadelivery.net" crossorigin>
 <link rel="dns-prefetch" href="https://player.mediadelivery.net">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <style>
@@ -2472,7 +2472,7 @@ html.light .gc-open-pill{color:#15803d;}
   <div id="continueLearningBanner" style="display: none;">
     <div class="cl-info">
       <h4>Continue Learning</h4>
-      <p id="clClassTitle">Class - 5</p>
+      <p id="clClassTitle">Class - 4</p>
     </div>
     <div class="cl-actions">
       <button class="btn-resume" onclick="resumeLastClass()">▶ Resume</button>
@@ -2686,7 +2686,7 @@ html.light .gc-open-pill{color:#15803d;}
     <div style="flex:1; min-height:0; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#000; width:100%; position:relative;">
       <div class="iframe-container" style="position:relative;">
         <iframe id="videoFrame" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen *; encrypted-media; picture-in-picture" allowfullscreen="" webkitallowfullscreen="" mozallowfullscreen="" style="display: none;"></iframe>
-        <video id="nativeVideoPlayer" controls="" preload="auto" autoplay="" controlslist="nodownload noremoteplayback" disableremoteplayback="" oncontextmenu="return false;" playsinline="" style="display: block; position: absolute; inset: 0px; width: 100%; height: 100%; background: rgb(0, 0, 0);"></video>
+        <video id="nativeVideoPlayer" controls="" preload="auto" autoplay="" controlslist="nodownload noremoteplayback" disableremoteplayback="" oncontextmenu="return false;" playsinline="" style="display: none; position: absolute; inset: 0px; width: 100%; height: 100%; background: rgb(0, 0, 0);"></video>
         <div id="audioModeOverlay" class="audio-mode-overlay" style="display: none;">
           <div class="audio-bars"><span></span><span></span><span></span><span></span><span></span></div>
           <h4 style="margin:0 0 6px; color:var(--gold2); font-size:16px;">🎧 Audio Revision Mode</h4>
@@ -2698,7 +2698,7 @@ html.light .gc-open-pill{color:#15803d;}
     <div class="player-ftr-bar" style="flex-shrink:0; background:#0a0f1a; padding:10px 16px; color:#8899ac; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
       <span>🛡️ RoyalWorld Secure Player</span>
       <span id="watchProgressPill" style="display:none;">Watching: 0%</span>
-      <span id="playerStatusText" style="color: var(--gold2); cursor: default;"></span>
+      <span id="playerStatusText" style="color:var(--gold2);"></span>
     </div>
   </div>
 </div>
@@ -6294,7 +6294,7 @@ window.ROYAL_DATA = {
       "link2": "https://drive.google.com/file/d/12ExA7E9p2upec4yssUVuj-BnF5Gmp-li/view?usp=sharing"
     }
   ],
-  "lastUpdated": 1796538474262,
+  "lastUpdated": 1796493320762,
   "institutes": [
     {
       "id": "toppers",
@@ -7917,6 +7917,9 @@ function handleCourseClick(id, isSoon) {
     let targetUrl = course.pageUrl.trim();
     if (!targetUrl.startsWith('https://') && !targetUrl.startsWith('/')) targetUrl = '/' + targetUrl;
     if (isSafeUrl(targetUrl, true)) {
+      if (targetUrl.startsWith('/') && (window.location.protocol === 'file:' || window.location.hostname.includes('usercontent.goog'))) {
+        targetUrl = 'https://royalworldofficial.vercel.app' + targetUrl;
+      }
       openCoursePageModal(targetUrl);
       return;
     }
@@ -8088,7 +8091,7 @@ function renderClassCards(clsList, append = false) {
           <h4 class="class-title">${esc(c.title)}</h4>
           <div class="class-actions">
             <button class="btn-play" onclick="playVideo('${esc(c.id)}')">${SVG_ICO.play} ${offlineDownloads[c.id] ? 'Offline' : 'Play'}</button>
-            ${window.AndroidBridge && (offlineDownloads[c.id] || !isDirectStreamUrl(c.url)) ? (offlineDownloads[c.id]
+            ${window.AndroidBridge && (offlineDownloads[c.id] || isSafeUrl(c.url)) ? (offlineDownloads[c.id]
               ? `<button class="btn-dl done" onclick="openOfflineVaultModal()" title="Saved Offline"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>`
               : `<button class="btn-dl" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', '${esc(chapter)}', 'Lec ${String(i + 1).padStart(2, '0')}', event)" title="Save Offline">${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'downloading' ? `<span style="font-size:10.5px;font-weight:900;">${downloadProgressMap[c.id].pct}%</span>` : '<svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'}</button>`) : ''}
             ${safeNotes ? `<a href="${esc(safeNotes)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(safeNotes)}', '${esc(c.title + '_Notes')}')" class="btn-notes" title="PDF">${SVG_ICO.pdfRed}</a>` : ''}
