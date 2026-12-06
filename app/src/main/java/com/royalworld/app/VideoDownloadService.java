@@ -19,6 +19,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.RandomAccessFile;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -64,7 +65,8 @@ public class VideoDownloadService extends Service {
     private static final String UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
 
     private static final int SEGMENT_THREADS = 8;
-    private static final int IO_BUFFER = 64 * 1024;
+    private static final int MP4_THREADS = 4;
+    private static final int IO_BUFFER = 128 * 1024;
 
     /** One running / queued download. Cancelling also force-closes its sockets so it stops instantly. */
     private static final class Job {
@@ -440,6 +442,19 @@ public class VideoDownloadService extends Service {
                 || (!ctype.contains("text/html") && !ctype.contains("application/json") && finalUrl.contains("/dl/"));
 
             if (looksLikeVideo) {
+                long cLen = conn.getContentLengthLong();
+                String accRanges = conn.getHeaderField("Accept-Ranges");
+                if (cLen > 2L * 1024L * 1024L && "bytes".equalsIgnoreCase(accRanges != null ? accRanges.trim() : "")) {
+                    job.conns.remove(conn);
+                    try { conn.disconnect(); } catch (Exception ignored) {}
+                    if (downloadMp4Parallel(job, vaultRoot, title, requestedQuality, finalUrl, effectiveReferer, cLen, courseTitle, chapterName, lecNum)) {
+                        return;
+                    }
+                    // Fallback to single stream if parallel Range failed
+                    conn = openConnection(finalUrl, effectiveReferer, 25000, 45000);
+                    job.conns.add(conn);
+                    if (conn.getResponseCode() >= 400) throw new Exception("HTTP " + conn.getResponseCode());
+                }
                 streamMp4ConnectionToVault(job, conn, vaultRoot, title, requestedQuality, courseTitle, chapterName, lecNum);
                 return;
             }
@@ -668,6 +683,113 @@ public class VideoDownloadService extends Service {
             job.conns.remove(conn);
             try { conn.disconnect(); } catch (Exception ignored) {}
         }
+    }
+
+
+    private boolean downloadMp4Parallel(Job job, File vaultRoot, String title, String qLabel,
+                                        String mp4Url, String referer, long contentLength,
+                                        String courseTitle, String chapterName, String lecNum) throws Exception {
+        final String classId = job.classId;
+        File outFile = new File(vaultRoot, classId + ".rwvid");
+        if (outFile.exists()) outFile.delete();
+        try (RandomAccessFile raf = new RandomAccessFile(outFile, "rw")) {
+            raf.setLength(contentLength);
+        }
+
+        int threads = MP4_THREADS;
+        long chunkSize = contentLength / threads;
+        ExecutorService pool = Executors.newFixedThreadPool(threads);
+        final AtomicLong downloaded = new AtomicLong(0);
+        final AtomicLong lastEmit = new AtomicLong(0);
+        final AtomicBoolean failed = new AtomicBoolean(false);
+        List<Future<?>> futures = new ArrayList<>();
+
+        for (int i = 0; i < threads; i++) {
+            final long start = i * chunkSize;
+            final long end = (i == threads - 1) ? (contentLength - 1) : ((i + 1) * chunkSize - 1);
+            futures.add(pool.submit(() -> {
+                if (job.cancelled.get() || failed.get()) return;
+                HttpURLConnection c = null;
+                boolean ok = false;
+                for (int attempt = 0; attempt < 3 && !ok; attempt++) {
+                    if (job.cancelled.get() || failed.get()) return;
+                    long curPos = start;
+                    try {
+                        c = openConnection(mp4Url, referer, 20000, 40000);
+                        c.setRequestProperty("Range", "bytes=" + start + "-" + end);
+                        job.conns.add(c);
+                        int code = c.getResponseCode();
+                        if (code != 206) {
+                            failed.set(true);
+                            return;
+                        }
+                        try (InputStream is = c.getInputStream(); RandomAccessFile raf = new RandomAccessFile(outFile, "rw")) {
+                            raf.seek(start);
+                            byte[] buf = new byte[IO_BUFFER];
+                            int len;
+                            while ((len = is.read(buf)) != -1) {
+                                if (job.cancelled.get() || failed.get()) return;
+                                xor(buf, len);
+                                raf.write(buf, 0, len);
+                                curPos += len;
+                                long totalNow = downloaded.addAndGet(len);
+                                int pct = (int) Math.min(99, (totalNow * 100L) / contentLength);
+                                long now = System.currentTimeMillis();
+                                long prev = lastEmit.get();
+                                if (now - prev >= 500 && lastEmit.compareAndSet(prev, now)) {
+                                    String mb = String.format(Locale.US, "%.1f MB", totalNow / (1024.0 * 1024.0));
+                                    String status = pct + "% \u2022 " + mb;
+                                    postProgress(job, title, status, pct);
+                                    if (!job.cancelled.get()) sendProgressBroadcast(classId, pct, status, "downloading");
+                                }
+                            }
+                        }
+                        if (curPos > end) ok = true;
+                    } catch (Exception ignored) {
+                        long wrote = curPos - start;
+                        if (wrote > 0) downloaded.addAndGet(-wrote);
+                    } finally {
+                        if (c != null) {
+                            job.conns.remove(c);
+                            try { c.disconnect(); } catch (Exception ignored) {}
+                        }
+                    }
+                    if (!ok && !job.cancelled.get() && !failed.get()) {
+                        try { Thread.sleep(300L * (attempt + 1)); } catch (InterruptedException ie) { return; }
+                    }
+                }
+                if (!ok) failed.set(true);
+            }));
+        }
+
+        for (Future<?> f : futures) {
+            try { f.get(); } catch (Exception ignored) {}
+        }
+        pool.shutdownNow();
+
+        if (job.cancelled.get() || failed.get() || outFile.length() != contentLength) {
+            outFile.delete();
+            return false;
+        }
+
+        String sizeMb = String.format(Locale.US, "%.1f MB", contentLength / (1024.0 * 1024.0));
+        File metaFile = new File(vaultRoot, classId + ".json");
+        JSONObject meta = new JSONObject();
+        meta.put("id", classId);
+        meta.put("classId", classId);
+        meta.put("type", "mp4");
+        meta.put("title", title + " (" + qLabel + ")");
+        meta.put("courseTitle", courseTitle != null ? courseTitle : "RoyalWorld");
+        meta.put("chapter", chapterName != null ? chapterName : "Chapter");
+        meta.put("lecNum", lecNum != null ? lecNum : "Lec");
+        meta.put("sizeMb", sizeMb);
+        FileOutputStream mFos = new FileOutputStream(metaFile);
+        mFos.write(meta.toString().getBytes(StandardCharsets.UTF_8));
+        mFos.close();
+
+        notifyFinished("\u2705 Saved Offline: " + title, qLabel + " \u2022 " + sizeMb, true, classId.hashCode());
+        sendProgressBroadcast(classId, 100, "Saved (" + sizeMb + ")", "done");
+        return true;
     }
 
     private void streamMp4ConnectionToVault(Job job, HttpURLConnection conn, File vaultRoot, String title, String qLabel,
