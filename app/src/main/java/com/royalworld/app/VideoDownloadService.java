@@ -444,7 +444,8 @@ public class VideoDownloadService extends Service {
             if (looksLikeVideo) {
                 long cLen = conn.getContentLengthLong();
                 String accRanges = conn.getHeaderField("Accept-Ranges");
-                if (cLen > 2L * 1024L * 1024L && "bytes".equalsIgnoreCase(accRanges != null ? accRanges.trim() : "")) {
+                boolean isHeroku = finalUrl.toLowerCase(Locale.ROOT).contains("herokuapp.com");
+                if (!isHeroku && cLen > 2L * 1024L * 1024L && "bytes".equalsIgnoreCase(accRanges != null ? accRanges.trim() : "")) {
                     job.conns.remove(conn);
                     try { conn.disconnect(); } catch (Exception ignored) {}
                     if (downloadMp4Parallel(job, vaultRoot, title, requestedQuality, finalUrl, effectiveReferer, cLen, courseTitle, chapterName, lecNum)) {
@@ -792,41 +793,82 @@ public class VideoDownloadService extends Service {
         return true;
     }
 
-    private void streamMp4ConnectionToVault(Job job, HttpURLConnection conn, File vaultRoot, String title, String qLabel,
+    private void streamMp4ConnectionToVault(Job job, HttpURLConnection initialConn, File vaultRoot, String title, String qLabel,
                                             String courseTitle, String chapterName, String lecNum) throws Exception {
         final String classId = job.classId;
         File outFile = new File(vaultRoot, classId + ".rwvid");
+        if (outFile.exists()) outFile.delete();
+
+        HttpURLConnection conn = initialConn;
+        String streamUrl = conn.getURL() != null ? conn.getURL().toString() : "";
+        long contentLength = conn.getContentLengthLong();
+        boolean canResume = "bytes".equalsIgnoreCase(conn.getHeaderField("Accept-Ranges") != null ? conn.getHeaderField("Accept-Ranges").trim() : "");
         long total = 0;
+        long lastUpdate = 0;
+        int fakePct = 5;
+        int retries = 0;
+        final int maxRetries = 8;
+
         try {
-            long contentLength = conn.getContentLengthLong();
-            long lastUpdate = 0;
-            int fakePct = 5;
-            try (InputStream is = conn.getInputStream(); FileOutputStream fos = new FileOutputStream(outFile)) {
-                byte[] buf = new byte[IO_BUFFER];
-                int len;
-                while ((len = is.read(buf)) != -1) {
-                    if (job.cancelled.get()) break;
-                    xor(buf, len);
-                    fos.write(buf, 0, len);
-                    total += len;
-                    long now = System.currentTimeMillis();
-                    if (now - lastUpdate > 500) {
-                        lastUpdate = now;
-                        int pct;
-                        if (contentLength > 0) {
-                            pct = (int) Math.min(99, (total * 100L) / contentLength);
-                        } else {
-                            fakePct = Math.min(95, fakePct + 3);
-                            pct = fakePct;
+            while (true) {
+                if (job.cancelled.get()) { outFile.delete(); return; }
+                boolean append = (total > 0);
+                boolean interrupted = false;
+                try (InputStream is = conn.getInputStream(); FileOutputStream fos = new FileOutputStream(outFile, append)) {
+                    byte[] buf = new byte[IO_BUFFER];
+                    int len;
+                    while ((len = is.read(buf)) != -1) {
+                        if (job.cancelled.get()) break;
+                        xor(buf, len);
+                        fos.write(buf, 0, len);
+                        total += len;
+                        long now = System.currentTimeMillis();
+                        if (now - lastUpdate > 500) {
+                            lastUpdate = now;
+                            int pct;
+                            if (contentLength > 0) {
+                                pct = (int) Math.min(99, (total * 100L) / contentLength);
+                            } else {
+                                fakePct = Math.min(95, fakePct + 3);
+                                pct = fakePct;
+                            }
+                            String mb = String.format(Locale.US, "%.1f MB", total / (1024.0 * 1024.0));
+                            String status = contentLength > 0 ? (pct + "% \u2022 " + mb) : mb;
+                            postProgress(job, title, status, pct);
+                            if (!job.cancelled.get()) sendProgressBroadcast(classId, pct, status, "downloading");
                         }
-                        String mb = String.format(Locale.US, "%.1f MB", total / (1024.0 * 1024.0));
-                        String status = contentLength > 0 ? (pct + "% \u2022 " + mb) : mb;
-                        postProgress(job, title, status, pct);
-                        if (!job.cancelled.get()) sendProgressBroadcast(classId, pct, status, "downloading");
                     }
+                } catch (Exception streamErr) {
+                    if (job.cancelled.get()) { outFile.delete(); return; }
+                    if (total > 0 && canResume && (contentLength <= 0 || total < contentLength) && retries < maxRetries && !streamUrl.isEmpty()) {
+                        interrupted = true;
+                    } else {
+                        throw streamErr;
+                    }
+                } finally {
+                    job.conns.remove(conn);
+                    try { conn.disconnect(); } catch (Exception ignored) {}
                 }
+
+                if (job.cancelled.get()) { outFile.delete(); return; }
+                if (!interrupted && (contentLength <= 0 || total >= contentLength)) break;
+
+                if (canResume && retries < maxRetries && !streamUrl.isEmpty()) {
+                    retries++;
+                    try { Thread.sleep(1000L * Math.min(3, retries)); } catch (InterruptedException ie) { outFile.delete(); return; }
+                    conn = openConnection(streamUrl, null, 25000, 60000);
+                    conn.setRequestProperty("Range", "bytes=" + total + "-");
+                    job.conns.add(conn);
+                    int rCode = conn.getResponseCode();
+                    if (rCode != 206) {
+                        job.conns.remove(conn);
+                        try { conn.disconnect(); } catch (Exception ignored) {}
+                        throw new Exception("Resume failed (HTTP " + rCode + ")");
+                    }
+                    continue;
+                }
+                break;
             }
-            if (job.cancelled.get()) { outFile.delete(); return; }
             if (total <= 0) {
                 outFile.delete();
                 throw new Exception("Empty video file");
@@ -837,7 +879,7 @@ public class VideoDownloadService extends Service {
             }
         } catch (Exception e) {
             outFile.delete();
-            if (job.cancelled.get()) return; // sockets were force-closed by cancel
+            if (job.cancelled.get()) return;
             throw e;
         }
 
