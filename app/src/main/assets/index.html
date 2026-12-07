@@ -6,9 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>RoyalWorld | Premium Learning</title>
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com">
-<link rel="dns-prefetch" href="https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com">
-<link rel="preconnect" href="https://player.mediadelivery.net" crossorigin>
+<link rel="preconnect" href="https://player.mediadelivery.net" crossorigin="">
 <link rel="dns-prefetch" href="https://player.mediadelivery.net">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <style>
@@ -2389,6 +2387,30 @@ html.light .gc-open-pill{color:#15803d;}
   .gc-title{font-size:15.5px;}
 }
 
+
+/* ===== RW Heroku 6s countdown ring (theme: gold) ===== */
+.rw-brk{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;padding:16px;
+  background:radial-gradient(ellipse 70% 55% at 50% 42%,rgba(240,196,92,.11),transparent 72%),#05080f;contain:layout paint;}
+.rw-brk .rw-cd{position:relative;width:112px;height:112px;display:grid;place-items:center;}
+.rw-brk .rw-cd::before{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,rgba(240,196,92,.22),transparent 68%);animation:rwCdPulse 1.6s ease-in-out infinite;will-change:transform,opacity;}
+.rw-brk .rw-cd .halo{position:absolute;inset:-7px;border-radius:50%;border:2px dashed rgba(240,196,92,.38);animation:rwCdSpin 9s linear infinite;will-change:transform;}
+.rw-brk .rw-cd svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
+.rw-brk .rw-cd .trk{fill:none;stroke:rgba(255,255,255,.09);stroke-width:5;}
+.rw-brk .rw-cd .arc{fill:none;stroke:url(#rwCdGrad);stroke-width:5;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:0;animation:rwCdArc 10s linear forwards;}
+.rw-brk .rw-cd.wait .arc{stroke-dasharray:80 209;animation:rwCdSpin .9s linear infinite;transform-origin:56px 56px;}
+.rw-brk .rw-cd .num{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1;}
+.rw-brk .rw-cd .num b{font-size:44px;font-weight:900;color:#f8df95;text-shadow:0 0 18px rgba(240,196,92,.55);font-variant-numeric:tabular-nums;display:block;will-change:transform;}
+.rw-brk .rw-cd .num small{font-size:10px;font-weight:800;letter-spacing:1.6px;color:#9aa8bd;margin-top:3px;text-transform:uppercase;}
+.rw-brk .t1{font-size:14px;font-weight:700;}
+.rw-brk .t2{font-size:12.5px;color:#cbd5e1;}
+@keyframes rwCdArc{to{stroke-dashoffset:289}}
+@keyframes rwCdSpin{to{transform:rotate(360deg)}}
+@keyframes rwCdPulse{0%,100%{transform:scale(.88);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+html.perf-lite .rw-brk .rw-cd::before,html.perf-lite .rw-brk .rw-cd .halo{animation:none;}
+@media (prefers-reduced-motion:reduce){.rw-brk .rw-cd::before,.rw-brk .rw-cd .halo{animation:none;}}
+/* Phone fix: jab player khula ho to peeche ki sab animations/blur band (CPU/GPU video ko mile) */
+html.rw-player-open .wrap *,html.rw-player-open header,html.rw-player-open header *{animation-play-state:paused !important;}
+html.rw-player-open header,html.rw-player-open #playerModal{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
 </style>
 </head>
 <body oncontextmenu="return handleContextMenu(event);" onkeydown="return disableShortcuts(event);">
@@ -2451,7 +2473,7 @@ html.light .gc-open-pill{color:#15803d;}
       <button type="button" class="icon-pill-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Dark / Light Mode" aria-label="Toggle Theme"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
       <button type="button" class="notif-btn" onclick="openNotificationsModal()" title="Notifications" aria-label="Notifications">
         <svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-        <span class="notif-badge" id="notifBadge" style="display: none;">1</span>
+        <span class="notif-badge" id="notifBadge" style="display: none;">2</span>
       </button>
       <div class="live-status-pill" id="liveStatusPill" title="Live Connection Status"><span class="live-dot"></span><span id="liveStatusText">Online</span></div>
     </div>
@@ -2472,7 +2494,7 @@ html.light .gc-open-pill{color:#15803d;}
   <div id="continueLearningBanner" style="display: none;">
     <div class="cl-info">
       <h4>Continue Learning</h4>
-      <p id="clClassTitle">Class - 4</p>
+      <p id="clClassTitle">Class - 3</p>
     </div>
     <div class="cl-actions">
       <button class="btn-resume" onclick="resumeLastClass()">▶ Resume</button>
@@ -2596,7 +2618,7 @@ html.light .gc-open-pill{color:#15803d;}
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title">🔐 Admin Login</h3>
     <input type="password" id="adminPass" class="admin-input" placeholder="Enter Admin Password" onkeydown="if(event.key==='Enter') verifyAdmin()">
-    <div id="loginErrorText" style="display:none; color:#ff7979; font-size:12.5px; margin:-6px 0 12px; font-weight:600;"></div>
+    <div id="loginErrorText" style="display: none; color: rgb(255, 121, 121); font-size: 12.5px; margin: -6px 0px 12px; font-weight: 600;">Wrong Password! (2 attempts left)</div>
     <button class="btn" onclick="verifyAdmin()">Unlock Admin Panel</button>
   </div>
 </div>
@@ -2686,7 +2708,7 @@ html.light .gc-open-pill{color:#15803d;}
     <div style="flex:1; min-height:0; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#000; width:100%; position:relative;">
       <div class="iframe-container" style="position:relative;">
         <iframe id="videoFrame" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen *; encrypted-media; picture-in-picture" allowfullscreen="" webkitallowfullscreen="" mozallowfullscreen="" style="display: none;"></iframe>
-        <video id="nativeVideoPlayer" controls="" preload="auto" autoplay="" controlslist="nodownload noremoteplayback" disableremoteplayback="" oncontextmenu="return false;" playsinline="" style="display: none; position: absolute; inset: 0px; width: 100%; height: 100%; background: rgb(0, 0, 0);"></video>
+        <video id="nativeVideoPlayer" controls="" preload="auto" controlslist="nodownload noremoteplayback" disableremoteplayback="" oncontextmenu="return false;" playsinline="" style="display: block; position: absolute; inset: 0px; width: 100%; height: 100%; background: rgb(0, 0, 0);"></video>
         <div id="audioModeOverlay" class="audio-mode-overlay" style="display: none;">
           <div class="audio-bars"><span></span><span></span><span></span><span></span><span></span></div>
           <h4 style="margin:0 0 6px; color:var(--gold2); font-size:16px;">🎧 Audio Revision Mode</h4>
@@ -2698,7 +2720,7 @@ html.light .gc-open-pill{color:#15803d;}
     <div class="player-ftr-bar" style="flex-shrink:0; background:#0a0f1a; padding:10px 16px; color:#8899ac; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
       <span>🛡️ RoyalWorld Secure Player</span>
       <span id="watchProgressPill" style="display:none;">Watching: 0%</span>
-      <span id="playerStatusText" style="color:var(--gold2);"></span>
+      <span id="playerStatusText" style="color: var(--gold2); cursor: default;"></span>
     </div>
   </div>
 </div>
@@ -2709,7 +2731,7 @@ html.light .gc-open-pill{color:#15803d;}
   <div class="modal-box" style="padding:0; background:#070a12; display:flex; flex-direction:column; max-width:100%; width:100vw; height:100vh; max-height:100vh; border-radius:0; border:none;">
     <span id="testRunnerTitle" style="display:none;">Mock Test</span>
     <span id="testRunnerScoreLive" style="display:none;"></span>
-    <iframe id="testFrame" src="" style="flex: 1 1 0%; width: 100%; height: 100%; border: none; background: #070a12;" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe id="testFrame" src="" style="flex: 1 1 0%; width: 100%; height: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: rgb(7, 10, 18);" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
 </div>
 
@@ -2746,7 +2768,7 @@ html.light .gc-open-pill{color:#15803d;}
   <div class="modal-box">
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title" id="instFormTitle">Edit Institute</h3>
-    <input type="hidden" id="instId" value="inst_p4res57g6">
+    <input type="hidden" id="instId" value="toppers">
     <input type="text" id="instName" class="admin-input" placeholder="Institute Name (e.g., Toppers Academy)">
     <input type="text" id="instShort" class="admin-input" placeholder="Short Badge (2-3 letters, e.g., TB)" maxlength="4">
     <input type="text" id="instDesc" class="admin-input" placeholder="Short Description">
@@ -2764,7 +2786,7 @@ html.light .gc-open-pill{color:#15803d;}
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title" id="courseFormTitle">Edit Course</h3>
     <input type="hidden" id="crsId" value="">
-    <select id="crsInstituteId" class="admin-select"><option value="">Select Institute...</option><option value="toppers">Parmar Academy</option><option value="careerwill">Careerwill</option><option value="spartan">Verbal Maths</option><option value="inst_iupdy7ine">UC Live</option><option value="inst_ik7z40ew6">Selection Way</option><option value="inst_p4res57g6" selected="">Vidiyagram</option><option value="inst_2nzmzechc">Maths Mania</option><option value="inst_6ixmcbn39">Science Magnet</option></select>
+    <select id="crsInstituteId" class="admin-select"><option value="">Select Institute...</option><option value="toppers">Parmar Academy</option><option value="careerwill">Careerwill</option><option value="spartan">Verbal Maths</option><option value="inst_iupdy7ine">UC Live</option><option value="inst_ik7z40ew6">Selection Way</option><option value="inst_p4res57g6">Vidiyagram</option><option value="inst_2nzmzechc">Maths Mania</option><option value="inst_6ixmcbn39" selected="">Science Magnet</option></select>
     <input type="text" id="crsTitle" class="admin-input" placeholder="Course Name (e.g., SSC GK BATCH)">
     <input type="url" id="crsThumb" class="admin-input" placeholder="Thumbnail Image URL (https://...)">
     <input type="text" id="crsSubtitle" class="admin-input" placeholder="Custom Subtitle [Optional]">
@@ -2784,7 +2806,7 @@ html.light .gc-open-pill{color:#15803d;}
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title" id="subFormTitle">Add Subject</h3>
     <input type="hidden" id="subId" value="">
-    <select id="subCourseId" class="admin-select"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English Achievers 9.0 Batch</option><option value="crs_m95el37ph">English Special 12.0 Batch</option><option value="crs_rb6w0p922">Spartan Foundation 2027 Batch</option><option value="crs_woeqgv0vm">Target Station Master Batch</option><option value="crs_opa1cox6m">Parmar GK Batch 4.0</option><option value="crs_lc3qmhul6" selected="">Ultra Calc 5.0 Batch</option><option value="crs_7m2ziuv9s">Nirman Mathematics Batch 2027</option><option value="crs_pw303v21n">Nirman Science Foundation 2026-27 Batch</option><option value="crs_g0izwswkv">Railway Super 100 Batch</option><option value="crs_h3pkz5l1i">Champoin 5.0 Batch</option><option value="crs_y98bexhdk">Maths Special VOD 9.0 Batch</option><option value="crs_kmssiqzvw">Maths SPL 48 By Rakesh Yadav</option></select>
+    <select id="subCourseId" class="admin-select"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English Achievers 9.0 Batch</option><option value="crs_m95el37ph">English Special 12.0 Batch</option><option value="crs_rb6w0p922">Spartan Foundation 2027 Batch</option><option value="crs_woeqgv0vm">Target Station Master Batch</option><option value="crs_opa1cox6m">Parmar GK Batch 4.0</option><option value="crs_lc3qmhul6">Ultra Calc 5.0 Batch</option><option value="crs_7m2ziuv9s">Nirman Mathematics Batch 2027</option><option value="crs_pw303v21n" selected="">Nirman Science Foundation 2026-27 Batch</option><option value="crs_g0izwswkv">Railway Super 100 Batch</option><option value="crs_h3pkz5l1i">Champoin 5.0 Batch</option><option value="crs_y98bexhdk">Maths Special VOD 9.0 Batch</option><option value="crs_kmssiqzvw">Maths SPL 48 By Rakesh Yadav</option></select>
     <input type="text" id="subTitle" class="admin-input" placeholder="Subject Name (e.g., Polity, Economy)">
     <button class="btn" onclick="saveSubject()">Save Subject</button>
   </div>
@@ -2837,12 +2859,12 @@ html.light .gc-open-pill{color:#15803d;}
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title" id="clsFormTitle">Add Class</h3>
     <input type="hidden" id="clsId" value="">
-    <select id="clsCourseId" class="admin-select" onchange="populateSubjectDropdown()"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English Achievers 9.0 Batch</option><option value="crs_m95el37ph">English Special 12.0 Batch</option><option value="crs_rb6w0p922">Spartan Foundation 2027 Batch</option><option value="crs_woeqgv0vm">Target Station Master Batch</option><option value="crs_opa1cox6m">Parmar GK Batch 4.0</option><option value="crs_lc3qmhul6" selected="">Ultra Calc 5.0 Batch</option><option value="crs_7m2ziuv9s">Nirman Mathematics Batch 2027</option><option value="crs_pw303v21n">Nirman Science Foundation 2026-27 Batch</option><option value="crs_g0izwswkv">Railway Super 100 Batch</option><option value="crs_h3pkz5l1i">Champoin 5.0 Batch</option><option value="crs_y98bexhdk">Maths Special VOD 9.0 Batch</option><option value="crs_kmssiqzvw">Maths SPL 48 By Rakesh Yadav</option></select>
-    <select id="clsSubjectId" class="admin-select"><option value="">Select Subject...</option><option value="sub_z65sqszu4" selected="">Ultra Calc 5.0</option></select>
+    <select id="clsCourseId" class="admin-select" onchange="populateSubjectDropdown()"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English Achievers 9.0 Batch</option><option value="crs_m95el37ph">English Special 12.0 Batch</option><option value="crs_rb6w0p922">Spartan Foundation 2027 Batch</option><option value="crs_woeqgv0vm">Target Station Master Batch</option><option value="crs_opa1cox6m">Parmar GK Batch 4.0</option><option value="crs_lc3qmhul6">Ultra Calc 5.0 Batch</option><option value="crs_7m2ziuv9s">Nirman Mathematics Batch 2027</option><option value="crs_pw303v21n" selected="">Nirman Science Foundation 2026-27 Batch</option><option value="crs_g0izwswkv">Railway Super 100 Batch</option><option value="crs_h3pkz5l1i">Champoin 5.0 Batch</option><option value="crs_y98bexhdk">Maths Special VOD 9.0 Batch</option><option value="crs_kmssiqzvw">Maths SPL 48 By Rakesh Yadav</option></select>
+    <select id="clsSubjectId" class="admin-select"><option value="">Select Subject...</option><option value="sub_8khufkh4i" selected="">Biology</option><option value="sub_h8x481ja2">Physics</option><option value="sub_zz65mshda">Chemistry</option></select>
     <input type="text" id="clsChapter" class="admin-input" placeholder="Chapter Name (e.g., Basics of Polity)">
     <input type="text" id="clsTitle" class="admin-input" placeholder="Class Title (e.g., Class - 1)">
-    <input type="url" id="clsUrl" class="admin-input" placeholder="Online Video Link (https://...)">
-    <input type="url" id="clsNotes" class="admin-input" placeholder="Notes PDF Link [Optional]">
+    <input type="url" id="clsUrl" class="admin-input" placeholder="Online Video Link (https://...)" autocomplete="off" spellcheck="false">
+    <input type="url" id="clsNotes" class="admin-input" placeholder="Notes PDF Link [Optional]" autocomplete="off" spellcheck="false">
     <button class="btn" onclick="saveClass()">Save Class</button>
   </div>
 </div>
@@ -2866,7 +2888,7 @@ html.light .gc-open-pill{color:#15803d;}
     <input type="hidden" id="testId" value="">
     <select id="testSubjectDropdown" class="admin-select"><option value="">Select Folder...</option><option value="tsub_polity">Polity Tests</option><option value="tsub_6w2g7w6uj" selected="">Economy</option><option value="tsub_r395bc0e2">Mathematics</option></select>
     <input type="text" id="testTitle" class="admin-input" placeholder="Test Title (e.g., Polity Test - 1)">
-    <input type="url" id="testLink" class="admin-input" placeholder="Test Link (https://...)">
+    <input type="url" id="testLink" class="admin-input" placeholder="Test Link (https://...)" autocomplete="off" spellcheck="false">
     <input type="date" id="testDate" class="admin-input">
     <button class="btn" onclick="saveTest()">Save Test</button>
   </div>
@@ -2883,11 +2905,11 @@ html.light .gc-open-pill{color:#15803d;}
     <input type="text" id="otherDesc" class="admin-input" placeholder="Short Description">
     <div style="display:grid; grid-template-columns:1fr 1.6fr; gap:8px;">
       <input type="text" id="otherLinkLabel1" class="admin-input" placeholder="Label 1 (Hindi PDF)">
-      <input type="url" id="otherLink" class="admin-input" placeholder="Download Link 1 (https://...)">
+      <input type="url" id="otherLink" class="admin-input" placeholder="Download Link 1 (https://...)" autocomplete="off" spellcheck="false">
     </div>
     <div style="display:grid; grid-template-columns:1fr 1.6fr; gap:8px;">
       <input type="text" id="otherLinkLabel2" class="admin-input" placeholder="Label 2 (English PDF)">
-      <input type="url" id="otherLink2" class="admin-input" placeholder="Download Link 2 [Optional]">
+      <input type="url" id="otherLink2" class="admin-input" placeholder="Download Link 2 [Optional]" autocomplete="off" spellcheck="false">
     </div>
     <button class="btn" onclick="saveOtherItem()">Save Item</button>
   </div>
@@ -2938,83 +2960,116 @@ html.light .gc-open-pill{color:#15803d;}
     <div id="myStatsCard" style="background: rgba(240, 196, 92, 0.1); border: 1px solid rgba(240, 196, 92, 0.35); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; cursor: pointer;">
     <div>
       <div style="font-size:11px; color:var(--gold2); font-weight:800;">MY PROGRESS (2026-12)</div>
-      <div style="font-size:15px; font-weight:800;">RoyalWorld</div>
+      <div style="font-size:15px; font-weight:800;">Royal</div>
     </div>
     <div style="display:flex; gap:10px; font-size:12px; font-weight:800; flex-wrap:wrap;">
       <span style="color:#fb923c;">🔥 0d</span>
-      <span style="color:#4de08a;">⏱️ 0m</span>
+      <span style="color:#4de08a;">⏱️ 2m</span>
     </div>
   </div>
     <div id="globalLeaderboardList" style="display:flex; flex-direction:column; gap:8px; max-height:52vh; overflow-y:auto;">
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-weight:900; color:var(--gold2); min-width:26px;">#1</span>
-        <span style="font-weight:700; font-size:13.5px;">Sania</span>
+        <span style="font-weight:700; font-size:13.5px;">2503450350009</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 5d</span>
-        <span style="color:#4de08a;">⏱️ 17h 22m</span>
+        <span style="color:#fb923c;">🔥 4d</span>
+        <span style="color:#4de08a;">⏱️ 19h 4m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-weight:900; color:var(--gold2); min-width:26px;">#2</span>
-        <span style="font-weight:700; font-size:13.5px;">2503450350009</span>
+        <span style="font-weight:700; font-size:13.5px;">Komal</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 3d</span>
-        <span style="color:#4de08a;">⏱️ 14h 42m</span>
+        <span style="color:#fb923c;">🔥 7d</span>
+        <span style="color:#4de08a;">⏱️ 17h 48m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-weight:900; color:var(--gold2); min-width:26px;">#3</span>
-        <span style="font-weight:700; font-size:13.5px;">Komal</span>
+        <span style="font-weight:700; font-size:13.5px;">Sania</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 5d</span>
-        <span style="color:#4de08a;">⏱️ 13h 26m</span>
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 17h 26m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-weight:900; color:var(--muted); min-width:26px;">#4</span>
-        <span style="font-weight:700; font-size:13.5px;">Ajay Baghel</span>
+        <span style="font-weight:700; font-size:13.5px;">Mohit</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 4d</span>
-        <span style="color:#4de08a;">⏱️ 12h 0m</span>
+        <span style="color:#fb923c;">🔥 7d</span>
+        <span style="color:#4de08a;">⏱️ 14h 0m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-weight:900; color:var(--muted); min-width:26px;">#5</span>
-        <span style="font-weight:700; font-size:13.5px;">Mohit</span>
+        <span style="font-weight:700; font-size:13.5px;">Ajay Baghel</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 5d</span>
-        <span style="color:#4de08a;">⏱️ 9h 49m</span>
+        <span style="color:#fb923c;">🔥 6d</span>
+        <span style="color:#4de08a;">⏱️ 13h 10m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-weight:900; color:var(--muted); min-width:26px;">#6</span>
-        <span style="font-weight:700; font-size:13.5px;">Yogyata yadav</span>
+        <span style="font-weight:700; font-size:13.5px;">Krishna</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 4d</span>
-        <span style="color:#4de08a;">⏱️ 9h 4m</span>
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 10h 35m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-weight:900; color:var(--muted); min-width:26px;">#7</span>
+        <span style="font-weight:700; font-size:13.5px;">shivam</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 1d</span>
+        <span style="color:#4de08a;">⏱️ 9h 52m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#8</span>
+        <span style="font-weight:700; font-size:13.5px;">Aarvi</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 6d</span>
+        <span style="color:#4de08a;">⏱️ 9h 32m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#9</span>
+        <span style="font-weight:700; font-size:13.5px;">Yogyata yadav</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 9h 25m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#10</span>
         <span style="font-weight:700; font-size:13.5px;">Purnima Sahu</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
@@ -3025,7 +3080,29 @@ html.light .gc-open-pill{color:#15803d;}
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#8</span>
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#11</span>
+        <span style="font-weight:700; font-size:13.5px;">Pramar</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 8h 39m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#12</span>
+        <span style="font-weight:700; font-size:13.5px;">Krish raj</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 2d</span>
+        <span style="color:#4de08a;">⏱️ 8h 35m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#13</span>
         <span style="font-weight:700; font-size:13.5px;">Ayush</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
@@ -3036,40 +3113,95 @@ html.light .gc-open-pill{color:#15803d;}
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#9</span>
-        <span style="font-weight:700; font-size:13.5px;">shivam</span>
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#14</span>
+        <span style="font-weight:700; font-size:13.5px;">Ssc</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
         <span style="color:#fb923c;">🔥 0d</span>
-        <span style="color:#4de08a;">⏱️ 7h 36m</span>
+        <span style="color:#4de08a;">⏱️ 8h 10m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#10</span>
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#15</span>
+        <span style="font-weight:700; font-size:13.5px;">Cloudey</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 7h 46m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#16</span>
+        <span style="font-weight:700; font-size:13.5px;">anurag ji shaab</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 7h 31m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#17</span>
+        <span style="font-weight:700; font-size:13.5px;">Jai</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 7h 30m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#18</span>
         <span style="font-weight:700; font-size:13.5px;">Aa</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 7h 16m</span>
+        <span style="color:#fb923c;">🔥 3d</span>
+        <span style="color:#4de08a;">⏱️ 7h 21m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#11</span>
-        <span style="font-weight:700; font-size:13.5px;">Rv</span>
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#19</span>
+        <span style="font-weight:700; font-size:13.5px;">Neeraj Dube</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 5d</span>
-        <span style="color:#4de08a;">⏱️ 7h 13m</span>
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 7h 19m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#12</span>
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#20</span>
+        <span style="font-weight:700; font-size:13.5px;">Ankit</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 7h 7m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#21</span>
+        <span style="font-weight:700; font-size:13.5px;">Amit kumar</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 2d</span>
+        <span style="color:#4de08a;">⏱️ 7h 7m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#22</span>
         <span style="font-weight:700; font-size:13.5px;">Kajal</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
@@ -3080,18 +3212,62 @@ html.light .gc-open-pill{color:#15803d;}
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#13</span>
-        <span style="font-weight:700; font-size:13.5px;">Amit kumar</span>
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#23</span>
+        <span style="font-weight:700; font-size:13.5px;">HIMANSHU RAY</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 1d</span>
+        <span style="color:#fb923c;">🔥 6d</span>
+        <span style="color:#4de08a;">⏱️ 6h 42m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#24</span>
+        <span style="font-weight:700; font-size:13.5px;">Vansh</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 7d</span>
+        <span style="color:#4de08a;">⏱️ 6h 36m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#25</span>
+        <span style="font-weight:700; font-size:13.5px;">Sakshi jha</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 4d</span>
+        <span style="color:#4de08a;">⏱️ 6h 24m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#26</span>
+        <span style="font-weight:700; font-size:13.5px;">sachin yadav</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 0d</span>
         <span style="color:#4de08a;">⏱️ 6h 9m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#14</span>
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#27</span>
+        <span style="font-weight:700; font-size:13.5px;">HIMANSHI</span>
+      </div>
+      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
+        <span style="color:#fb923c;">🔥 0d</span>
+        <span style="color:#4de08a;">⏱️ 6h 7m</span>
+      </div>
+    </div>
+  
+    <div class="lb-row ">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#28</span>
         <span style="font-weight:700; font-size:13.5px;">Arya 🌸</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
@@ -3102,177 +3278,23 @@ html.light .gc-open-pill{color:#15803d;}
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#15</span>
-        <span style="font-weight:700; font-size:13.5px;">PK</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 3d</span>
-        <span style="color:#4de08a;">⏱️ 5h 56m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#16</span>
-        <span style="font-weight:700; font-size:13.5px;">Krishna</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 0d</span>
-        <span style="color:#4de08a;">⏱️ 5h 46m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#17</span>
+        <span style="font-weight:900; color:var(--muted); min-width:26px;">#29</span>
         <span style="font-weight:700; font-size:13.5px;">Steeve</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 4d</span>
-        <span style="color:#4de08a;">⏱️ 5h 34m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#18</span>
-        <span style="font-weight:700; font-size:13.5px;">Niket</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 4d</span>
-        <span style="color:#4de08a;">⏱️ 5h 24m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#19</span>
-        <span style="font-weight:700; font-size:13.5px;">Siddhant G</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 5h 14m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#20</span>
-        <span style="font-weight:700; font-size:13.5px;">Deepanshi choudhary</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 3d</span>
-        <span style="color:#4de08a;">⏱️ 5h 12m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#21</span>
-        <span style="font-weight:700; font-size:13.5px;">Neeraj Dube</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 5h 8m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#22</span>
-        <span style="font-weight:700; font-size:13.5px;">Vansh</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 5d</span>
-        <span style="color:#4de08a;">⏱️ 5h 3m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#23</span>
-        <span style="font-weight:700; font-size:13.5px;">Jai</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
         <span style="color:#fb923c;">🔥 0d</span>
-        <span style="color:#4de08a;">⏱️ 4h 46m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#24</span>
-        <span style="font-weight:700; font-size:13.5px;">Krish raj</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 0d</span>
-        <span style="color:#4de08a;">⏱️ 4h 33m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#25</span>
-        <span style="font-weight:700; font-size:13.5px;">Sakshi jha</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 3d</span>
-        <span style="color:#4de08a;">⏱️ 4h 33m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#26</span>
-        <span style="font-weight:700; font-size:13.5px;">Ankit</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 3d</span>
-        <span style="color:#4de08a;">⏱️ 4h 27m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#27</span>
-        <span style="font-weight:700; font-size:13.5px;">Ritank</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 0d</span>
-        <span style="color:#4de08a;">⏱️ 4h 21m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#28</span>
-        <span style="font-weight:700; font-size:13.5px;">Aniket kumar</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 2d</span>
-        <span style="color:#4de08a;">⏱️ 4h 19m</span>
-      </div>
-    </div>
-  
-    <div class="lb-row ">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-weight:900; color:var(--muted); min-width:26px;">#29</span>
-        <span style="font-weight:700; font-size:13.5px;">Only study</span>
-      </div>
-      <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 3d</span>
-        <span style="color:#4de08a;">⏱️ 4h 16m</span>
+        <span style="color:#4de08a;">⏱️ 6h 0m</span>
       </div>
     </div>
   
     <div class="lb-row ">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-weight:900; color:var(--muted); min-width:26px;">#30</span>
-        <span style="font-weight:700; font-size:13.5px;">Y</span>
+        <span style="font-weight:700; font-size:13.5px;">Only study</span>
       </div>
       <div style="display:flex; gap:10px; font-size:12px; font-weight:700;">
-        <span style="color:#fb923c;">🔥 1d</span>
-        <span style="color:#4de08a;">⏱️ 4h 8m</span>
+        <span style="color:#fb923c;">🔥 5d</span>
+        <span style="color:#4de08a;">⏱️ 5h 56m</span>
       </div>
     </div>
   </div>
@@ -3955,7 +3977,7 @@ window.ROYAL_DATA = {
       "thumb": "https://i.postimg.cc/zfFycqgG/photo-5975244444950793624-w.jpg",
       "subtitle": "",
       "pageUrl": "",
-      "comingSoon": true,
+      "comingSoon": false,
       "adLink": ""
     },
     {
@@ -3995,7 +4017,7 @@ window.ROYAL_DATA = {
       "thumb": "https://i.postimg.cc/fL53gBCm/Gemini-Generated-Image-946j5t946j5t946j-Photoroom.jpg",
       "subtitle": "",
       "pageUrl": "",
-      "comingSoon": true,
+      "comingSoon": false,
       "adLink": ""
     }
   ],
@@ -4098,6 +4120,41 @@ window.ROYAL_DATA = {
       "id": "sub_z65sqszu4",
       "courseId": "crs_lc3qmhul6",
       "title": "Ultra Calc 5.0",
+      "icon": "",
+      "practiceSheets": []
+    },
+    {
+      "id": "sub_mbq3gv48v",
+      "courseId": "crs_kmssiqzvw",
+      "title": "Arithmetic",
+      "icon": "",
+      "practiceSheets": []
+    },
+    {
+      "id": "sub_knjx94lkm",
+      "courseId": "crs_kmssiqzvw",
+      "title": "Advance",
+      "icon": "",
+      "practiceSheets": []
+    },
+    {
+      "id": "sub_8khufkh4i",
+      "courseId": "crs_pw303v21n",
+      "title": "Biology",
+      "icon": "",
+      "practiceSheets": []
+    },
+    {
+      "id": "sub_h8x481ja2",
+      "courseId": "crs_pw303v21n",
+      "title": "Physics",
+      "icon": "",
+      "practiceSheets": []
+    },
+    {
+      "id": "sub_zz65mshda",
+      "courseId": "crs_pw303v21n",
+      "title": "Chemistry",
       "icon": "",
       "practiceSheets": []
     }
@@ -5044,7 +5101,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_ka1lxxiya",
       "chapter": "Verb",
       "title": "Class - 4",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b144a6273062f417ad2b86d",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfWZDQg9KfAFdZhNRQmADGyhgFRsPHA==",
       "notesUrl": ""
     },
     {
@@ -5180,15 +5237,15 @@ window.ROYAL_DATA = {
       "subjectId": "sub_yx5taxcb4",
       "chapter": "CALCULATION NICHOD",
       "title": "Class - 1",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0d5302e446ffa68263fd4c",
-      "notesUrl": "https://drive.google.com/file/d/1bHBrwcxTTmV3B0dXE1_0U2pENJv3ZXX5/view?usp=sharing"
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfDZCEAlKLgZZZkdRF2cMSHphEUcNGw==",
+      "notesUrl": "https://drive.google.com/file/d/168TY3ZbTMDS-vHZcTr5OEwEul8r4gCqa/view?usp=sharing"
     },
     {
       "id": "cls_1lal3dr5h",
       "subjectId": "sub_yx5taxcb4",
       "chapter": "CALCULATION NICHOD",
       "title": "Class - 2",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0d57a0e446ffa68263fd71",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfDZCFFhILgZZZkdRF2cMSHphEUcOSQ==",
       "notesUrl": "https://drive.google.com/file/d/1OFO0SC65d_e9BCqKf4y629rYmwyHdGaw/view?usp=sharing"
     },
     {
@@ -5196,7 +5253,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_yx5taxcb4",
       "chapter": "CALCULATION NICHOD",
       "title": "Class - 3",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0d57a1e446ffa68263fd75",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfDZCFFhJLgZZZkdRF2cMSHphEUcOTQ==",
       "notesUrl": "https://drive.google.com/file/d/1TkOoc5kEggpsQ7IJvprM3JHjS2CkoXmb/view?usp=sharing"
     },
     {
@@ -5204,7 +5261,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_yx5taxcb4",
       "chapter": "Percentage",
       "title": "Class - 1",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0d57a0e446ffa68263fd70",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfDZCFFhILgZZZkdRF2cMSHphEUcOSA==",
       "notesUrl": "https://drive.google.com/file/d/1NAWp3E3cFe6CvuVS0bbyTGZ_GLwOldP8/view?usp=sharing"
     },
     {
@@ -5212,7 +5269,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_yx5taxcb4",
       "chapter": "Percentage",
       "title": "Class - 2",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0d57a0e446ffa68263fd72",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfDZCFFhILgZZZkdRF2cMSHphEUcOSg==",
       "notesUrl": "https://drive.google.com/file/d/1bHBrwcxTTmV3B0dXE1_0U2pENJv3ZXX5/view?usp=sharing"
     },
     {
@@ -5220,7 +5277,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_yx5taxcb4",
       "chapter": "Percentage",
       "title": "Class - 3",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0d57a1e446ffa68263fd78",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfDZCFFhJLgZZZkdRF2cMSHphEUcOQA==",
       "notesUrl": "https://drive.google.com/file/d/1oJT1bxLJ4b5J74XEuSOeEwvUFRDhKl9e/view?usp=sharing"
     },
     {
@@ -5228,7 +5285,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_yx5taxcb4",
       "chapter": "Percentage",
       "title": "Class - 4",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0d57a1e446ffa68263fd74",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfDZCFFhJLgZZZkdRF2cMSHphEUcOTA==",
       "notesUrl": "https://drive.google.com/file/d/1bpeiq2rGP8aLYzgrWO5hFVU_c5F5MTME/view?usp=sharing"
     },
     {
@@ -5252,7 +5309,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_yx5taxcb4",
       "chapter": "Percentage",
       "title": "Class - 5",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0fb6f97eff07809d90a9ca",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfDQVFV9BfFcLNhEATmENHnViFhpaGQ==",
       "notesUrl": ""
     },
     {
@@ -5260,455 +5317,455 @@ window.ROYAL_DATA = {
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 1",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0fef2178d0379115d493fb",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQSRQtJfAoJYBIAT2AFTyhmThBfGg==",
+      "notesUrl": "https://drive.google.com/file/d/1hWg88MGqtBW_c9zUwE_kPTtBB3gUyv5A/view?usp=sharing"
     },
     {
       "id": "cls_yzhz2v38p",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 2",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0fef2378d0379115d49403",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQSRQtLfAoJYBIAT2AFTyhmThcJSw==",
+      "notesUrl": "https://drive.google.com/file/d/1v3bKn3h2awuSMZPdWss-saJ9DQEj8qyl/view?usp=sharing"
     },
     {
       "id": "cls_7lqtktrm9",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 3",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0fef2278d0379115d493fd",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQSRQtKfAoJYBIAT2AFTyhmThBfHA==",
+      "notesUrl": "https://drive.google.com/file/d/1nEKljGZewzVdbHFRimJi-8Y0CfFLx9bz/view?usp=sharing"
     },
     {
       "id": "cls_px7v5cpvh",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 4",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0fef2278d0379115d49400",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQSRQtKfAoJYBIAT2AFTyhmThcJSA==",
+      "notesUrl": "https://drive.google.com/file/d/1x07tVkjtUUib8gXzuqgCyQVrDg4DZRUJ/view?usp=sharing"
     },
     {
       "id": "cls_wdxlox5p9",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 5",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0fef2278d0379115d493ff",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQSRQtKfAoJYBIAT2AFTyhmThBfHg==",
+      "notesUrl": "https://drive.google.com/file/d/1vHuUfiqa-D9nY6GHkI1qKPV7Wb0pzBxs/view?usp=sharing"
     },
     {
       "id": "cls_lxn36kfqc",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 6",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0fef2278d0379115d493fc",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQSRQtKfAoJYBIAT2AFTyhmThBfGw==",
+      "notesUrl": "https://drive.google.com/file/d/1srV1dxqUlSlpx4FPcVTEjr8hxuB6I0Xm/view?usp=sharing"
     },
     {
       "id": "cls_burnjwjxs",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 7",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0fef2778d0379115d49404",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQSRQtPfAoJYBIAT2AFTyhmThcJTA==",
+      "notesUrl": "https://drive.google.com/file/d/11nphZLFTKWsndFZKQw9DeyYpMRNTGBjf/view?usp=sharing"
     },
     {
       "id": "cls_r8zjqt9uj",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 8",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0fef2778d0379115d49405",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQSRQtPfAoJYBIAT2AFTyhmThcJTQ==",
+      "notesUrl": "https://drive.google.com/file/d/18yJuYzwRSQQYT3Sw68W1NKQslIBRT87c/view?usp=sharing"
     },
     {
       "id": "cls_1kbx1rleo",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 9",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff28678d0379115d4940c",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREQFOfAoJYBIAT2AFTyhmThcJGw==",
+      "notesUrl": "https://drive.google.com/file/d/1eVJQe_1WVFuLD61_ldSLOyLoe08Zs61F/view?usp=sharing"
     },
     {
       "id": "cls_0n4aapz4q",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 10",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff28778d0379115d49410",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREQFPfAoJYBIAT2AFTyhmThcISA==",
+      "notesUrl": "https://drive.google.com/file/d/16ZVDN3QWpLkK0RRykz56oRZmIEo9ZYnU/view?usp=sharing"
     },
     {
       "id": "cls_icq6rfdd9",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 11",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff28778d0379115d4940e",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREQFPfAoJYBIAT2AFTyhmThcJHQ==",
+      "notesUrl": "https://drive.google.com/file/d/19rbjooUaQ_bousJqDefI7Zh8zyPguE6u/view?usp=sharing"
     },
     {
       "id": "cls_x456xpap2",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 12",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff28678d0379115d4940b",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREQFOfAoJYBIAT2AFTyhmThcJGg==",
+      "notesUrl": "https://drive.google.com/file/d/1GJj15Dqdnlg3zBCtfXl2eNlS2LXdmPIq/view?usp=sharing"
     },
     {
       "id": "cls_dykvka5w2",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 13",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff28778d0379115d4940f",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREQFPfAoJYBIAT2AFTyhmThcJHg==",
+      "notesUrl": "https://drive.google.com/file/d/1QP0_Nrq6hx9XNQUO1fYkztS-k2r8nsJV/view?usp=sharing"
     },
     {
       "id": "cls_6bcyevr0f",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 14",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff28678d0379115d4940d",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREQFOfAoJYBIAT2AFTyhmThcJHA==",
+      "notesUrl": "https://drive.google.com/file/d/1rxX_WaDn3CVIYIY0pFc8p-CaXgVZE3xT/view?usp=sharing"
     },
     {
       "id": "cls_2ltey1vjm",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 15",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff29178d0379115d49417",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREQBJfAoJYBIAT2AFTyhmThcITw==",
+      "notesUrl": "https://drive.google.com/file/d/1-u7U6Y7eOWoeqP9XoP9i-c6fER-i7YMm/view?usp=sharing"
     },
     {
       "id": "cls_6y2wft3ao",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 16",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff29178d0379115d49418",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREQBJfAoJYBIAT2AFTyhmThcIQA==",
+      "notesUrl": "https://drive.google.com/file/d/1Ol6NKCKEhi4QxWwVEvr7mAPP3k84Yxoa/view?usp=sharing"
     },
     {
       "id": "cls_lhy0u9wbi",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 17",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b1250bd9728086c700441db",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWBCE1sccgVfaBEPQDIDSnxmQxJdGg==",
+      "notesUrl": "https://drive.google.com/file/d/14EraEF82vb60o58IEvwDkXcsMUpem0Jo/view?usp=sharing"
     },
     {
       "id": "cls_8hxdhk64y",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 18",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff29178d0379115d49419",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREQBJfAoJYBIAT2AFTyhmThcIQQ==",
+      "notesUrl": "https://drive.google.com/file/d/16PJFk_zEWpBsHd-hiMenlVN26dWiEMLK/view?usp=sharing"
     },
     {
       "id": "cls_nztn0jieb",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class -19",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff2a578d0379115d4941f",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREVhNfAoJYBIAT2AFTyhmThcIHg==",
+      "notesUrl": "https://drive.google.com/file/d/1Ad6i6Bfs7F5R04i0OKs_oJOTGzc1fjI3/view?usp=sharing"
     },
     {
       "id": "cls_7m2sd32ed",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 20",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff2a578d0379115d49420",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREVhNfAoJYBIAT2AFTyhmThcLSA==",
+      "notesUrl": "https://drive.google.com/file/d/1j6m5-G5iqzZB9kgoq53wos1_Gg17mxk1/view?usp=sharing"
     },
     {
       "id": "cls_ghw3x2dsv",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 21",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff2a678d0379115d49424",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREVhOfAoJYBIAT2AFTyhmThcLTA==",
+      "notesUrl": "https://drive.google.com/file/d/1vN0GzLVOgJi0iP3HrsWWrTuIH6Aq7ech/view?usp=sharing"
     },
     {
       "id": "cls_a72mbej7w",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 22",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff2a578d0379115d49421",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREVhNfAoJYBIAT2AFTyhmThcLSQ==",
+      "notesUrl": "https://drive.google.com/file/d/15TPVqhKfgjImC0PxhCL80IG9lN48lS6w/view?usp=sharing"
     },
     {
       "id": "cls_hgmxcamnx",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 23",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff2a678d0379115d49422",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREVhOfAoJYBIAT2AFTyhmThcLSg==",
+      "notesUrl": "https://drive.google.com/file/d/1Qp7XYN1rOHjqGEaxaCwcwXuHeA9J4mXi/view?usp=sharing"
     },
     {
       "id": "cls_z7n93krad",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 24",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff2a678d0379115d49423",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREVhOfAoJYBIAT2AFTyhmThcLSw==",
+      "notesUrl": "https://drive.google.com/file/d/1raHNVtkVAS4V-WV-6cFuBXMFubX1ANID/view?usp=sharing"
     },
     {
       "id": "cls_muubw9ldb",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 25",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff2cd78d0379115d4942c",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREVocfAoJYBIAT2AFTyhmThcLGw==",
+      "notesUrl": "https://drive.google.com/file/d/1j71M27g5iOTinbJuj_nx8fDZ60HvPRT3/view?usp=sharing"
     },
     {
       "id": "cls_wcdjwwk0w",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 26",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff2cd78d0379115d4942a",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREVocfAoJYBIAT2AFTyhmThcLGQ==",
+      "notesUrl": "https://drive.google.com/file/d/1Ys3gF9WuHjXoB5pZxWp-nPQVsKEv113X/view?usp=sharing"
     },
     {
       "id": "cls_6tedc6ax1",
       "subjectId": "sub_g1hw2ngmh",
       "chapter": "Geography",
       "title": "Class - 27",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff2cd78d0379115d4942b",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQREVocfAoJYBIAT2AFTyhmThcLGg==",
+      "notesUrl": "https://drive.google.com/file/d/1c7c7GpBUnM1Qo2DYfF_ZYiv8vnTo5lk7/view?usp=sharing"
     },
     {
       "id": "cls_8je3exnwu",
       "subjectId": "sub_titp9j0li",
       "chapter": "Biology",
       "title": "Class - 1",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff98c78d0379115d49434",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRGgEbfAoJYBIAT2AFTyhmThcKTA==",
+      "notesUrl": "https://drive.google.com/file/d/1n3dWsX65SwfncKwY4k771jXC_bM4L-oL/view?usp=sharing"
     },
     {
       "id": "cls_x7s5v6ciu",
       "subjectId": "sub_titp9j0li",
       "chapter": "Biology",
       "title": "Class - 2",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff98d78d0379115d49436",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYEMFATLTwDDlERJ15AZxQDRWIAS3x/RUcBG38HW2FFVBIzGhIpIBhITBk7QkMzTlpZNVhVejBHRV9Bc1ZaaEUHRWYNS31nExcATHgE",
+      "notesUrl": "https://drive.google.com/file/d/1Q4ByQLKX0hcMoYP7pKefflobuTI1o3-o/view?usp=sharing"
     },
     {
       "id": "cls_2qv8fa9hj",
       "subjectId": "sub_titp9j0li",
       "chapter": "Biology",
       "title": "Class - 3",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff98c78d0379115d49431",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRGgEbfAoJYBIAT2AFTyhmThcKSQ==",
+      "notesUrl": "https://drive.google.com/file/d/1LIe92tjh_WVolRTrsHcguaKb6cmIh0OZ/view?usp=sharing"
     },
     {
       "id": "cls_09clz6dte",
       "subjectId": "sub_titp9j0li",
       "chapter": "Biology",
       "title": "Class - 4",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff98c78d0379115d49433",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRGgEbfAoJYBIAT2AFTyhmThcKSw==",
+      "notesUrl": "https://drive.google.com/file/d/1e0AGKV5whQu_8OCgGESbqIGS5zRlJXQN/view?usp=sharing"
     },
     {
       "id": "cls_18k1yknit",
       "subjectId": "sub_titp9j0li",
       "chapter": "Biology",
       "title": "Class - 5",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff98c78d0379115d49432",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRGgEbfAoJYBIAT2AFTyhmThcKSg==",
+      "notesUrl": "https://drive.google.com/file/d/1J1BqkHVZI4E7uB-NmKTyop-ZBQLvwnUS/view?usp=sharing"
     },
     {
       "id": "cls_howc1ufil",
       "subjectId": "sub_titp9j0li",
       "chapter": "Biology",
       "title": "Class - 6",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff98d78d0379115d49435",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRGgEcfAoJYBIAT2AFTyhmThcKTQ==",
+      "notesUrl": "https://drive.google.com/file/d/1nBz8BaNDFnZOG3k4n97LVlFNLc11MFLY/view?usp=sharing"
     },
     {
       "id": "cls_dvf0l5wiy",
       "subjectId": "sub_titp9j0li",
       "chapter": "Biology",
       "title": "Class - 7",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff99578d0379115d4943d",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRGgBNfAoJYBIAT2AFTyhmThcKHA==",
+      "notesUrl": "https://drive.google.com/file/d/1B_Tq296M3xCPSGX1jOT5rZfKB1cRdtqq/view?usp=sharing"
     },
     {
       "id": "cls_detigdn5f",
       "subjectId": "sub_titp9j0li",
       "chapter": "Biology",
       "title": "Class - 8",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff99878d0379115d4943e",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRGgBAfAoJYBIAT2AFTyhmThcKHQ==",
+      "notesUrl": "https://drive.google.com/file/d/1lXCrsTtYZKaF3r8fyFkPK1CwkUfLeSaK/view?usp=sharing"
     },
     {
       "id": "cls_d48638e14",
       "subjectId": "sub_titp9j0li",
       "chapter": "Biology",
       "title": "Class - 9",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff99878d0379115d4943f",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRGgBAfAoJYBIAT2AFTyhmThcKHg==",
+      "notesUrl": "https://drive.google.com/file/d/1_bW5AWyfCm7drEb0D3Rcyiy3BnP82Rhz/view?usp=sharing"
     },
     {
       "id": "cls_5o31vhgyl",
       "subjectId": "sub_titp9j0li",
       "chapter": "Biology",
       "title": "Class - 10",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff99878d0379115d49440",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRGgBAfAoJYBIAT2AFTyhmThcNSA==",
+      "notesUrl": "https://drive.google.com/file/d/1yKs7u1DFgQ2FUzXwwrIGuDnPNKNWnFnE/view?usp=sharing"
     },
     {
       "id": "cls_n034y55xr",
       "subjectId": "sub_titp9j0li",
       "chapter": "Biology",
       "title": "Class - 11",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff9ab78d0379115d49445",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRGlgafAoJYBIAT2AFTyhmThcNTQ==",
+      "notesUrl": "https://drive.google.com/file/d/1JLI2dSS-ytP3jz16IVD7tNHM7WhHikh6/view?usp=sharing"
     },
     {
       "id": "cls_c49sw1m0q",
       "subjectId": "sub_titp9j0li",
       "chapter": "Biology",
       "title": "Class - 12",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ff9ac78d0379115d49446",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRGlgbfAoJYBIAT2AFTyhmThcNTg==",
+      "notesUrl": "https://drive.google.com/file/d/1v4DT3X5tCwPkfYZuaB_XlZKrPLS6-cT5/view?usp=sharing"
     },
     {
       "id": "cls_kqeap9tqf",
       "subjectId": "sub_a6ep6c56b",
       "chapter": "Chemistry",
       "title": "Class - 1",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ffbfb78d0379115d49458",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRQV8afAoJYBIAT2AFTyhmThcMQA==",
+      "notesUrl": "https://drive.google.com/file/d/1Qmht7uMpxnapFUuDQOjD_Tm6SBbzQD7Z/view?usp=sharing"
     },
     {
       "id": "cls_br2i9q9yx",
       "subjectId": "sub_a6ep6c56b",
       "chapter": "Chemistry",
       "title": "Class - 2",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ffbfb78d0379115d49457",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRQV8afAoJYBIAT2AFTyhmThcMTw==",
+      "notesUrl": "https://drive.google.com/file/d/11pbsW10JbwTFRxKs9pgpJKNG1WsOzf1L/view?usp=sharing"
     },
     {
       "id": "cls_zku9u29mo",
       "subjectId": "sub_a6ep6c56b",
       "chapter": "Chemistry",
       "title": "Class - 3",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ffbfc78d0379115d49459",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRQV8bfAoJYBIAT2AFTyhmThcMQQ==",
+      "notesUrl": "https://drive.google.com/file/d/1j63uklC3Mr9FsdHO2udqYeX0qPJZroEt/view?usp=sharing"
     },
     {
       "id": "cls_gwlu0l12e",
       "subjectId": "sub_a6ep6c56b",
       "chapter": "Chemistry",
       "title": "Class - 4",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ffbfc78d0379115d4945a",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRQV8bfAoJYBIAT2AFTyhmThcMGQ==",
+      "notesUrl": "https://drive.google.com/file/d/1KU2AVlIsIbJjvrkrzz2jsiiPhYcScj5P/view?usp=sharing"
     },
     {
       "id": "cls_92jq1lu93",
       "subjectId": "sub_a6ep6c56b",
       "chapter": "Chemistry",
       "title": "Class - 5",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ffbfd78d0379115d4945e",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRQV8cfAoJYBIAT2AFTyhmThcMHQ==",
+      "notesUrl": "https://drive.google.com/file/d/1EXuKY7B6M_fMmpmb-SpKYlKlF0qUezYf/view?usp=sharing"
     },
     {
       "id": "cls_uds21dsx4",
       "subjectId": "sub_a6ep6c56b",
       "chapter": "Chemistry",
       "title": "Class - 6",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ffc0078d0379115d4945f",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRQAlIfAoJYBIAT2AFTyhmThcMHg==",
+      "notesUrl": "https://drive.google.com/file/d/1fLJ34EUHD53uwXT_I4AjdmdIlPYJLd7P/view?usp=sharing"
     },
     {
       "id": "cls_dyb4bv828",
       "subjectId": "sub_a6ep6c56b",
       "chapter": "Chemistry",
       "title": "Class - 7",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ffc0a78d0379115d49463",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRQAkZfAoJYBIAT2AFTyhmThcPSw==",
+      "notesUrl": "https://drive.google.com/file/d/10f4b67hk4MXMlhh3QimmAOSOp2h4R_5m/view?usp=sharing"
     },
     {
       "id": "cls_ryx8xc331",
       "subjectId": "sub_a6ep6c56b",
       "chapter": "Chemistry",
       "title": "Class - 8",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ffc0e78d0379115d49465",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRQAkdfAoJYBIAT2AFTyhmThcPTQ==",
+      "notesUrl": "https://drive.google.com/file/d/14WmfAVQo8SxOH29tHEvh8i4IEenZ9yos/view?usp=sharing"
     },
     {
       "id": "cls_lzviiq2th",
       "subjectId": "sub_a6ep6c56b",
       "chapter": "Chemistry",
       "title": "Class - 9",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b0ffc1178d0379115d49466",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRQAhJfAoJYBIAT2AFTyhmThcPTg==",
+      "notesUrl": "https://drive.google.com/file/d/14s6bGc7AyW8HIENahVafflyT_uJQfjSI/view?usp=sharing"
     },
     {
       "id": "cls_uoeydxm4s",
       "subjectId": "sub_uxmvkv91v",
       "chapter": "Physics",
       "title": "Class - 1",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10004a78d0379115d49490",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJHEw0ZfAoJYBIAT2AFTyhmThcASA==",
+      "notesUrl": "https://drive.google.com/file/d/168ppaXX12yKlZHT1SUe1co-MfgPHOy7a/view?usp=sharing"
     },
     {
       "id": "cls_lftm8lr7e",
       "subjectId": "sub_uxmvkv91v",
       "chapter": "Physics",
       "title": "Class - 2",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10004a78d0379115d49493",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJHEw0ZfAoJYBIAT2AFTyhmThcASw==",
+      "notesUrl": "https://drive.google.com/file/d/1HDtCqLiIJadyiUnol4y14FoHcz3TiGgZ/view?usp=sharing"
     },
     {
       "id": "cls_r6qta5p2x",
       "subjectId": "sub_uxmvkv91v",
       "chapter": "Physics",
       "title": "Class - 3",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10004a78d0379115d49491",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJHEw0ZfAoJYBIAT2AFTyhmThcASQ==",
+      "notesUrl": "https://drive.google.com/file/d/1iFC7HWc9mLSUfexIWbdjkDTRqX7St_LS/view?usp=sharing"
     },
     {
       "id": "cls_vwod37vn5",
       "subjectId": "sub_uxmvkv91v",
       "chapter": "Physics",
       "title": "Class - 4",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10004a78d0379115d49492",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJHEw0ZfAoJYBIAT2AFTyhmThcASg==",
+      "notesUrl": "https://drive.google.com/file/d/1MPwLwp4tMD7ENuJt9PpaHLcDkTj9H-ys/view?usp=sharing"
     },
     {
       "id": "cls_exe9pwp8q",
       "subjectId": "sub_uxmvkv91v",
       "chapter": "Physics",
       "title": "Class - 5",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10004a78d0379115d49494",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJHEw0ZfAoJYBIAT2AFTyhmThcATA==",
+      "notesUrl": "https://drive.google.com/file/d/1mC5LCnWyw8gb7mdcJ9Xfy4dTk1acWsG8/view?usp=sharing"
     },
     {
       "id": "cls_rk0bgvlnm",
       "subjectId": "sub_uxmvkv91v",
       "chapter": "Physics",
       "title": "Class - 6",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10004d78d0379115d4949a",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJHEw0cfAoJYBIAT2AFTyhmThcAGQ==",
+      "notesUrl": "https://drive.google.com/file/d/1pazsMem9iJNm_XuKIQc09oKwPgRtiDRQ/view?usp=sharing"
     },
     {
       "id": "cls_c9bedkmsx",
       "subjectId": "sub_uxmvkv91v",
       "chapter": "Physics",
       "title": "Class - 7",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10005678d0379115d4949d",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJHEwxOfAoJYBIAT2AFTyhmThcAHA==",
+      "notesUrl": "https://drive.google.com/file/d/1NxcsnNgQKJkCWPkQk08EEasAQRNmumpx/view?usp=sharing"
     },
     {
       "id": "cls_tw0rojy0w",
       "subjectId": "sub_uxmvkv91v",
       "chapter": "Physics",
       "title": "Class - 8",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10005678d0379115d4949c",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJHEwxOfAoJYBIAT2AFTyhmThcAGw==",
+      "notesUrl": "https://drive.google.com/file/d/1o89pZwv22A-ZYSBVcxk5-cMSD4kYSEPw/view?usp=sharing"
     },
     {
       "id": "cls_gktd5q3xd",
       "subjectId": "sub_ka1lxxiya",
       "chapter": "Verb",
       "title": "Class - 16",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b1040a7dd7fa855d32556c3",
+      "url": "rwv://OgNXSQtxHUI2UgYEMFATLTwDDlERJ15AZxQDRWIAS3x/RUcBG38HW2FFVBIzGhIpIBhITBk7QkMzTlpZNVhVejBGEw1IKgUJNBZRF2kBTyhhRRYMTigB",
       "notesUrl": ""
     },
     {
@@ -5716,7 +5773,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_ka1lxxiya",
       "chapter": "Verb",
       "title": "Class - 17",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b1040e8dd7fa855d32556c5",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJDE1xAL1ZaNkAPQ2RQSX5nQhVaTQ==",
       "notesUrl": ""
     },
     {
@@ -5724,7 +5781,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_ka1lxxiya",
       "chapter": "Verb",
       "title": "Class - 18",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b104123dd7fa855d32556c7",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJDEgtLL1ZaNkAPQ2RQSX5nQhVaTw==",
       "notesUrl": ""
     },
     {
@@ -5732,7 +5789,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_ka1lxxiya",
       "chapter": "Verb",
       "title": "Class - 19",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b104151dd7fa855d32556c9",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJDEgxJL1ZaNkAPQ2RQSX5nQhVaQQ==",
       "notesUrl": ""
     },
     {
@@ -5740,7 +5797,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_ka1lxxiya",
       "chapter": "Verb",
       "title": "Class - 20",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10418ddd7fa855d32556cb",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJDEgEcL1ZaNkAPQ2RQSX5nQhVaGg==",
       "notesUrl": ""
     },
     {
@@ -5748,7 +5805,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 1",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10541f7c65cc9d19ae263b",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwgefFFbZUJUTzUFQy03RRUKGg==",
       "notesUrl": ""
     },
     {
@@ -5756,7 +5813,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 2",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10541f7c65cc9d19ae263c",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwgefFFbZUJUTzUFQy03RRUKGw==",
       "notesUrl": ""
     },
     {
@@ -5764,7 +5821,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 3",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10541f7c65cc9d19ae2638",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwgefFFbZUJUTzUFQy03RRUKQA==",
       "notesUrl": ""
     },
     {
@@ -5772,7 +5829,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 4",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10541f7c65cc9d19ae263a",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwgefFFbZUJUTzUFQy03RRUKGQ==",
       "notesUrl": ""
     },
     {
@@ -5780,7 +5837,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 5",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10541f7c65cc9d19ae2639",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwgefFFbZUJUTzUFQy03RRUKQQ==",
       "notesUrl": ""
     },
     {
@@ -5788,7 +5845,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 6",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10541f7c65cc9d19ae2637",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwgefFFbZUJUTzUFQy03RRUKTw==",
       "notesUrl": ""
     },
     {
@@ -5796,7 +5853,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 7",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b1054297c65cc9d19ae2643",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwtBfFFbZUJUTzUFQy03RRUNSw==",
       "notesUrl": ""
     },
     {
@@ -5804,7 +5861,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 8",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b1054297c65cc9d19ae2644",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwtBfFFbZUJUTzUFQy03RRUNTA==",
       "notesUrl": ""
     },
     {
@@ -5812,7 +5869,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 9",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10542c7c65cc9d19ae2646",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwsbfFFbZUJUTzUFQy03RRUNTg==",
       "notesUrl": ""
     },
     {
@@ -5820,7 +5877,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 10",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10542c7c65cc9d19ae2645",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwsbfFFbZUJUTzUFQy03RRUNTQ==",
       "notesUrl": ""
     },
     {
@@ -5828,7 +5885,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 11",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10543c7c65cc9d19ae264b",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwobfFFbZUJUTzUFQy03RRUNGg==",
       "notesUrl": ""
     },
     {
@@ -5836,7 +5893,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 12",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10543c7c65cc9d19ae264c",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwobfFFbZUJUTzUFQy03RRUNGw==",
       "notesUrl": ""
     },
     {
@@ -5844,7 +5901,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 13",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10543d7c65cc9d19ae264f",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwocfFFbZUJUTzUFQy03RRUNHg==",
       "notesUrl": ""
     },
     {
@@ -5852,7 +5909,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 14",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10543d7c65cc9d19ae264d",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwocfFFbZUJUTzUFQy03RRUNHA==",
       "notesUrl": ""
     },
     {
@@ -5860,7 +5917,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_58dw899uu",
       "chapter": "Static GK",
       "title": "Class - 15",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b10543d7c65cc9d19ae264e",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWJCFwocfFFbZUJUTzUFQy03RRUNHQ==",
       "notesUrl": ""
     },
     {
@@ -5868,7 +5925,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_zxlgybl6y",
       "chapter": "History",
       "title": "Class - 3",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b110897593caba7ebf447f1",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfWNHGwBPfgteM0BVF2ZRGCpmQxRfSQ==",
       "notesUrl": "https://drive.google.com/file/d/1KGPlznm9PaTLIshnX0zx008hBDTLHkBW/view?usp=sharing"
     },
     {
@@ -5876,7 +5933,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_ka1lxxiya",
       "chapter": "Verb",
       "title": "Class - 21",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b11562e4ae69fc2764f6f38",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWNCFQsdf1MIZhhRFWMDTHg0QUUKQA==",
       "notesUrl": ""
     },
     {
@@ -5884,15 +5941,15 @@ window.ROYAL_DATA = {
       "subjectId": "sub_zxlgybl6y",
       "chapter": "History",
       "title": "Class - 4",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b124c179728086c700441d1",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfWBDQAhPcgVfaBEPQDIDSnxmQxJdSQ==",
+      "notesUrl": "https://drive.google.com/file/d/1tOJ3btbZU0tEieNmW1CIEDfMoboLMKg2/view?usp=sharing"
     },
     {
       "id": "cls_178ayud6b",
       "subjectId": "sub_zxlgybl6y",
       "chapter": "History",
       "title": "Class - 5",
-      "url": "https://temporarily-parked.classx.co.in/parmaracademy_db/paid_course3/videos/2026-12-04-0_9937929952309824.mp4",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfWcVFw5NcgtYNhYCEDACTSoxRhcNTA==",
       "notesUrl": "https://drive.google.com/file/d/1b6cclYa5cf38saFizyNZUInsKlQhIikX/view?usp=drive_link"
     },
     {
@@ -5900,7 +5957,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_x1p5m5iy7",
       "chapter": "Medieval History",
       "title": "Class - 1",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9046c13a84022525e5c5a",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFw8begEMaBUHRGMBSHk3QkAMGQ==",
       "notesUrl": ""
     },
     {
@@ -5908,7 +5965,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_x1p5m5iy7",
       "chapter": "Medieval History",
       "title": "Class - 2",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b904a013a84022525e5c64",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHF1hIegEMaBUHRGMBSHk3QkAPTA==",
       "notesUrl": ""
     },
     {
@@ -5916,7 +5973,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_x1p5m5iy7",
       "chapter": "Medieval History",
       "title": "Class - 3",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b904c913a84022525e5c6e",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHF1pBegEMaBUHRGMBSHk3QkAPHQ==",
       "notesUrl": ""
     },
     {
@@ -5924,7 +5981,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_x1p5m5iy7",
       "chapter": "Medieval History",
       "title": "Class - 4",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b904fb13a84022525e5c7a",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHF18aegEMaBUHRGMBSHk3QkAOGQ==",
       "notesUrl": ""
     },
     {
@@ -5932,7 +5989,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_x1p5m5iy7",
       "chapter": "Medieval History",
       "title": "Class - 5",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9052713a84022525e5c84",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFgtPegEMaBUHRGMBSHk3QkABTA==",
       "notesUrl": ""
     },
     {
@@ -5940,7 +5997,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_x1p5m5iy7",
       "chapter": "Medieval History",
       "title": "Class - 6",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9054e13a84022525e5c8e",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFg0degEMaBUHRGMBSHk3QkABHQ==",
       "notesUrl": ""
     },
     {
@@ -5948,7 +6005,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_x1p5m5iy7",
       "chapter": "Medieval History",
       "title": "Class - 7",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9057613a84022525e5c98",
+      "url": "rwv://OgNXSQtxHUI2UgYEMFATLTwDDlERJ15AZxQDRWIAS3x/RUcBG38HW2FFVBIzGhIpIBhITBk7QkMzTlpZNVhVemsVGglNfARcY0APQmEGSHlgQkYMG3IK",
       "notesUrl": ""
     },
     {
@@ -5956,7 +6013,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_x1p5m5iy7",
       "chapter": "Medieval History",
       "title": "Class - 8",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9059f13a84022525e5ca2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFg5OegEMaBUHRGMBSHk3QkAAQA==",
       "notesUrl": ""
     },
     {
@@ -5964,7 +6021,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_x1p5m5iy7",
       "chapter": "Medieval History",
       "title": "Class - 9",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9060813a84022525e5cac",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFgAeegEMaBUHRGMBSHk3QkBYSg==",
       "notesUrl": ""
     },
     {
@@ -5972,7 +6029,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_8pubmrfsz",
       "chapter": "Modern History",
       "title": "Class - 1",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9063a13a84022525e5cb9",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFgAeegEMaBUHRGMBSHk3QkBYSg==",
       "notesUrl": ""
     },
     {
@@ -5980,7 +6037,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_8pubmrfsz",
       "chapter": "Modern History",
       "title": "Class - 2",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9066f13a84022525e5cc6",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFQ8eegEMaBUHRGMBSHk3QkBaTg==",
       "notesUrl": ""
     },
     {
@@ -5988,7 +6045,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_8pubmrfsz",
       "chapter": "Modern History",
       "title": "Class - 3",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b906a313a84022525e5cd0",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFVhLegEMaBUHRGMBSHk3QkBdSA==",
       "notesUrl": ""
     },
     {
@@ -5996,7 +6053,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_8pubmrfsz",
       "chapter": "Modern History",
       "title": "Class - 4",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b906dc13a84022525e5ce0",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFV0begEMaBUHRGMBSHk3QkBcSA==",
       "notesUrl": ""
     },
     {
@@ -6004,7 +6061,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_8pubmrfsz",
       "chapter": "Modern History",
       "title": "Class - 5",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9070913a84022525e5cec",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFAlBegEMaBUHRGMBSHk3QkBcGw==",
       "notesUrl": ""
     },
     {
@@ -6012,7 +6069,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_8pubmrfsz",
       "chapter": "Modern History",
       "title": "Class - 6",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9073613a84022525e5cf6",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFApOegEMaBUHRGMBSHk3QkBfTg==",
       "notesUrl": ""
     },
     {
@@ -6020,7 +6077,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_8pubmrfsz",
       "chapter": "Modern History",
       "title": "Class - 7",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b9077913a84022525e5d00",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFA5BegEMaBUHRGMBSHk3QkcJSA==",
       "notesUrl": ""
     },
     {
@@ -6028,7 +6085,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_8pubmrfsz",
       "chapter": "Modern History",
       "title": "Class - 8",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b907b713a84022525e5d0e",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFFtPegEMaBUHRGMBSHk3QkcJHQ==",
       "notesUrl": ""
     },
     {
@@ -6036,7 +6093,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_8pubmrfsz",
       "chapter": "Modern History",
       "title": "Class - 9",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/69b907eb13a84022525e5d1c",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgJDLmtHFFwaegEMaBUHRGMBSHk3QkcIGw==",
       "notesUrl": ""
     },
     {
@@ -6044,7 +6101,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_ka1lxxiya",
       "chapter": "Verb",
       "title": "Class - 22",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b144a6273062f417ad2b86c",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfWZDQg9KfAFdZhNRQmADGyhgFRsPGw==",
       "notesUrl": ""
     },
     {
@@ -6052,7 +6109,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_z65sqszu4",
       "chapter": "Ultra Calc",
       "title": "Class - 1",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a364f47f2b42c6621bc",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfWFHQgpOf1RZZ0cFFGUGGXpkRRJbGw==",
       "notesUrl": ""
     },
     {
@@ -6060,7 +6117,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_z65sqszu4",
       "chapter": "Ultra Calc",
       "title": "Class - 2",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a2d4f47f2b42c6621b5",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfWFHQgscf1RZZ0cFFGUGGXpkRRJbTQ==",
       "notesUrl": ""
     },
     {
@@ -6068,7 +6125,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_z65sqszu4",
       "chapter": "Ultra Calc",
       "title": "Class - 3",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a2d4f47f2b42c6621b3",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfWFHQgscf1RZZ0cFFGUGGXpkRRJbSw==",
       "notesUrl": ""
     },
     {
@@ -6076,7 +6133,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_z65sqszu4",
       "chapter": "Ultra Calc",
       "title": "Class - 4",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a2e4f47f2b42c6621b6",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfWFHQgsdf1RZZ0cFFGUGGXpkRRJbTg==",
       "notesUrl": ""
     },
     {
@@ -6092,7 +6149,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_z65sqszu4",
       "chapter": "Ultra Calc",
       "title": "Class - 6",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a2d4f47f2b42c6621b4",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfWFHQgscf1RZZ0cFFGUGGXpkRRJbTA==",
       "notesUrl": ""
     },
     {
@@ -6100,7 +6157,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_z65sqszu4",
       "chapter": "Ultra Calc",
       "title": "Class - 7",
-      "url": "",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfWFHQgscf1RZZ0cFFGUGGXpkRRJbSQ==",
       "notesUrl": ""
     },
     {
@@ -6108,7 +6165,7 @@ window.ROYAL_DATA = {
       "subjectId": "sub_z65sqszu4",
       "chapter": "Ultra Calc",
       "title": "Class - 8",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a2d4f47f2b42c6621b1",
+      "url": "rwv://OgNXSQtxHUIgVFUaOFcYIyYES0waZVABP0ZEBj5AVC89GgxJVy1bATUMRAIjURshfxVMTVYjRgA8HlMabAIYfWFHQgscf1RZZ0cFFGUGGXpkRRJbSg==",
       "notesUrl": ""
     },
     {
@@ -6116,7 +6173,1279 @@ window.ROYAL_DATA = {
       "subjectId": "sub_z65sqszu4",
       "chapter": "Ultra Calc",
       "title": "Class - 9",
-      "url": "https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/dl/6b130a2d4f47f2b42c6621b2",
+      "url": "rwv://OgNXSQtxHUI2UgYEMFATLTwDDlERJ15AZxQDRWIAS3x/RUcBG38HW2FFVBIzGhIpIBhITBk7QkMzTlpZNVhVejBGEAkZeVZZNhUAEGNWTn4xQRULSSkA",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_q4yoxt5gt",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369874162112/6369874162112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_9uru9kd4b",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369915489112/6369915489112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_r7ob2lssu",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370178707112/6370178707112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_mu76f6lf1",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370178707112/6370178707112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_7vplm6flw",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 5",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370185479112/6370185479112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_wcp1pkpp3",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 6",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370220760112/6370220760112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_awrb8yc8s",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 7",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370261856112/6370261856112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_fhjc0m0iv",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 8",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370314563112/6370314563112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_hscf0pllx",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 9",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370373022112/6370373022112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_r0hiuqyqj",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 10",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370454288112/6370454288112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_69hbpoiw6",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 11",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370454288112/6370454288112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_mg3yo4ihm",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 12",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370571766112/6370571766112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_n7m6gdru0",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 13",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370622413112/6370622413112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_njtv8xruv",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 14",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370627738112/6370627738112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_qfwgk23hf",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Percentage",
+      "title": "Class - 15",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370671612112/6370671612112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_9v6klmoc6",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Compound Interest",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370733727112/6370733727112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_9gh62r3zd",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Compound Interest",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370819870112/6370819870112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_pfgt3p5a7",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Compound Interest",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370865234112/6370865234112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_xbo5qnwm6",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Compound Interest",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370913989112/6370913989112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_qqv6m2b2m",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Compound Interest",
+      "title": "Class - 5",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6370964903112/6370964903112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_ig61m4gi7",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Compound Interest",
+      "title": "Class - 6",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371022460112/6371022460112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_kbv4mi0hb",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Simple Interest",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371081837112/6371081837112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_icnrqzeaa",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Simple Interest",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371172016112/6371172016112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_zlw20z0dh",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Simple Interest",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371210513112/6371210513112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_de11lb3sg",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Simple Interest",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371257360112/6371257360112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_6az5806vz",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Simple Interest",
+      "title": "Class - 5",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/vod_non_drm_hls/migration/2hS50j_2n_k/2hS50j_2n_k.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_m9htficu8",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Simple Interest",
+      "title": "Class - 6",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371345566112/6371345566112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_he8afafwn",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Profit and Loss",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371393776112/6371393776112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_r7zx9i5og",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Profit and Loss",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371466207112/6371466207112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_qg4km0uth",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Profit and Loss",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371505471112/6371505471112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_rzvhhrmq4",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Profit and Loss",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371549494112/6371549494112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_1n49punj5",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Profit and Loss",
+      "title": "Class - 5",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371549494112/6371549494112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_ig4cqoswz",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Profit and Loss",
+      "title": "Class - 6",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371592602112/6371592602112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_kyrwi2ush",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Profit and Loss",
+      "title": "Class - 7",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371635865112/6371635865112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_ayjubi17s",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Profit and Loss",
+      "title": "Class - 8",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371679899112/6371679899112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_n8lr7ac0j",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Ratio and Proportion",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371746270112/6371746270112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_x9uvt1u8t",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Ratio and Proportion",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371786200112/6371786200112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_i40gqi7on",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Ratio and Proportion",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371821555112/6371821555112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_g4amumysp",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Ratio and Proportion",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371864053112/6371864053112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_qd5tqlnvy",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Ratio and Proportion",
+      "title": "Class - 5",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371918799112/6371918799112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_qstmjsxun",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Ratio and Proportion",
+      "title": "Class - 6",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6371960372112/6371960372112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_oo9m5grvx",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Ratio and Proportion",
+      "title": "Class - 7",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372016828112/6372016828112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_1j73f9998",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Ratio and Proportion",
+      "title": "Class - 8",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372051008112/6372051008112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_bp7mieurj",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Mixture and Allegation",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372100827112/6372100827112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_5jv32vew6",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Mixture and Allegation",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/vod_non_drm_hls/migration/7pUzJy0voyU/7pUzJy0voyU.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_m2lw0m1d1",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Mixture and Allegation",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372207276112/6372207276112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_htoo0kwt3",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Mixture and Allegation",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372265600112/6372265600112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_it75fi2su",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Mixture and Allegation",
+      "title": "Class - 5",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372401642112/6372401642112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_q42181mwm",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Average",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372455255112/6372455255112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_eslljmkvn",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Average",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372512041112/6372512041112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_tpufqvxir",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Average",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372561686112/6372561686112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_4tvou7qvf",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Average",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372616516112/6372616516112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_ccpwzboij",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Average",
+      "title": "Class - 5",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372693473112/6372693473112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_66id9fkxy",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Average",
+      "title": "Class - 6",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372735046112/6372735046112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_5qumf88et",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Statistics",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372782338112/6372782338112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_qq18qgie3",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Statistics",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372962299112/6372962299112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_17g46jpjy",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Statistics",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372889901112/6372889901112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_bigofg068",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time and Work",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6372963872112/6372963872112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_itydio6br",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time and Work",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/vod_non_drm_hls/migration/RR_WA01kqTo/RR_WA01kqTo.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_w3qm6gzit",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time and Work",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373099625112/6373099625112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_7yodmz43p",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time and Work",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373163768112/6373163768112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_xhxb5yyy8",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time and Work",
+      "title": "Class - 5",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373214106112/6373214106112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_iee4sepe9",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time and Work",
+      "title": "Class - 6",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373377428112/6373377428112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_0gearj1bn",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time and Work",
+      "title": "Class - 7",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373423340112/6373423340112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_3i5d5huzi",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time and Work",
+      "title": "Class - 8",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373516397112/6373516397112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_c5pf7md6f",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time and Work",
+      "title": "Class - 9",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373517209112/6373517209112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_f7jzpn7ms",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time Speed & Distance",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373564428112/6373564428112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_v4qf6lsul",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time Speed & Distance",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373598637112/6373598637112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_3bs039moa",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time Speed & Distance",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373641120112/6373641120112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_136gxu4ig",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time Speed & Distance",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373691857112/6373691857112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_1olz5hmf4",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time Speed & Distance",
+      "title": "Class - 5",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373772526112/6373772526112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_dl5ocn9h9",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time Speed & Distance",
+      "title": "Class - 6",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373855076112/6373855076112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_flbcrtzfq",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time Speed & Distance",
+      "title": "Class - 7",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373855076112/6373855076112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_ka1u0exoa",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time Speed & Distance",
+      "title": "Class - 8",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373939215112/6373939215112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_f7rb8o905",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Time Speed & Distance",
+      "title": "Class - 9",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373936111112/6373936111112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_gq2uxrccx",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Boat & Steam",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6373983292112/6373983292112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_m6pb0b2qo",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Boat & Steam",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6374043748112/6374043748112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_scc2bcvz9",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Boat & Steam",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6374078024112/6374078024112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_cb37oi1f9",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "LCM and HCF",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6374120620112/6374120620112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_lcj4f2ilq",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "LCM and HCF",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6374171887112/6374171887112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_3ng78s3rn",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "LCM and HCF",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6374224348112/6374224348112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_33nxu1ic4",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "LCM and HCF",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6374273880112/6374273880112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_abtpp2vyb",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "LCM and HCF",
+      "title": "Class - 5",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6374343450112/6374343450112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_t22ystjzk",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Data Interpretation",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6374413751112/6374413751112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_14u85yoy9",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Data Interpretation",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6374508352112/6374508352112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_l8e34esye",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Data Interpretation",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6374564718112/6374564718112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_xr15wantn",
+      "subjectId": "sub_mbq3gv48v",
+      "chapter": "Data Interpretation",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/vod_non_drm_ios/4547823/1757673950_8553981195475981/1757673676222_761178489810030300_video_VOD.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_dxtrxtwkp",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Decimal",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369429041112/6369429041112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_s8mybequt",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Digital Sum",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6350762837112/6350762837112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_s5bdfhfvz",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Arithmetic Progression",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6368635585112/6368635585112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_zaw5cv7xb",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Arithmetic Progression",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6368692563112/6368692563112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_ij2rjgl3z",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Arithmetic Progression",
+      "title": "Classs - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6368744575112/6368744575112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_9buo85e8g",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Arithmetic Progression",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6368808763112/6368808763112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_onftri8q3",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Geometric Progression (GP)",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6368946256112/6368946256112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_7dcoe3m5a",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Unit Digit",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6368987326112/6368987326112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_htk7e4dqd",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Trailing Zeros",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369037583112/6369037583112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_d6uu9qt9m",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Number Of Factor",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369081476112/6369081476112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_s3uhsn0ol",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Fraction",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369136886112/6369136886112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_bgbeeytot",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Fraction",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369250298112/6369250298112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_ycr5ec4hd",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "BODMAS",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369290196112/6369290196112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_p793wn0b3",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Series",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369334859112/6369334859112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_p19xqpvhu",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Series",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369384017112/6369384017112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_cbknlrq15",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Number Of Digit",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369430322112/6369430322112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_5mq57kp42",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Power Surds Indices",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369431991112/6369431991112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_olr41hctz",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Number Of Digit",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/vod_non_drm_hls/migration/6iuyOXS9-Es/6iuyOXS9-Es.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_qq58n0z1y",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Power Surds Indices",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369542857112/6369542857112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_fu3rq7pok",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Power Surds Indices",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369580640112/6369580640112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_15q6mn3bu",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Power Surds Indices",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369623153112/6369623153112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_mfub3bnz0",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Power Surds Indices",
+      "title": "Class - 5",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369666578112/6369666578112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_cy6z4cxr3",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Power Surds Indices",
+      "title": "Class - 6",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369711437112/6369711437112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_aztqncprb",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Classification Of Number",
+      "title": "Class - 1",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369545359112/6369545359112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_vsg4rfc0p",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Classification Of Number",
+      "title": "Class - 2",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369583396112/6369583396112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_560m7l3sh",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Classification Of Number",
+      "title": "Class - 3",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369628128112/6369628128112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_hmk37fmgi",
+      "subjectId": "sub_knjx94lkm",
+      "chapter": "Classification Of Number",
+      "title": "Class - 4",
+      "url": "https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369667753112/6369667753112.m3u8",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_02yka8jmk",
+      "subjectId": "sub_yx5taxcb4",
+      "chapter": "Percentage",
+      "title": "Class - 6",
+      "url": "rwv://OgNXSQtxHUI2UgYEMFATLTwDDlERJ15AZxQDRWIAS3x/RUcBG38HW2FFVBIzGhIpIBhITBk7QkMzTlpZNVhVejBGFwlMfgVUZRkHQWEMSnwxQxoKSX5T",
+      "notesUrl": "https://drive.google.com/file/d/1uz3NeW7dwB9wa0F-O5PSJgEjSs--9SX3/view?usp=sharing"
+    },
+    {
+      "id": "cls_bs8chavii",
+      "subjectId": "sub_titp9j0li",
+      "chapter": "Biology",
+      "title": "Class - 13",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfDQRQVpKfAoJYBIAT2AFTyhmThcNHg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_2dfm28ogf",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Intro",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQUQVxMeQYIM0NWQzcGT31rQEYMTw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_3lfl8jo7o",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Nutrition",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQUQVxMeQYIM0NWQzcGT31rQEYMQQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_fzrt0ifwp",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Nutrition",
+      "title": "Class - 2",
+      "url": "",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_hb4oaecsi",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Nutrition",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQUQVxMeQYIM0NWQzcGT31rQEYMQA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_4wwpsp8s0",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Nutrition",
+      "title": "Class - 4",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQUQVxMeQYIM0NWQzcGT31rQEYMGg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_qoer97nwq",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Nutrition",
+      "title": "Class - 5",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw5LeQYIM0NWQzcGT31rQEYPHQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_xw7k54crz",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Nutrition",
+      "title": "Class - 6",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw5LeQYIM0NWQzcGT31rQEYPHA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_befxxvl9d",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Digestive System",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8eeQYIM0NWQzcGT31rQEYPGQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_zg81d2fl3",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Digestive System",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8aeQYIM0NWQzcGT31rQEYPTg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_xwnn50drl",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Digestive System",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8aeQYIM0NWQzcGT31rQEYPQQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_5pw477xli",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Blood",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8ZeQYIM0NWQzcGT31rQEYPSQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_qmvltxrvt",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Blood",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8ZeQYIM0NWQzcGT31rQEYPSg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_p6bbq1582",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Circulatory System",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8ZeQYIM0NWQzcGT31rQEYPSw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_r66oi1lwm",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Circulatory System",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8ZeQYIM0NWQzcGT31rQEYPSA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_foqmbn6c1",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Circulatory System",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEQhPeQYIM0NWQzcGT31rQEYBTg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_fmjq8hi4l",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Excretory System",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEQlNeQYIM0NWQzcGT31rQEYBSQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_i3ufoy0qh",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Excretory System",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEQlNeQYIM0NWQzcGT31rQEYBSg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_4lf4m9j9o",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Excretory System",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEQlNeQYIM0NWQzcGT31rQEYBSA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_1xl6apoff",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Nervous System",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEQlLeQYIM0NWQzcGT31rQEYOHQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_r6cr354hw",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Nervous System",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEl9AeQYIM0NWQzcGT31rQEYOTA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_qvjt1fm4e",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Nervous System",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEl9AeQYIM0NWQzcGT31rQEYOTQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_htgi05yoy",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Endocrine System",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEl9BeQYIM0NWQzcGT31rQEYOTg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_b07mepyke",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Endocrine System",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEl9AeQYIM0NWQzcGT31rQEYOSw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_v80lyafe2",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Endocrine System",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEl9AeQYIM0NWQzcGT31rQEYOSg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_7jnd9qfsy",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Endocrine System",
+      "title": "Class - 4",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEl9BeQYIM0NWQzcGT31rQEYOTw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_xqqbcdoy5",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Cell",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQgtKeQYIM0NWQzcGT31rQEZcSg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_l59vlfvn8",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Cell",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQghAeQYIM0NWQzcGT31rQEZdTA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_8zf9k5m3b",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Cell",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQghAeQYIM0NWQzcGT31rQEZdQQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_9e48tgv8w",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Cell",
+      "title": "Class - 4",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQghAeQYIM0NWQzcGT31rQEZdTg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_nxq4gah8q",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Cell",
+      "title": "Class - 5",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQghAeQYIM0NWQzcGT31rQEZdQA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_suegq1cjx",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Cell",
+      "title": "Class - 6",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQghAeQYIM0NWQzcGT31rQEZdTw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_x7s2cryfq",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Cell",
+      "title": "Class - 7",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQghAeQYIM0NWQzcGT31rQEZdTQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_e4p9rdsmq",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Respiratory System",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQgtKeQYIM0NWQzcGT31rQEZcSA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_i6321zr8k",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Respiratory System",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQgtKeQYIM0NWQzcGT31rQEZcSw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_w97xoqx2y",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Respiratory System",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQgtKeQYIM0NWQzcGT31rQEZcSQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_iq7ulwjd0",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Tissue",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1tJeQYIM0NWQzcGT31rQEUITQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_tiqkhfq7t",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Tissue",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1tJeQYIM0NWQzcGT31rQEUITg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_ewra4o693",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Tissue",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1tJeQYIM0NWQzcGT31rQEUISw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_tw7r6gvft",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Tissue",
+      "title": "Class - 4",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1tJeQYIM0NWQzcGT31rQEUITA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_gn07tihrt",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Tissue",
+      "title": "Class - 5",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1tJeQYIM0NWQzcGT31rQEUITw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_xaiclhi6o",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Cell",
+      "title": "Class - 8",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1tJeQYIM0NWQzcGT31rQEUIQA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_0w1u2fnni",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Cell",
+      "title": "Class - 9",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1pIeQYIM0NWQzcGT31rQEUIHg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_wxsbj7ir1",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Tissue",
+      "title": "Class - 6",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1pKeQYIM0NWQzcGT31rQEULSA==",
       "notesUrl": ""
     }
   ],
@@ -6294,7 +7623,7 @@ window.ROYAL_DATA = {
       "link2": "https://drive.google.com/file/d/12ExA7E9p2upec4yssUVuj-BnF5Gmp-li/view?usp=sharing"
     }
   ],
-  "lastUpdated": 1796493320762,
+  "lastUpdated": 1796661148669,
   "institutes": [
     {
       "id": "toppers",
@@ -6959,6 +8288,7 @@ function startOfflineVideoDownload(classId, title, url, chapterName, lecLabel, e
   if (!window.AndroidBridge) {
     return showToast('📱 Offline video download sirf RoyalWorld Android App mein available hai.');
   }
+  url = rwDecodeUrl(url);
   if (!url) return showToast('⚠️ Video link missing');
   const crs = db.courses.find(x => x.id === activeCourseId);
   const courseName = crs ? crs.title : 'RoyalWorld Batch';
@@ -7081,9 +8411,36 @@ async function signUnlockToken(courseId, expiry) {
   return await sha256Hex(`${salt}|${courseId}|${expiry}|${getDeviceFingerprint()}`);
 }
 
+const rwDecodeUrl = (() => {
+  const _k = 'Rw#9xK2mP!7vQ4zL';
+  return function(v) {
+    if (!v || typeof v !== 'string' || !v.startsWith('rwv://')) return v || '';
+    try {
+      const bin = atob(v.slice(6));
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i) ^ _k.charCodeAt(i % _k.length);
+      return new TextDecoder().decode(out);
+    } catch (e) { return ''; }
+  };
+})();
+const rwEncodeUrl = (() => {
+  const _k = 'Rw#9xK2mP!7vQ4zL';
+  return function(v) {
+    if (!v || typeof v !== 'string') return v || '';
+    const t = v.trim();
+    if (!t || t.startsWith('rwv://')) return t;
+    if (!/herokuapp\.com|publicbotshub\.blogspot\.com/i.test(t)) return t;
+    try {
+      const bytes = new TextEncoder().encode(t);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i] ^ _k.charCodeAt(i % _k.length));
+      return 'rwv://' + btoa(bin);
+    } catch (e) { return t; }
+  };
+})();
 function isSafeUrl(url, allowRelative = false) {
   if (!url || typeof url !== 'string') return false;
-  const trimmed = url.trim();
+  const trimmed = rwDecodeUrl(url.trim());
   if (allowRelative && trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
   try {
     const parsed = new URL(trimmed);
@@ -8066,9 +9423,16 @@ function showClasses(subId) {
   `;
   document.getElementById('classesGrid').innerHTML = viewHeader;
   renderClassCards(clsList, true);
-  if (!window.__rwHerokuWarmed && clsList.some(c => c.url && c.url.includes('herokuapp.com'))) {
-    window.__rwHerokuWarmed = true;
-    try { fetch('https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/', { mode: 'no-cors', cache: 'no-store' }).catch(() => {}); } catch (e) {}
+  {
+    const hs = new Set();
+    clsList.forEach(c => {
+      const du = rwDecodeUrl(c.url || '');
+      const m = du && du.match(/^https:\/\/[^\/]*herokuapp\.com/i);
+      if (m) hs.add(m[0]);
+      else if (du && /publicbotshub\.blogspot\.com/i.test(du)) RW_HEROKU_HOSTS.forEach(h => hs.add(h));
+    });
+    if (hs.size) rwWarmHeroku(Array.from(hs));
+    if (typeof rwPrewarmSubjectHeroku === 'function') rwPrewarmSubjectHeroku(clsList);
   }
   switchView('classes', sub ? sub.title : 'Classes', `${clsList.length} Lectures`);
 }
@@ -8124,7 +9488,7 @@ function renderClassCards(clsList, append = false) {
             <button class="btn-play" onclick="playVideo('${esc(c.id)}')">${SVG_ICO.play} ${offlineDownloads[c.id] ? 'Offline' : 'Play'}</button>
             ${window.AndroidBridge && (offlineDownloads[c.id] || isSafeUrl(c.url)) ? (offlineDownloads[c.id]
               ? `<button class="btn-dl done" onclick="openOfflineVaultModal()" title="Saved Offline"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>`
-              : `<button class="btn-dl" id="dlBtn_${esc(c.id)}" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', '${esc(chapter)}', 'Lec ${String(i + 1).padStart(2, '0')}', event)" title="Save Offline">${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'downloading' ? `<span style="font-size:10.5px;font-weight:900;">${downloadProgressMap[c.id].pct}%</span>` : '<svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'}</button>`) : ''}
+              : '') : ''}
             ${safeNotes ? `<a href="${esc(safeNotes)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(safeNotes)}', '${esc(c.title + '_Notes')}')" class="btn-notes" title="PDF">${SVG_ICO.pdfRed}</a>` : ''}
           </div>
           ${isAdmin ? `
@@ -8436,29 +9800,477 @@ function clearDirectVideoTimers() {
   if (window.__rwVidFallbackTimer2) { clearTimeout(window.__rwVidFallbackTimer2); window.__rwVidFallbackTimer2 = null; }
 }
 
-function startNoDownloadVideo(cls, url) {
+// --- HEROKU VIDEO: 6-second preload break (only for herokuapp.com links) ---
+function rwCancelHerokuBreak() {
+  window.__rwBreakActive = false;
+  if (window.__rwBreakTimer) { clearInterval(window.__rwBreakTimer); window.__rwBreakTimer = null; }
+  if (window.__rwBreakWaitT) { clearTimeout(window.__rwBreakWaitT); window.__rwBreakWaitT = null; }
+  if (window.__rwBreakCleanup) { try { window.__rwBreakCleanup(); } catch (e) {} window.__rwBreakCleanup = null; }
+  if (window.__rwBreakWaitFn) {
+    const wv = document.getElementById('nativeVideoPlayer');
+    if (wv) wv.removeEventListener('canplay', window.__rwBreakWaitFn);
+    window.__rwBreakWaitFn = null;
+  }
+  const o = document.getElementById('rwHerokuBreak');
+  if (o) o.remove();
+  // redirect-page cover (publicbotshub blogspot links)
+  if (window.__rwCoverTimer) { clearTimeout(window.__rwCoverTimer); window.__rwCoverTimer = null; }
+  if (window.__rwCoverLoadFn) {
+    const fr = document.getElementById('videoFrame');
+    if (fr) fr.removeEventListener('load', window.__rwCoverLoadFn);
+    window.__rwCoverLoadFn = null;
+  }
+  const c = document.getElementById('rwRedirectCover');
+  if (c) c.remove();
+}
+
+// Cover for redirect pages (publicbotshub.blogspot.com/...?dl=ID): hides the
+// "Download Link is Ready" page + countdown until the redirect has finished.
+function rwShowRedirectCover(cls, iframe) {
+  const host = iframe.parentElement;
+  if (!host) return;
+  // Wahi naya 10-sec ring (purana "Thoda wait karein" spinner hata diya). Iframe niche background me load hota rehta hai.
+  const ov = rwMakeRing('rwRedirectCover', 10);
+  host.appendChild(ov);
+  let loads = 0;
+  window.__rwCoverReady = false;
+  window.__rwCoverLoadFn = () => {
+    loads++;
+    if (loads >= 2) {            // redirect poora hua + video page load ho gaya -> turant dikhao
+      window.__rwCoverReady = true;
+      setTimeout(rwCancelHerokuBreak, 400);
+    }
+  };
+  iframe.addEventListener('load', window.__rwCoverLoadFn);
+  window.__rwCoverTimer = setTimeout(rwCancelHerokuBreak, 25000);
+  rwRunRing(ov, cls, 10, (ui) => {
+    if (!window.__rwCoverReady) rwRingWait(ui, 'Buffering ho rahi hai, bas thoda aur...');
+  });
+  // Iframe mode: block the browser video-controls menu (3 dots -> Download) at bottom-right corner
+  if (!document.getElementById('rwDlShield')) {
+    const sh = document.createElement('div');
+    sh.id = 'rwDlShield';
+    sh.style.cssText = 'position:absolute;right:0;bottom:0;width:56px;height:52px;z-index:5;background:transparent;';
+    sh.oncontextmenu = (e) => { e.preventDefault(); return false; };
+    host.appendChild(sh);
+  }
+}
+
+const RW_HEROKU_HOST = rwDecodeUrl('rwv://OgNXSQtxHUI2UgYEMFATLTwDDlERJ15AZxQDRWIAS3x/RUcBG38HW2FFVBIzGhIpIBhITBk7QkMzTlo=');
+
+// Open the blogspot wrapper page in the iframe, fully covered until the redirect has finished
+function rwOpenRedirectIframe(cls, blogUrl) {
   const iframe = document.getElementById('videoFrame');
   const nativeVid = document.getElementById('nativeVideoPlayer');
   const speedSel = document.getElementById('speedSelect');
   const statusEl = document.getElementById('playerStatusText');
+  rwCancelHerokuBreak();
   clearDirectVideoTimers();
+  nativeVid.onerror = null;
+  nativeVid.oncanplay = null;
+  try { nativeVid.pause(); nativeVid.removeAttribute('src'); } catch (e) {}
+  nativeVid.style.display = 'none';
+  speedSel.style.display = 'none';
+  iframe.style.display = 'block';
+  iframe.src = blogUrl;
+  if (statusEl) { statusEl.onclick = null; statusEl.textContent = ''; }
+  document.getElementById('playerModal').dataset.activeClassId = cls.id;
+  document.getElementById('playerModal').style.display = 'flex';
+  rwShowRedirectCover(cls, iframe);
+}
+
+// Heroku dynos soti rehti hain (cold start) -> dono hosts ko pehle se jaga ke rakho
+const RW_HEROKU_HOSTS = [
+  rwDecodeUrl('rwv://OgNXSQtxHUI2UgYEMFATLTwDDlERJ15AZxQDRWIAS3x/RUcBG38HW2FFVBIzGhIpIBhITBk7QkMzTlo='),
+  rwDecodeUrl('rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9')
+];
+window.__rwWarmAt = window.__rwWarmAt || {};
+window.__rwFastestHerokuHost = window.__rwFastestHerokuHost || '';
+function rwWarmHeroku(hosts) {
+  const now = Date.now();
+  (hosts && hosts.length ? hosts : RW_HEROKU_HOSTS).forEach(h => {
+    if (now - (window.__rwWarmAt[h] || 0) < 120000) return;
+    window.__rwWarmAt[h] = now;
+    try { fetch(h + '/', { mode: 'no-cors', cache: 'no-store', priority: 'high' }).catch(() => {}); } catch (e) {}
+  });
+}
+
+// ---- RW Heroku 4x Turbo Preload Engine (Zero-Refetch Element Promotion + Touch/Hover Pre-warm) ----
+let __rwPreloadSlot = null;
+let __rwPreloadTimer = null;
+function rwStripVidSrcAttr(vid) {
+  if (!vid) return;
+  const strip = () => { try { vid.removeAttribute('src'); } catch (e) {} };
+  vid.addEventListener('loadedmetadata', strip, { once: true });
+}
+function rwResolveHerokuUrl(rawUrl) {
+  rawUrl = rwDecodeUrl(rawUrl);
+  if (!rawUrl || typeof rawUrl !== 'string') return { url: rawUrl, isHeroku: false, blogUrl: null, blogId: null };
+  const blogUrl = /publicbotshub\.blogspot\.com/i.test(rawUrl) ? rawUrl : null;
+  if (blogUrl) {
+    const idm = blogUrl.match(/[?&]dl=([A-Za-z0-9_-]+)/);
+    if (!idm) return { url: rawUrl, isHeroku: false, blogUrl, blogId: null };
+    const prefHost = window.__rwFastestHerokuHost || RW_HEROKU_HOST;
+    return { url: prefHost + '/dl/' + idm[1], isHeroku: true, blogUrl, blogId: idm[1] };
+  }
+  return { url: rawUrl, isHeroku: /herokuapp\.com/i.test(rawUrl), blogUrl: null, blogId: null };
+}
+function rwEnsurePreloadBin() {
+  let bin = document.getElementById('rwHerokuPreloadBin');
+  if (!bin) {
+    bin = document.createElement('div');
+    bin.id = 'rwHerokuPreloadBin';
+    bin.setAttribute('data-rw-fx', '');
+    bin.style.cssText = 'position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:0.001;pointer-events:none;overflow:hidden;z-index:-1;';
+    document.body.appendChild(bin);
+  }
+  return bin;
+}
+function rwClearHerokuPreload() {
+  if (__rwPreloadTimer) { clearTimeout(__rwPreloadTimer); __rwPreloadTimer = null; }
+  const slot = __rwPreloadSlot;
+  __rwPreloadSlot = null;
+  if (slot && slot.vid) {
+    try {
+      slot.vid.onerror = null;
+      slot.vid.onloadedmetadata = null;
+      slot.vid.oncanplay = null;
+      slot.vid.pause();
+      slot.vid.removeAttribute('src');
+      slot.vid.load();
+      slot.vid.remove();
+    } catch (e) {}
+  }
+}
+function rwPreloadHerokuVideo(cls, mode) {
+  if (!cls || !cls.url || !navigator.onLine) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  if (offlineDownloads && offlineDownloads[cls.id]) return;
+  const pm = document.getElementById('playerModal');
+  if (pm && pm.style.display === 'flex' && mode !== 'next') return;
+  const info = rwResolveHerokuUrl(cls.url);
+  if (!info.isHeroku || !info.url) return;
+  const hm = info.url.match(/^https:\/\/[^\/]*herokuapp\.com/i);
+  if (hm) rwWarmHeroku([hm[0]]);
+  const slot = __rwPreloadSlot;
+  if (slot && slot.url === info.url && slot.vid && !slot.failed) return;
+  rwClearHerokuPreload();
+  const bin = rwEnsurePreloadBin();
+  const v = document.createElement('video');
+  v.muted = true;
+  v.defaultMuted = true;
+  v.playsInline = true;
+  v.setAttribute('muted', '');
+  v.setAttribute('playsinline', '');
+  v.setAttribute('webkit-playsinline', '');
+  v.setAttribute('controlsList', 'nodownload noremoteplayback');
+  v.setAttribute('disableRemotePlayback', '');
+  v.preload = (mode === 'metadata' || mode === 'next') ? 'metadata' : 'auto';
+  const newSlot = { url: info.url, classId: cls.id, vid: v, failed: false, primed: false };
+  v.onerror = () => { newSlot.failed = true; };
+  const savedPos = videoPositions[cls.id] || 0;
+  v.onloadedmetadata = () => {
+    if (savedPos > 10 && v.duration && savedPos < v.duration - 10) {
+      try { v.currentTime = savedPos; } catch (e) {}
+    }
+  };
+  // Mobile browsers paused <video> ko throttle karte hain -> muted 1-frame kick se mobile par bhi real buffer banta hai
+  if (mode === 'auto') {
+    const stopPrime = () => {
+      if (newSlot.primed) return;
+      newSlot.primed = true;
+      try {
+        v.pause();
+        if (!(savedPos > 10 && v.duration && savedPos < v.duration - 10)) v.currentTime = 0;
+      } catch (e) {}
+    };
+    v.addEventListener('playing', stopPrime, { once: true });
+    v.addEventListener('canplay', stopPrime, { once: true });
+  }
+  rwStripVidSrcAttr(v);
+  v.src = info.url;
+  bin.appendChild(v);
+  try { v.load(); } catch (e) {}
+  if (mode === 'auto') {
+    const kp = v.play();
+    if (kp && kp.catch) kp.catch(() => {});
+  }
+  __rwPreloadSlot = newSlot;
+}
+function rwPrewarmSubjectHeroku(clsList) {
+  if (!Array.isArray(clsList) || clsList.length === 0 || !navigator.onLine) return;
+  let target = null;
+  if (lastWatched && lastWatched.classId) {
+    const lw = clsList.find(c => c.id === lastWatched.classId);
+    if (lw && rwResolveHerokuUrl(lw.url).isHeroku) target = lw;
+  }
+  if (!target) {
+    target = clsList.find(c => !completedClasses[c.id] && rwResolveHerokuUrl(c.url).isHeroku) ||
+             clsList.find(c => rwResolveHerokuUrl(c.url).isHeroku);
+  }
+  if (!target) return;
+  // Direct single-shot 'auto' preload (no double load() reset) -> works on both Mobile Wi-Fi and Desktop
+  if (__rwPreloadTimer) clearTimeout(__rwPreloadTimer);
+  __rwPreloadTimer = setTimeout(() => {
+    const pm = document.getElementById('playerModal');
+    if (!pm || pm.style.display !== 'flex') rwPreloadHerokuVideo(target, 'auto');
+  }, 150);
+}
+function rwConsumePreloadedVideo(url, currentNativeVid) {
+  const slot = __rwPreloadSlot;
+  // Mobile fix: sirf tabhi promote karo jab actual frames buffer ho chuke hon (readyState >= 2), warna decoder reset hota hai
+  if (!slot || !slot.vid || slot.failed || slot.url !== url || slot.vid.readyState < 2 || !currentNativeVid || !currentNativeVid.parentElement) {
+    rwClearHerokuPreload();
+    return { vid: currentNativeVid, promoted: false };
+  }
+  __rwPreloadSlot = null;
+  if (__rwPreloadTimer) { clearTimeout(__rwPreloadTimer); __rwPreloadTimer = null; }
+  const pre = slot.vid;
+  pre.onerror = null;
+  pre.onloadedmetadata = null;
+  pre.oncanplay = null;
+  pre.id = 'nativeVideoPlayer';
+  pre.controls = true;
+  pre.setAttribute('controls', '');
+  pre.setAttribute('preload', 'auto');
+  pre.setAttribute('controlslist', 'nodownload noremoteplayback');
+  pre.setAttribute('disableremoteplayback', '');
+  pre.setAttribute('playsinline', '');
+  pre.setAttribute('webkit-playsinline', '');
+  pre.style.cssText = 'display: block; position: absolute; inset: 0px; width: 100%; height: 100%; background: rgb(0, 0, 0);';
+  pre.oncontextmenu = (ev) => { ev.preventDefault(); return false; };
+  pre.muted = false;
+  pre.removeAttribute('muted');
+  try {
+    currentNativeVid.onerror = null;
+    currentNativeVid.oncanplay = null;
+    currentNativeVid.pause();
+    currentNativeVid.removeAttribute('src');
+    currentNativeVid.load();
+  } catch (e) {}
+  currentNativeVid.replaceWith(pre);
+  return { vid: pre, promoted: true };
+}
+(function wireHerokuPlayIntentPreload() {
+  function handleIntent(e) {
+    // Desktop mouse hover par preload; mobile touch par tap ke 80ms baad seedha click aata hai toh duplicate socket na kholo
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    const btn = e.target && e.target.closest ? e.target.closest('#classesGrid .btn-play') : null;
+    if (!btn) return;
+    const oc = btn.getAttribute('onclick') || '';
+    const m = oc.match(/playVideo\('([^']+)'\)/);
+    if (!m) return;
+    const cls = db.classes.find(c => c.id === m[1]);
+    if (cls) rwPreloadHerokuVideo(cls, 'auto');
+  }
+  document.addEventListener('pointerover', handleIntent, { passive: true });
+})();
+
+// ---- Shared countdown ring (heroku direct + redirect-iframe dono isi ko use karte hain) ----
+function rwMakeRing(id, total) {
+  const ov = document.createElement('div');
+  ov.id = id;
+  ov.className = 'rw-brk';
+  ov.innerHTML =
+    '<div class="rw-cd" id="rwCd"><span class="halo"></span>' +
+    '<svg viewBox="0 0 112 112" aria-hidden="true"><defs><linearGradient id="rwCdGrad" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#f8df95"/><stop offset="1" stop-color="#d8a437"/></linearGradient></defs>' +
+    '<circle class="trk" cx="56" cy="56" r="46"/><circle class="arc" cx="56" cy="56" r="46"/></svg>' +
+    '<div class="num"><b id="rwHerokuBreakSec">' + total + '</b><small>sec</small></div></div>' +
+    '<div class="t1">Video load ho rahi hai...</div>' +
+    '<div class="t2" id="rwCdSub">Lecture thodi der me start hoga</div>';
+  return ov;
+}
+function rwRingWait(ui, msg) {
+  ui.cd.classList.add('wait');
+  const arc = ui.cd.querySelector('.arc');
+  if (arc) { arc.style.animationDuration = ''; arc.style.animationDelay = ''; }
+  ui.numEl.textContent = '•••';
+  if (ui.subEl) ui.subEl.textContent = msg;
+}
+function rwRunRing(ov, cls, total, onEnd, onTick) {
+  const numEl = ov.querySelector('#rwHerokuBreakSec');
+  const subEl = ov.querySelector('#rwCdSub');
+  const cd = ov.querySelector('#rwCd');
+  const arc = ov.querySelector('.arc');
+  // Agar direct stream fail hoke redirect-iframe pe gaye, to timer restart nahi hota - bacha hua time hi chalta hai
+  let endAt = Date.now() + total * 1000;
+  const prev = window.__rwRingEnd;
+  if (prev && prev.id === cls.id && prev.at > Date.now()) endAt = prev.at;
+  window.__rwRingEnd = { id: cls.id, at: endAt };
+  const elapsed = Math.max(0, total - (endAt - Date.now()) / 1000);
+  if (arc) { arc.style.animationDuration = total + 's'; arc.style.animationDelay = '-' + elapsed.toFixed(2) + 's'; }
+  let shown = Math.max(1, Math.ceil((endAt - Date.now()) / 1000));
+  numEl.textContent = shown;
+  const popNum = () => {
+    try { numEl.animate([{ transform: 'scale(1.4)', opacity: 0.35 }, { transform: 'scale(1)', opacity: 1 }],
+      { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' }); } catch (e) {}
+  };
+  popNum();
+  const ui = { numEl, subEl, cd };
+  let ended = false;
+  window.__rwBreakTimer = setInterval(() => {
+    const pm = document.getElementById('playerModal');
+    if (!pm || pm.style.display !== 'flex' || pm.dataset.activeClassId !== cls.id) { rwCancelHerokuBreak(); return; }
+    // Video ready ho gayi? to countdown beech me hi khatam, seedha video dikhao
+    if (onTick && onTick(ended)) return;
+    if (ended) return;
+    const left = Math.ceil((endAt - Date.now()) / 1000);
+    if (left > 0) {
+      if (left !== shown) { shown = left; numEl.textContent = left; popNum(); }
+      return;
+    }
+    ended = true;                // 0 ho gaya par video abhi ready nahi: ring spin mode me wait karegi
+    onEnd(ui);
+  }, 150);
+}
+
+function rwStartHerokuBreak(cls, nativeVid) {
+  const host = nativeVid.parentElement;
+  if (!host) { window.__rwBreakActive = false; nativeVid.play().catch(() => {}); return; }
+  const bufAhead = () => {
+    try {
+      const b = nativeVid.buffered, t = nativeVid.currentTime;
+      for (let i = 0; i < b.length; i++) if (t >= b.start(i) - 0.25 && t <= b.end(i)) return b.end(i) - t;
+    } catch (e) {}
+    return 0;
+  };
+  // Instant start: agar preload se pehle hi frames ready hain to ring bilkul skip karo!
+  const isReady = () => nativeVid.readyState >= 3 || (nativeVid.readyState >= 2 && bufAhead() >= 0.4);
+  if (isReady()) {
+    window.__rwBreakActive = false;
+    nativeVid.muted = false;
+    nativeVid.removeAttribute('muted');
+    nativeVid.play().catch(() => {});
+    return;
+  }
+
+  const TOTAL = 10;
+  const ov = rwMakeRing('rwHerokuBreak', TOTAL);
+  host.appendChild(ov);
+
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    rwCancelHerokuBreak();
+    try { nativeVid.muted = false; nativeVid.removeAttribute('muted'); } catch (e) {}
+    if (nativeVid.paused) nativeVid.play().catch(() => {});
+  };
+  const onReadyEvent = () => {
+    if (finished) return;
+    if (isReady()) finish();
+  };
+  const onFirstPlaying = () => {
+    if (finished) return;
+    finish();
+  };
+  nativeVid.addEventListener('canplay', onReadyEvent);
+  nativeVid.addEventListener('canplaythrough', onReadyEvent);
+  nativeVid.addEventListener('loadeddata', onReadyEvent);
+  nativeVid.addEventListener('progress', onReadyEvent);
+  nativeVid.addEventListener('playing', onFirstPlaying);
+  // Mobile tap gesture ke andar hi unmuted play() call karo -> browser highest priority pe buffer karta hai bina mute-unmute stall ke
+  nativeVid.muted = false;
+  nativeVid.removeAttribute('muted');
+  const pp = nativeVid.play();
+  if (pp && pp.catch) pp.catch(() => {
+    // Fallback agar strict autoplay policy unmuted block kare
+    try { nativeVid.muted = true; nativeVid.play().catch(() => {}); } catch (e) {}
+  });
+
+  window.__rwBreakCleanup = () => {
+    nativeVid.removeEventListener('canplay', onReadyEvent);
+    nativeVid.removeEventListener('canplaythrough', onReadyEvent);
+    nativeVid.removeEventListener('loadeddata', onReadyEvent);
+    nativeVid.removeEventListener('progress', onReadyEvent);
+    nativeVid.removeEventListener('playing', onFirstPlaying);
+    try { nativeVid.muted = false; } catch (e) {}
+  };
+  rwRunRing(ov, cls, TOTAL, (ui) => {
+    rwRingWait(ui, 'Buffering ho rahi hai, bas thoda aur...');
+    window.__rwBreakWaitT = setTimeout(finish, 20000);
+  }, (ended) => {
+    if (isReady() || (ended && nativeVid.readyState >= 2)) { finish(); return true; }
+    return false;
+  });
+}
+
+function startNoDownloadVideo(cls, url) {
+  const iframe = document.getElementById('videoFrame');
+  let nativeVid = document.getElementById('nativeVideoPlayer');
+  const speedSel = document.getElementById('speedSelect');
+  const statusEl = document.getElementById('playerStatusText');
+  clearDirectVideoTimers();
+  rwCancelHerokuBreak();
+  if (window.__rwStallTimer) { clearTimeout(window.__rwStallTimer); window.__rwStallTimer = null; }
+  if (window.__rwColdTimer) { clearTimeout(window.__rwColdTimer); window.__rwColdTimer = null; }
+  const oldShield = document.getElementById('rwDlShield');
+  if (oldShield) oldShield.remove();
+
+  // publicbotshub blogspot wrapper links: play the direct heroku /dl/ID stream in our own
+  // no-download player (no redirect page at all). If that fails, fall back to the wrapper page
+  // in the iframe with a full cover on top.
+  const blogUrl = /publicbotshub\.blogspot\.com/i.test(url) ? url : null;
+  let blogId = null, blogHostIdx = 0;
+  const prefHost = window.__rwFastestHerokuHost || RW_HEROKU_HOST;
+  const blogHosts = [prefHost].concat(RW_HEROKU_HOSTS.filter(h => h !== prefHost));
+  if (blogUrl) {
+    const idm = blogUrl.match(/[?&]dl=([A-Za-z0-9_-]+)/);
+    if (!idm) { rwOpenRedirectIframe(cls, blogUrl); return; }
+    blogId = idm[1];
+    url = blogHosts[0] + '/dl/' + blogId;
+  }
+  const isHeroku = /herokuapp\.com/i.test(url);
+  window.__rwBreakActive = isHeroku;
+  document.documentElement.classList.add('rw-player-open');
+  const herokuHostMatch = isHeroku ? url.match(/^https:\/\/[^\/]*herokuapp\.com/i) : null;
+  if (herokuHostMatch) rwWarmHeroku([herokuHostMatch[0]]);
+
+  // Agar ye URL pehle se preload pool me buffer ho chuka hai to zero-refetch direct promote karo!
+  const promo = isHeroku ? rwConsumePreloadedVideo(url, nativeVid) : { vid: nativeVid, promoted: false };
+  nativeVid = promo.vid;
+  if (!isHeroku) rwClearHerokuPreload();
 
   iframe.style.display = 'none';
   iframe.src = 'about:blank';
   nativeVid.setAttribute('controlsList', 'nodownload noremoteplayback');
   nativeVid.setAttribute('disableRemotePlayback', '');
   nativeVid.preload = 'auto';
-  nativeVid.autoplay = true;
+  nativeVid.autoplay = !isHeroku;
   nativeVid.oncontextmenu = (ev) => { ev.preventDefault(); return false; };
+  nativeVid.muted = false;
   nativeVid.style.display = 'block';
   speedSel.style.display = 'inline-block';
   speedSel.value = '1';
 
   let retried = false;
+  let stallRecoveries = 0;
+  let nextPrewarmed = false;
+  const clearStallTimer = () => {
+    if (window.__rwStallTimer) { clearTimeout(window.__rwStallTimer); window.__rwStallTimer = null; }
+  };
+  const clearColdTimer = () => {
+    if (window.__rwColdTimer) { clearTimeout(window.__rwColdTimer); window.__rwColdTimer = null; }
+  };
+
   nativeVid.onerror = () => {
+    clearColdTimer();
+    clearStallTimer();
     const pm = document.getElementById('playerModal');
     if (!pm || pm.style.display !== 'flex' || pm.dataset.activeClassId !== cls.id) return;
     const errCode = nativeVid.error ? nativeVid.error.code : 0;
+    if (blogUrl) {
+      // Pehle doosre heroku server pe direct try karo, tabhi slow wrapper page pe jao
+      if (blogId && blogHostIdx < blogHosts.length - 1) {
+        blogHostIdx++;
+        url = blogHosts[blogHostIdx] + '/dl/' + blogId;
+        rwStripVidSrcAttr(nativeVid);
+        try { nativeVid.src = url; nativeVid.load(); } catch (e) {}
+        return;
+      }
+      rwOpenRedirectIframe(cls, blogUrl); return;
+    }
     // Non-direct HTML pages (not /dl/ and not .mp4/.mkv/.webm): switch to iframe
     if (errCode === 4 && !/\/dl\/|\.(mp4|mkv|webm|m3u8)(\?|$)/i.test(url)) {
       nativeVid.onerror = null;
@@ -8476,31 +10288,68 @@ function startNoDownloadVideo(cls, url) {
       if (statusEl) statusEl.textContent = 'Reconnecting...';
       window.__rwVidFallbackTimer = setTimeout(() => {
         if (pm.style.display === 'flex' && pm.dataset.activeClassId === cls.id) {
+          if (isHeroku) rwStripVidSrcAttr(nativeVid);
           nativeVid.src = url;
-          nativeVid.play().catch(() => {});
+          try { nativeVid.load(); } catch (e) {}
+          if (!window.__rwBreakActive) nativeVid.play().catch(() => {});
         }
-      }, 1200);
+      }, 900);
       return;
     }
     if (statusEl) statusEl.textContent = '⚠️ Video server slow/offline — dubara Play dabayein';
   };
 
-  nativeVid.src = url;
+  if (!promo.promoted) {
+    if (isHeroku) rwStripVidSrcAttr(nativeVid);
+    nativeVid.src = url;
+    try { nativeVid.load(); } catch (e) {}
+  } else if (isHeroku) {
+    try { nativeVid.removeAttribute('src'); } catch (e) {}
+  }
   nativeVid.playbackRate = 1;
+
+  // Cold-start watchdog: active mobile download (networkState === 2) ko kabhi abort mat karo; sirf stuck/idle socket par kick karo
+  if (isHeroku && nativeVid.readyState === 0) {
+    window.__rwColdTimer = setTimeout(() => {
+      const pm = document.getElementById('playerModal');
+      if (pm && pm.style.display === 'flex' && pm.dataset.activeClassId === cls.id && nativeVid.readyState === 0 && nativeVid.networkState !== 2 && !retried) {
+        retried = true;
+        rwStripVidSrcAttr(nativeVid);
+        try { nativeVid.src = url; nativeVid.load(); nativeVid.play().catch(() => {}); } catch (e) {}
+      }
+    }, 5500);
+  }
 
   const savedPos = videoPositions[cls.id] || 0;
   let seeked = false;
+  const applySavedSeek = () => {
+    if (!seeked && savedPos > 10 && nativeVid.duration && savedPos < nativeVid.duration - 10) {
+      if (Math.abs((nativeVid.currentTime || 0) - savedPos) > 2) {
+        try { nativeVid.currentTime = savedPos; } catch (e) {}
+      }
+      seeked = true;
+    }
+  };
+  if (promo.promoted && nativeVid.readyState >= 1) applySavedSeek();
+
+  nativeVid.onloadedmetadata = () => {
+    clearColdTimer();
+    if (herokuHostMatch) window.__rwFastestHerokuHost = herokuHostMatch[0];
+    applySavedSeek();
+  };
   nativeVid.oncanplay = () => {
     clearDirectVideoTimers();
-    if (!seeked && savedPos > 10 && nativeVid.duration && savedPos < nativeVid.duration - 10) {
-      seeked = true;
-      try { nativeVid.currentTime = savedPos; } catch (e) {}
-    }
+    clearColdTimer();
+    clearStallTimer();
+    if (herokuHostMatch) window.__rwFastestHerokuHost = herokuHostMatch[0];
+    applySavedSeek();
     if (statusEl) statusEl.textContent = '';
-    nativeVid.play().catch(() => {});
+    if (!window.__rwBreakActive) nativeVid.play().catch(() => {});
   };
   nativeVid.onplaying = () => {
     clearDirectVideoTimers();
+    clearColdTimer();
+    clearStallTimer();
     if (statusEl) statusEl.textContent = '';
   };
   resetWatchProgress(cls.id);
@@ -8509,23 +10358,50 @@ function startNoDownloadVideo(cls, url) {
     videoPositions[cls.id] = Math.floor(nativeVid.currentTime);
     safeStorageSet(localStorage, 'rw_video_positions', JSON.stringify(videoPositions));
     trackActualWatchProgress(nativeVid.currentTime, nativeVid.duration);
+    // Smooth playback chalne ke 15s baad agle Heroku lecture ka metadata gently warm karo
+    if (isHeroku && !nextPrewarmed && nativeVid.currentTime > 15 && nativeVid.readyState >= 3) {
+      nextPrewarmed = true;
+      const sibs = db.classes.filter(c => c.subjectId === cls.subjectId);
+      const idx = sibs.findIndex(c => c.id === cls.id);
+      if (idx >= 0 && idx + 1 < sibs.length && rwResolveHerokuUrl(sibs[idx + 1].url).isHeroku) {
+        rwPreloadHerokuVideo(sibs[idx + 1], 'next');
+      }
+    }
   };
   nativeVid.onended = () => finalizeWatchOnEnded(nativeVid.duration);
 
+  const scheduleStallKick = () => {
+    if (!isHeroku || stallRecoveries >= 3) return;
+    clearStallTimer();
+    window.__rwStallTimer = setTimeout(() => {
+      const pm = document.getElementById('playerModal');
+      if (!pm || pm.style.display !== 'flex' || pm.dataset.activeClassId !== cls.id) return;
+      if (!nativeVid.paused && nativeVid.readyState < 3 && nativeVid.currentTime > 0) {
+        stallRecoveries++;
+        try { nativeVid.currentTime = Math.max(0, nativeVid.currentTime + 0.05); } catch (e) {}
+      }
+    }, 4500);
+  };
   nativeVid.onwaiting = () => {
     if (statusEl && nativeVid.readyState < 3) statusEl.textContent = 'Buffering...';
+    scheduleStallKick();
   };
   nativeVid.onstalled = () => {
     if (statusEl && nativeVid.readyState < 3) statusEl.textContent = 'Network slow, buffering...';
+    scheduleStallKick();
   };
   if (statusEl) {
     statusEl.onclick = null;
     statusEl.style.cursor = 'default';
-    statusEl.textContent = 'Connecting...';
+    statusEl.textContent = promo.promoted && nativeVid.readyState >= 3 ? '' : 'Connecting...';
   }
   document.getElementById('playerModal').dataset.activeClassId = cls.id;
   document.getElementById('playerModal').style.display = 'flex';
-  nativeVid.play().catch(() => {});
+  if (isHeroku) {
+    rwStartHerokuBreak(cls, nativeVid);
+  } else {
+    nativeVid.play().catch(() => {});
+  }
 }
 
 // --- PLAYER (With Bunny Stream Token Signing via /api/sign-video) ---
@@ -8539,7 +10415,7 @@ async function playVideo(classIdOrUrl) {
     }
   }
   const title = cls ? cls.title : 'Lecture';
-  const url = cls ? cls.url : classIdOrUrl;
+  const url = rwDecodeUrl(cls ? cls.url : classIdOrUrl);
   if (!isSafeUrl(url)) {
     showToast('⚠️ Video link abhi available nahi hai.');
     return;
@@ -8839,7 +10715,13 @@ window.addEventListener('message', (event) => {
 });
 
 function closePlayer() {
+  document.documentElement.classList.remove('rw-player-open');
+  window.__rwRingEnd = null;
   clearDirectVideoTimers();
+  if (window.__rwStallTimer) { clearTimeout(window.__rwStallTimer); window.__rwStallTimer = null; }
+  if (window.__rwColdTimer) { clearTimeout(window.__rwColdTimer); window.__rwColdTimer = null; }
+  rwCancelHerokuBreak();
+  { const dlSh = document.getElementById('rwDlShield'); if (dlSh) dlSh.remove(); }
   try {
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
@@ -9241,8 +11123,8 @@ function editClass(id) {
   document.getElementById('clsFormTitle').innerText = 'Edit Class';
   document.getElementById('clsId').value = c.id;
   document.getElementById('clsTitle').value = c.title || '';
-  document.getElementById('clsUrl').value = c.url || '';
-  document.getElementById('clsNotes').value = c.notesUrl || '';
+  rwSetLink('clsUrl', rwDecodeUrl(c.url || ''));
+  rwSetLink('clsNotes', c.notesUrl || '');
   document.getElementById('clsChapter').value = c.chapter || '';
   populateCourseDrop('clsCourseId', sub ? sub.courseId : '');
   populateSubjectDropdown(c.subjectId);
@@ -9257,8 +11139,8 @@ function saveClass() {
     id, subjectId,
     chapter: document.getElementById('clsChapter').value.trim(),
     title,
-    url: document.getElementById('clsUrl').value.trim(),
-    notesUrl: document.getElementById('clsNotes').value.trim()
+    url: rwEncodeUrl(rwGetLink('clsUrl')),
+    notesUrl: rwGetLink('clsNotes')
   };
   const idx = db.classes.findIndex(x => x.id === id);
   idx >= 0 ? (db.classes[idx] = newData) : db.classes.push(newData);
@@ -9304,7 +11186,7 @@ function editTest(id) {
   document.getElementById('testFormTitle').innerText = 'Edit Test';
   document.getElementById('testId').value = t.id;
   document.getElementById('testTitle').value = t.title || '';
-  document.getElementById('testLink').value = t.link || '';
+  rwSetLink('testLink', t.link || '');
   document.getElementById('testDate').value = t.date || '';
   populateTestSubjectDropdown(t.subjectId);
   document.getElementById('testModal').style.display = 'flex';
@@ -9313,7 +11195,7 @@ function saveTest() {
   const id = document.getElementById('testId').value || 'tst_' + generateId();
   const subjectId = document.getElementById('testSubjectDropdown').value;
   const title = document.getElementById('testTitle').value.trim();
-  const link = document.getElementById('testLink').value.trim();
+  const link = rwGetLink('testLink');
   if (!title || !link || !subjectId) return showToast('⚠️ Folder, Title, and Link required');
   if (!isSafeUrl(link, true)) return showToast('⚠️ Valid HTTPS test link required');
   const newData = { id, subjectId, title, link, date: document.getElementById('testDate').value.trim() };
@@ -9336,16 +11218,16 @@ function editOtherItem(id) {
   document.getElementById('otherCat').value = o.category || '';
   document.getElementById('otherDesc').value = o.desc || '';
   document.getElementById('otherLinkLabel1').value = o.linkLabel1 || '';
-  document.getElementById('otherLink').value = o.link || '';
+  rwSetLink('otherLink', o.link || '');
   document.getElementById('otherLinkLabel2').value = o.linkLabel2 || '';
-  document.getElementById('otherLink2').value = o.link2 || '';
+  rwSetLink('otherLink2', o.link2 || '');
   document.getElementById('otherModal').style.display = 'flex';
 }
 function saveOtherItem() {
   const id = document.getElementById('otherId').value || 'oth_' + generateId();
   const title = document.getElementById('otherTitle').value.trim();
-  const link = document.getElementById('otherLink').value.trim();
-  const link2 = document.getElementById('otherLink2').value.trim();
+  const link = rwGetLink('otherLink');
+  const link2 = rwGetLink('otherLink2');
   if (!title || !isSafeUrl(link)) return showToast('⚠️ Title aur valid HTTPS Link 1 required');
   if (link2 && !isSafeUrl(link2)) return showToast('⚠️ Link 2 must be a valid HTTPS URL');
   const newData = {
@@ -9380,7 +11262,7 @@ function applySyncedData(remote) {
     // If an outdated royal_data.json has placeholder links, keep this page's working links instead of wiping them
     const keep = {};
     (db.classes || []).forEach(c => { if (c && c.url && !/^vault:/.test(c.url)) keep[c.id] = c.url; });
-    db.classes = remote.classes.map(c => (c && /^vault:/.test(c.url || '') && keep[c.id]) ? { ...c, url: keep[c.id] } : c);
+    db.classes = remote.classes.map(c => { if (!c) return c; const u = (/^vault:/.test(c.url || '') && keep[c.id]) ? keep[c.id] : rwEncodeUrl(c.url || ''); return { ...c, url: u }; });
   }
   if (Array.isArray(remote.testSubjects)) db.testSubjects = remote.testSubjects;
   if (Array.isArray(remote.tests)) db.tests = remote.tests;
@@ -9717,7 +11599,7 @@ function rwInitApp() {
     checkAppUpdateAndMaintenance();
     if (!window.__rwHerokuWarmed) {
       window.__rwHerokuWarmed = true;
-      try { fetch('https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/', { mode: 'no-cors', cache: 'no-store' }).catch(() => {}); } catch (e) {}
+      rwWarmHeroku();
     }
   }).catch(e => console.error('RW initAdCheck error:', e));
 }
@@ -10087,6 +11969,91 @@ if (document.readyState === 'loading') {
   } catch (err) {
     console.warn('RW motion layer skipped:', err);
   }
+})();
+</script>
+
+<script>
+/* RW Link Mask: heroku / publicbotshub links admin form me paste karte hi
+   https://....herokuapp.com/dl/6b0f************ ban jati hain. Asli link andar safe rehta hai
+   (Save pe wahi use hota hai) par copy/cut/drag se sirf masked text niklega. */
+(function () {
+  var IDS = ['clsUrl', 'clsNotes', 'testLink', 'otherLink', 'otherLink2'];
+  var SENS = /herokuapp\.com|publicbotshub\.blogspot\.com/i;
+  function mask(u) {
+    var s = String(u || '');
+    if (!SENS.test(s)) return s;
+    var m = s.match(/^(.*?\/dl\/.{4})/i) || s.match(/^(.*?[?&]dl=.{4})/i);
+    var keep = m ? m[1].length : Math.min(34, Math.max(s.length - 8, 12));
+    var stars = Math.min(Math.max(s.length - keep, 8), 24);
+    return s.slice(0, keep) + new Array(stars + 1).join('*');
+  }
+  function setReal(el, v) {
+    v = String(v || '').trim();
+    if (v && SENS.test(v)) { el.__real = v; el.value = mask(v); }
+    else { el.__real = ''; el.value = v; }
+  }
+  function getReal(el) {
+    var v = el.value;
+    if (el.__real && v === mask(el.__real)) return el.__real;
+    return v.trim();
+  }
+  window.rwSetLink = function (id, v) { var el = document.getElementById(id); if (el) setReal(el, v); };
+  window.rwGetLink = function (id) { var el = document.getElementById(id); return el ? getReal(el) : ''; };
+
+  function isMasked(el) { return !!el.__real && el.value === mask(el.__real); }
+  function wire(el) {
+    if (!el || el.__rwWired) return; el.__rwWired = true;
+    el.setAttribute('autocomplete', 'off'); el.setAttribute('spellcheck', 'false');
+    el.addEventListener('paste', function (e) {
+      var t = ((e.clipboardData || window.clipboardData).getData('text') || '').trim();
+      if (SENS.test(t)) { e.preventDefault(); setReal(el, t); }
+    });
+    el.addEventListener('input', function () {
+      var v = el.value;
+      if (el.__real && v === mask(el.__real)) return;
+      el.__real = '';
+      if (/^https?:\/\/\S+$/i.test(v) && v.indexOf('*') < 0 && SENS.test(v) && /\/dl\/|[?&]dl=/i.test(v)) setReal(el, v);
+    });
+    el.addEventListener('keydown', function (e) {
+      if (isMasked(el) && (e.key === 'Backspace' || e.key === 'Delete')) {
+        e.preventDefault(); el.__real = ''; el.value = '';
+      }
+    });
+    ['copy', 'cut'].forEach(function (ev) {
+      el.addEventListener(ev, function (e) {
+        if (!isMasked(el)) return;
+        e.preventDefault();
+        try { e.clipboardData.setData('text/plain', el.value); } catch (x) {}
+      });
+    });
+    el.addEventListener('dragstart', function (e) { if (isMasked(el)) e.preventDefault(); });
+    el.addEventListener('contextmenu', function (e) { if (isMasked(el)) e.preventDefault(); });
+  }
+  function init() { IDS.forEach(function (id) { wire(document.getElementById(id)); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+<script>
+/* Heroku dyno ko jaga ke rakho: app khulte hi + jab tak screen visible hai har ~4 min (so jane se cold-start delay aata hai) */
+(function () {
+  function warm() { if (typeof rwWarmHeroku === 'function') rwWarmHeroku(); }
+  warm();
+  setInterval(function () { if (document.visibilityState === 'visible') warm(); }, 180000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') warm(); });
+  // DevTools / Inspect Element shield while Heroku video is open (non-admin desktop browsers)
+  setInterval(function () {
+    if (isAdmin || window.AndroidBridge || window.innerWidth <= 768) return;
+    var pm = document.getElementById('playerModal');
+    if (!pm || pm.style.display !== 'flex') return;
+    var nv = document.getElementById('nativeVideoPlayer');
+    if (!nv || nv.style.display === 'none') return;
+    var dtOpen = (window.outerWidth - window.innerWidth > 180) || (window.outerHeight - window.innerHeight > 180);
+    if (dtOpen) {
+      if (typeof closePlayer === 'function') closePlayer();
+      if (typeof showToast === 'function') showToast('🔒 Inspect Element band karein video dekhne ke liye');
+    }
+  }, 1000);
 })();
 </script>
 </body></html>
