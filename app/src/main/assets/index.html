@@ -2494,7 +2494,7 @@ html.rw-player-open header,html.rw-player-open #playerModal{backdrop-filter:none
   <div id="continueLearningBanner" style="display: none;">
     <div class="cl-info">
       <h4>Continue Learning</h4>
-      <p id="clClassTitle">Class - 3</p>
+      <p id="clClassTitle">Class - 1</p>
     </div>
     <div class="cl-actions">
       <button class="btn-resume" onclick="resumeLastClass()">▶ Resume</button>
@@ -2708,7 +2708,7 @@ html.rw-player-open header,html.rw-player-open #playerModal{backdrop-filter:none
     <div style="flex:1; min-height:0; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#000; width:100%; position:relative;">
       <div class="iframe-container" style="position:relative;">
         <iframe id="videoFrame" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen *; encrypted-media; picture-in-picture" allowfullscreen="" webkitallowfullscreen="" mozallowfullscreen="" style="display: none;"></iframe>
-        <video id="nativeVideoPlayer" controls="" preload="auto" controlslist="nodownload noremoteplayback" disableremoteplayback="" oncontextmenu="return false;" playsinline="" style="display: block; position: absolute; inset: 0px; width: 100%; height: 100%; background: rgb(0, 0, 0);"></video>
+        <video playsinline="" webkit-playsinline="" controlslist="nodownload noremoteplayback" disableremoteplayback="" preload="auto" id="nativeVideoPlayer" controls="" style="display: block; position: absolute; inset: 0px; width: 100%; height: 100%; background: rgb(0, 0, 0);"></video>
         <div id="audioModeOverlay" class="audio-mode-overlay" style="display: none;">
           <div class="audio-bars"><span></span><span></span><span></span><span></span><span></span></div>
           <h4 style="margin:0 0 6px; color:var(--gold2); font-size:16px;">🎧 Audio Revision Mode</h4>
@@ -2768,7 +2768,7 @@ html.rw-player-open header,html.rw-player-open #playerModal{backdrop-filter:none
   <div class="modal-box">
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title" id="instFormTitle">Edit Institute</h3>
-    <input type="hidden" id="instId" value="toppers">
+    <input type="hidden" id="instId" value="careerwill">
     <input type="text" id="instName" class="admin-input" placeholder="Institute Name (e.g., Toppers Academy)">
     <input type="text" id="instShort" class="admin-input" placeholder="Short Badge (2-3 letters, e.g., TB)" maxlength="4">
     <input type="text" id="instDesc" class="admin-input" placeholder="Short Description">
@@ -2786,7 +2786,7 @@ html.rw-player-open header,html.rw-player-open #playerModal{backdrop-filter:none
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title" id="courseFormTitle">Edit Course</h3>
     <input type="hidden" id="crsId" value="">
-    <select id="crsInstituteId" class="admin-select"><option value="">Select Institute...</option><option value="toppers">Parmar Academy</option><option value="careerwill">Careerwill</option><option value="spartan">Verbal Maths</option><option value="inst_iupdy7ine">UC Live</option><option value="inst_ik7z40ew6">Selection Way</option><option value="inst_p4res57g6">Vidiyagram</option><option value="inst_2nzmzechc">Maths Mania</option><option value="inst_6ixmcbn39" selected="">Science Magnet</option></select>
+    <select id="crsInstituteId" class="admin-select"><option value="">Select Institute...</option><option value="toppers">Parmar Academy</option><option value="careerwill">Careerwill</option><option value="spartan">Verbal Maths</option><option value="inst_iupdy7ine">UC Live</option><option value="inst_ik7z40ew6">Selection Way</option><option value="inst_p4res57g6">Vidiyagram</option><option value="inst_2nzmzechc" selected="">Maths Mania</option><option value="inst_6ixmcbn39">Science Magnet</option></select>
     <input type="text" id="crsTitle" class="admin-input" placeholder="Course Name (e.g., SSC GK BATCH)">
     <input type="url" id="crsThumb" class="admin-input" placeholder="Thumbnail Image URL (https://...)">
     <input type="text" id="crsSubtitle" class="admin-input" placeholder="Custom Subtitle [Optional]">
@@ -2806,7 +2806,7 @@ html.rw-player-open header,html.rw-player-open #playerModal{backdrop-filter:none
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title" id="subFormTitle">Add Subject</h3>
     <input type="hidden" id="subId" value="">
-    <select id="subCourseId" class="admin-select"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English Achievers 9.0 Batch</option><option value="crs_m95el37ph">English Special 12.0 Batch</option><option value="crs_rb6w0p922">Spartan Foundation 2027 Batch</option><option value="crs_woeqgv0vm">Target Station Master Batch</option><option value="crs_opa1cox6m">Parmar GK Batch 4.0</option><option value="crs_lc3qmhul6">Ultra Calc 5.0 Batch</option><option value="crs_7m2ziuv9s">Nirman Mathematics Batch 2027</option><option value="crs_pw303v21n" selected="">Nirman Science Foundation 2026-27 Batch</option><option value="crs_g0izwswkv">Railway Super 100 Batch</option><option value="crs_h3pkz5l1i">Champoin 5.0 Batch</option><option value="crs_y98bexhdk">Maths Special VOD 9.0 Batch</option><option value="crs_kmssiqzvw">Maths SPL 48 By Rakesh Yadav</option></select>
+    <select id="subCourseId" class="admin-select"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English Achievers 9.0 Batch</option><option value="crs_m95el37ph">English Special 12.0 Batch</option><option value="crs_rb6w0p922">Spartan Foundation 2027 Batch</option><option value="crs_woeqgv0vm">Target Station Master Batch</option><option value="crs_opa1cox6m">Parmar GK Batch 4.0</option><option value="crs_lc3qmhul6">Ultra Calc 5.0 Batch</option><option value="crs_7m2ziuv9s" selected="">Nirman Mathematics Batch 2027</option><option value="crs_pw303v21n">Nirman Science Foundation 2026-27 Batch</option><option value="crs_g0izwswkv">Railway Super 100 Batch</option><option value="crs_h3pkz5l1i">Champoin 5.0 Batch</option><option value="crs_y98bexhdk">Maths Special VOD 9.0 Batch</option><option value="crs_kmssiqzvw">Maths SPL 48 By Rakesh Yadav</option></select>
     <input type="text" id="subTitle" class="admin-input" placeholder="Subject Name (e.g., Polity, Economy)">
     <button class="btn" onclick="saveSubject()">Save Subject</button>
   </div>
@@ -2859,8 +2859,8 @@ html.rw-player-open header,html.rw-player-open #playerModal{backdrop-filter:none
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 class="modal-title" id="clsFormTitle">Add Class</h3>
     <input type="hidden" id="clsId" value="">
-    <select id="clsCourseId" class="admin-select" onchange="populateSubjectDropdown()"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English Achievers 9.0 Batch</option><option value="crs_m95el37ph">English Special 12.0 Batch</option><option value="crs_rb6w0p922">Spartan Foundation 2027 Batch</option><option value="crs_woeqgv0vm">Target Station Master Batch</option><option value="crs_opa1cox6m">Parmar GK Batch 4.0</option><option value="crs_lc3qmhul6">Ultra Calc 5.0 Batch</option><option value="crs_7m2ziuv9s">Nirman Mathematics Batch 2027</option><option value="crs_pw303v21n" selected="">Nirman Science Foundation 2026-27 Batch</option><option value="crs_g0izwswkv">Railway Super 100 Batch</option><option value="crs_h3pkz5l1i">Champoin 5.0 Batch</option><option value="crs_y98bexhdk">Maths Special VOD 9.0 Batch</option><option value="crs_kmssiqzvw">Maths SPL 48 By Rakesh Yadav</option></select>
-    <select id="clsSubjectId" class="admin-select"><option value="">Select Subject...</option><option value="sub_8khufkh4i" selected="">Biology</option><option value="sub_h8x481ja2">Physics</option><option value="sub_zz65mshda">Chemistry</option></select>
+    <select id="clsCourseId" class="admin-select" onchange="populateSubjectDropdown()"><option value="">Select Course...</option><option value="crs_sample1">GK Toppers Batch 5.0</option><option value="crs_cpzafajhl">Maths Toppers Batch 5.0</option><option value="crs_reasoning60">Reasoning by Piyush sir</option><option value="crs_oficrj79k">English Achievers 9.0 Batch</option><option value="crs_m95el37ph">English Special 12.0 Batch</option><option value="crs_rb6w0p922">Spartan Foundation 2027 Batch</option><option value="crs_woeqgv0vm">Target Station Master Batch</option><option value="crs_opa1cox6m">Parmar GK Batch 4.0</option><option value="crs_lc3qmhul6">Ultra Calc 5.0 Batch</option><option value="crs_7m2ziuv9s" selected="">Nirman Mathematics Batch 2027</option><option value="crs_pw303v21n">Nirman Science Foundation 2026-27 Batch</option><option value="crs_g0izwswkv">Railway Super 100 Batch</option><option value="crs_h3pkz5l1i">Champoin 5.0 Batch</option><option value="crs_y98bexhdk">Maths Special VOD 9.0 Batch</option><option value="crs_kmssiqzvw">Maths SPL 48 By Rakesh Yadav</option></select>
+    <select id="clsSubjectId" class="admin-select"><option value="">Select Subject...</option><option value="sub_ibmbfs459" selected="">Arithmetic</option></select>
     <input type="text" id="clsChapter" class="admin-input" placeholder="Chapter Name (e.g., Basics of Polity)">
     <input type="text" id="clsTitle" class="admin-input" placeholder="Class Title (e.g., Class - 1)">
     <input type="url" id="clsUrl" class="admin-input" placeholder="Online Video Link (https://...)" autocomplete="off" spellcheck="false">
@@ -3967,7 +3967,7 @@ window.ROYAL_DATA = {
       "thumb": "https://i.postimg.cc/1XHMmk2P/photo-5024266010474777738-w.jpg",
       "subtitle": "",
       "pageUrl": "",
-      "comingSoon": true,
+      "comingSoon": false,
       "adLink": ""
     },
     {
@@ -4145,16 +4145,9 @@ window.ROYAL_DATA = {
       "practiceSheets": []
     },
     {
-      "id": "sub_h8x481ja2",
-      "courseId": "crs_pw303v21n",
-      "title": "Physics",
-      "icon": "",
-      "practiceSheets": []
-    },
-    {
-      "id": "sub_zz65mshda",
-      "courseId": "crs_pw303v21n",
-      "title": "Chemistry",
+      "id": "sub_ibmbfs459",
+      "courseId": "crs_7m2ziuv9s",
+      "title": "Arithmetic",
       "icon": "",
       "practiceSheets": []
     }
@@ -7110,7 +7103,7 @@ window.ROYAL_DATA = {
       "chapter": "Intro",
       "title": "Class - 1",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQUQVxMeQYIM0NWQzcGT31rQEYMTw==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/14R2jY6xoAs6kVnzybwg5ejW9nnIGRqdg/view?usp=sharing"
     },
     {
       "id": "cls_3lfl8jo7o",
@@ -7118,15 +7111,15 @@ window.ROYAL_DATA = {
       "chapter": "Nutrition",
       "title": "Class - 1",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQUQVxMeQYIM0NWQzcGT31rQEYMQQ==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1DvXikSOlq2mquIXF37K31zZ6wKE6oGH2/view?usp=sharing"
     },
     {
       "id": "cls_fzrt0ifwp",
       "subjectId": "sub_8khufkh4i",
       "chapter": "Nutrition",
       "title": "Class - 2",
-      "url": "",
-      "notesUrl": ""
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQUQVxMeQYIM0NWQzcGT31rQEYMQQ==",
+      "notesUrl": "https://drive.google.com/file/d/1sqZMoQVaBCbhdScFX7EWCVO_PHUUaIKP/view?usp=sharing"
     },
     {
       "id": "cls_hb4oaecsi",
@@ -7134,7 +7127,7 @@ window.ROYAL_DATA = {
       "chapter": "Nutrition",
       "title": "Class - 3",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQUQVxMeQYIM0NWQzcGT31rQEYMQA==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1fNhrTg6KajWDgQXCbaVJE2vdjyT6WD1P/view?usp=sharing"
     },
     {
       "id": "cls_4wwpsp8s0",
@@ -7142,7 +7135,7 @@ window.ROYAL_DATA = {
       "chapter": "Nutrition",
       "title": "Class - 4",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQUQVxMeQYIM0NWQzcGT31rQEYMGg==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1XcSf8N8YUmGrJksXSnN4PD6yYxpo4t4x/view?usp=sharing"
     },
     {
       "id": "cls_qoer97nwq",
@@ -7150,7 +7143,7 @@ window.ROYAL_DATA = {
       "chapter": "Nutrition",
       "title": "Class - 5",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw5LeQYIM0NWQzcGT31rQEYPHQ==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/14VmLKUrmtGyRgEFY0_WhnWhykzRjInYD/view?usp=sharing"
     },
     {
       "id": "cls_xw7k54crz",
@@ -7158,7 +7151,7 @@ window.ROYAL_DATA = {
       "chapter": "Nutrition",
       "title": "Class - 6",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw5LeQYIM0NWQzcGT31rQEYPHA==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/15WoTKob3TW8RCoOMNkD8D9kIFrDTbfqY/view?usp=sharing"
     },
     {
       "id": "cls_befxxvl9d",
@@ -7166,7 +7159,7 @@ window.ROYAL_DATA = {
       "chapter": "Digestive System",
       "title": "Class - 1",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8eeQYIM0NWQzcGT31rQEYPGQ==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1S7HuQqauojqND_GFJ9gY_7sn7fcDLM9Y/view?usp=sharing"
     },
     {
       "id": "cls_zg81d2fl3",
@@ -7174,7 +7167,7 @@ window.ROYAL_DATA = {
       "chapter": "Digestive System",
       "title": "Class - 2",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8aeQYIM0NWQzcGT31rQEYPTg==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/16tpujBD6dQuYY4zQHCQEjmVW71YzToQb/view?usp=sharing"
     },
     {
       "id": "cls_xwnn50drl",
@@ -7182,7 +7175,7 @@ window.ROYAL_DATA = {
       "chapter": "Digestive System",
       "title": "Class - 3",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8aeQYIM0NWQzcGT31rQEYPQQ==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1FBRCrXXvDj0eIloWSaUEI8BjuX5zXtEx/view?usp=sharing"
     },
     {
       "id": "cls_5pw477xli",
@@ -7190,7 +7183,7 @@ window.ROYAL_DATA = {
       "chapter": "Blood",
       "title": "Class - 1",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8ZeQYIM0NWQzcGT31rQEYPSQ==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1YCYq0bOymEr9kxuGG8rcAD-T01JGiNov/view?usp=sharing"
     },
     {
       "id": "cls_qmvltxrvt",
@@ -7198,7 +7191,7 @@ window.ROYAL_DATA = {
       "chapter": "Blood",
       "title": "Class - 2",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8ZeQYIM0NWQzcGT31rQEYPSg==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1X-pg0JtWyBQpOLcSqnEQLwWm7NQHsEA8/view?usp=sharing"
     },
     {
       "id": "cls_p6bbq1582",
@@ -7206,7 +7199,7 @@ window.ROYAL_DATA = {
       "chapter": "Circulatory System",
       "title": "Class - 1",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8ZeQYIM0NWQzcGT31rQEYPSw==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1iJOkUmCPpqDXOasgwn7W8c0BIZ6xpIlU/view?usp=sharing"
     },
     {
       "id": "cls_r66oi1lwm",
@@ -7214,7 +7207,7 @@ window.ROYAL_DATA = {
       "chapter": "Circulatory System",
       "title": "Class - 2",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQURw8ZeQYIM0NWQzcGT31rQEYPSA==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/18WNBtAPO0BtxtCfAWTZgvxmhD2ZdQsnY/view?usp=sharing"
     },
     {
       "id": "cls_foqmbn6c1",
@@ -7222,7 +7215,7 @@ window.ROYAL_DATA = {
       "chapter": "Circulatory System",
       "title": "Class - 3",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEQhPeQYIM0NWQzcGT31rQEYBTg==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1HAm7i0HSYr-910U92tpWBbBbg0scBp4I/view?usp=sharing"
     },
     {
       "id": "cls_fmjq8hi4l",
@@ -7230,7 +7223,7 @@ window.ROYAL_DATA = {
       "chapter": "Excretory System",
       "title": "Class - 1",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEQlNeQYIM0NWQzcGT31rQEYBSQ==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1b7IfuLtJIsk5Mo_OJ9OqlRgH2V836XoC/view?usp=sharing"
     },
     {
       "id": "cls_i3ufoy0qh",
@@ -7238,7 +7231,7 @@ window.ROYAL_DATA = {
       "chapter": "Excretory System",
       "title": "Class - 2",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEQlNeQYIM0NWQzcGT31rQEYBSg==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/18oX60P3YpgwJ6NhQ-052DGMZICaclBxB/view?usp=sharing"
     },
     {
       "id": "cls_4lf4m9j9o",
@@ -7246,7 +7239,7 @@ window.ROYAL_DATA = {
       "chapter": "Excretory System",
       "title": "Class - 3",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEQlNeQYIM0NWQzcGT31rQEYBSA==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1qm-ljcWRn4E88XTZKd54Bm2rhjginQOS/view?usp=sharing"
     },
     {
       "id": "cls_1xl6apoff",
@@ -7254,7 +7247,7 @@ window.ROYAL_DATA = {
       "chapter": "Nervous System",
       "title": "Class - 1",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEQlLeQYIM0NWQzcGT31rQEYOHQ==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/14kM9CoGe6pLM_47chyIcvvs7ji_yHH2w/view?usp=sharing"
     },
     {
       "id": "cls_r6cr354hw",
@@ -7262,7 +7255,7 @@ window.ROYAL_DATA = {
       "chapter": "Nervous System",
       "title": "Class - 2",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEl9AeQYIM0NWQzcGT31rQEYOTA==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1W6X1e0VjRNncsjQdWArC4uDI8oQBGJlE/view?usp=sharing"
     },
     {
       "id": "cls_qvjt1fm4e",
@@ -7270,7 +7263,7 @@ window.ROYAL_DATA = {
       "chapter": "Nervous System",
       "title": "Class - 3",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEl9AeQYIM0NWQzcGT31rQEYOTQ==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1Kh2hI8smVU8NgbniZ3K7koqtu4u5tK7c/view?usp=sharing"
     },
     {
       "id": "cls_htgi05yoy",
@@ -7278,7 +7271,7 @@ window.ROYAL_DATA = {
       "chapter": "Endocrine System",
       "title": "Class - 1",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEl9BeQYIM0NWQzcGT31rQEYOTg==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/15LnWMNeBMZOCB-Ft90Arqob-ygRYQ0-m/view?usp=sharing"
     },
     {
       "id": "cls_b07mepyke",
@@ -7286,7 +7279,7 @@ window.ROYAL_DATA = {
       "chapter": "Endocrine System",
       "title": "Class - 2",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEl9AeQYIM0NWQzcGT31rQEYOSw==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/10NNGAfl-QYQQ3DD9qajuEhcas6LLoOil/view?usp=sharing"
     },
     {
       "id": "cls_v80lyafe2",
@@ -7294,7 +7287,7 @@ window.ROYAL_DATA = {
       "chapter": "Endocrine System",
       "title": "Class - 3",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEl9AeQYIM0NWQzcGT31rQEYOSg==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1t3GwtEVfnoeD-FHhU9J3T6iIEeDLzXRD/view?usp=sharing"
     },
     {
       "id": "cls_7jnd9qfsy",
@@ -7302,7 +7295,7 @@ window.ROYAL_DATA = {
       "chapter": "Endocrine System",
       "title": "Class - 4",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTEl9BeQYIM0NWQzcGT31rQEYOTw==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1aXKdvwpo6LkaRWcgm9preHyrjA8lEVMH/view?usp=sharing"
     },
     {
       "id": "cls_xqqbcdoy5",
@@ -7310,7 +7303,7 @@ window.ROYAL_DATA = {
       "chapter": "Cell",
       "title": "Class - 1",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQgtKeQYIM0NWQzcGT31rQEZcSg==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1_Mc7Z9bdowdI2PE38LYhnNYV5JvAgTvI/view?usp=sharing"
     },
     {
       "id": "cls_l59vlfvn8",
@@ -7318,7 +7311,7 @@ window.ROYAL_DATA = {
       "chapter": "Cell",
       "title": "Class - 2",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQghAeQYIM0NWQzcGT31rQEZdTA==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1_PARD3IxnbSWRD724cbogZIN9K5szb3X/view?usp=sharing"
     },
     {
       "id": "cls_8zf9k5m3b",
@@ -7326,7 +7319,7 @@ window.ROYAL_DATA = {
       "chapter": "Cell",
       "title": "Class - 3",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQghAeQYIM0NWQzcGT31rQEZdQQ==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1qfDW6Shl5Ved1HNRVmsgy9ukz962_8bb/view?usp=sharing"
     },
     {
       "id": "cls_9e48tgv8w",
@@ -7334,7 +7327,7 @@ window.ROYAL_DATA = {
       "chapter": "Cell",
       "title": "Class - 4",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQghAeQYIM0NWQzcGT31rQEZdTg==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1kb0NU1fz5sV2mwQqmF9sAQZaFDSdBhMy/view?usp=sharing"
     },
     {
       "id": "cls_nxq4gah8q",
@@ -7342,7 +7335,7 @@ window.ROYAL_DATA = {
       "chapter": "Cell",
       "title": "Class - 5",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQghAeQYIM0NWQzcGT31rQEZdQA==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1uvfdXQgc97eVvCgEeA864LKuSjYL4zw1/view?usp=sharing"
     },
     {
       "id": "cls_suegq1cjx",
@@ -7350,7 +7343,7 @@ window.ROYAL_DATA = {
       "chapter": "Cell",
       "title": "Class - 6",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQghAeQYIM0NWQzcGT31rQEZdTw==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1OjdqiqoLpGUj4884gYj1JjCMhp0fw0_A/view?usp=sharing"
     },
     {
       "id": "cls_x7s2cryfq",
@@ -7358,7 +7351,7 @@ window.ROYAL_DATA = {
       "chapter": "Cell",
       "title": "Class - 7",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQghAeQYIM0NWQzcGT31rQEZdTQ==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1Lcntyyxd15foaUpLh8O8-oSXYf6n00vR/view?usp=sharing"
     },
     {
       "id": "cls_e4p9rdsmq",
@@ -7366,7 +7359,7 @@ window.ROYAL_DATA = {
       "chapter": "Respiratory System",
       "title": "Class - 1",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQgtKeQYIM0NWQzcGT31rQEZcSA==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1rdcGWXm4s2BWOpQGl5zNQ7lzDTiPPDob/view?usp=sharing"
     },
     {
       "id": "cls_i6321zr8k",
@@ -7374,7 +7367,7 @@ window.ROYAL_DATA = {
       "chapter": "Respiratory System",
       "title": "Class - 2",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQgtKeQYIM0NWQzcGT31rQEZcSw==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1uNYw8-ky6rBomBbDSxOO71nRfGZKA3f3/view?usp=sharing"
     },
     {
       "id": "cls_w97xoqx2y",
@@ -7382,7 +7375,7 @@ window.ROYAL_DATA = {
       "chapter": "Respiratory System",
       "title": "Class - 3",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTQgtKeQYIM0NWQzcGT31rQEZcSQ==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1aFWSjrUBvzwCy2_nNIhMj-m5cbkg2Qqj/view?usp=sharing"
     },
     {
       "id": "cls_iq7ulwjd0",
@@ -7390,7 +7383,7 @@ window.ROYAL_DATA = {
       "chapter": "Tissue",
       "title": "Class - 1",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1tJeQYIM0NWQzcGT31rQEUITQ==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1rj35csgzScfud9zOO3YPlYN5ZwfVgAc6/view?usp=sharing"
     },
     {
       "id": "cls_tiqkhfq7t",
@@ -7398,7 +7391,7 @@ window.ROYAL_DATA = {
       "chapter": "Tissue",
       "title": "Class - 2",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1tJeQYIM0NWQzcGT31rQEUITg==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1I4HKNa6GCoU81A2wXGDISAJ-egSZb_qN/view?usp=sharing"
     },
     {
       "id": "cls_ewra4o693",
@@ -7406,7 +7399,7 @@ window.ROYAL_DATA = {
       "chapter": "Tissue",
       "title": "Class - 3",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1tJeQYIM0NWQzcGT31rQEUISw==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1N-_TQQJxQoKafCxzcruC4binHu88PBj8/view?usp=sharing"
     },
     {
       "id": "cls_tw7r6gvft",
@@ -7414,7 +7407,7 @@ window.ROYAL_DATA = {
       "chapter": "Tissue",
       "title": "Class - 4",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1tJeQYIM0NWQzcGT31rQEUITA==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1q5Z9eCft7x-A3UoImUnMyfv5v9m7D4Z8/view?usp=sharing"
     },
     {
       "id": "cls_gn07tihrt",
@@ -7422,7 +7415,7 @@ window.ROYAL_DATA = {
       "chapter": "Tissue",
       "title": "Class - 5",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1tJeQYIM0NWQzcGT31rQEUITw==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1RAidjtTE0CGvNptp-zw_bbctQu84lLa1/view?usp=sharing"
     },
     {
       "id": "cls_xaiclhi6o",
@@ -7430,7 +7423,7 @@ window.ROYAL_DATA = {
       "chapter": "Cell",
       "title": "Class - 8",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1tJeQYIM0NWQzcGT31rQEUIQA==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1B5epqS3evO8Syf6doOugi87Fd32WFWuS/view?usp=sharing"
     },
     {
       "id": "cls_0w1u2fnni",
@@ -7438,7 +7431,7 @@ window.ROYAL_DATA = {
       "chapter": "Cell",
       "title": "Class - 9",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1pIeQYIM0NWQzcGT31rQEUIHg==",
-      "notesUrl": ""
+      "notesUrl": "https://drive.google.com/file/d/1hbhQ-OoCy4kPC2vKU3rvtp-gBSEaVfOK/view?usp=sharing"
     },
     {
       "id": "cls_wxsbj7ir1",
@@ -7446,6 +7439,358 @@ window.ROYAL_DATA = {
       "chapter": "Tissue",
       "title": "Class - 6",
       "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQTR1pKeQYIM0NWQzcGT31rQEULSA==",
+      "notesUrl": "https://drive.google.com/file/d/1u70KnzvF7wmcZj1oAqh2UbhnOfdYWpAE/view?usp=sharing"
+    },
+    {
+      "id": "cls_zwvogu0vm",
+      "subjectId": "sub_zxlgybl6y",
+      "chapter": "History",
+      "title": "Class - 6",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWQRRQkdflBVNUNSRjMCSH9lFEENTg==",
+      "notesUrl": "https://drive.google.com/file/d/1K7JgwIgyRv-XGU7aN3VjZxxDh71mKlo9/view?usp=sharing"
+    },
+    {
+      "id": "cls_28iwyuqu2",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Food Resources",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWFQAeKlFfMhUPRGdSS34zQBAITw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_otjd9uxcv",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Food Resources",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWFQ4bKlFfMhUPRGdSS34zQBAISg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_3q4nitcru",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Food Resources",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWFQ4aKlFfMhUPRGdSS34zQBAISQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_v9yxlh7xm",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Food Resources",
+      "title": "Class - 4",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWFQ4aKlFfMhUPRGdSS34zQBAISA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_l6vr7pc0v",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Food Resources",
+      "title": "Class - 5",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWFQ4aKlFfMhUPRGdSS34zQBAJGg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_5vi2mo03a",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Food Resources",
+      "title": "Class - 6",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWFQ4aKlFfMhUPRGdSS34zQBAJGw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_tpr3uspzi",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Reproduction",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWG18cKlFfMhUPRGdSS34zQBBcTg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_d47hmxpcy",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Reproduction",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWG18bKlFfMhUPRGdSS34zQBBcSA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_t9ivn23ke",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Reproduction",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWG18bKlFfMhUPRGdSS34zQBBcSg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_m8vfy35xr",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Reproduction",
+      "title": "Class - 4",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWG18bKlFfMhUPRGdSS34zQBBcSQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_v28vlix5b",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Reproduction",
+      "title": "Class - 5",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWG1xBKlFfMhUPRGdSS34zQBBdQA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_hqqlfzshf",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Reproduction",
+      "title": "Class - 6",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWG1xBKlFfMhUPRGdSS34zQBBdGQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_cwjnij0xg",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Reproduction",
+      "title": "Class - 7",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWG1xBKlFfMhUPRGdSS34zQBBdTw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_awlaf87yz",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Reproduction",
+      "title": "Class - 8",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWG1xBKlFfMhUPRGdSS34zQBBdQQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_uxdso8cdw",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Heredity",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWQApKKlFfMhUPRGdSS34zQBddSg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_y8lc7ljpr",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Heredity",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWQApLKlFfMhUPRGdSS34zQBddSw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_h19v1k1c6",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Heredity",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWQApKKlFfMhUPRGdSS34zQBddSQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_plbjuxrr6",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Classification of Organisms",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWRg0aKlFfMhUPRGdSS34zQBYKSQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_qp6ymfbmw",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Classification of Organisms",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWRg0aKlFfMhUPRGdSS34zQBYKSg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_idxvtkg5y",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Classification of Organisms",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWRgpLKlFfMhUPRGdSS34zQBYLHA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_9tel0grpl",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Classification of Organisms",
+      "title": "Class - 4",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWRgpLKlFfMhUPRGdSS34zQBYLGw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_f45qef8jd",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Classification of Organisms",
+      "title": "Class - 5",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWRgpKKlFfMhUPRGdSS34zQBYLQA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_tj4d3tt4q",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Classification of Organisms",
+      "title": "Class - 6",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWRgpKKlFfMhUPRGdSS34zQBYLTg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_83gfs1lva",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Classification of Organisms",
+      "title": "Class - 7",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWRgpKKlFfMhUPRGdSS34zQBYLTw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_3nslodh8r",
+      "subjectId": "sub_8khufkh4i",
+      "chapter": "Classification of Organisms",
+      "title": "Class - 8",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUWRgpKKlFfMhUPRGdSS34zQBYLTQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_a62tq5o77",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Intro",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUUQA0cKANbMxAPRDVXSH8xR0EMGg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_b7gse8dbj",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 1",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUUQA0cKANbMxAPRDVXSH8xR0EPSA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_qyzwqr329",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 2",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUUQA0cKANbMxAPRDVXSH8xR0EMHA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_hiruzve54",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 3",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUUQA0cKANbMxAPRDVXSH8xR0EMHQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_5eia9aon7",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 4",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUUQA0cKANbMxAPRDVXSH8xR0EMGw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_xh7r7k0gs",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 5",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUUQA0cKANbMxAPRDVXSH8xR0EMHg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_0vg7kn32b",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 6",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUUQAxOKANbMxAPRDVXSH8xR0EPTw==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_s12yu2fn5",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 7",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUUQAxOKANbMxAPRDVXSH8xR0EPQA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_rjvrs7w2x",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 8",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUUQAxBKANbMxAPRDVXSH8xR0EPQQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_4bd6ogd4s",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 9",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUURwFKKANbMxAPRDVXSH8xR0EPHg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_xcz8eumj8",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 10",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUURwFKKANbMxAPRDVXSH8xR0EOSA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_6pcfy8mup",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 11",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUURwFLKANbMxAPRDVXSH8xR0EOSQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_dz1xjomso",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 12",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUURwFKKANbMxAPRDVXSH8xR0EPHQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_kux87d7bb",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 13",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUURwFLKANbMxAPRDVXSH8xR0EOSg==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_y7h3ie2qj",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 14",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUURwFKKANbMxAPRDVXSH8xR0EPHA==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_l537unp6l",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 15",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUURwEbKANbMxAPRDVXSH8xR0EOGQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_zwmbh72r4",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 16",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUURwEbKANbMxAPRDVXSH8xR0EOQQ==",
+      "notesUrl": ""
+    },
+    {
+      "id": "cls_v045xjszl",
+      "subjectId": "sub_ibmbfs459",
+      "chapter": "Percentage",
+      "title": "Class - 17",
+      "url": "rwv://OgNXSQtxHUI2UgYfMk1XOjsYT1wMZgZbZRQFRmEEV3hhFBEJTn5QWzQRVFg5UQgjOQJCSQhlUQI9DlMafgIYfWUURwEcKANbMxAPRDVXSH8xR0EOGg==",
       "notesUrl": ""
     }
   ],
@@ -7623,7 +7968,7 @@ window.ROYAL_DATA = {
       "link2": "https://drive.google.com/file/d/12ExA7E9p2upec4yssUVuj-BnF5Gmp-li/view?usp=sharing"
     }
   ],
-  "lastUpdated": 1796661148669,
+  "lastUpdated": 1796722402367,
   "institutes": [
     {
       "id": "toppers",
@@ -7636,7 +7981,7 @@ window.ROYAL_DATA = {
       "id": "careerwill",
       "short": "CW",
       "title": "Careerwill",
-      "desc": "Reasoning",
+      "desc": "Mathematics & Reasoning",
       "featured": false
     },
     {
@@ -8290,6 +8635,10 @@ function startOfflineVideoDownload(classId, title, url, chapterName, lecLabel, e
   }
   url = rwDecodeUrl(url);
   if (!url) return showToast('⚠️ Video link missing');
+  try {
+    const rr = (typeof rwResolveHerokuUrl === 'function') ? rwResolveHerokuUrl(url) : null;
+    if (rr && rr.blogUrl && rr.url) url = rr.url;
+  } catch (e) {}
   const crs = db.courses.find(x => x.id === activeCourseId);
   const courseName = crs ? crs.title : 'RoyalWorld Batch';
   if (window.AndroidBridge.saveOfflineVideoWithMeta) {
@@ -9486,9 +9835,9 @@ function renderClassCards(clsList, append = false) {
           <h4 class="class-title">${esc(c.title)}</h4>
           <div class="class-actions">
             <button class="btn-play" onclick="playVideo('${esc(c.id)}')">${SVG_ICO.play} ${offlineDownloads[c.id] ? 'Offline' : 'Play'}</button>
-            ${window.AndroidBridge && (offlineDownloads[c.id] || isSafeUrl(c.url)) ? (offlineDownloads[c.id]
+            ${window.AndroidBridge && (offlineDownloads[c.id] || c.url) ? (offlineDownloads[c.id]
               ? `<button class="btn-dl done" onclick="openOfflineVaultModal()" title="Saved Offline"><svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>`
-              : '') : ''}
+              : `<button class="btn-dl" id="dlBtn_${esc(c.id)}" onclick="startOfflineVideoDownload('${esc(c.id)}', '${esc(c.title)}', '${esc(c.url)}', '${esc(chapter)}', 'Lec ${String(i + 1).padStart(2, '0')}', event)" title="Save Offline">${downloadProgressMap[c.id] && downloadProgressMap[c.id].stateName === 'downloading' ? `<span style="font-size:10.5px;font-weight:900;">${downloadProgressMap[c.id].pct}%</span>` : '<svg class="rw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'}</button>`) : ''}
             ${safeNotes ? `<a href="${esc(safeNotes)}" target="_blank" rel="noopener noreferrer" onclick="handlePdfDownload(event, '${esc(safeNotes)}', '${esc(c.title + '_Notes')}')" class="btn-notes" title="PDF">${SVG_ICO.pdfRed}</a>` : ''}
           </div>
           ${isAdmin ? `
