@@ -64,8 +64,10 @@ public class VideoDownloadService extends Service {
     private static final String PLAYER_REFERER = "https://player.mediadelivery.net/";
     private static final String UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
 
-    private static final int SEGMENT_THREADS = 8;
-    private static final int MP4_THREADS = 4;
+    private static final int SEGMENT_THREADS = 12;          // HLS: ek saath 12 segments
+    private static final int MP4_THREADS = 8;               // CDN / normal servers par parallel connections
+    private static final int MP4_THREADS_SLOW_HOST = 4;     // heroku bot servers: zyada connections par throttle ho sakte hain
+    private static final long PARALLEL_MIN_BYTES = 2L * 1024L * 1024L;
     private static final int IO_BUFFER = 128 * 1024;
 
     /** One running / queued download. Cancelling also force-closes its sockets so it stops instantly. */
@@ -96,7 +98,7 @@ public class VideoDownloadService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
-        try { System.setProperty("http.maxConnections", "16"); } catch (Throwable ignored) {}
+        try { System.setProperty("http.maxConnections", "32"); } catch (Throwable ignored) {}
         notifManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         createChannel();
     }
@@ -445,12 +447,14 @@ public class VideoDownloadService extends Service {
                 long cLen = conn.getContentLengthLong();
                 String accRanges = conn.getHeaderField("Accept-Ranges");
                 boolean isHeroku = finalUrl.toLowerCase(Locale.ROOT).contains("herokuapp.com");
-                if (!isHeroku && cLen > 2L * 1024L * 1024L && "bytes".equalsIgnoreCase(accRanges != null ? accRanges.trim() : "")) {
+                if (cLen > PARALLEL_MIN_BYTES && "bytes".equalsIgnoreCase(accRanges != null ? accRanges.trim() : "")) {
                     job.conns.remove(conn);
                     try { conn.disconnect(); } catch (Exception ignored) {}
-                    if (downloadMp4Parallel(job, vaultRoot, title, requestedQuality, finalUrl, effectiveReferer, cLen, courseTitle, chapterName, lecNum)) {
+                    int th = isHeroku ? MP4_THREADS_SLOW_HOST : MP4_THREADS;
+                    if (downloadMp4Parallel(job, vaultRoot, title, requestedQuality, finalUrl, effectiveReferer, cLen, courseTitle, chapterName, lecNum, th)) {
                         return;
                     }
+                    if (job.cancelled.get()) return;
                     // Fallback to single stream if parallel Range failed
                     conn = openConnection(finalUrl, effectiveReferer, 25000, 45000);
                     job.conns.add(conn);
@@ -674,11 +678,28 @@ public class VideoDownloadService extends Service {
             if ((code == 403 || code == 401) && effectiveReferer != null) {
                 job.conns.remove(conn);
                 try { conn.disconnect(); } catch (Exception ignored) {}
+                effectiveReferer = null;
                 conn = openConnection(mp4Url, null, 15000, 30000);
                 job.conns.add(conn);
                 code = conn.getResponseCode();
             }
             if (code >= 400) throw new Exception("HTTP " + code);
+
+            // Server Range support karta hai to file ko parallel chunks me utaro (pehle direct .mp4 links single stream the)
+            long cLen = conn.getContentLengthLong();
+            String acc = conn.getHeaderField("Accept-Ranges");
+            if (cLen > PARALLEL_MIN_BYTES && acc != null && "bytes".equalsIgnoreCase(acc.trim())) {
+                String curUrl = conn.getURL() != null ? conn.getURL().toString() : mp4Url;
+                job.conns.remove(conn);
+                try { conn.disconnect(); } catch (Exception ignored) {}
+                if (downloadMp4Parallel(job, vaultRoot, title, qLabel, curUrl, effectiveReferer, cLen, courseTitle, chapterName, lecNum, MP4_THREADS)) {
+                    return;
+                }
+                if (job.cancelled.get()) return;
+                conn = openConnection(curUrl, effectiveReferer, 15000, 30000);
+                job.conns.add(conn);
+                if (conn.getResponseCode() >= 400) throw new Exception("HTTP " + conn.getResponseCode());
+            }
             streamMp4ConnectionToVault(job, conn, vaultRoot, title, qLabel, courseTitle, chapterName, lecNum);
         } finally {
             job.conns.remove(conn);
@@ -687,79 +708,103 @@ public class VideoDownloadService extends Service {
     }
 
 
+    /**
+     * Parallel Range download using a queue of small chunks:
+     *  - tez connection wale threads zyada chunks utha lete hain (slow connection poori file ko rok nahi pata)
+     *  - chunk beech me toot jaye to wahi chunk wahin se resume hota hai
+     *  - chunk poora padhne ke baad socket keep-alive pool me wapas jata hai (naya TLS handshake nahi)
+     * Returns false if server does not honour Range (caller falls back to single stream).
+     */
     private boolean downloadMp4Parallel(Job job, File vaultRoot, String title, String qLabel,
                                         String mp4Url, String referer, long contentLength,
-                                        String courseTitle, String chapterName, String lecNum) throws Exception {
+                                        String courseTitle, String chapterName, String lecNum, int threads) throws Exception {
         final String classId = job.classId;
-        File outFile = new File(vaultRoot, classId + ".rwvid");
+        final File outFile = new File(vaultRoot, classId + ".rwvid");
         if (outFile.exists()) outFile.delete();
         try (RandomAccessFile raf = new RandomAccessFile(outFile, "rw")) {
             raf.setLength(contentLength);
         }
 
-        int threads = MP4_THREADS;
-        long chunkSize = contentLength / threads;
-        ExecutorService pool = Executors.newFixedThreadPool(threads);
+        long ck = contentLength / (threads * 6L);
+        if (ck < 1024L * 1024L) ck = 1024L * 1024L;
+        if (ck > 6L * 1024L * 1024L) ck = 6L * 1024L * 1024L;
+        final long chunkSize = ck;
+        final int chunkCount = (int) ((contentLength + chunkSize - 1) / chunkSize);
+        final int workerCount = Math.max(1, Math.min(threads, chunkCount));
+
+        final AtomicInteger nextChunk = new AtomicInteger(0);
         final AtomicLong downloaded = new AtomicLong(0);
         final AtomicLong lastEmit = new AtomicLong(0);
         final AtomicBoolean failed = new AtomicBoolean(false);
+        ExecutorService pool = Executors.newFixedThreadPool(workerCount);
         List<Future<?>> futures = new ArrayList<>();
 
-        for (int i = 0; i < threads; i++) {
-            final long start = i * chunkSize;
-            final long end = (i == threads - 1) ? (contentLength - 1) : ((i + 1) * chunkSize - 1);
+        for (int t = 0; t < workerCount; t++) {
             futures.add(pool.submit(() -> {
-                if (job.cancelled.get() || failed.get()) return;
-                HttpURLConnection c = null;
-                boolean ok = false;
-                for (int attempt = 0; attempt < 3 && !ok; attempt++) {
-                    if (job.cancelled.get() || failed.get()) return;
-                    long curPos = start;
-                    try {
-                        c = openConnection(mp4Url, referer, 20000, 40000);
-                        c.setRequestProperty("Range", "bytes=" + start + "-" + end);
-                        job.conns.add(c);
-                        int code = c.getResponseCode();
-                        if (code != 206) {
-                            failed.set(true);
-                            return;
-                        }
-                        try (InputStream is = c.getInputStream(); RandomAccessFile raf = new RandomAccessFile(outFile, "rw")) {
-                            raf.seek(start);
-                            byte[] buf = new byte[IO_BUFFER];
-                            int len;
-                            while ((len = is.read(buf)) != -1) {
-                                if (job.cancelled.get() || failed.get()) return;
-                                xor(buf, len);
-                                raf.write(buf, 0, len);
-                                curPos += len;
-                                long totalNow = downloaded.addAndGet(len);
-                                int pct = (int) Math.min(99, (totalNow * 100L) / contentLength);
-                                long now = System.currentTimeMillis();
-                                long prev = lastEmit.get();
-                                if (now - prev >= 500 && lastEmit.compareAndSet(prev, now)) {
-                                    String mb = String.format(Locale.US, "%.1f MB", totalNow / (1024.0 * 1024.0));
-                                    String status = pct + "% \u2022 " + mb;
-                                    postProgress(job, title, status, pct);
-                                    if (!job.cancelled.get()) sendProgressBroadcast(classId, pct, status, "downloading");
+                try (RandomAccessFile raf = new RandomAccessFile(outFile, "rw")) {
+                    final byte[] buf = new byte[IO_BUFFER];
+                    while (!job.cancelled.get() && !failed.get()) {
+                        int idx = nextChunk.getAndIncrement();
+                        if (idx >= chunkCount) break;
+                        final long start = idx * chunkSize;
+                        final long end = Math.min(contentLength - 1, start + chunkSize - 1);
+                        long pos = start;
+                        boolean chunkOk = false;
+
+                        for (int attempt = 0; attempt < 5 && !chunkOk; attempt++) {
+                            if (job.cancelled.get() || failed.get()) return;
+                            HttpURLConnection c = null;
+                            boolean attemptOk = false;
+                            try {
+                                c = openConnection(mp4Url, referer, 20000, 40000);
+                                c.setRequestProperty("Range", "bytes=" + pos + "-" + end);
+                                job.conns.add(c);
+                                int code = c.getResponseCode();
+                                if (code != 206) {
+                                    if (code == 429 || code == 502 || code == 503 || code == 504) {
+                                        throw new Exception("server busy " + code);   // retry same chunk
+                                    }
+                                    failed.set(true);   // Range support nahi -> single-stream fallback
+                                    return;
+                                }
+                                try (InputStream is = c.getInputStream()) {
+                                    raf.seek(pos);
+                                    int len;
+                                    while (pos <= end && (len = is.read(buf, 0, (int) Math.min((long) buf.length, end - pos + 1))) != -1) {
+                                        if (job.cancelled.get() || failed.get()) return;
+                                        xor(buf, len);
+                                        raf.write(buf, 0, len);
+                                        pos += len;
+                                        long totalNow = downloaded.addAndGet(len);
+                                        int pct = (int) Math.min(99, (totalNow * 100L) / contentLength);
+                                        long now = System.currentTimeMillis();
+                                        long prev = lastEmit.get();
+                                        if (now - prev >= 500 && lastEmit.compareAndSet(prev, now)) {
+                                            String mb = String.format(Locale.US, "%.1f MB", totalNow / (1024.0 * 1024.0));
+                                            String status = pct + "% \u2022 " + mb;
+                                            postProgress(job, title, status, pct);
+                                            if (!job.cancelled.get()) sendProgressBroadcast(classId, pct, status, "downloading");
+                                        }
+                                    }
+                                }
+                                if (pos > end) { chunkOk = true; attemptOk = true; }
+                            } catch (Exception ignored) {
+                                // is chunk ko pos se dobara try karenge
+                            } finally {
+                                if (c != null) {
+                                    job.conns.remove(c);
+                                    if (!attemptOk) { try { c.disconnect(); } catch (Exception ignored2) {} }
                                 }
                             }
+                            if (!chunkOk && !job.cancelled.get() && !failed.get()) {
+                                try { Thread.sleep(400L * (attempt + 1)); } catch (InterruptedException ie) { return; }
+                            }
                         }
-                        if (curPos > end) ok = true;
-                    } catch (Exception ignored) {
-                        long wrote = curPos - start;
-                        if (wrote > 0) downloaded.addAndGet(-wrote);
-                    } finally {
-                        if (c != null) {
-                            job.conns.remove(c);
-                            try { c.disconnect(); } catch (Exception ignored) {}
-                        }
+                        if (!chunkOk) { failed.set(true); return; }
                     }
-                    if (!ok && !job.cancelled.get() && !failed.get()) {
-                        try { Thread.sleep(300L * (attempt + 1)); } catch (InterruptedException ie) { return; }
-                    }
+                } catch (Exception e) {
+                    failed.set(true);
                 }
-                if (!ok) failed.set(true);
             }));
         }
 
@@ -768,7 +813,7 @@ public class VideoDownloadService extends Service {
         }
         pool.shutdownNow();
 
-        if (job.cancelled.get() || failed.get() || outFile.length() != contentLength) {
+        if (job.cancelled.get() || failed.get() || downloaded.get() != contentLength) {
             outFile.delete();
             return false;
         }
