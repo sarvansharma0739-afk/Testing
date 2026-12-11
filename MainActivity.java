@@ -45,6 +45,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
+import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URL;
@@ -65,6 +66,8 @@ public class MainActivity extends AppCompatActivity {
     private static final String PUSH_CHANNEL_ID = "royalworld_push";
     private static final String EXPECTED_SIGN_SHA256 = "72:C6:2A:48:F2:14:A7:14:D6:E7:27:55:E2:E1:AF:4A:49:EC:4B:B7:81:C7:53:3F:BE:70:DC:82:2A:AF:4E:D1";
     private int localStreamPort = 0;
+    private ServerSocket vaultServerSocket;
+    private String pendingDeepLinkJs = null;
 
     private final BroadcastReceiver downloadProgressReceiver = new BroadcastReceiver() {
         @Override
@@ -172,6 +175,16 @@ public class MainActivity extends AppCompatActivity {
         });
         webView.setWebViewClient(new WebViewClient() {
             @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                if (pendingDeepLinkJs != null) {
+                    final String js = pendingDeepLinkJs;
+                    pendingDeepLinkJs = null;
+                    view.evaluateJavascript(js, null);
+                }
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return handleUrl(request.getUrl().toString());
             }
@@ -209,9 +222,20 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onPause() {
+        super.onPause();
+        // Unlock/progress data disk par turant save ho jaye (app close par lock hone se bachne ke liye)
+        try { android.webkit.CookieManager.getInstance().flush(); } catch (Exception ignored) {}
+    }
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         try { unregisterReceiver(downloadProgressReceiver); } catch (Exception ignored) {}
+        try { if (vaultServerSocket != null) vaultServerSocket.close(); } catch (Exception ignored) {}
+        if (webView != null) {
+            try { webView.destroy(); } catch (Exception ignored) {}
+        }
     }
 
     private boolean isSignatureValid() {
@@ -327,8 +351,15 @@ public class MainActivity extends AppCompatActivity {
             if (cid == null) cid = uri.getQueryParameter("unlock");
             final String fKey = key != null ? key : "";
             final String fCid = cid != null ? cid : "";
+            final String js = "if(window.handleIncomingKeyFromDeepLink){ window.handleIncomingKeyFromDeepLink("
+                + JSONObject.quote(fKey) + ", " + JSONObject.quote(fCid) + "); }";
             runOnUiThread(() -> {
-                webView.evaluateJavascript("if(window.handleIncomingKeyFromDeepLink){ window.handleIncomingKeyFromDeepLink('" + fKey + "', '" + fCid + "'); }", null);
+                if (webView == null) return;
+                if (webView.getUrl() == null) {
+                    pendingDeepLinkJs = js; // page abhi load nahi hua, load hone ke baad chalega
+                } else {
+                    webView.evaluateJavascript(js, null);
+                }
             });
         } catch (Exception ignored) {}
     }
@@ -336,6 +367,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        if (webView == null) return;
         handleIntent(intent);
     }
 
@@ -344,13 +376,16 @@ public class MainActivity extends AppCompatActivity {
             handleDeepLinkUrl(intent.getData().toString());
             if (webView.getUrl() != null) return;
         }
+        if (webView.getUrl() != null) return;
         webView.loadUrl("file:///android_asset/index.html");
     }
 
     private void startLocalVaultStreamServer() {
         new Thread(() -> {
             try {
-                ServerSocket serverSocket = new ServerSocket(0);
+                // Sirf 127.0.0.1 par bind: same WiFi ke dusre devices vault videos access na kar sakein
+                ServerSocket serverSocket = new ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"));
+                vaultServerSocket = serverSocket;
                 localStreamPort = serverSocket.getLocalPort();
                 while (!serverSocket.isClosed()) {
                     Socket client = serverSocket.accept();
@@ -374,8 +409,10 @@ public class MainActivity extends AppCompatActivity {
             // Route 1: HLS Offline Vault (/hls/{classId}/index.m3u8 or seg_X.rwts)
             if (pathPart.startsWith("/hls/")) {
                 String rel = pathPart.substring(5);
-                File target = new File(new File(getFilesDir(), "rw_vault"), rel);
-                if (!target.exists() || !target.isFile()) {
+                File vaultDir = new File(getFilesDir(), "rw_vault");
+                File target = new File(vaultDir, rel);
+                String vaultCanon = vaultDir.getCanonicalPath() + File.separator;
+                if (!target.getCanonicalPath().startsWith(vaultCanon) || !target.exists() || !target.isFile()) {
                     out.write("HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n".getBytes(StandardCharsets.UTF_8));
                     client.close();
                     return;
@@ -429,6 +466,12 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
             }
+            if (end > fileLen - 1) end = fileLen - 1;
+            if (isPartial && (start < 0 || start > end)) {
+                out.write("HTTP/1.1 416 Range Not Satisfiable\r\nConnection: close\r\n\r\n".getBytes(StandardCharsets.UTF_8));
+                client.close();
+                return;
+            }
             long contentLen = end - start + 1;
             String headers = (isPartial ? "HTTP/1.1 206 Partial Content\r\n" : "HTTP/1.1 200 OK\r\n")
                 + "Content-Type: video/mp4\r\n"
@@ -479,7 +522,7 @@ public class MainActivity extends AppCompatActivity {
             exitFullscreenVideo();
             return;
         }
-        if (webView.canGoBack()) webView.goBack();
+        if (webView != null && webView.canGoBack()) webView.goBack();
         else super.onBackPressed();
     }
 
@@ -646,6 +689,7 @@ public class MainActivity extends AppCompatActivity {
         @JavascriptInterface
         public void downloadNoteToDevice(String url, String fileName) {
             try {
+                fileName = (fileName == null || fileName.trim().isEmpty()) ? "RoyalWorld-Notes" : fileName.replaceAll("[\\\\/:*?\"<>|]", "_").trim();
                 DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
                 request.setTitle(fileName);
                 request.setDescription("Downloading RoyalWorld PDF Notes...");
