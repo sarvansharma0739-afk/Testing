@@ -8751,13 +8751,48 @@ async function sha256Hex(str) {
   return (h >>> 0).toString(16).padStart(8, '0');
 }
 
+// FIX: Pehle fingerprint me screen.width/height + timezone tha. Ye values rotation (landscape video),
+// split-screen, display-size change ya WebView update (Asia/Calcutta -> Asia/Kolkata) par badal jaati hain,
+// jisse saved unlock ki signature mismatch hoke batch wapas lock ho jata tha. Ab stable device id use hoti hai.
+const RW_UNLOCK_SALT = 'RW_SEC_V2_9f8a7b6c';
+
 function getDeviceFingerprint() {
-  return [navigator.userAgent.slice(0, 40), screen.width, screen.height, Intl.DateTimeFormat().resolvedOptions().timeZone || 'IST'].join('|');
+  let id = '';
+  try {
+    if (window.AndroidBridge && window.AndroidBridge.getDeviceId) id = String(window.AndroidBridge.getDeviceId() || '');
+  } catch (e) {}
+  if (!id) id = navigator.userAgent.slice(0, 40);
+  return id;
+}
+
+// Purane (old) fingerprint formats: sirf existing unlocks ko valid rakhne ke liye
+function getLegacyFingerprints() {
+  const ua = navigator.userAgent.slice(0, 40);
+  const w = screen.width, h = screen.height;
+  let tz = 'IST';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'IST'; } catch (e) {}
+  const tzs = Array.from(new Set([tz, 'IST', 'Asia/Calcutta', 'Asia/Kolkata']));
+  const out = [];
+  tzs.forEach(t => {
+    out.push([ua, w, h, t].join('|'));
+    out.push([ua, h, w, t].join('|'));
+  });
+  return out;
 }
 
 async function signUnlockToken(courseId, expiry) {
-  const salt = db.config.adminSalt || 'RW_SEC_V2_9f8a7b6c';
-  return await sha256Hex(`${salt}|${courseId}|${expiry}|${getDeviceFingerprint()}`);
+  return await sha256Hex(`${RW_UNLOCK_SALT}|${courseId}|${expiry}|${getDeviceFingerprint()}`);
+}
+
+async function matchesLegacyUnlockSig(courseId, expiry, sig) {
+  const fps = getLegacyFingerprints();
+  const salts = Array.from(new Set([RW_UNLOCK_SALT, (db.config && db.config.adminSalt) || RW_UNLOCK_SALT]));
+  for (const salt of salts) {
+    for (const fp of fps) {
+      if (await sha256Hex(`${salt}|${courseId}|${expiry}|${fp}`) === sig) return true;
+    }
+  }
+  return false;
 }
 
 const rwDecodeUrl = (() => {
@@ -8883,6 +8918,12 @@ async function verifyStoredUnlocks() {
     if (rec.sig === expectedSig || rec.sig === 'server_httponly') {
       validLocal[cid] = rec;
       merged[cid] = rec;
+    } else if (await matchesLegacyUnlockSig(cid, exp, rec.sig)) {
+      // Purani signature valid hai -> unlock rakho aur nayi stable signature me upgrade kar do
+      const upgraded = { exp: exp, sig: expectedSig };
+      validLocal[cid] = upgraded;
+      merged[cid] = upgraded;
+      changed = true;
     } else {
       changed = true;
     }
