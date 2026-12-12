@@ -9362,14 +9362,41 @@ function startCourseCardTimer(elementId, expiryTime, courseId) {
 }
 
 // --- LAZY THUMBNAILS ---
+// APK (file://) me relative / encoded / http thumbnail links ko pehle proper https link banate hain,
+// phir image ko pehle load karke (fail hone par 2 baar retry) hi card par lagate hain.
+const RW_THUMB_ORIGIN = 'https://royalworldofficial.vercel.app';
+function rwResolveThumbUrl(raw) {
+  let u = rwDecodeUrl(String(raw || '').trim()).trim();
+  if (!u) return '';
+  if (/^http:\/\//i.test(u)) u = 'https://' + u.slice(7);
+  else if (u.startsWith('//')) u = 'https:' + u;
+  else if (u.startsWith('/')) u = RW_THUMB_ORIGIN + u;
+  else if (!/^[a-z][a-z0-9+.\-]*:/i.test(u)) u = RW_THUMB_ORIGIN + '/' + u.replace(/^\.?\//, '');
+  return isSafeUrl(u) ? u : '';
+}
+function rwApplyThumb(el, url) {
+  if (!el || !el.isConnected) return;
+  el.style.backgroundImage = 'url("' + url.replace(/"/g, '%22') + '")';
+  el.classList.remove('skeleton');
+}
+function rwLoadThumb(el, url, attempt, baseUrl) {
+  baseUrl = baseUrl || url;
+  const img = new Image();
+  try { img.referrerPolicy = 'no-referrer'; } catch (e) {}
+  img.onload = () => rwApplyThumb(el, url);
+  img.onerror = () => {
+    if (attempt >= 2) { rwApplyThumb(el, baseUrl); return; }
+    const retryUrl = baseUrl + (baseUrl.indexOf('?') >= 0 ? '&' : '?') + 'rwt=' + Date.now();
+    setTimeout(() => rwLoadThumb(el, retryUrl, attempt + 1, baseUrl), 1200 * (attempt + 1));
+  };
+  img.src = url;
+}
 const lazyImageObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       const el = entry.target;
-      if (el.dataset.bg && isSafeUrl(el.dataset.bg)) {
-        el.style.backgroundImage = `url('${el.dataset.bg}')`;
-        el.classList.remove('skeleton');
-      }
+      const thumbUrl = rwResolveThumbUrl(el.dataset.bg);
+      if (thumbUrl) rwLoadThumb(el, thumbUrl, 0);
       observer.unobserve(el);
     }
   });
@@ -11646,7 +11673,12 @@ function applySyncedData(remote) {
     return; // Local index.html is newer than remote royal_data.json
   }
   if (Array.isArray(remote.institutes)) db.institutes = remote.institutes;
-  if (Array.isArray(remote.courses)) db.courses = remote.courses;
+  if (Array.isArray(remote.courses)) {
+    // Agar remote royal_data.json me kisi course ka thumbnail missing/galat hai to is page ka chalta hua thumbnail rakhte hain
+    const keepThumb = {};
+    (db.courses || []).forEach(c => { if (c && c.id && c.thumb && rwResolveThumbUrl(c.thumb)) keepThumb[c.id] = c.thumb; });
+    db.courses = remote.courses.map(c => (c && c.id && !rwResolveThumbUrl(c.thumb) && keepThumb[c.id]) ? { ...c, thumb: keepThumb[c.id] } : c);
+  }
   if (Array.isArray(remote.subjects)) db.subjects = remote.subjects;
   if (Array.isArray(remote.classes)) {
     // If an outdated royal_data.json has placeholder links, keep this page's working links instead of wiping them
