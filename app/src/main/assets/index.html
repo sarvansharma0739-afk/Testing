@@ -8987,8 +8987,11 @@ function getLatestCourseExpiry() {
   return maxExpiry;
 }
 
-async function grantSignedUnlock(courseId, startedAt = 0) {
-  const exp = Date.now() + ACCESS_DURATION_MS;
+async function grantSignedUnlock(courseId, startedAt = 0, customExp = 0) {
+  const durationMs = (customExp && customExp > Date.now())
+    ? Math.max(60000, Math.min(customExp - Date.now(), ACCESS_DURATION_MS))
+    : ACCESS_DURATION_MS;
+  const exp = Date.now() + durationMs;
   const sig = await signUnlockToken(courseId, exp);
   verifiedUnlocksCache[courseId] = { exp, sig };
   const stored = safeJsonParse(safeStorageGet(localStorage, 'rw_course_unlocks_v3'), {});
@@ -9001,7 +9004,7 @@ async function grantSignedUnlock(courseId, startedAt = 0) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'same-origin',
-        body: JSON.stringify({ courseId, startedAt: startedAt || (Date.now() - 15000) })
+        body: JSON.stringify({ courseId, startedAt: startedAt || (Date.now() - 15000), durationMs })
       });
       if (r.ok) {
         const d = await r.json();
@@ -9277,7 +9280,9 @@ async function verifyAndUnlockWithKey() {
       if (d && d.code === 'BYPASSED_KEY') {
         showUnlockKeyError('🚫 Bypassed key will not work! Telegram bot ya bypasser use na karein — AroLink ko normal browser me 15s complete karein.');
       } else if (d && d.code === 'EXPIRED_KEY') {
-        showUnlockKeyError('⏰ Key expire ho chuki hai (5-min limit). Nayi key generate karein.');
+        showUnlockKeyError('⏰ ' + ((d && d.message) || 'Key expire ya use ho chuki hai. Nayi key generate karein.'));
+      } else if (d && d.code === 'BATCH_MISMATCH') {
+        showUnlockKeyError('🔒 ' + ((d && d.message) || 'Yeh key kisi aur batch ke liye hai.'));
       } else if (d && d.code === 'DEVICE_MISMATCH') {
         showUnlockKeyError('🔒 Yeh key kisi doosre phone par bani hai. Apne phone se key generate karein.');
       } else {
@@ -9285,11 +9290,12 @@ async function verifyAndUnlockWithKey() {
       }
       return;
     }
-    await grantSignedUnlock(d.courseId || courseId, Date.now() - 20000);
+    await grantSignedUnlock(d.courseId || courseId, Date.now() - 20000, d.exp || 0);
     if (input) input.value = '';
     closeModals();
     refreshCurrentView();
-    showToast('🎉 Batch 24 ghante ke liye unlock ho gaya!');
+    const hrs = d.durationHours ? d.durationHours : 24;
+    showToast(`🎉 Batch ${hrs} ghante ke liye unlock ho gaya!`);
   } catch (e) {
     showUnlockKeyError('⚠️ Server se verify nahi ho paya. Internet check karein.');
   }
