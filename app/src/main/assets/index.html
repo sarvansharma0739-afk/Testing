@@ -673,15 +673,108 @@ input:checked + .slider:before{transform:translateX(20px);}
   contain:none !important;
   overflow:hidden !important;
 }
+/* Tablet, iPad & Mobile Responsive Video Player Fix */
+#playerModal .player-stage{
+  flex:1 1 auto; min-height:0; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  background:#000; width:100%; position:relative;
+}
+#playerModal .iframe-container{
+  position:relative; width:100%;
+  aspect-ratio:16 / 9; height:auto; padding-bottom:0;
+  background:#000; flex-shrink:0;
+}
+@supports not (aspect-ratio: 16 / 9){
+  #playerModal .iframe-container{padding-bottom:56.25%; height:0;}
+}
+#playerModal #videoFrame,
+#playerModal #nativeVideoPlayer{
+  position:absolute !important; inset:0 !important;
+  width:100% !important; height:100% !important;
+  object-fit:contain !important; background:#000;
+}
 @media (min-width:641px) and (min-height:541px){
-  #playerModal{padding:14px !important;}
-  #playerModal .modal-box{height:auto !important; max-height:92dvh !important; border-radius:16px !important; border:1px solid var(--line) !important;}
+  #playerModal{padding:16px !important;}
+  #playerModal .modal-box{
+    width:min(94vw, 1040px) !important; max-width:1040px !important;
+    height:auto !important; max-height:94vh !important; max-height:94dvh !important;
+    border-radius:16px !important; border:1px solid var(--line) !important;
+  }
+  #playerModal .iframe-container{
+    width:100% !important;
+    max-width:calc((94vh - 116px) * 16 / 9) !important;
+    max-width:calc((94dvh - 116px) * 16 / 9) !important;
+    max-height:calc(94vh - 116px) !important;
+    max-height:calc(94dvh - 116px) !important;
+    margin:0 auto;
+  }
 }
 @media (orientation:landscape) and (max-height:540px){
   #playerModal .modal-box{max-width:100% !important; width:100% !important; height:100vh !important; height:100dvh !important; max-height:100dvh !important; border-radius:0 !important; border:none !important;}
   #playerModal .player-hdr-bar{padding:6px 12px !important;}
   #playerModal .player-ftr-bar{padding:4px 12px !important; font-size:11px !important;}
-  #playerModal .iframe-container{padding-bottom:0 !important; height:100% !important; width:100% !important; flex:1; align-self:stretch;}
+  #playerModal .iframe-container{padding-bottom:0 !important; aspect-ratio:auto !important; height:100% !important; max-height:none !important; max-width:none !important; width:100% !important; flex:1; align-self:stretch;}
+}
+
+/* APK Update Progress Bar */
+.upd-progress-box{
+  margin:0 0 14px; padding:12px 14px; border-radius:12px;
+  background:rgba(255,255,255,0.04); border:1px solid rgba(240,196,92,0.28);
+  text-align:left;
+}
+.upd-progress-top{
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:12px; font-weight:800; color:#fff; margin-bottom:8px; gap:8px;
+}
+.upd-progress-track{
+  width:100%; height:9px; border-radius:999px;
+  background:rgba(255,255,255,0.1); overflow:hidden; position:relative;
+}
+.upd-progress-fill{
+  height:100%; width:0%; border-radius:999px;
+  background:linear-gradient(90deg, #d4a017, #f5d061, #fff1b8);
+  transition:width 0.25s ease;
+}
+.upd-progress-fill.indeterminate{
+  width:42% !important;
+  animation:updIndeterminate 1.2s ease-in-out infinite;
+}
+@keyframes updIndeterminate{
+  0%{transform:translateX(-110%);}
+  100%{transform:translateX(260%);}
+}
+.upd-progress-status{
+  margin-top:7px; font-size:11.5px; color:var(--muted); font-weight:600;
+}
+
+/* APK Offline Banner */
+.apk-offline-banner{
+  display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  margin:0 0 16px; padding:12px 14px; border-radius:14px;
+  background:linear-gradient(135deg, rgba(231,76,60,0.16), rgba(15,21,36,0.92));
+  border:1px solid rgba(231,76,60,0.45);
+}
+.apk-offline-banner-txt{font-size:12.5px; color:#ffd4d0; line-height:1.45; flex:1; min-width:190px;}
+.apk-offline-banner-txt strong{color:#fff; display:block; font-size:13.5px; margin-bottom:2px;}
+
+/* Ads Unlock Tutorial Button inside Key Verify Box */
+.btn-ad-tutorial{
+  width:100%; margin-top:10px; padding:9px 12px; border-radius:10px;
+  background:rgba(240,196,92,0.13); border:1px solid rgba(240,196,92,0.42);
+  color:var(--gold2); font-size:12px; font-weight:800; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.btn-ad-tutorial:active{transform:scale(0.98);}
+
+/* Dynamic Practice Sheet Rows */
+.sheet-admin-row{
+  display:grid; grid-template-columns:1fr 1.35fr auto; gap:8px; margin-bottom:8px; align-items:center;
+}
+.sheet-row-del-btn{
+  background:rgba(231,76,60,0.16); border:1px solid rgba(231,76,60,0.42);
+  color:#ff8a80; border-radius:8px; width:34px; height:36px;
+  font-size:15px; font-weight:800; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
 }
 
 /* Light Mode Theme Overrides */
@@ -2549,6 +2642,13 @@ html.rw-player-open header,html.rw-player-open #playerModal{backdrop-filter:none
 
   <!-- VIEW 0: SUBJECT-WISE LANDING PAGE (1ST PAGE) -->
   <div id="view-home" class="view active">
+    <div id="apkOfflineBanner" class="apk-offline-banner" style="display:none;">
+      <div class="apk-offline-banner-txt">
+        <strong>📡 No Internet Connection</strong>
+        Institutes &amp; online batches offline me lock hain. Aapke Offline Saved Videos bina internet chalenge.
+      </div>
+      <button type="button" class="btn" style="padding:8px 13px; font-size:12px; white-space:nowrap;" onclick="openOfflineVaultModal()">📂 Offline Videos</button>
+    </div>
     <section class="rw-hero">
       <div class="rw-emblem-stage">
         <div class="rw-emblem-aura"></div>
@@ -2645,6 +2745,11 @@ html.rw-player-open header,html.rw-player-open #playerModal{backdrop-filter:none
       <div style="font-size:11px; color:var(--muted); line-height:1.45;">
         Shortener destination: <code style="color:#6ea8ff;">https://royalworldofficial.vercel.app/?ad_success=1</code>
       </div>
+      <label style="color:var(--gold2); font-size:12px; font-weight:700; display:block; margin:12px 0 6px;">Ads Unlock Tutorial Video URL (APK Key Window)</label>
+      <input type="url" id="setAdTutorialUrl" class="admin-input" style="margin-bottom:4px;" placeholder="https://... (YouTube, Drive, MP4, ya Watch link)">
+      <div style="font-size:11px; color:var(--muted); line-height:1.4;">
+        Yahan jo video link daloge wo APK ke Key Verification window me tutorial button ke andar play hoga.
+      </div>
     </div>
     <button class="btn btn-green" onclick="saveSettings()">Save Settings</button>
   </div>
@@ -2673,6 +2778,7 @@ html.rw-player-open header,html.rw-player-open #playerModal{backdrop-filter:none
         <button type="button" class="btn" style="padding:10px 14px; font-size:12.5px;" onclick="verifyAndUnlockWithKey()">Verify</button>
       </div>
       <div id="unlockKeyError" class="key-error-box" style="display: none;"></div>
+      <button type="button" id="btnAdUnlockTutorial" class="btn-ad-tutorial" style="display:none;" onclick="openAdUnlockTutorial()">🎬 Key Kaise Nikale? Watch Video Tutorial</button>
     </div>
     <p id="adModalFootNote" style="margin:10px 0 0; font-size:11px; color:var(--muted);">100% Free • Automatic activation after short ad</p>
   </div>
@@ -2705,8 +2811,8 @@ html.rw-player-open header,html.rw-player-open #playerModal{backdrop-filter:none
         <button type="button" id="closePlayerBtn" onclick="closePlayer()" aria-label="Close Video" style="background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.22); border-radius:10px; color:#fff; font-size:22px; font-weight:700; cursor:pointer; line-height:1; min-width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; padding:0;">×</button>
       </div>
     </div>
-    <div style="flex:1; min-height:0; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#000; width:100%; position:relative;">
-      <div class="iframe-container" style="position:relative;">
+    <div class="player-stage">
+      <div class="iframe-container">
         <iframe id="videoFrame" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen *; encrypted-media; picture-in-picture" allowfullscreen="" webkitallowfullscreen="" mozallowfullscreen="" style="display: none;"></iframe>
         <video playsinline="" webkit-playsinline="" controlslist="nodownload noremoteplayback" disableremoteplayback="" preload="auto" id="nativeVideoPlayer" controls="" style="display: block; position: absolute; inset: 0px; width: 100%; height: 100%; background: rgb(0, 0, 0);"></video>
         <div id="audioModeOverlay" class="audio-mode-overlay" style="display: none;">
@@ -2821,19 +2927,11 @@ html.rw-player-open header,html.rw-player-open #playerModal{backdrop-filter:none
     <select id="psSubjectId" class="admin-select" onchange="populatePracticeSheetChapters()"><option value="">Select Subject...</option><option value="sub_wz0jkyjc5" selected="">Arithmetic</option><option value="sub_advance_maths">Advance Maths</option></select>
     <select id="psChapterName" class="admin-select" onchange="loadPracticeSheetsForChapter()"><option value="">Select Chapter...</option><option value="Strategy">Strategy</option><option value="Calculation Booster">Calculation Booster</option><option value="Percentage">Percentage</option><option value="Ratio &amp; Proportion">Ratio &amp; Proportion</option><option value="Simple Interest">Simple Interest</option><option value="Compound Interest">Compound Interest</option><option value="Installment">Installment</option><option value="Profit &amp; Loss">Profit &amp; Loss</option><option value="Discount">Discount</option></select>
     <div style="background:#080c15; padding:12px; border-radius:10px; border:1px solid var(--line); margin-bottom:14px;">
-      <label style="color:var(--gold2); font-size:12px; font-weight:700; display:block; margin-bottom:8px;">Practice Sheet Links (Up to 3)</label>
-      <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:8px; margin-bottom:8px;">
-        <input type="text" id="sheetTitle1" class="admin-input" style="margin:0; padding:9px; font-size:13px;" placeholder="Sheet 1 Name">
-        <input type="url" id="sheetUrl1" class="admin-input" style="margin:0; padding:9px; font-size:13px;" placeholder="https://...">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">
+        <label style="color:var(--gold2); font-size:12px; font-weight:700; margin:0;">Practice Sheet Links (Unlimited)</label>
+        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:11.5px; border-color:rgba(240,196,92,0.4); color:var(--gold2);" onclick="addSheetInputRow()">+ Add More Sheet Link</button>
       </div>
-      <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:8px; margin-bottom:8px;">
-        <input type="text" id="sheetTitle2" class="admin-input" style="margin:0; padding:9px; font-size:13px;" placeholder="Sheet 2 Name">
-        <input type="url" id="sheetUrl2" class="admin-input" style="margin:0; padding:9px; font-size:13px;" placeholder="https://...">
-      </div>
-      <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:8px;">
-        <input type="text" id="sheetTitle3" class="admin-input" style="margin:0; padding:9px; font-size:13px;" placeholder="Sheet 3 Name">
-        <input type="url" id="sheetUrl3" class="admin-input" style="margin:0; padding:9px; font-size:13px;" placeholder="https://...">
-      </div>
+      <div id="sheetRowsContainer" style="max-height:240px; overflow-y:auto; padding-right:2px;"></div>
     </div>
     <button class="btn btn-green" onclick="savePracticeSheetsAdmin()">Save Practice Sheets</button>
   </div>
@@ -8423,6 +8521,10 @@ async function syncTestScoreToFirebase(testId, score, total, pct) {
 }
 
 async function openLeaderboardModal() {
+  if (isApkOffline() && !isAdmin) {
+    showApkNoInternetModal();
+    return;
+  }
   const p = getStudentProfile();
   const myStreak = getMonthlyStreakCount();
   const mw = getMonthlyWatchState();
@@ -9173,9 +9275,68 @@ function openBatchUnlockModal(courseId, isFromTest = false) {
   const errEl = document.getElementById('unlockKeyError');
   if (errEl) errEl.style.display = 'none';
   if (keyBoxEl) keyBoxEl.style.display = isApkEnv ? 'block' : 'none';
+  const tutBtnEl = document.getElementById('btnAdUnlockTutorial');
+  if (tutBtnEl) {
+    const hasTutUrl = Boolean(db && db.config && db.config.adTutorialUrl && isSafeUrl(db.config.adTutorialUrl));
+    tutBtnEl.style.display = (isApkEnv && hasTutUrl) ? 'flex' : 'none';
+  }
   if (ctaBtnEl) ctaBtnEl.textContent = isApkEnv ? '🔑 Get 5-Min Unlock Key →' : 'Activate Batch →';
   if (footNoteEl) footNoteEl.textContent = isApkEnv ? 'Device-locked • Expires in 5 mins • Bypassed keys will not work' : '100% Free • Automatic activation after short ad';
   document.getElementById('adModal').style.display = 'flex';
+}
+
+function getAdTutorialEmbedInfo(rawUrl) {
+  const url = (rawUrl || '').trim();
+  if (!url || !isSafeUrl(url)) return null;
+  const lower = url.toLowerCase();
+  // Direct video files / streams
+  if (/\.(mp4|webm|ogg|m3u8)(\?|$)/i.test(lower) || lower.includes('/dl/')) {
+    return { type: 'video', src: url };
+  }
+  // YouTube watch / short / youtu.be
+  const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  if (ytMatch) {
+    return { type: 'iframe', src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0&modestbranding=1` };
+  }
+  // Google Drive file link
+  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (driveMatch) {
+    return { type: 'iframe', src: `https://drive.google.com/file/d/${driveMatch[1]}/preview` };
+  }
+  return { type: 'iframe', src: url };
+}
+
+function openAdUnlockTutorial() {
+  const rawUrl = (db && db.config && db.config.adTutorialUrl) ? db.config.adTutorialUrl.trim() : '';
+  const info = getAdTutorialEmbedInfo(rawUrl);
+  if (!info) return showToast('⚠️ Tutorial video link set nahi hai.');
+  const modal = document.getElementById('adUnlockTutorialModal');
+  const frame = document.getElementById('adTutFrame');
+  const vid = document.getElementById('adTutVideo');
+  if (!modal || !frame || !vid) return;
+  if (info.type === 'video') {
+    frame.src = 'about:blank';
+    frame.style.display = 'none';
+    vid.src = info.src;
+    vid.style.display = 'block';
+    vid.play().catch(() => {});
+  } else {
+    try { vid.pause(); } catch (e) {}
+    vid.removeAttribute('src');
+    vid.style.display = 'none';
+    frame.src = info.src;
+    frame.style.display = 'block';
+  }
+  modal.style.display = 'flex';
+}
+
+function closeAdUnlockTutorial() {
+  const modal = document.getElementById('adUnlockTutorialModal');
+  const frame = document.getElementById('adTutFrame');
+  const vid = document.getElementById('adTutVideo');
+  if (frame) { frame.src = 'about:blank'; frame.style.display = 'none'; }
+  if (vid) { try { vid.pause(); } catch (e) {} vid.removeAttribute('src'); vid.load(); vid.style.display = 'none'; }
+  if (modal) modal.style.display = 'none';
 }
 
 function getRwDeviceId() {
@@ -9492,7 +9653,32 @@ function showHome() {
   }
   switchView('home', '', '');
 }
+function isApkOffline() {
+  return Boolean(window.AndroidBridge) && !navigator.onLine;
+}
+function showApkNoInternetModal() {
+  const m = document.getElementById('apkNoInternetModal');
+  if (m) m.style.display = 'flex';
+  else showToast('📡 No Internet Connection! Offline Saved Videos use karein.');
+}
+function closeApkNoInternetModal() {
+  const m = document.getElementById('apkNoInternetModal');
+  if (m) m.style.display = 'none';
+}
+function retryApkInternetConnection() {
+  updateOnlineStatus();
+  if (navigator.onLine) {
+    closeApkNoInternetModal();
+    showToast('✅ Internet Connected!');
+  } else {
+    showToast('📡 Abhi bhi internet connected nahi hai.');
+  }
+}
 function openInstituteCategory(instId) {
+  if (isApkOffline() && !isAdmin) {
+    showApkNoInternetModal();
+    return;
+  }
   activeInstituteId = instId;
   clearGlobalSearchSilent();
   showCourses();
@@ -9593,6 +9779,10 @@ function dismissContinueBanner() {
 
 function resumeLastClass() {
   if (lastWatched && lastWatched.subjectId && lastWatched.classId) {
+    if (isApkOffline() && !isAdmin && !(offlineDownloads && offlineDownloads[lastWatched.classId])) {
+      showApkNoInternetModal();
+      return;
+    }
     const sub = db.subjects.find(s => s.id === lastWatched.subjectId);
     if (sub) {
       if (db.config.adsEnabled && !isCourseUnlocked(sub.courseId) && !isAdmin) {
@@ -9639,6 +9829,10 @@ function toggleClassCompletion(classId, e) {
 
 // --- VIEW 1: COURSES (EXACT TEACHER THUMBNAILS PRESERVED) ---
 function showCourses() {
+  if (isApkOffline() && !isAdmin) {
+    showApkNoInternetModal();
+    return;
+  }
   clearAllCourseTimers();
   const grid = document.getElementById('coursesGrid');
   const unlocks = getCourseUnlocks();
@@ -9713,6 +9907,10 @@ function showCourses() {
 }
 
 function handleCourseClick(id, isSoon) {
+  if (isApkOffline() && !isAdmin) {
+    showApkNoInternetModal();
+    return;
+  }
   if (isSoon && !isAdmin) {
     showToast('⏳ Yeh Course abhi launch nahi hua hai.');
     return;
@@ -9928,6 +10126,10 @@ function renderClassCards(clsList, append = false) {
 
 // --- VIEW 4: TEST SUBJECTS (FULL SCREEN + NUMBERED) ---
 function showTestSubjects() {
+  if (isApkOffline() && !isAdmin) {
+    showApkNoInternetModal();
+    return;
+  }
   const grid = document.getElementById('testSubjectsGrid');
   const testsUnlocked = isAnyCourseUnlocked();
   const q = getSearchQuery();
@@ -10172,6 +10374,10 @@ function showTests(subjectId) {
 
 // --- VIEW 6: OTHER (FULL SCREEN) ---
 function showOther() {
+  if (isApkOffline() && !isAdmin) {
+    showApkNoInternetModal();
+    return;
+  }
   const grid = document.getElementById('otherGrid');
   const q = getSearchQuery();
   const items = db.others.filter(o =>
@@ -11316,6 +11522,8 @@ function openSettings() {
   document.getElementById('setAdminPass').value = '';
   document.getElementById('setAdsToggle').checked = !!db.config.adsEnabled;
   document.getElementById('setAdLink').value = db.config.adLink || '';
+  const tutInp = document.getElementById('setAdTutorialUrl');
+  if (tutInp) tutInp.value = db.config.adTutorialUrl || '';
   document.getElementById('setFirebaseUrl').value = db.config.firebaseDbUrl || '';
   document.getElementById('settingsModal').style.display = 'flex';
 }
@@ -11329,6 +11537,12 @@ async function saveSettings() {
   }
   db.config.adsEnabled = document.getElementById('setAdsToggle').checked;
   db.config.adLink = document.getElementById('setAdLink').value.trim();
+  const tutInp = document.getElementById('setAdTutorialUrl');
+  if (tutInp) {
+    const tutUrl = tutInp.value.trim();
+    if (tutUrl && !isSafeUrl(tutUrl)) return showToast('⚠️ Tutorial Video URL must start with https://');
+    db.config.adTutorialUrl = tutUrl;
+  }
   db.config.firebaseDbUrl = document.getElementById('setFirebaseUrl').value.trim();
   closeModals();
   refreshCurrentView();
@@ -11449,11 +11663,51 @@ function saveSubject() {
   closeModals(); refreshCurrentView(); showToast('✅ Subject saved');
 }
 
-function clearSheetInputs() {
-  for (let i = 1; i <= 3; i++) {
-    document.getElementById('sheetTitle' + i).value = '';
-    document.getElementById('sheetUrl' + i).value = '';
+function renumberSheetRows() {
+  const container = document.getElementById('sheetRowsContainer');
+  if (!container) return;
+  const rows = container.querySelectorAll('.sheet-admin-row');
+  rows.forEach((row, idx) => {
+    const tInp = row.querySelector('.sheet-title-input');
+    if (tInp) tInp.placeholder = `Sheet ${idx + 1} Name`;
+  });
+}
+function addSheetInputRow(title = '', url = '') {
+  const container = document.getElementById('sheetRowsContainer');
+  if (!container) return;
+  const idx = container.querySelectorAll('.sheet-admin-row').length + 1;
+  const row = document.createElement('div');
+  row.className = 'sheet-admin-row';
+  row.innerHTML = `
+    <input type="text" class="admin-input sheet-title-input" style="margin:0; padding:9px; font-size:13px;" placeholder="Sheet ${idx} Name">
+    <input type="url" class="admin-input sheet-url-input" style="margin:0; padding:9px; font-size:13px;" placeholder="https://...">
+    <button type="button" class="sheet-row-del-btn" title="Remove row" onclick="removeSheetInputRow(this)">✕</button>
+  `;
+  row.querySelector('.sheet-title-input').value = title || '';
+  row.querySelector('.sheet-url-input').value = url || '';
+  container.appendChild(row);
+}
+function removeSheetInputRow(btn) {
+  const container = document.getElementById('sheetRowsContainer');
+  if (!container) return;
+  const rows = container.querySelectorAll('.sheet-admin-row');
+  if (rows.length <= 1) {
+    const r = rows[0];
+    if (r) {
+      r.querySelector('.sheet-title-input').value = '';
+      r.querySelector('.sheet-url-input').value = '';
+    }
+    return;
   }
+  const row = btn.closest('.sheet-admin-row');
+  if (row) row.remove();
+  renumberSheetRows();
+}
+function clearSheetInputs() {
+  const container = document.getElementById('sheetRowsContainer');
+  if (!container) return;
+  container.innerHTML = '';
+  for (let i = 0; i < 3; i++) addSheetInputRow('', '');
 }
 function openPracticeSheetAdminModal() {
   populateCourseDrop('psCourseId', activeCourseId || (db.courses[0] ? db.courses[0].id : ''));
@@ -11498,33 +11752,37 @@ function populatePracticeSheetChapters() {
   loadPracticeSheetsForChapter();
 }
 function loadPracticeSheetsForChapter() {
-  clearSheetInputs();
+  const container = document.getElementById('sheetRowsContainer');
+  if (!container) return;
+  container.innerHTML = '';
   const sid = document.getElementById('psSubjectId').value;
   const chap = document.getElementById('psChapterName').value;
-  if (!sid || !chap) return;
-  const list = (db.chapterSheets && db.chapterSheets[getChapterSheetKey(sid, chap)]) || [];
-  list.slice(0, 3).forEach((sh, idx) => {
-    document.getElementById('sheetTitle' + (idx + 1)).value = sh.title || '';
-    document.getElementById('sheetUrl' + (idx + 1)).value = sh.url || '';
-  });
+  const list = (sid && chap && db.chapterSheets && db.chapterSheets[getChapterSheetKey(sid, chap)]) || [];
+  list.forEach(sh => addSheetInputRow(sh.title || '', sh.url || ''));
+  while (container.querySelectorAll('.sheet-admin-row').length < 3) {
+    addSheetInputRow('', '');
+  }
+  renumberSheetRows();
 }
 function savePracticeSheetsAdmin() {
   const sid = document.getElementById('psSubjectId').value;
   const chap = document.getElementById('psChapterName').value;
   if (!sid || !chap) return showToast('⚠️ Subject and Chapter required');
+  const container = document.getElementById('sheetRowsContainer');
+  const rows = container ? Array.from(container.querySelectorAll('.sheet-admin-row')) : [];
   const sheets = [];
-  for (let i = 1; i <= 3; i++) {
-    const st = document.getElementById('sheetTitle' + i).value.trim();
-    const su = document.getElementById('sheetUrl' + i).value.trim();
+  for (let i = 0; i < rows.length; i++) {
+    const st = (rows[i].querySelector('.sheet-title-input')?.value || '').trim();
+    const su = (rows[i].querySelector('.sheet-url-input')?.value || '').trim();
     if (su) {
-      if (!isSafeUrl(su)) return showToast(`⚠️ Sheet ${i} link must start with https://`);
-      sheets.push({ title: st || `Practice Sheet ${i}`, url: su });
+      if (!isSafeUrl(su)) return showToast(`⚠️ Sheet ${i + 1} link must start with https://`);
+      sheets.push({ title: st || `Practice Sheet ${i + 1}`, url: su });
     }
   }
   const key = getChapterSheetKey(sid, chap);
   if (sheets.length > 0) db.chapterSheets[key] = sheets;
   else delete db.chapterSheets[key];
-  closeModals(); refreshCurrentView(); showToast('✅ Practice Sheets updated');
+  closeModals(); refreshCurrentView(); showToast(`✅ ${sheets.length} Practice Sheet(s) saved`);
 }
 
 function populateSubjectDropdown(selectedSub) {
@@ -11825,13 +12083,20 @@ function downloadUpdatedHTML() {
 function updateOnlineStatus() {
   const pill = document.getElementById('liveStatusPill');
   const txt = document.getElementById('liveStatusText');
-  if (!pill || !txt) return;
+  const banner = document.getElementById('apkOfflineBanner');
   if (navigator.onLine) {
-    pill.classList.remove('offline');
-    txt.textContent = 'Online';
+    if (pill) pill.classList.remove('offline');
+    if (txt) txt.textContent = 'Online';
+    if (banner) banner.style.display = 'none';
+    const noNetModal = document.getElementById('apkNoInternetModal');
+    if (noNetModal && noNetModal.style.display === 'flex') {
+      noNetModal.style.display = 'none';
+      showToast('✅ Internet Connected!');
+    }
   } else {
-    pill.classList.add('offline');
-    txt.textContent = 'Offline';
+    if (pill) pill.classList.add('offline');
+    if (txt) txt.textContent = 'Offline';
+    if (banner && window.AndroidBridge) banner.style.display = 'flex';
   }
 }
 window.addEventListener('online', updateOnlineStatus);
@@ -11902,6 +12167,11 @@ function deleteNotification(id) {
 
 // Hardware Back Button Handler for Android APK
 window.handleAndroidBack = function() {
+  const adTutModal = document.getElementById('adUnlockTutorialModal');
+  if (adTutModal && adTutModal.style.display === 'flex') {
+    closeAdUnlockTutorial();
+    return 'handled';
+  }
   if (document.getElementById('playerModal').style.display === 'flex') {
     closePlayer();
     return 'handled';
@@ -11970,12 +12240,71 @@ async function checkAppUpdateAndMaintenance() {
 function triggerApkUpdateDownload() {
   if (!pendingApkUpdateUrl) return;
   if (window.AndroidBridge && window.AndroidBridge.downloadAndInstallUpdate) {
+    const box = document.getElementById('updProgressBox');
+    const fill = document.getElementById('updProgressFill');
+    const pctEl = document.getElementById('updProgressPct');
+    const stEl = document.getElementById('updProgressStatus');
+    const lblEl = document.getElementById('updProgressLabel');
+    const btn = document.getElementById('btnDownloadApkUpdate');
+    const laterBtn = document.getElementById('btnUpdateLater');
+    const closeBtn = document.getElementById('closeUpdateModalBtn');
+    if (box) box.style.display = 'block';
+    if (fill) { fill.classList.remove('indeterminate'); fill.style.width = '2%'; }
+    if (pctEl) pctEl.textContent = '0%';
+    if (lblEl) lblEl.textContent = 'Downloading Update...';
+    if (stEl) stEl.textContent = 'Connecting to update server...';
+    if (btn) { btn.disabled = true; btn.style.opacity = '0.7'; btn.textContent = '⏳ Downloading Update...'; }
+    if (laterBtn) laterBtn.style.display = 'none';
+    if (closeBtn) closeBtn.style.display = 'none';
     window.AndroidBridge.downloadAndInstallUpdate(pendingApkUpdateUrl);
-    showToast('⬇️ Update download shuru ho gaya hai — notification bar check karein!');
   } else if (window.AndroidBridge && window.AndroidBridge.openExternal) {
     window.AndroidBridge.openExternal(pendingApkUpdateUrl);
   }
 }
+
+window.onAppUpdateProgress = function(pct, statusText, state) {
+  const box = document.getElementById('updProgressBox');
+  const fill = document.getElementById('updProgressFill');
+  const pctEl = document.getElementById('updProgressPct');
+  const stEl = document.getElementById('updProgressStatus');
+  const lblEl = document.getElementById('updProgressLabel');
+  const btn = document.getElementById('btnDownloadApkUpdate');
+  const laterBtn = document.getElementById('btnUpdateLater');
+  const closeBtn = document.getElementById('closeUpdateModalBtn');
+  if (box) box.style.display = 'block';
+
+  const st = state || (pct >= 100 ? 'done' : 'downloading');
+  if (st === 'error') {
+    if (fill) { fill.classList.remove('indeterminate'); fill.style.width = '0%'; }
+    if (pctEl) pctEl.textContent = 'Failed';
+    if (lblEl) lblEl.textContent = 'Update Download Failed';
+    if (stEl) stEl.textContent = statusText || 'Network error. Please retry.';
+    if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.textContent = '🔄 Retry Download'; }
+    if (laterBtn) laterBtn.style.display = 'block';
+    if (closeBtn) closeBtn.style.display = 'inline-flex';
+    return;
+  }
+  if (st === 'done' || pct >= 100) {
+    if (fill) { fill.classList.remove('indeterminate'); fill.style.width = '100%'; }
+    if (pctEl) pctEl.textContent = '100%';
+    if (lblEl) lblEl.textContent = 'Download Complete!';
+    if (stEl) stEl.textContent = statusText || 'Opening Android Installer...';
+    if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.textContent = '📦 Install Update Again'; }
+    if (laterBtn) laterBtn.style.display = 'block';
+    if (closeBtn) closeBtn.style.display = 'inline-flex';
+    return;
+  }
+  if (typeof pct === 'number' && pct < 0) {
+    if (fill) fill.classList.add('indeterminate');
+    if (pctEl) pctEl.textContent = '...';
+  } else {
+    const safePct = Math.max(0, Math.min(99, parseInt(pct, 10) || 0));
+    if (fill) { fill.classList.remove('indeterminate'); fill.style.width = safePct + '%'; }
+    if (pctEl) pctEl.textContent = safePct + '%';
+  }
+  if (lblEl) lblEl.textContent = 'Downloading Update...';
+  if (stEl && statusText) stEl.textContent = statusText;
+};
 
 // Initialize (DOM poora load hone ke baad chalta hai, kyunki bottom nav & modals script ke neeche hain)
 
@@ -12046,8 +12375,45 @@ if (document.readyState === 'loading') {
     <div class="vip-pass-badge" id="updVersionBadge">New Update Available</div>
     <h3 class="modal-title" style="color:#fff; margin-bottom:6px;">RoyalWorld Update Ready</h3>
     <p id="updReleaseNotes" style="color:var(--muted); font-size:13px; margin:0 0 14px; line-height:1.5; white-space:pre-line; text-align:left; background:rgba(255,255,255,0.04); padding:10px 12px; border-radius:10px; border:1px solid var(--line);"></p>
+    <div id="updProgressBox" class="upd-progress-box" style="display:none;">
+      <div class="upd-progress-top">
+        <span id="updProgressLabel">Downloading Update...</span>
+        <span id="updProgressPct" style="color:var(--gold2);">0%</span>
+      </div>
+      <div class="upd-progress-track">
+        <div id="updProgressFill" class="upd-progress-fill"></div>
+      </div>
+      <div id="updProgressStatus" class="upd-progress-status">Starting download...</div>
+    </div>
     <button class="btn-unlock-cta" id="btnDownloadApkUpdate" onclick="triggerApkUpdateDownload()">⬇️ Download &amp; Install Update</button>
     <button type="button" id="btnUpdateLater" class="btn btn-ghost" style="width:100%; margin-top:8px;" onclick="closeModals()">Baad me</button>
+  </div>
+</div>
+
+<!-- APK No Internet Connection Modal -->
+<div id="apkNoInternetModal" class="modal" style="display:none; z-index:10040;" onclick="if(event.target===this) closeApkNoInternetModal();">
+  <div class="modal-box unlock-modal-box" style="max-width:390px;">
+    <button class="close-modal" onclick="closeApkNoInternetModal()">×</button>
+    <div class="unlock-icon-ring" style="border-color:rgba(231,76,60,0.5); background:rgba(231,76,60,0.14);">📡</div>
+    <div class="vip-pass-badge" style="color:#ff8a80; border-color:rgba(231,76,60,0.4); background:rgba(231,76,60,0.12);">Offline Mode</div>
+    <h3 class="modal-title" style="color:#fff; margin-bottom:6px;">No Internet Connection</h3>
+    <p style="color:var(--muted); font-size:13px; margin:0 0 16px; line-height:1.5;">Internet connected nahi hai. Institutes, Batches, Tests aur Leaderboard open karne ke liye internet ON karein.<br><strong style="color:var(--gold2);">Aapke Offline Saved Videos bina internet ke chalenge!</strong></p>
+    <button type="button" class="btn-unlock-cta" onclick="closeApkNoInternetModal(); openOfflineVaultModal();">📂 Open Offline Saved Videos</button>
+    <button type="button" class="btn btn-ghost" style="width:100%; margin-top:8px;" onclick="retryApkInternetConnection()">🔄 Retry Connection</button>
+  </div>
+</div>
+
+<!-- Ads Unlock Tutorial Video Modal (Opens above #adModal) -->
+<div id="adUnlockTutorialModal" class="modal" style="display:none; z-index:10025;" onclick="if(event.target===this) closeAdUnlockTutorial();">
+  <div class="modal-box" style="padding:0; background:#000; max-width:860px; width:100%; overflow:hidden; border:1px solid rgba(240,196,92,0.35);">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:rgba(15,21,36,0.96); border-bottom:1px solid var(--line);">
+      <h3 style="margin:0; font-size:14px; color:var(--gold2);">🎬 How to Unlock Key (Video Tutorial)</h3>
+      <button type="button" onclick="closeAdUnlockTutorial()" aria-label="Close Tutorial" style="background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.22); border-radius:10px; color:#fff; font-size:20px; font-weight:700; cursor:pointer; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; padding:0;">×</button>
+    </div>
+    <div style="position:relative; width:100%; aspect-ratio:16 / 9; max-height:76vh; background:#000;">
+      <iframe id="adTutFrame" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen *; encrypted-media; picture-in-picture" allowfullscreen="" style="display:none; position:absolute; inset:0; width:100%; height:100%; border:none; background:#000;"></iframe>
+      <video id="adTutVideo" controls="" playsinline="" webkit-playsinline="" controlslist="nodownload" style="display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000;"></video>
+    </div>
   </div>
 </div>
 
