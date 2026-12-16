@@ -54,6 +54,7 @@ import java.io.BufferedOutputStream;
 import java.net.InetAddress;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceError;
 import java.net.HttpURLConnection;
@@ -69,6 +70,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class MainActivity extends AppCompatActivity {
+    private final AtomicBoolean isAppUpdating = new AtomicBoolean(false);
     private WebView webView;
     private static final byte XOR_KEY = (byte) 0x5A;
     private static final String SECRET_SALT = "RW_KING_2026_SECURE_KEY_9981";
@@ -192,6 +194,8 @@ public class MainActivity extends AppCompatActivity {
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setDatabaseEnabled(true);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setUseWideViewPort(true);
+        settings.setLoadWithOverviewMode(true);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
@@ -864,11 +868,27 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        // In-App APK Updater: Downloads new APK with Notification progress bar & launches Android Installer
+        // Helper to push live APK update download progress to the in-app progress bar
+        private void notifyAppUpdateProgress(int pct, String statusText, String state) {
+            String safeStatus = (statusText == null ? "" : statusText)
+                .replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ").replace("\r", "");
+            String safeState = (state == null ? "downloading" : state)
+                .replace("\\", "\\\\").replace("'", "\\'");
+            final String js = "if(window.onAppUpdateProgress){window.onAppUpdateProgress(" + pct + ",'" + safeStatus + "','" + safeState + "');}";
+            runOnUiThread(() -> {
+                if (webView != null) webView.evaluateJavascript(js, null);
+            });
+        }
+
+        // In-App APK Updater: Downloads new APK with live in-app + Notification progress bar & launches Android Installer
         @JavascriptInterface
         public void downloadAndInstallUpdate(String apkUrl) {
             if (apkUrl == null || apkUrl.trim().isEmpty()) return;
-            runOnUiThread(() -> Toast.makeText(MainActivity.this, "🚀 Downloading RoyalWorld Update...", Toast.LENGTH_LONG).show());
+            if (!isAppUpdating.compareAndSet(false, true)) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "⏳ Update already downloading...", Toast.LENGTH_SHORT).show());
+                return;
+            }
+            notifyAppUpdateProgress(0, "Connecting to update server...", "downloading");
             new Thread(() -> {
                 NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -876,18 +896,63 @@ public class MainActivity extends AppCompatActivity {
                     nm.createNotificationChannel(ch);
                 }
                 int updNotifId = 5005;
+                File outFile = new File(getExternalFilesDir(null), "RoyalWorld-Update.apk");
+                HttpURLConnection conn = null;
+                InputStream is = null;
+                FileOutputStream fos = null;
                 try {
-                    File outFile = new File(getExternalFilesDir(null), "RoyalWorld-Update.apk");
-                    HttpURLConnection conn = (HttpURLConnection) new URL(apkUrl.trim()).openConnection();
-                    conn.setInstanceFollowRedirects(true);
-                    conn.setConnectTimeout(15000);
-                    conn.setReadTimeout(30000);
-                    if (conn.getResponseCode() >= 400) throw new Exception("HTTP " + conn.getResponseCode());
+                    String currentUrl = apkUrl.trim();
+                    int redirectCount = 0;
+                    while (redirectCount < 8) {
+                        conn = (HttpURLConnection) new URL(currentUrl).openConnection();
+                        conn.setInstanceFollowRedirects(false);
+                        conn.setConnectTimeout(20000);
+                        conn.setReadTimeout(35000);
+                        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36");
+                        int code = conn.getResponseCode();
+                        if (code == HttpURLConnection.HTTP_MOVED_PERM || code == HttpURLConnection.HTTP_MOVED_TEMP
+                                || code == HttpURLConnection.HTTP_SEE_OTHER || code == 307 || code == 308) {
+                            String loc = conn.getHeaderField("Location");
+                            conn.disconnect();
+                            if (loc == null || loc.isEmpty()) throw new Exception("Empty redirect");
+                            currentUrl = new URL(new URL(currentUrl), loc).toString();
+                            redirectCount++;
+                            continue;
+                        }
+                        if (code >= 400) throw new Exception("HTTP " + code);
+                        String ct = conn.getContentType() != null ? conn.getContentType().toLowerCase(Locale.ROOT) : "";
+                        if (ct.contains("text/html") && currentUrl.contains("drive.google.com") && redirectCount < 6) {
+                            // Handle Google Drive large-file virus-scan confirmation page
+                            BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
+                            StringBuilder sb = new StringBuilder();
+                            String ln;
+                            while ((ln = br.readLine()) != null && sb.length() < 120000) sb.append(ln);
+                            br.close();
+                            conn.disconnect();
+                            String htmlBody = sb.toString();
+                            java.util.regex.Matcher mId = java.util.regex.Pattern.compile("name=\"id\" value=\"([^\"]+)\"").matcher(htmlBody);
+                            java.util.regex.Matcher mConf = java.util.regex.Pattern.compile("name=\"confirm\" value=\"([^\"]+)\"").matcher(htmlBody);
+                            java.util.regex.Matcher mUuid = java.util.regex.Pattern.compile("name=\"uuid\" value=\"([^\"]+)\"").matcher(htmlBody);
+                            if (mId.find()) {
+                                String fid = mId.group(1);
+                                String conf = mConf.find() ? mConf.group(1) : "t";
+                                String nextUrl = "https://drive.usercontent.google.com/download?id=" + fid + "&export=download&confirm=" + conf;
+                                if (mUuid.find()) nextUrl += "&uuid=" + mUuid.group(1);
+                                currentUrl = nextUrl;
+                                redirectCount++;
+                                continue;
+                            }
+                            throw new Exception("Update link returned HTML instead of APK");
+                        }
+                        break;
+                    }
+                    if (conn == null) throw new Exception("Connection failed");
 
                     long totalLen = conn.getContentLengthLong();
-                    InputStream is = conn.getInputStream();
-                    FileOutputStream fos = new FileOutputStream(outFile);
-                    byte[] buf = new byte[16384];
+                    if (outFile.exists()) outFile.delete();
+                    is = conn.getInputStream();
+                    fos = new FileOutputStream(outFile);
+                    byte[] buf = new byte[65536];
                     int len;
                     long downloaded = 0;
                     long lastTick = 0;
@@ -896,24 +961,36 @@ public class MainActivity extends AppCompatActivity {
                         fos.write(buf, 0, len);
                         downloaded += len;
                         long now = System.currentTimeMillis();
-                        if (now - lastTick > 350) {
+                        if (now - lastTick >= 250) {
                             lastTick = now;
-                            int pct = totalLen > 0 ? (int) ((downloaded * 100L) / totalLen) : 50;
+                            int pct = totalLen > 0 ? (int) Math.min(99, (downloaded * 100L) / totalLen) : -1;
+                            double dlMb = downloaded / (1024.0 * 1024.0);
+                            String statusText = totalLen > 0
+                                ? String.format(Locale.US, "%.1f MB / %.1f MB downloaded", dlMb, totalLen / (1024.0 * 1024.0))
+                                : String.format(Locale.US, "%.1f MB downloaded...", dlMb);
                             NotificationCompat.Builder b = new NotificationCompat.Builder(MainActivity.this, "royalworld_updates")
                                 .setSmallIcon(android.R.drawable.stat_sys_download)
                                 .setContentTitle("Updating RoyalWorld")
-                                .setContentText(pct + "% downloaded...")
+                                .setContentText(pct >= 0 ? (pct + "% • " + statusText) : statusText)
                                 .setOnlyAlertOnce(true)
                                 .setOngoing(true)
-                                .setProgress(100, pct, totalLen <= 0);
+                                .setProgress(100, Math.max(0, pct), totalLen <= 0);
                             nm.notify(updNotifId, b.build());
-                            final int fp = pct;
-                            runOnUiThread(() -> { if (webView != null) webView.evaluateJavascript("if(window.onAppUpdateProgress){window.onAppUpdateProgress(" + fp + ");}", null); });
+                            notifyAppUpdateProgress(pct, statusText, "downloading");
                         }
                     }
-                    fos.close();
-                    is.close();
+                    fos.flush();
+                    fos.close(); fos = null;
+                    is.close(); is = null;
+                    conn.disconnect(); conn = null;
                     nm.cancel(updNotifId);
+
+                    if (outFile.length() < 100000) {
+                        outFile.delete();
+                        throw new Exception("Downloaded APK file is incomplete");
+                    }
+
+                    notifyAppUpdateProgress(100, "Download complete! Opening installer...", "done");
 
                     runOnUiThread(() -> {
                         try {
@@ -927,8 +1004,16 @@ public class MainActivity extends AppCompatActivity {
                         }
                     });
                 } catch (Exception e) {
+                    try { if (fos != null) fos.close(); } catch (Throwable ignored) {}
+                    try { if (is != null) is.close(); } catch (Throwable ignored) {}
+                    try { if (conn != null) conn.disconnect(); } catch (Throwable ignored) {}
+                    try { if (outFile.exists()) outFile.delete(); } catch (Throwable ignored) {}
                     nm.cancel(updNotifId);
-                    runOnUiThread(() -> Toast.makeText(MainActivity.this, "❌ Update download failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                    final String errMsg = e.getMessage() != null ? e.getMessage() : "Network error";
+                    notifyAppUpdateProgress(0, "Download failed: " + errMsg, "error");
+                    runOnUiThread(() -> Toast.makeText(MainActivity.this, "❌ Update download failed: " + errMsg, Toast.LENGTH_LONG).show());
+                } finally {
+                    isAppUpdating.set(false);
                 }
             }).start();
         }

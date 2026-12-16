@@ -577,7 +577,18 @@ public class VideoDownloadService extends Service {
         for (String line : lines) {
             String trimmed = line.trim();
             if (trimmed.isEmpty()) continue;
-            if (trimmed.startsWith("#")) {
+            if (trimmed.startsWith("#EXT-X-MAP:")) {
+                Matcher mapMatcher = Pattern.compile("URI=\"([^\"]+)\"").matcher(trimmed);
+                if (mapMatcher.find()) {
+                    String mapUrl = resolveRelativeUrl(baseSegmentUrl, mapMatcher.group(1));
+                    String localMapName = "seg_" + segIdx + ".rwts";
+                    segmentUrls.add(mapUrl);
+                    playlistOutputLines.add(mapMatcher.replaceFirst("URI=\"" + localMapName + "\""));
+                    segIdx++;
+                } else {
+                    playlistOutputLines.add(trimmed);
+                }
+            } else if (trimmed.startsWith("#")) {
                 playlistOutputLines.add(trimmed);
             } else {
                 String segUrl = resolveRelativeUrl(baseSegmentUrl, trimmed);
